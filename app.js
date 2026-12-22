@@ -1,10 +1,9 @@
 const fileInput = document.querySelector("#fileInput");
 const dropZone = document.querySelector("#dropZone");
-const cropButton = document.querySelector("#cropButton");
-const detectButton = document.querySelector("#detectButton");
 const predictButton = document.querySelector("#predictButton");
 const mapId = document.querySelector("#mapId");
 const showInvalidMask = document.querySelector("#showInvalidMask");
+const trialRanking = document.querySelector("#trialRanking");
 const firstRing = document.querySelector("#firstRing");
 const fileName = document.querySelector("#fileName");
 const statusBox = document.querySelector("#statusBox");
@@ -22,14 +21,15 @@ let previewUrl = null;
 const clearButton = document.querySelector("#clearButton");
 clearButton.addEventListener("click", clearImage);
 window.addEventListener("pagehide", clearImage);
-let lastCompletedStage = "input";
+let hasPrediction = false;
+const steps = ["crop", "detect", "predict"];
+updateButtons();
 
 fileInput.addEventListener("change", () => {
   const file = fileInput.files?.[0];
   fileInput.value = "";
   if (file) {
     setImageFile(file);
-    runStage("crop");
   }
 });
 
@@ -43,7 +43,6 @@ document.addEventListener("paste", (event) => {
   const file = imageItem.getAsFile();
   if (file) {
     setImageFile(file, "clipboard-screenshot.png");
-    runStage("crop");
   }
 });
 
@@ -63,31 +62,22 @@ dropZone.addEventListener("drop", (event) => {
   const file = Array.from(event.dataTransfer.files).find((item) => item.type.startsWith("image/"));
   if (file) {
     setImageFile(file);
-    runStage("crop");
   }
 });
 
-cropButton.addEventListener("click", () => runStage("crop"));
-detectButton.addEventListener("click", () => runStage("detect"));
-predictButton.addEventListener("click", () => runStage("predict"));
-
-firstRing.addEventListener("change", () => {
-  if (activeFile) runStage("crop");
-});
-
-mapId.addEventListener("change", () => {
-  rerunCurrentStage();
-});
-
-showInvalidMask.addEventListener("change", () => {
-  rerunCurrentStage();
-});
+predictButton.addEventListener("click", runSequence);
+for (const control of [firstRing, mapId, trialRanking, showInvalidMask]) {
+  control.addEventListener("change", () => {
+    updateButtons();
+    if (hasPrediction) runSequence();
+  });
+}
 
 function clearImage() {
   activeJob?.cancel();
   activeJob = null;
   activeFile = null;
-  lastCompletedStage = "input";
+  hasPrediction = false;
   if (previewUrl) URL.revokeObjectURL(previewUrl);
   previewUrl = null;
   previewImage.removeAttribute("src");
@@ -116,90 +106,80 @@ function setImageFile(file, forcedName = null) {
   previewUrl = URL.createObjectURL(file);
   previewImage.src = previewUrl;
   previewImage.classList.add("is-visible");
+  statusBox.textContent = "Ready. Select Predict to crop the map, detect rings and predict.";
   updateButtons();
 }
 
-async function runStage(stage) {
-  if (!activeFile || activeJob) {
-    return;
-  }
-
+async function runSequence() {
+  if (!activeFile || activeJob) return;
+  // The same run owns all three stages. A replacement image or Clear cancels
+  // the current request and prevents a late response starting the next one.
+  const run = { cancel: () => run.request?.cancel() };
+  activeJob = run;
+  hasPrediction = false;
+  updateButtons();
   resultImage.classList.remove("is-visible");
+  resultImage.removeAttribute("src");
   previewImage.classList.add("is-visible");
-  statusBox.textContent = stageStatus(stage);
-
-  if (stage === "crop") {
-    cropInfo.innerHTML = "";
-    ringList.innerHTML = "";
-    predictionList.innerHTML = "";
-    candidateList.innerHTML = "";
-  } else if (stage === "detect") {
-    ringList.innerHTML = "";
-    predictionList.innerHTML = "";
-    candidateList.innerHTML = "";
-  } else if (stage === "predict") {
-    predictionList.innerHTML = "";
-    candidateList.innerHTML = "";
-  }
-
-  const job = analyzeScreenshot({
-    file: activeFile, stage, firstRing: Number(firstRing.value),
+  for (const list of [cropInfo, ringList, predictionList, candidateList]) list.replaceChildren();
+  const input = {
+    file: activeFile, firstRing: Number(firstRing.value),
     mapId: mapId.value, showInvalidMask: showInvalidMask.checked,
-  }, message => { statusBox.textContent = message; });
-  activeJob = job;
-  updateButtons(stage);
+  };
+  let stage;
   try {
-    const result = await job.result;
-    if (activeJob === job) showStageResult(stage, result, result.ok);
+    for (stage of steps) {
+      const progress = message => {
+        if (activeJob === run) statusBox.textContent = message;
+      };
+      progress(stageStatus(stage));
+      run.request = analyzeScreenshot({
+        ...input, stage, trialRanking: stage === "predict" && trialRanking.checked,
+      }, progress);
+      const result = await run.request.result;
+      if (activeJob !== run) return;
+      if (result.overlay) {
+        resultImage.src = result.overlay;
+        resultImage.classList.add("is-visible");
+        previewImage.classList.remove("is-visible");
+      }
+      if (result.crop) renderCropInfo(result.crop, result.mask);
+      if (!result.ok) {
+        progress(result.error || `${stageLabel(stage)} failed.`);
+        return;
+      }
+      if (stage === "crop") continue;
+      if (result.rings?.length !== 2) {
+        progress("Check the visible ring pair and try a full, unzoomed map.");
+        return;
+      }
+      renderMetricList(ringList, result.rings);
+      if (stage === "detect") continue;
+
+      const predictions = result.predictions || [];
+      if (!predictions.length) {
+        progress("No next ring to predict.");
+        return;
+      }
+      renderMetricList(predictionList, predictions);
+      renderCandidateList(candidateList, result.candidates);
+      hasPrediction = true;
+      const first = "R" + predictions[0].number;
+      const range = predictions.length === 1 ? first : first + "–R" + predictions.at(-1).number;
+      progress(trialRanking.checked
+        ? `Trial prediction: ${first} only. Check the two detected rings.`
+        : `Predicted ${range}. Check the two detected rings.`);
+    }
   } catch (error) {
-    if (activeJob !== job) return;
-    lastCompletedStage = "input";
-    statusBox.textContent =
-      error.name === "AbortError"
-        ? `${stageLabel(stage)} timed out.`
-        : `${stageLabel(stage)} failed: ${error.message}`;
+    if (activeJob !== run) return;
+    statusBox.textContent = error.name === "AbortError"
+      ? `${stageLabel(stage)} timed out.`
+      : `${stageLabel(stage)} failed: ${error.message}`;
   } finally {
-    if (activeJob === job) {
+    if (activeJob === run) {
       activeJob = null;
       updateButtons();
     }
-  }
-}
-
-function showStageResult(stage, result, isSuccess) {
-  if (result.overlay) {
-    resultImage.src = result.overlay;
-    resultImage.classList.add("is-visible");
-    previewImage.classList.remove("is-visible");
-  }
-
-  if (result.crop) {
-    renderCropInfo(result.crop, result.mask);
-  }
-
-  renderMetricList(ringList, result.rings || []);
-  renderMetricList(predictionList, result.predictions || []);
-  renderCandidateList(candidateList, result.candidates || []);
-
-  if (!isSuccess) {
-    statusBox.textContent = result.error || `${stageLabel(stage)} failed.`;
-    lastCompletedStage = stage === "crop" ? "input" : "crop";
-    return;
-  }
-
-  lastCompletedStage = stage;
-
-  if (stage === "crop") {
-    statusBox.textContent = `Crop ready: ${result.crop.width} x ${result.crop.height}.`;
-  } else if (stage === "detect") {
-    statusBox.textContent = `Detected ${result.rings.length} rings in ${result.elapsedMs} ms.`;
-  } else {
-    const predictions = result.predictions || [];
-    const firstPrediction = predictions[0];
-    const lastPrediction = predictions[predictions.length - 1];
-    statusBox.textContent = firstPrediction
-      ? `Predicted R${firstPrediction.number}-R${lastPrediction.number} from detected rings in ${result.elapsedMs} ms.`
-      : `No next ring to predict.`;
   }
 }
 
@@ -241,14 +221,6 @@ function renderCropInfo(crop, mask) {
   }
 }
 
-function rerunCurrentStage() {
-  if (!activeFile || activeJob) {
-    return;
-  }
-
-  const stage = lastCompletedStage === "input" ? "crop" : lastCompletedStage;
-  runStage(stage);
-}
 
 function renderMetricList(container, rings) {
   container.innerHTML = "";
@@ -301,32 +273,22 @@ function renderCandidateList(container, candidates) {
   }
 }
 
-function updateButtons(activeStage = null) {
+function updateButtons() {
   const isRunning = Boolean(activeJob);
   clearButton.hidden = !activeFile;
   mapId.disabled = firstRing.disabled = showInvalidMask.disabled = isRunning;
-  cropButton.disabled = !activeFile || isRunning;
-  detectButton.disabled = !activeFile || isRunning || lastCompletedStage === "input";
-  predictButton.disabled =
-    !activeFile || isRunning || !["detect", "predict"].includes(lastCompletedStage);
-
-  for (const [button, stage] of [
-    [cropButton, "crop"],
-    [detectButton, "detect"],
-    [predictButton, "predict"],
-  ]) {
-    button.classList.toggle("is-active", activeStage === stage);
-  }
+  const supportsTrial = mapId.selectedOptions[0]?.hasAttribute("data-trial");
+  if (!supportsTrial) trialRanking.checked = false;
+  trialRanking.disabled = isRunning || !supportsTrial;
+  predictButton.disabled = !activeFile || isRunning;
+  predictButton.setAttribute("aria-busy", String(isRunning));
+  predictButton.textContent = isRunning ? "Working…" : "Predict";
 }
 
 function stageStatus(stage) {
-  if (stage === "crop") {
-    return "Detecting map crop...";
-  }
-  if (stage === "detect") {
-    return "Detecting rings...";
-  }
-  return "Predicting rings...";
+  if (stage === "crop") return "1 of 3 · Cropping map…";
+  if (stage === "detect") return "2 of 3 · Detecting rings…";
+  return "3 of 3 · Predicting rings…";
 }
 
 function stageLabel(stage) {

@@ -1,4 +1,7 @@
 // Each tab owns one worker. Screenshots are structured-cloned locally, never posted via HTTP.
+// Keep the adapter, worker and engine on the same Pages cache revision.
+const workerUrl = new URL("./worker.js", document.baseURI);
+workerUrl.search = new URL(document.currentScript.src).search;
 let engine = null;
 let ready = false;
 
@@ -22,7 +25,7 @@ function analyzeScreenshot(request, progress) {
     }
     cancel = () => fail("Cancelled.");
     if (!engine) {
-      engine = new Worker(new URL("./worker.js", document.baseURI), { type: "module" });
+      engine = new Worker(workerUrl, { type: "module" });
     }
     const worker = engine;
     function start() {

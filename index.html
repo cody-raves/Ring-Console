@@ -3,15 +3,16 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data: blob:; connect-src 'none'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'none'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
     <title>Ring Console</title>
-    <link rel="stylesheet" href="./styles.css">
+    <link rel="icon" type="image/svg+xml" href="./rings.svg">
+    <link rel="stylesheet" href="./styles.css?v=11">
   </head>
   <body>
     <main class="app-shell">
       <section class="tool-panel">
         <header class="brand">
-          <div class="brand-mark">RC</div>
+          <img src="./rings.svg" alt="" width="42" height="42">
           <div>
             <h1>Ring Console</h1>
             <p>Apex zone predictor</p>
@@ -32,8 +33,8 @@
             <select id="mapId">
               <option value="mp_rr_olympus_mu3" selected>Olympus</option>
               <option value="mp_rr_canyonlands_hu">Kings Canyon</option>
-              <option value="mp_rr_tropic_island_mu2">Storm Point</option>
-              <option value="mp_rr_desertlands_hu">World's Edge</option>
+              <option value="mp_rr_tropic_island_mu2" data-trial>Storm Point</option>
+              <option value="mp_rr_desertlands_hu" data-trial>World's Edge</option>
               <option value="mp_rr_divided_moon_mu1">Broken Moon</option>
               <option value="none">No invalid-zone mask</option>
             </select>
@@ -52,15 +53,32 @@
               <option value="3">Ring 3 + Ring 4</option>
             </select>
           </label>
+
+          <label class="control-check">
+            <input id="trialRanking" type="checkbox" autocomplete="off" aria-describedby="trialNote" disabled>
+            <span>Trial next-ring weights</span>
+          </label>
+          <p class="processing-note" id="trialNote">
+            World's Edge and Storm Point only. Estimates just the next ring using
+            weights fitted to past matches. Still needs testing on new games.
+          </p>
         </div>
 
-        <div class="step-actions">
-          <button class="step-button" id="cropButton" type="button" disabled>1 Crop Map</button>
-          <button class="step-button" id="detectButton" type="button" disabled>2 Detect</button>
-          <button class="step-button" id="predictButton" type="button" disabled>3 Predict</button>
-        </div>
-
+        <button class="predict-button" id="predictButton" type="button" disabled>Predict</button>
         <div class="status-box" id="statusBox" role="status">Waiting for screenshot.</div>
+
+        <details class="research-note" id="e-district">
+            <summary>E-District: why there's no mask</summary>
+            <p>For E-District, select <strong>No invalid-zone mask</strong>.
+              This uses ring geometry without excluding any locations.</p>
+            <p>We matched 1,798 exclusion records on five other maps. For E-District,
+              the game files confirmed ring sizes and timing, but we couldn't verify
+              a list of excluded areas or a rule for choosing centers.</p>
+            <p>A test using 164 distinct public ring sequences gave mixed results.
+              We need fresh matches to check each round before changing the predictions.</p>
+            <a href="https://github.com/cody-raves/Ring-Console/blob/main/docs/e-district.md"
+               target="_blank" rel="noopener noreferrer">Read the data-mining findings ↗</a>
+        </details>
 
         <section class="metrics">
           <h2>Crop</h2>
@@ -86,7 +104,7 @@
       </section>
     </main>
 
-    <script src="./browser.js"></script>
-    <script src="./app.js?v=9"></script>
+    <script src="./browser.js?v=11"></script>
+    <script src="./app.js?v=11"></script>
   </body>
 </html>
