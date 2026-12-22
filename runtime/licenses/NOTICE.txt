@@ -1,0 +1,4 @@
+Pyodide 314.0.8 (MPL 2.0), source: https://github.com/pyodide/pyodide/tree/314.0.8
+Python 3.14.2 and Emscripten 5.0.3: see licenses in this directory.
+NumPy and OpenCV licenses and third-party notices are included inside
+the unmodified .whl archives under *.dist-info/licenses/ and cv2/LICENSE*.txt.
