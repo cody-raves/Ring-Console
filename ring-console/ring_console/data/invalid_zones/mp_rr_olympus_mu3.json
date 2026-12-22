@@ -1,7 +1,17 @@
 {
   "mapId": "mp_rr_olympus_mu3",
   "name": "Olympus",
-  "sourceUrl": "https://apexlegendsstatus.com/interactive-map/mp_rr_olympus_mu3",
+  "sourceUrl": "https://apexlegendsstatus.com/interactive-map?map=mp_rr_olympus_mu3&v=1672869791778687707",
+  "sourceMapId": "mp_rr_olympus_mu3",
+  "sourceBuild": {
+    "id": "1672869791778687707",
+    "date": "2026-11-18",
+    "season": {
+      "number": 31,
+      "split": 1
+    },
+    "game_version": "v3.0.2.40"
+  },
   "imageSize": 16384,
   "invalidEndZones": [
     {
@@ -123,11 +133,6 @@
       "x": 10136,
       "y": 5048,
       "radius": 144
-    },
-    {
-      "x": 10892,
-      "y": 4388,
-      "radius": 108
     },
     {
       "x": 12760,

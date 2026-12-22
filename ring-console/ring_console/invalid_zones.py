@@ -16,6 +16,8 @@ MAP_OPTIONS = {
     "mp_rr_olympus_mu3": "Olympus",
     "mp_rr_canyonlands_hu": "Kings Canyon",
     "mp_rr_tropic_island_mu2": "Storm Point",
+    "mp_rr_desertlands_hu": "World's Edge",
+    "mp_rr_divided_moon_mu1": "Broken Moon",
 }
 
 
@@ -27,6 +29,7 @@ class InvalidZoneLayer:
     image_size: int
     invalid_zones: tuple[dict, ...]
     end_locations: tuple[dict, ...]
+    source_build: dict | None = None
 
     def summary(self, enabled: bool = True) -> dict:
         return {
@@ -37,6 +40,7 @@ class InvalidZoneLayer:
             "invalidZoneCount": len(self.invalid_zones),
             "endLocationCount": len(self.end_locations),
             "sourceUrl": self.source_url,
+            "sourceBuild": self.source_build,
         }
 
 
@@ -67,6 +71,7 @@ def load_invalid_zone_layer(map_id: str | None) -> InvalidZoneLayer | None:
         image_size=int(payload.get("imageSize", 16384)),
         invalid_zones=tuple(payload.get("invalidEndZones", [])),
         end_locations=tuple(payload.get("endLocation", [])),
+        source_build=payload.get("sourceBuild"),
     )
 
 

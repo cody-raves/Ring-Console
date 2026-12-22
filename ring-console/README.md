@@ -1,8 +1,48 @@
 # Ring Console
 
-Local Apex Legends ring prediction prototype.
+Apex Legends ring prediction from a player's full-map screenshot.
 
-## Run
+## Browser version
+
+[Open Ring Console on GitHub Pages](https://cody-raves.github.io/Ring-Console/).
+Choose the map and visible ring pair, then paste, drop, or choose a screenshot.
+Select **Predict** once to crop the map, detect both rings and predict in order.
+Check the two detected outlines before relying on the forecast. If detection
+fails, check the ring pair and use a full, unzoomed screenshot.
+
+The optional trial estimates just the next ring on World's Edge and Storm
+Point. It needs validation on fresh games. For E-District select **No
+invalid-zone mask**. See the [research findings](https://github.com/cody-raves/Ring-Console/blob/main/docs/e-district.md).
+
+The Pages build runs the same Python detector through Pyodide in a dedicated
+Web Worker. The first image triggers a download of about 27 MB of code and
+data from the site itself. No screenshot or result is sent to a server, saved to
+browser storage, or included in the URL. **Clear screenshot and results** also
+stops the worker. Clearing does not delete your original file or clipboard.
+
+### Rebuild and preview
+
+```powershell
+.\.venv\Scripts\python.exe -B tools\build_pages.py
+.\.venv\Scripts\python.exe -m http.server 5052 --bind 127.0.0.1 --directory build
+```
+
+Open `http://127.0.0.1:5052/Ring-Console/`. The build uses the standard library;
+the first build fetches checksum-pinned runtime files. Rebuild after changing the
+map data, detector, or UI. Only the **contents** of `build/Ring-Console/` belong
+at the root of the separate `gh-pages` branch. Do not publish the project folder,
+local test server, `work/`, or screenshots. Review staged files before publishing.
+
+For an optional local browser test run
+`python tools/verify_pages.py "path-to-your-Worlds-Edge-screenshot.png"`
+and open the printed loopback URL. Use a full map with R1 and R2 visible.
+The test fixture is served only at a temporary local URL, outside the build.
+Stop the test server with Ctrl+C when finished.
+
+## Local Flask version
+
+For development only. Unlike the Pages build, this version posts images to
+the local Flask process and writes debug images under `work/`.
 
 ```powershell
 python -m venv .venv --system-site-packages
@@ -12,12 +52,33 @@ python -m venv .venv --system-site-packages
 
 Open `http://127.0.0.1:5050`, then paste, drop, or upload a full-map screenshot.
 
+Run `python -B -m unittest discover -s tests` from this directory for the offline regression tests.
+
 ## Current Flow
 
 1. Detects and crops the centered map square from a full 16:9 screenshot.
-2. Detects the two visible ring circles with OpenCV on the cropped map.
+2. Detects the two visible ring circles with OpenCV. For R2 + R3 or R3 + R4
+   it first finds the storm edge, then checks for a pale rim inside it.
+   The two radii are measured independently; touching rings are allowed.
+   If the top appears cut off, recapture the full, zoomed-out map.
 3. Assigns the larger circle as the earlier ring.
 4. Predicts rings forward with vector candidates.
 5. Draws detected and predicted rings over the cropped map.
 
-Playable terrain masks are stubbed as fully playable for now. The next step is loading a per-map mask and using it in `playable_fraction`.
+## Invalid-zone data
+
+The predictor reads local copies of the Apex Legends Status invalid ending circles.
+These are not mountain masks or a complete survey of playable terrain. The map
+and POI labels come from the uploaded screenshot. **Show invalid zones** only
+changes the overlay. Choose **No invalid-zone mask** to disable the constraint.
+
+The crop panel shows the ALS build date. To check or refresh all five maps:
+
+```powershell
+.\.venv\Scripts\python.exe tools\fetch_invalid_zones.py --check
+.\.venv\Scripts\python.exe tools\fetch_invalid_zones.py
+```
+
+The importer follows the selected base-map build, verifies both circle layers,
+and records its source URL and revision. Local map IDs stay stable even if the
+ALS source IDs differ. Restart the app after a refresh to clear cached layers.

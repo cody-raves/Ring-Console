@@ -4,12 +4,12 @@ import base64
 import time
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Iterable
 
 import cv2
 import numpy as np
 
 from ring_console.invalid_zones import make_invalid_zone_mask
+from ring_console import trial
 
 
 RING_DIAMETERS_M = {
@@ -76,16 +76,8 @@ class RingCircle:
         return data
 
 
-@dataclass
-class CandidateCircle:
-    x: float
-    y: float
-    radius: float
-    score: float
-
-    @property
-    def center(self) -> np.ndarray:
-        return np.array([self.x, self.y], dtype=np.float32)
+class ClippedMapError(ValueError):
+    """The visible map panel is wider than the available image height."""
 
 
 def analyze_image_bytes(
@@ -94,10 +86,18 @@ def analyze_image_bytes(
     stage: str = "predict",
     map_id: str | None = None,
     show_invalid_mask: bool = False,
+    trial_ranking: bool = False,
 ) -> dict:
     started_at = time.perf_counter()
     image = decode_image(image_bytes)
-    crop, crop_info = crop_map(image)
+    try:
+        crop, crop_info = crop_map(image)
+    except ClippedMapError as exc:
+        return {
+            "ok": False, "stage": stage, "code": "clipped-map", "error": str(exc),
+            "candidateCount": 0, "rings": [], "predictions": [], "candidates": [],
+            "elapsedMs": round((time.perf_counter() - started_at) * 1000),
+        }
     save_debug_image("last_crop.png", crop)
     playable_mask, mask_info = make_invalid_zone_mask(crop.shape[:2], map_id)
     visible_invalid_mask = show_invalid_mask and bool(mask_info.get("enabled"))
@@ -117,15 +117,7 @@ def analyze_image_bytes(
             "overlay": encode_png_data_url(crop_overlay),
         }
 
-    ring_mask, edge_mask = make_ring_masks(crop)
-    save_debug_image("last_ring_mask.png", ring_mask)
-    save_debug_image("last_edge_mask.png", edge_mask)
-
-    candidates: list[CandidateCircle] = []
-    detected = detect_split_hough_pair(crop, first_ring, ring_mask, edge_mask)
-    if len(detected) != 2:
-        candidates = detect_circle_candidates(crop, ring_mask, edge_mask)
-        detected = choose_ring_pair(candidates, first_ring, crop, ring_mask, edge_mask)
+    detected = detect_split_hough_pair(crop) if first_ring == 1 else detect_later_pair(crop, first_ring)
 
     if len(detected) != 2:
         overlay = draw_overlay(
@@ -144,7 +136,7 @@ def analyze_image_bytes(
             "error": "Could not confidently detect two rings from the cropped map.",
             "crop": crop_info.__dict__,
             "mask": mask_info,
-            "candidateCount": len(candidates),
+            "candidateCount": len(detected),
             "elapsedMs": round((time.perf_counter() - started_at) * 1000),
             "rings": [],
             "predictions": [],
@@ -169,7 +161,7 @@ def analyze_image_bytes(
             "stage": "detect",
             "crop": crop_info.__dict__,
             "mask": mask_info,
-            "candidateCount": len(candidates),
+            "candidateCount": len(detected),
             "elapsedMs": round((time.perf_counter() - started_at) * 1000),
             "rings": [ring.to_json() for ring in detected],
             "predictions": [],
@@ -182,6 +174,7 @@ def analyze_image_bytes(
         crop_info,
         playable_mask,
         bool(mask_info.get("enabled")),
+        trial_map=map_id if trial_ranking else None,
     )
     overlay = draw_overlay(
         crop,
@@ -199,7 +192,7 @@ def analyze_image_bytes(
         "stage": "predict",
         "crop": crop_info.__dict__,
         "mask": mask_info,
-        "candidateCount": len(candidates),
+        "candidateCount": len(detected),
         "elapsedMs": round((time.perf_counter() - started_at) * 1000),
         "rings": [ring.to_json() for ring in detected],
         "predictions": [ring.to_json() for ring in predictions],
@@ -239,48 +232,52 @@ def crop_map(image: np.ndarray) -> tuple[np.ndarray, CropInfo]:
 
 
 def detect_bottom_hud(image: np.ndarray) -> int:
-    h = image.shape[0]
-    gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
-    row_mean = gray.mean(axis=1)
-
-    min_y = int(h * 0.55)
-    for y in range(h - 1, min_y, -1):
-        if row_mean[y] > 35:
-            return min(h, y + 1)
-
-    return h
+    h, w = image.shape[:2]
+    if w <= h:
+        return h
+    # White controls in the black footer can raise its mean above the map's.
+    # Measure how much of each row is lit, ignoring the side panels.
+    start = int(h * 0.80)
+    center = image[start:, (w - h) // 2 : (w + h) // 2]
+    gray = cv2.cvtColor(center, cv2.COLOR_BGR2GRAY)
+    rows = np.flatnonzero((gray > 12).mean(axis=1) > 0.5)
+    return start + int(rows[-1]) + 1 if rows.size else h
 
 
 def detect_map_bounds(image: np.ndarray, bottom: int) -> tuple[int, int, int] | None:
     h, w = image.shape[:2]
     top = 0
     expected_size = min(w, bottom - top)
-    if expected_size < 300:
+    if expected_size < 300 or w <= expected_size:
         return None
 
     work = image[top:bottom, :, :]
     gray = cv2.cvtColor(work, cv2.COLOR_BGR2GRAY)
-    gray = cv2.GaussianBlur(gray, (5, 5), 0)
-
+    # The panel border can be a single sharp column. Smoothing across it
+    # makes broad edges in the background look stronger than the map.
     vertical_diff = np.abs(np.diff(gray.astype(np.int16), axis=1)).mean(axis=0)
-    vertical_diff = smooth_signal(vertical_diff, max(9, w // 220))
 
     expected_left = int(round((w - expected_size) / 2))
     expected_right = expected_left + expected_size
-    search_pad = max(70, int(w * 0.08))
+    search_pad = max(8, int(expected_size * 0.04))
 
     left = strongest_boundary_near(vertical_diff, expected_left, search_pad)
     right = strongest_boundary_near(vertical_diff, expected_right, search_pad)
     if left is None or right is None:
         return None
 
+    left += 1
     right += 1
     detected_size = right - left
+    if bottom < h and detected_size - bottom > max(3, 0.005 * detected_size):
+        raise ClippedMapError(
+            "The map appears cut off. Capture the entire fully zoomed-out map, including the top edge."
+        )
     size_error = abs(detected_size - expected_size) / max(expected_size, 1)
-    if size_error > 0.055:
+    if size_error > 0.02:
         return None
 
-    size = int(round((detected_size + expected_size) / 2))
+    size = expected_size
     x = int(round((left + right - size) / 2))
     y = top
 
@@ -288,17 +285,6 @@ def detect_map_bounds(image: np.ndarray, bottom: int) -> tuple[int, int, int] | 
         return None
 
     return x, y, size
-
-
-def smooth_signal(signal: np.ndarray, window_size: int) -> np.ndarray:
-    if window_size < 3:
-        return signal
-
-    if window_size % 2 == 0:
-        window_size += 1
-
-    kernel = np.ones(window_size, dtype=np.float32) / window_size
-    return np.convolve(signal, kernel, mode="same")
 
 
 def strongest_boundary_near(signal: np.ndarray, expected: int, pad: int) -> int | None:
@@ -311,90 +297,12 @@ def strongest_boundary_near(signal: np.ndarray, expected: int, pad: int) -> int 
     if local.size == 0:
         return None
 
-    threshold = float(np.percentile(signal, 78))
+    threshold = max(8.0, float(np.percentile(signal, 78)))
     index = int(np.argmax(local)) + start
     if signal[index] < threshold:
         return None
 
     return index
-
-
-def make_ring_masks(crop: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
-    hsv = cv2.cvtColor(crop, cv2.COLOR_BGR2HSV)
-    gray = cv2.cvtColor(crop, cv2.COLOR_BGR2GRAY)
-
-    white = cv2.inRange(hsv, np.array([0, 0, 145]), np.array([179, 95, 255]))
-    cyan = cv2.inRange(hsv, np.array([78, 25, 75]), np.array([108, 255, 255]))
-    blue = cv2.inRange(hsv, np.array([102, 25, 75]), np.array([130, 255, 255]))
-
-    ring_mask = cv2.bitwise_or(white, cyan)
-    ring_mask = cv2.bitwise_or(ring_mask, blue)
-
-    kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (3, 3))
-    ring_mask = cv2.morphologyEx(ring_mask, cv2.MORPH_OPEN, kernel)
-    ring_mask = cv2.dilate(ring_mask, kernel, iterations=1)
-
-    masked_gray = cv2.bitwise_and(gray, gray, mask=ring_mask)
-    edges = cv2.Canny(gray, 70, 180)
-    ring_edges = cv2.Canny(masked_gray, 35, 125)
-    edge_mask = cv2.bitwise_or(edges, ring_edges)
-
-    return ring_mask, edge_mask
-
-
-def detect_circle_candidates(
-    crop: np.ndarray,
-    ring_mask: np.ndarray,
-    edge_mask: np.ndarray,
-) -> list[CandidateCircle]:
-    detect_crop, scale = resize_for_detection(crop)
-    detect_ring_mask = resize_mask_for_detection(ring_mask, scale)
-    detect_edge_mask = resize_mask_for_detection(edge_mask, scale)
-
-    size = min(detect_crop.shape[:2])
-    gray = cv2.cvtColor(detect_crop, cv2.COLOR_BGR2GRAY)
-    enhanced = cv2.addWeighted(gray, 0.35, detect_ring_mask, 0.65, 0)
-
-    channels = [
-        ("enhanced", cv2.GaussianBlur(enhanced, (7, 7), 1.6)),
-        ("edges", cv2.GaussianBlur(detect_edge_mask, (5, 5), 1.0)),
-    ]
-
-    raw: list[CandidateCircle] = []
-    min_radius = max(24, int(size * 0.09))
-    max_radius = int(size * 0.64)
-    min_dist = max(64, int(size * 0.14))
-
-    for _, channel in channels:
-        for param2 in (38, 30, 24):
-            found = cv2.HoughCircles(
-                channel,
-                cv2.HOUGH_GRADIENT,
-                dp=1.15,
-                minDist=min_dist,
-                param1=135,
-                param2=param2,
-                minRadius=min_radius,
-                maxRadius=max_radius,
-            )
-            if found is None:
-                continue
-
-            for x, y, radius in np.round(found[0][:80]).astype(int):
-                if not circle_intersects_crop(x, y, radius, detect_crop.shape[:2]):
-                    continue
-                score = score_circle(detect_ring_mask, detect_edge_mask, x, y, radius)
-                if score >= 0.055:
-                    raw.append(
-                        CandidateCircle(
-                            float(x / scale),
-                            float(y / scale),
-                            float(radius / scale),
-                            float(score),
-                        )
-                    )
-
-    return merge_candidates(raw)
 
 
 def resize_for_detection(crop: np.ndarray) -> tuple[np.ndarray, float]:
@@ -408,20 +316,6 @@ def resize_for_detection(crop: np.ndarray) -> tuple[np.ndarray, float]:
     height = max(1, int(round(crop.shape[0] * scale)))
     resized = cv2.resize(crop, (width, height), interpolation=cv2.INTER_AREA)
     return resized, scale
-
-
-def resize_mask_for_detection(mask: np.ndarray, scale: float) -> np.ndarray:
-    if scale == 1.0:
-        return mask
-
-    width = max(1, int(round(mask.shape[1] * scale)))
-    height = max(1, int(round(mask.shape[0] * scale)))
-    return cv2.resize(mask, (width, height), interpolation=cv2.INTER_NEAREST)
-
-
-def circle_intersects_crop(x: int, y: int, radius: int, shape: tuple[int, int]) -> bool:
-    h, w = shape
-    return x + radius > 0 and y + radius > 0 and x - radius < w and y - radius < h
 
 
 def circle_within_crop_margin(
@@ -441,493 +335,212 @@ def circle_within_crop_margin(
     )
 
 
-def score_circle(ring_mask: np.ndarray, edge_mask: np.ndarray, x: int, y: int, radius: int) -> float:
-    h, w = ring_mask.shape[:2]
-    canvas = np.zeros((h, w), dtype=np.uint8)
-    thickness = max(4, int(min(h, w) / 180))
-    cv2.circle(canvas, (x, y), radius, 255, thickness)
-
-    perimeter = np.count_nonzero(canvas)
-    if perimeter == 0:
-        return 0.0
-
-    ring_hits = np.count_nonzero((ring_mask > 0) & (canvas > 0)) / perimeter
-    edge_hits = np.count_nonzero((edge_mask > 0) & (canvas > 0)) / perimeter
-    return ring_hits * 0.72 + edge_hits * 0.28
-
-
-def merge_candidates(candidates: Iterable[CandidateCircle], limit: int = 30) -> list[CandidateCircle]:
-    ordered = sorted(candidates, key=lambda item: item.score, reverse=True)
-    kept: list[CandidateCircle] = []
-
-    for candidate in ordered:
-        duplicate = False
-        for existing in kept:
-            center_delta = np.linalg.norm(candidate.center - existing.center)
-            radius_delta = abs(candidate.radius - existing.radius)
-            if center_delta < 28 and radius_delta < 28:
-                duplicate = True
-                break
-
-        if not duplicate:
-            kept.append(candidate)
-
-    return kept[:limit]
-
-
-def detect_split_hough_pair(
-    crop: np.ndarray,
-    first_ring: int,
-    ring_mask: np.ndarray,
-    edge_mask: np.ndarray,
-) -> list[RingCircle]:
-    if first_ring != 1:
+def detect_split_hough_pair(crop: np.ndarray) -> list[RingCircle]:
+    """Detect R1 and the revealed R2 without imposing a radius from the predictor."""
+    # Hough only proposes circles. Keep the search bounded even on 4K captures,
+    # then measure the two different transitions on the original pixels.
+    small, scale = resize_for_detection(crop)
+    size = min(small.shape[:2])
+    if size < 100:
         return []
-
-    size = min(crop.shape[:2])
     gray = cv2.cvtColor(crop, cv2.COLOR_BGR2GRAY)
-    blurred = cv2.GaussianBlur(gray, (7, 7), 1)
+    saturation = cv2.cvtColor(crop, cv2.COLOR_BGR2HSV)[:, :, 1]
+    storm = cv2.subtract(small[:, :, 2], small[:, :, 1])
+    intensity = cv2.cvtColor(small, cv2.COLOR_BGR2GRAY)
 
-    small_candidates = hough_circle_candidates(
-        blurred,
-        ring_mask,
-        edge_mask,
-        min_radius=max(35, int(size * 0.045)),
-        max_radius=max(90, int(size * 0.24)),
-        param2_values=(30, 26, 22),
-        limit=60,
-    )
-    large_candidates = hough_circle_candidates(
-        blurred,
-        ring_mask,
-        edge_mask,
-        min_radius=max(150, int(size * 0.20)),
-        max_radius=max(260, int(size * 0.36)),
-        param2_values=(32, 28, 24),
-        limit=80,
-    )
-
-    if not small_candidates or not large_candidates:
-        return []
-
-    best_score = -1.0
-    best_pair: tuple[RingCircle, RingCircle] | None = None
-
-    for large in large_candidates:
-        lx, ly, lr = int(round(large.x)), int(round(large.y)), int(round(large.radius))
-        large_score = large.score
-        if large_score < 0.095:
-            continue
-        if ly < size * 0.08 or ly > size * 0.92:
-            continue
-        if not circle_within_crop_margin(lx, ly, lr, crop.shape[:2], 0.04):
-            continue
-        boundary_score = current_ring_boundary_score(crop, lx, ly, lr)
-
-        for small in small_candidates:
-            sx, sy, sr = int(round(small.x)), int(round(small.y)), int(round(small.radius))
-            if sr >= lr:
-                continue
-            if not circle_within_crop_margin(sx, sy, sr, crop.shape[:2], 0.04):
-                continue
-
-            ratio = sr / max(lr, 1)
-            if ratio < 0.42 or ratio > 0.78:
-                continue
-
-            distance = float(np.linalg.norm([sx - lx, sy - ly]))
-            gap = float(lr - (distance + sr))
-            if gap < -max(8.0, lr * 0.04):
-                continue
-
-            small_score = small.score
-            gap_score = min(1.0, max(0.0, gap) / max(lr * 0.18, 1.0))
-            ratio_score = max(0.0, 1.0 - abs(ratio - 0.58) * 2.7)
-            tangent_penalty = 0.18 if gap < -2 else 0.0
-            pair_score = (
-                large_score * 2.0
-                + small_score * 1.2
-                + boundary_score * 0.42
-                + gap_score * 0.10
-                + ratio_score * 0.35
-                - tangent_penalty
-            )
-
-            if pair_score > best_score:
-                best_score = pair_score
-                best_pair = (
-                    RingCircle(1, float(lx), float(ly), float(lr), float(large_score), "split-hough-large"),
-                    RingCircle(2, float(sx), float(sy), float(sr), float(small_score), "split-hough-small", gap),
-                )
-
-    if best_pair is None:
-        return []
-
-    return [best_pair[0], best_pair[1]]
-
-
-def current_ring_boundary_score(crop: np.ndarray, x: int, y: int, radius: int) -> float:
-    gray = cv2.cvtColor(crop, cv2.COLOR_BGR2GRAY)
-    hsv = cv2.cvtColor(crop, cv2.COLOR_BGR2HSV)
-    edges = cv2.Canny(gray, 50, 150)
-    h, w = gray.shape[:2]
-    yy, xx = np.ogrid[:h, :w]
-    distance = np.sqrt((xx - x) ** 2 + (yy - y) ** 2)
-
-    annulus = np.abs(distance - radius) <= 5.0
-    inner = np.abs(distance - max(radius - 8, 1)) <= 4.0
-    outer = np.abs(distance - (radius + 8)) <= 4.0
-    if not np.any(annulus) or not np.any(inner) or not np.any(outer):
-        return 0.0
-
-    dark_fraction = float(np.count_nonzero((gray < 90) & annulus) / np.count_nonzero(annulus))
-    edge_fraction = float(np.count_nonzero((edges > 0) & annulus) / np.count_nonzero(annulus))
-    dark_edge_fraction = float(
-        np.count_nonzero((gray < 95) & (edges > 0) & annulus) / np.count_nonzero(annulus)
-    )
-
-    red = crop[:, :, 2]
-    saturation = hsv[:, :, 1]
-    gray_contrast = abs(float(gray[inner].mean()) - float(gray[outer].mean()))
-    red_contrast = abs(float(red[inner].mean()) - float(red[outer].mean()))
-    saturation_contrast = abs(float(saturation[inner].mean()) - float(saturation[outer].mean()))
-    contrast_score = min(1.0, (gray_contrast / 28.0 + red_contrast / 50.0 + saturation_contrast / 55.0) / 3.0)
-
-    return (
-        dark_edge_fraction * 1.35
-        + edge_fraction * 0.45
-        + dark_fraction * 0.18
-        + contrast_score * 0.55
-    )
-
-
-def hough_circle_candidates(
-    image: np.ndarray,
-    ring_mask: np.ndarray,
-    edge_mask: np.ndarray,
-    min_radius: int,
-    max_radius: int,
-    param2_values: tuple[int, ...],
-    limit: int,
-) -> list[CandidateCircle]:
-    raw: list[CandidateCircle] = []
-    min_dist = max(80, int(min(image.shape[:2]) * 0.08))
-
-    for param2 in param2_values:
+    def candidates(channel: np.ndarray, outer: bool) -> list[RingCircle]:
+        low, high = (0.19, 0.38) if outer else (0.08, 0.24)
         found = cv2.HoughCircles(
-            image,
+            cv2.GaussianBlur(channel, (5, 5), 1.0),
             cv2.HOUGH_GRADIENT,
             dp=1.2,
-            minDist=min_dist,
-            param1=50,
-            param2=param2,
-            minRadius=min_radius,
-            maxRadius=max_radius,
+            minDist=size * 0.065,
+            param1=50 if outer else 75,
+            param2=30,
+            minRadius=round(size * low),
+            maxRadius=round(size * high),
         )
         if found is None:
-            continue
+            return []
 
-        for x, y, radius in np.round(found[0][:80]).astype(int):
-            score = score_circle(ring_mask, edge_mask, x, y, radius)
-            if score < 0.055:
+        rings = []
+        for x, y, radius in (found[0, :40] / scale).tolist():
+            if not circle_within_crop_margin(x, y, radius, crop.shape[:2], 0.04):
                 continue
-            raw.append(CandidateCircle(float(x), float(y), float(radius), float(score)))
+            ring = RingCircle(1 if outer else 2, x, y, radius, source="storm-edge" if outer else "pale-edge")
+            score = boundary_support(crop, gray, saturation, ring)
+            if score < 0.4:
+                continue
+            ring.score = score
+            rings.append(ring)
+        return rings
 
-    return merge_candidates(raw, limit=limit)
-
-
-def choose_ring_pair(
-    candidates: list[CandidateCircle],
-    first_ring: int,
-    crop: np.ndarray,
-    ring_mask: np.ndarray,
-    edge_mask: np.ndarray,
-) -> list[RingCircle]:
-    if len(candidates) < 2 or first_ring not in RING_DIAMETERS_M:
+    parents = candidates(storm, True)
+    if not parents:
         return []
-
-    expected_ratio = RING_DIAMETERS_M[first_ring + 1] / RING_DIAMETERS_M[first_ring]
-    best_score = -1.0
-    best_pair: tuple[CandidateCircle, CandidateCircle, np.ndarray, float, float] | None = None
-    outer_candidates = candidates[:8]
-    inner_candidates = candidates[:18]
-    max_outer_radius = min(crop.shape[:2]) * 0.36
-
-    for outer in outer_candidates:
-        if first_ring == 1 and outer.radius > max_outer_radius:
-            continue
-        if not circle_within_crop_margin(
-            outer.x,
-            outer.y,
-            outer.radius,
-            crop.shape[:2],
-            0.04,
-        ):
-            continue
-
-        preferred_gap = max(12.0, outer.radius * 0.045)
-        for inner in inner_candidates:
-            if outer is inner or outer.radius <= inner.radius:
+    children = candidates(intensity, False)
+    best_pair = []
+    best_score = 0.0
+    for parent in parents:
+        for child in children:
+            if not 0.40 <= child.radius / parent.radius <= 0.78:
                 continue
-            if not circle_within_crop_margin(
-                inner.x,
-                inner.y,
-                inner.radius,
-                crop.shape[:2],
-                0.04,
-            ):
+            gap = ring_edge_gap(parent, child)
+            if gap < -max(4.0, parent.radius * 0.04):
                 continue
-
-            ratio = inner.radius / outer.radius
-            if abs(ratio - expected_ratio) > 0.30:
-                continue
-
-            expected_inner_radius = outer.radius * expected_ratio
-            scanned_center, scanned_center_score = fit_scanned_ring_center(crop, outer, expected_inner_radius)
-            inner_center = clamp_child_center(
-                inner.center,
-                outer.center,
-                outer.radius,
-                expected_inner_radius,
-                preferred_gap,
-            )
-            if scanned_center is not None and scanned_center_score > 0.0:
-                scanned_center = clamp_child_center(
-                    scanned_center,
-                    outer.center,
-                    outer.radius,
-                    expected_inner_radius,
-                    preferred_gap,
-                )
-                scanned_edge_score = score_circle(
-                    ring_mask,
-                    edge_mask,
-                    int(round(scanned_center[0])),
-                    int(round(scanned_center[1])),
-                    int(round(expected_inner_radius)),
-                )
-                if scanned_edge_score + scanned_center_score * 0.35 >= adjusted_center_score(
-                    ring_mask,
-                    edge_mask,
-                    inner_center,
-                    expected_inner_radius,
-                ):
-                    inner_center = scanned_center
-
-            adjusted_inner_score = score_circle(
-                ring_mask,
-                edge_mask,
-                int(round(inner_center[0])),
-                int(round(inner_center[1])),
-                int(round(expected_inner_radius)),
-            )
-            center_dist = np.linalg.norm(inner.center - outer.center)
-            adjusted_center_dist = np.linalg.norm(inner_center - outer.center)
-            containment_gap = outer.radius - (adjusted_center_dist + expected_inner_radius)
-            containment_score = min(1.0, max(-1.0, containment_gap / max(preferred_gap, 1.0)))
-            ratio_score = max(0.0, 1.0 - abs(ratio - expected_ratio) * 4.0)
-            center_adjust_penalty = min(0.7, np.linalg.norm(inner.center - inner_center) / max(outer.radius, 1.0))
-            line_score = outer.score + adjusted_inner_score * 1.4
-            pair_score = line_score + ratio_score + containment_score - center_adjust_penalty
-
-            if pair_score > best_score:
-                best_score = pair_score
-                best_pair = (outer, inner, inner_center, expected_inner_radius, adjusted_inner_score)
-
-    if best_pair is None:
-        return []
-
-    outer, inner, inner_center, expected_inner_radius, adjusted_inner_score = best_pair
-    refined_center, refined_score = refine_circle_center(
-        ring_mask,
-        edge_mask,
-        inner_center,
-        expected_inner_radius,
-        outer.center,
-        outer.radius,
-        preferred_gap,
-    )
-    final_gap = outer.radius - (
-        float(np.linalg.norm(refined_center - outer.center)) + float(expected_inner_radius)
-    )
-
-    return [
-        RingCircle(first_ring, outer.x, outer.y, outer.radius, outer.score, "detected"),
-        RingCircle(
-            first_ring + 1,
-            float(refined_center[0]),
-            float(refined_center[1]),
-            float(expected_inner_radius),
-            max(float(refined_score), float(adjusted_inner_score), float(inner.score)),
-            "detected:ratio-locked",
-            float(final_gap),
-        ),
-    ]
+            if parent.score + child.score > best_score:
+                best_score = parent.score + child.score
+                child.gap = gap
+                best_pair = [parent, child]
+    # A vote on the wrong side of a thick stroke can turn a touching pair
+    # into a false gap. Only replace an already validated pair as a unit.
+    if best_pair:
+        parent = fit_rim(crop, best_pair[0], storm=True)
+        child = fit_rim(crop, best_pair[1], storm=False)
+        if parent and child and 0.40 <= child.radius / parent.radius <= 0.78:
+            child.gap = ring_edge_gap(parent, child)
+            if child.gap >= -max(4.0, parent.radius * 0.04):
+                return [parent, child]
+    return best_pair
 
 
-def adjusted_center_score(
-    ring_mask: np.ndarray,
-    edge_mask: np.ndarray,
-    center: np.ndarray,
-    radius: float,
+def boundary_support(
+    crop: np.ndarray, gray: np.ndarray, saturation: np.ndarray, ring: RingCircle
 ) -> float:
-    return score_circle(
-        ring_mask,
-        edge_mask,
-        int(round(center[0])),
-        int(round(center[1])),
-        int(round(radius)),
-    )
+    """Fraction of the circumference with the expected inside/outside transition."""
+    h, w = gray.shape
+    angles = np.linspace(0, 2 * np.pi, 240, endpoint=False)
+    # Average narrow bands clear of the stroke; ignore rays leaving the map.
+    offsets = np.array([0.005, 0.007, 0.009]) * min(h, w)
+    radii = ring.radius + np.stack([-offsets, offsets])[:, :, None]
+    xs = np.rint(ring.x + radii * np.cos(angles)).astype(int)
+    ys = np.rint(ring.y + radii * np.sin(angles)).astype(int)
+    valid = ((xs >= 0) & (xs < w) & (ys >= 0) & (ys < h)).all(axis=(0, 1))
+    if not valid.any():
+        return 0.0
+    idx = (ys[:, :, valid], xs[:, :, valid])
+
+    def change(channel: np.ndarray) -> np.ndarray:
+        inside, outside = channel[idx].mean(axis=1)
+        return outside - inside
+
+    if ring.number == 1:
+        # The storm tints the *outside* red, even when its rim is nearly black.
+        red = change(crop[:, :, 2])
+        matches = (red > 20) & (red - change(crop[:, :, 1]) > 15)
+    else:
+        # Revealed safe area is lighter and less saturated just inside its rim.
+        matches = (change(gray) < -12) & (change(saturation) > 12)
+    return float(np.count_nonzero(matches) / angles.size)
 
 
-def fit_scanned_ring_center(
-    crop: np.ndarray,
-    parent: CandidateCircle,
-    expected_radius: float,
-) -> tuple[np.ndarray | None, float]:
-    hsv = cv2.cvtColor(crop, cv2.COLOR_BGR2HSV)
-    blue_mask = cv2.inRange(hsv, np.array([78, 20, 50]), np.array([132, 255, 255]))
+def fit_rim(crop: np.ndarray, guess: RingCircle, storm: bool) -> RingCircle | None:
+    """Refine a Hough proposal from independent radial transitions on the original map.
 
-    kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (7, 7))
-    blue_mask = cv2.morphologyEx(blue_mask, cv2.MORPH_OPEN, kernel)
-    blue_mask = cv2.morphologyEx(blue_mask, cv2.MORPH_CLOSE, kernel, iterations=2)
+    The storm's inner edge loses blue/green as it darkens. The outer edge of
+    the pale reveal loses brightness. Ignore text/icons by requiring agreement
+    on the position of that transition around the circumference.
+    """
+    unit = min(crop.shape[:2]) / 1355
+    theta = np.linspace(0, 2*np.pi, 180, endpoint=False)
+    design = np.stack((np.cos(theta), np.sin(theta), np.ones_like(theta)), axis=1)
+    x, y, radius = guess.x, guess.y, guess.radius
+    # Coarse Hough centers can be a few pixels off and either side of the
+    # thick rim can win. Work inward from a broad search to sub-stroke width.
+    for width in (13, 6, 3):
+        offsets = np.arange(-width-1, width+2) * unit
+        xs = x + (radius + offsets[:, None]) * design[:, 0]
+        ys = y + (radius + offsets[:, None]) * design[:, 1]
+        samples = cv2.remap(crop, xs.astype(np.float32), ys.astype(np.float32),
+                            cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE).astype(np.float32)
+        signal = samples[:, :, :2 if storm else 3].mean(axis=2)
+        drop = signal[:-2] - signal[2:]
+        peak = drop.argmax(axis=0)
+        rays = np.arange(len(theta))
+        delta = offsets[peak+1]
+        valid = drop[peak, rays] > (6 if storm else 12)
+        # A few scattered arcs should not be enough to infer a circle.
+        if valid.sum() < len(theta) * 0.32:
+            return None
+        for limit in (width, max(1.5, width * 0.45)):
+            if valid.sum() < len(theta) * 0.24:
+                return None
+            shift = np.linalg.lstsq(design[valid], delta[valid], rcond=None)[0]
+            valid &= np.abs(delta - design @ shift) <= limit * unit
+        x, y, radius = np.array([x, y, radius]) + shift
 
-    n_labels, labels, stats, centroids = cv2.connectedComponentsWithStats(blue_mask)
-    best: tuple[float, np.ndarray] | None = None
-
-    for label in range(1, n_labels):
-        area = float(stats[label, cv2.CC_STAT_AREA])
-        if area < 1200:
-            continue
-
-        x = float(stats[label, cv2.CC_STAT_LEFT])
-        y = float(stats[label, cv2.CC_STAT_TOP])
-        width = float(stats[label, cv2.CC_STAT_WIDTH])
-        height = float(stats[label, cv2.CC_STAT_HEIGHT])
-
-        if width < expected_radius * 0.25 or height < expected_radius * 0.2:
-            continue
-
-        component_center = np.array(centroids[label], dtype=np.float32)
-        distance_to_parent = float(np.linalg.norm(component_center - parent.center))
-        if distance_to_parent > parent.radius + expected_radius:
-            continue
-
-        component = (labels == label).astype(np.uint8) * 255
-        contours, _ = cv2.findContours(component, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
-        if not contours:
-            continue
-
-        points = np.vstack([contour.reshape(-1, 2) for contour in contours])
-        if len(points) < 20:
-            continue
-
-        fit_center = least_squares_circle_center(points)
-        if fit_center is None:
-            continue
-
-        # The scanned-zone fill often appears as a bottom crescent. Its fitted
-        # center is noisy, but it correctly indicates the pull direction.
-        fit_center = fit_center.astype(np.float32)
-        score = area / max(expected_radius * expected_radius, 1.0)
-        score += max(0.0, 1.0 - abs(width - expected_radius * 2.0) / max(expected_radius * 2.0, 1.0))
-        score += max(0.0, 1.0 - abs((y + height) - (fit_center[1] + expected_radius)) / max(expected_radius, 1.0))
-
-        if best is None or score > best[0]:
-            best = (float(score), fit_center)
-
-    if best is None:
-        return None, 0.0
-
-    return best[1], best[0]
-
-
-def least_squares_circle_center(points: np.ndarray) -> np.ndarray | None:
-    if len(points) < 3:
+    # Check the polarity and color of the actual rim, not just a Hough vote.
+    offsets = np.array([-2.0, 2.0, 10.0])[:, None] * unit
+    xs = x + (radius + offsets) * design[:, 0]
+    ys = y + (radius + offsets) * design[:, 1]
+    inside, outside, far = cv2.remap(crop, xs.astype(np.float32), ys.astype(np.float32),
+                                    cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE).astype(float)
+    if storm:
+        hits = ((inside[:, :2] - outside[:, :2]).mean(axis=1) > 6) & (
+            (far[:, 2] - inside[:, 2]) - (far[:, 1] - inside[:, 1]) > 14)
+    else:
+        hits = ((inside - outside).mean(axis=1) > 14) & (np.ptp(inside, axis=1) < 55)
+    if hits.mean() < 0.44 or (hits.reshape(12, -1).mean(axis=1) >= 0.3).sum() < 7:
         return None
-
-    x = points[:, 0].astype(np.float64)
-    y = points[:, 1].astype(np.float64)
-    a = np.c_[2.0 * x, 2.0 * y, np.ones(len(points))]
-    b = x * x + y * y
-
-    try:
-        solution = np.linalg.lstsq(a, b, rcond=None)[0]
-    except np.linalg.LinAlgError:
-        return None
-
-    return np.array([solution[0], solution[1]], dtype=np.float32)
+    return RingCircle(guess.number, float(x), float(y), float(radius), float(hits.mean()), guess.source)
 
 
-def clamp_child_center(
-    child_center: np.ndarray,
-    parent_center: np.ndarray,
-    parent_radius: float,
-    child_radius: float,
-    min_gap: float = 0.0,
-) -> np.ndarray:
-    max_distance = max(0.0, parent_radius - child_radius - min_gap)
-    vector = child_center - parent_center
-    distance = float(np.linalg.norm(vector))
-
-    if distance <= max_distance:
-        return child_center.astype(np.float32)
-
-    if distance == 0.0:
-        return parent_center.astype(np.float32)
-
-    return (parent_center + (vector / distance) * max_distance).astype(np.float32)
-
-
-def refine_circle_center(
-    ring_mask: np.ndarray,
-    edge_mask: np.ndarray,
-    center: np.ndarray,
-    radius: float,
-    parent_center: np.ndarray,
-    parent_radius: float,
-    min_gap: float = 0.0,
-) -> tuple[np.ndarray, float]:
-    best_center = center.astype(np.float32)
-    best_score = score_circle(
-        ring_mask,
-        edge_mask,
-        int(round(best_center[0])),
-        int(round(best_center[1])),
-        int(round(radius)),
+def detect_later_pair(crop: np.ndarray, first_ring: int) -> list[RingCircle]:
+    """Find the storm edge first, then search only its interior for the pale reveal."""
+    small, scale = resize_for_detection(crop)
+    size = min(small.shape[:2])
+    if first_ring not in (2, 3) or size < 300:
+        return []
+    lo, hi = (0.115, 0.18) if first_ring == 2 else (0.063, 0.11)
+    storm = cv2.subtract(small[:, :, 2], small[:, :, 1])
+    proposals = cv2.HoughCircles(
+        cv2.GaussianBlur(storm, (5, 5), 1), cv2.HOUGH_GRADIENT,
+        dp=1.2, minDist=size * 0.05, param1=50, param2=20,
+        minRadius=round(lo * size), maxRadius=round(hi * size),
     )
+    if proposals is None:
+        return []
 
-    for step in (12, 5, 2):
-        improved = True
-        while improved:
-            improved = False
-            for dy in (-step, 0, step):
-                for dx in (-step, 0, step):
-                    if dx == 0 and dy == 0:
-                        continue
+    parents = []
+    for x, y, r in (proposals[0, :8] / scale).tolist():
+        guess = RingCircle(first_ring, x, y, r, source="storm-edge")
+        if not circle_within_crop_margin(x, y, r, crop.shape[:2], 0.04):
+            continue
+        parent = fit_rim(crop, guess, storm=True)
+        if parent and lo <= parent.radius * scale / size <= hi:
+            parents.append(parent)
 
-                    candidate = best_center + np.array([dx, dy], dtype=np.float32)
-                    candidate = clamp_child_center(
-                        candidate,
-                        parent_center,
-                        parent_radius,
-                        radius,
-                        min_gap,
-                    )
-                    score = score_circle(
-                        ring_mask,
-                        edge_mask,
-                        int(round(candidate[0])),
-                        int(round(candidate[1])),
-                        int(round(radius)),
-                    )
-
-                    if score > best_score:
-                        best_score = score
-                        best_center = candidate
-                        improved = True
-
-    return best_center, float(best_score)
+    best = []
+    for parent in parents:
+        # Normalize just this patch so small late rings get enough Hough
+        # votes without scaling up the entire screenshot.
+        x0 = max(0, int(parent.x - parent.radius - 2))
+        y0 = max(0, int(parent.y - parent.radius - 2))
+        patch = crop[y0:int(parent.y + parent.radius + 3), x0:int(parent.x + parent.radius + 3)]
+        factor = 130 / parent.radius
+        gray = cv2.resize(cv2.cvtColor(patch, cv2.COLOR_BGR2GRAY), None, fx=factor, fy=factor)
+        low, high = (0.43, 0.70) if first_ring == 2 else (0.39, 0.60)
+        children = cv2.HoughCircles(
+            cv2.GaussianBlur(gray, (5, 5), 1), cv2.HOUGH_GRADIENT,
+            dp=1.1, minDist=13, param1=55, param2=18,
+            minRadius=round(130 * low), maxRadius=round(130 * high),
+        )
+        if children is None:
+            continue
+        tolerance = max(2., parent.radius * 0.035)
+        for x, y, r in (children[0, :16] / factor).tolist():
+            guess = RingCircle(first_ring + 1, x + x0, y + y0, r, source="pale-edge")
+            if ring_edge_gap(parent, guess) < -3 * tolerance:
+                continue
+            child = fit_rim(crop, guess, storm=False)
+            if not child or not low <= child.radius / parent.radius <= high:
+                continue
+            child.gap = ring_edge_gap(parent, child)
+            if child.gap < -tolerance:
+                continue
+            if not best or parent.score + child.score > best[0].score + best[1].score:
+                best = [parent, child]
+    return best
 
 
 def predict_sequence(
@@ -935,6 +548,7 @@ def predict_sequence(
     crop: CropInfo,
     playable_mask: np.ndarray,
     mask_active: bool = False,
+    trial_map: str | None = None,
 ) -> tuple[list[RingCircle], list[RingCircle]]:
     history = list(detected)
     map_center = np.array([crop.width / 2.0, crop.height / 2.0], dtype=np.float32)
@@ -943,14 +557,31 @@ def predict_sequence(
     first_step_alternatives: list[RingCircle] = []
 
     while history[-1].number < 5:
-        predicted, alternatives = predict_next(history, map_center, playable_mask, mask_active)
+        predicted, alternatives = predict_next(history, map_center, playable_mask, mask_active,
+                                               trial_map=trial_map)
         predictions.append(predicted)
         history.append(predicted)
 
         if not first_step_alternatives:
             first_step_alternatives = alternatives
+        if trial_map:
+            # The experiment was trained for one step from two observed rings.
+            break
 
     return predictions, first_step_alternatives
+
+
+@dataclass(frozen=True)
+class ScoredCandidate:
+    """A fitted candidate before display filtering, with its scoring components."""
+
+    circle: RingCircle
+    prior: float
+    geometry: float
+    clamp_cost: float
+    valid_center: bool
+    valid_fraction: float
+    zone_adjustment: float
 
 
 def predict_next(
@@ -958,7 +589,37 @@ def predict_next(
     map_center: np.ndarray,
     playable_mask: np.ndarray,
     mask_active: bool = False,
+    trial_map: str | None = None,
 ) -> tuple[RingCircle, list[RingCircle]]:
+    candidates = score_candidates(history, map_center, playable_mask, mask_active)
+    if trial_map:
+        selected = trial.rate(candidates, history[-2:], trial_map, playable_mask.shape[1])
+        candidates.insert(0, candidates.pop(selected))
+    ranked = sorted((item.circle for item in candidates),
+                    key=lambda c: round(c.score, 7) if trial_map else c.score, reverse=True)
+    winner = ranked[0]
+    winner.source = f"prediction:{winner.source}"
+    display_alternatives = [winner]
+    for circle in ranked[1:]:
+        if len(display_alternatives) >= 6:
+            break
+        if any(
+            np.linalg.norm(circle.center - existing.center) < 8.0
+            and abs(circle.radius - existing.radius) < 4.0
+            for existing in display_alternatives
+        ):
+            continue
+        display_alternatives.append(circle)
+    return winner, display_alternatives
+
+
+def score_candidates(
+    history: list[RingCircle],
+    map_center: np.ndarray,
+    playable_mask: np.ndarray,
+    mask_active: bool = False,
+) -> list[ScoredCandidate]:
+    """Return every candidate in generation order, including coincident circles."""
     prev = history[-2]
     current = history[-1]
     next_number = current.number + 1
@@ -1064,8 +725,7 @@ def predict_next(
             raw_candidates.insert(2, near_tangent_soft_arc)
         raw_candidates.extend((name, center, prior) for name, center, prior in wiki_candidates)
 
-    scored: list[tuple[float, RingCircle]] = []
-    alternatives: list[RingCircle] = []
+    scored: list[ScoredCandidate] = []
 
     for name, raw_center, prior in raw_candidates:
         candidate_desired_gap = desired_gap
@@ -1129,6 +789,7 @@ def predict_next(
                 mask_adjustment += (playable - 0.5) * 0.10 * mask_weight
             score = prior + 0.16 + math_score + mask_adjustment - clamp_penalty * clamp_weight
         else:
+            mask_adjustment = playable * 0.25
             score = prior + playable * 0.25 + math_score - clamp_penalty * clamp_weight
         circle = RingCircle(
             next_number,
@@ -1139,24 +800,11 @@ def predict_next(
             name,
             float(child_gap),
         )
-        alternatives.append(circle)
-        scored.append((score, circle))
-
-    scored.sort(key=lambda item: item[0], reverse=True)
-    winner = scored[0][1]
-    winner.source = f"prediction:{winner.source}"
-    display_alternatives = [winner]
-    for _, circle in scored[1:]:
-        if len(display_alternatives) >= 6:
-            break
-        if any(
-            np.linalg.norm(circle.center - existing.center) < 8.0
-            and abs(circle.radius - existing.radius) < 4.0
-            for existing in display_alternatives
-        ):
-            continue
-        display_alternatives.append(circle)
-    return winner, display_alternatives
+        scored.append(ScoredCandidate(
+            circle, prior, math_score, clamp_penalty * clamp_weight,
+            center_valid, playable, mask_adjustment,
+        ))
+    return scored
 
 
 def desired_child_gap(

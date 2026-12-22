@@ -6,7 +6,7 @@
   --line: #35414b;
   --text: #f4f7f8;
   --muted: #a7b2ba;
-  --cyan: #55c7d9;
+  --cyan: #68e6c4;
   --orange: #f0a44b;
   --red: #ed5c63;
   --green: #76d381;
@@ -56,17 +56,6 @@ select {
   gap: 12px;
 }
 
-.brand-mark {
-  display: grid;
-  width: 44px;
-  height: 44px;
-  place-items: center;
-  border: 1px solid color-mix(in srgb, var(--cyan) 55%, white 10%);
-  border-radius: 8px;
-  color: var(--cyan);
-  font-weight: 800;
-}
-
 .brand h1,
 .brand p,
 .metrics h2 {
@@ -97,7 +86,8 @@ select {
   cursor: pointer;
 }
 
-.drop-zone.is-dragging {
+.drop-zone.is-dragging,
+.drop-zone:focus-within {
   border-color: var(--orange);
   background: #1d221f;
 }
@@ -163,31 +153,27 @@ select {
   accent-color: var(--red);
 }
 
-.step-actions {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
-}
-
-.step-button {
-  min-height: 42px;
-  border: 1px solid var(--line);
+.predict-button {
+  min-height: 46px;
+  border: 0;
   border-radius: 8px;
-  background: var(--panel-strong);
-  color: var(--text);
+  background: var(--cyan);
+  color: var(--bg);
   font-weight: 800;
   cursor: pointer;
 }
 
-.step-button.is-active {
-  border-color: var(--orange);
-  background: color-mix(in srgb, var(--orange) 18%, var(--panel-strong));
+.predict-button:enabled:hover {
+  background: color-mix(in srgb, var(--cyan) 80%, white);
 }
 
-.step-button:disabled {
+.predict-button:disabled {
   cursor: not-allowed;
-  filter: grayscale(0.8);
-  opacity: 0.6;
+  opacity: 0.55;
+}
+
+.predict-button[aria-busy="true"] {
+  cursor: progress;
 }
 
 .status-box {
@@ -262,11 +248,69 @@ select {
 }
 
 .empty-state {
-  color: #63717a;
-  font-weight: 700;
+  color: var(--muted);
+  text-align: center;
+  cursor: pointer;
+  padding: 18px;
+}
+
+.empty-state strong {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--text);
+  font-size: 20px;
+}
+
+.clear-button {
+  border: 0;
+  background: transparent;
+  color: var(--cyan);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.processing-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.processing-note strong {
+  color: var(--green);
+  display: block;
+}
+
+.research-note {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.research-note summary,
+.research-note a {
+  cursor: pointer;
+  color: var(--cyan);
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+
+.research-note summary:hover {
+  text-decoration: underline;
+}
+
+.research-note strong {
+  color: var(--text);
+}
+
+.metrics h2:has(+ .metric-list:empty),
+.metric-list:empty {
+  display: none;
 }
 
 .image-stage img {
+  position: absolute;
   display: none;
   max-width: 100%;
   max-height: 100%;

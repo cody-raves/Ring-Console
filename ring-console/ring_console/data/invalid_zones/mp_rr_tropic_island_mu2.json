@@ -1,7 +1,17 @@
 {
   "mapId": "mp_rr_tropic_island_mu2",
   "name": "Storm Point",
-  "sourceUrl": "https://apexlegendsstatus.com/interactive-map/mp_rr_tropic_island_mu2",
+  "sourceUrl": "https://apexlegendsstatus.com/interactive-map?map=mp_rr_tropic_island_mu2_landscape&v=1672869791778687707",
+  "sourceMapId": "mp_rr_tropic_island_mu2_landscape",
+  "sourceBuild": {
+    "id": "1672869791778687707",
+    "date": "2026-11-18",
+    "season": {
+      "number": 31,
+      "split": 1
+    },
+    "game_version": "v3.0.2.40"
+  },
   "imageSize": 16384,
   "invalidEndZones": [
     {
@@ -1295,16 +1305,6 @@
       "radius": 80
     },
     {
-      "x": 11736,
-      "y": 12820,
-      "radius": 80
-    },
-    {
-      "x": 11808,
-      "y": 12840,
-      "radius": 80
-    },
-    {
       "x": 10832,
       "y": 13416,
       "radius": 176
@@ -1322,6 +1322,16 @@
     {
       "x": 10976,
       "y": 13556,
+      "radius": 80
+    },
+    {
+      "x": 11736,
+      "y": 12820,
+      "radius": 80
+    },
+    {
+      "x": 11808,
+      "y": 12840,
       "radius": 80
     },
     {

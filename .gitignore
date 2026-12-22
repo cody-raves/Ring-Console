@@ -1,0 +1,20 @@
+# Local environments and generated files
+.venv/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+build/
+work/
+pages-release/
+source-release/
+
+# Keep captured screens, offline experiments and package exports local
+replay/
+tools/map-research/
+*.rpak
+*.starpak
+*.png
+*.jpg
+*.jpeg
+*.webp

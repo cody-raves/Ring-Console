@@ -4,13 +4,14 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Ring Console</title>
-    <link rel="stylesheet" href="/static/styles.css">
+    <link rel="icon" type="image/svg+xml" href="/static/rings.svg">
+    <link rel="stylesheet" href="/static/styles.css?v=11">
   </head>
   <body>
     <main class="app-shell">
       <section class="tool-panel">
         <header class="brand">
-          <div class="brand-mark">RC</div>
+          <img src="/static/rings.svg" alt="" width="42" height="42">
           <div>
             <h1>Ring Console</h1>
             <p>Apex zone predictor</p>
@@ -18,18 +19,22 @@
         </header>
 
         <label class="drop-zone" id="dropZone">
-          <input id="fileInput" type="file" accept="image/*">
-          <span class="drop-title">Paste or drop screenshot</span>
-          <span class="drop-subtitle" id="fileName">No image loaded</span>
+          <input id="fileInput" type="file" accept="image/png,image/jpeg,image/webp">
+          <span class="drop-title">Paste or drop a screenshot</span>
+          <span class="drop-subtitle" id="fileName">Choose an image</span>
         </label>
+        <button type="button" class="clear-button" id="clearButton" hidden>Clear screenshot and results</button>
+        <!-- processing-note -->
 
         <div class="control-grid">
           <label>
-            <span>Map mask</span>
+            <span>Map</span>
             <select id="mapId">
               <option value="mp_rr_olympus_mu3" selected>Olympus</option>
               <option value="mp_rr_canyonlands_hu">Kings Canyon</option>
-              <option value="mp_rr_tropic_island_mu2">Storm Point</option>
+              <option value="mp_rr_tropic_island_mu2" data-trial>Storm Point</option>
+              <option value="mp_rr_desertlands_hu" data-trial>World's Edge</option>
+              <option value="mp_rr_divided_moon_mu1">Broken Moon</option>
               <option value="none">No invalid-zone mask</option>
             </select>
           </label>
@@ -47,15 +52,32 @@
               <option value="3">Ring 3 + Ring 4</option>
             </select>
           </label>
+
+          <label class="control-check">
+            <input id="trialRanking" type="checkbox" autocomplete="off" aria-describedby="trialNote" disabled>
+            <span>Trial next-ring weights</span>
+          </label>
+          <p class="processing-note" id="trialNote">
+            World's Edge and Storm Point only. Estimates just the next ring using
+            weights fitted to past matches. Still needs testing on new games.
+          </p>
         </div>
 
-        <div class="step-actions">
-          <button class="step-button" id="cropButton" type="button" disabled>1 Crop Map</button>
-          <button class="step-button" id="detectButton" type="button" disabled>2 Detect</button>
-          <button class="step-button" id="predictButton" type="button" disabled>3 Predict</button>
-        </div>
+        <button class="predict-button" id="predictButton" type="button" disabled>Predict</button>
+        <div class="status-box" id="statusBox" role="status">Waiting for screenshot.</div>
 
-        <div class="status-box" id="statusBox">Waiting for screenshot.</div>
+        <details class="research-note" id="e-district">
+            <summary>E-District: why there's no mask</summary>
+            <p>For E-District, select <strong>No invalid-zone mask</strong>.
+              This uses ring geometry without excluding any locations.</p>
+            <p>We matched 1,798 exclusion records on five other maps. For E-District,
+              the game files confirmed ring sizes and timing, but we couldn't verify
+              a list of excluded areas or a rule for choosing centers.</p>
+            <p>A test using 164 distinct public ring sequences gave mixed results.
+              We need fresh matches to check each round before changing the predictions.</p>
+            <a href="https://github.com/cody-raves/Ring-Console/blob/main/docs/e-district.md"
+               target="_blank" rel="noopener noreferrer">Read the data-mining findings ↗</a>
+        </details>
 
         <section class="metrics">
           <h2>Crop</h2>
@@ -71,13 +93,17 @@
 
       <section class="result-panel">
         <div class="image-stage" id="imageStage">
-          <div class="empty-state" id="emptyState">Screenshot preview</div>
+          <label class="empty-state" for="fileInput" id="emptyState">
+            <strong>Choose a map screenshot</strong>
+            <span>Use the full map with two visible rings.</span>
+          </label>
           <img id="previewImage" alt="Input screenshot">
           <img id="resultImage" alt="Ring prediction result">
         </div>
       </section>
     </main>
 
-    <script src="/static/app.js?v=7"></script>
+    <script src="/static/flask.js?v=11"></script>
+    <script src="/static/app.js?v=11"></script>
   </body>
 </html>

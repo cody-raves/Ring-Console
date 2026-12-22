@@ -1,0 +1,140 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Local-only Pages test</title>
+<pre id="report">Waiting for site…</pre>
+<iframe title="Pages preview" src="./Ring-Console/" style="width:100%;height:85vh"></iframe>
+<script>
+const report = document.querySelector("#report");
+const frame = document.querySelector("iframe");
+// Hold the document load event until the worker completes for --dump-dom.
+const waiting = new Image();
+waiting.src = location.pathname + "/waiting";
+frame.onload = async () => {
+  const doc = frame.contentDocument;
+  const el = id => doc.getElementById(id);
+  report.textContent = "";
+  const log = line => report.textContent += line + "\n";
+  const stages = [];
+  const assertEmpty = page => {
+    if (!page.querySelector("#predictButton").disabled ||
+        page.querySelector("#resultImage[src], #previewImage[src], .metric-row") ||
+        page.querySelector("#emptyState").hidden ||
+        !page.querySelector("#clearButton").hidden) throw Error("Unexpected screenshot or results");
+  };
+  const assertReady = async () => {
+    await el("previewImage").decode();
+    if (stages.length || el("predictButton").disabled || el("clearButton").hidden ||
+        el("resultImage").hasAttribute("src") || doc.querySelector(".metric-row")) {
+      throw Error("Loading an image should show only the preview and enable Predict");
+    }
+  };
+  const checkPrediction = async (trial = false) => {
+    if (!el("predictButton").disabled) throw Error("Prediction did not start");
+    const status = el("statusBox");
+    let last = "";
+    const end = Date.now() + 130000;
+    while (el("predictButton").disabled) {
+      if (last !== status.textContent) log(last = status.textContent);
+      if (Date.now() >= end) throw Error("Prediction timed out: " + last);
+      await new Promise(r => setTimeout(r, 200));
+    }
+    log(status.textContent);
+    const prefix = trial ? "Trial prediction: R3" : "Predicted R3";
+    if (!status.textContent.startsWith(prefix)) throw Error("Expected " + prefix + ", got " + status.textContent);
+    const rings = id => Array.from(el(id).querySelectorAll(".metric-row strong"), s => s.textContent).join(",");
+    if (!el("cropInfo").querySelector(".metric-row") || rings("ringList") !== "R1,R2" ||
+        rings("predictionList") !== (trial ? "R3" : "R3,R4,R5")) {
+      throw Error("Missing crop or incorrect detected/predicted rings");
+    }
+    await el("resultImage").decode();
+  };
+  const predictOnce = async (trial = false) => {
+    await assertReady();
+    el("predictButton").click();
+    await checkPrediction(trial);
+    if (stages.join(",") !== "crop,detect,predict") {
+      throw Error("Expected crop,detect,predict from one click; got " + stages.join(","));
+    }
+    stages.length = 0;
+  };
+  try {
+    assertEmpty(doc);
+    if (el("cropButton") || el("detectButton")) throw Error("Unexpected separate analysis buttons");
+    await doc.querySelector(".brand img").decode();
+    if (!doc.querySelector('link[rel="icon"]') || !el("e-district").querySelector("a")) {
+      throw Error("Missing ring icon or E-District notes");
+    }
+    const app = frame.contentWindow;
+    const analyze = app.analyzeScreenshot;
+    if (typeof analyze !== "function") throw Error("Missing browser adapter");
+    app.analyzeScreenshot = (request, progress) => {
+      stages.push(request.stage);
+      return analyze.call(app, request, progress);
+    };
+    const blob = await (await fetch(location.pathname + "/image")).blob();
+    const transfer = new DataTransfer();
+    transfer.items.add(new File([blob], "test.png", {type:"image/png"}));
+    el("mapId").value = "mp_rr_desertlands_hu";
+    el("mapId").dispatchEvent(new Event("change"));
+    if (el("trialRanking").disabled || el("trialRanking").checked) throw Error("Trial should be available but off");
+    el("dropZone").dispatchEvent(new DragEvent("drop", { dataTransfer: transfer }));
+    await predictOnce();
+    for (const id of ["cropInfo","ringList","predictionList"]) log(el(id).innerText.replaceAll("\n"," "));
+    log("Overlay: " + el("resultImage").naturalWidth);
+    const firstOverlay = el("resultImage").src;
+    el("showInvalidMask").click();
+    await checkPrediction();
+    if (stages.at(-1) !== "predict" || el("resultImage").src === firstOverlay) {
+      throw Error("Mask did not refresh the predicted overlay");
+    }
+    stages.length = 0;
+    log("PASS: drop, one-click crop/detect/predict, automatic mask refresh");
+    const other = document.createElement("iframe");
+    other.hidden = true;
+    other.src = "./Ring-Console/";
+    await new Promise(resolve => {
+      other.onload = resolve;
+      document.body.appendChild(other);
+    });
+    assertEmpty(other.contentDocument);
+    log("PASS: another page opens empty");
+    el("clearButton").click();
+    assertEmpty(doc);
+    log("PASS: clear");
+    doc.dispatchEvent(new ClipboardEvent("paste", { clipboardData: transfer }));
+    await assertReady();
+    el("trialRanking").click();
+    await predictOnce(true);
+    log("PASS: paste, World's Edge trial predicts only R3");
+    el("clearButton").click();
+    assertEmpty(doc);
+    el("fileInput").files = transfer.files;
+    el("fileInput").dispatchEvent(new Event("change"));
+    await assertReady();
+    el("predictButton").click();
+    if (!el("predictButton").disabled) throw Error("No active prediction to cancel");
+    el("clearButton").click();
+    await new Promise(resolve => setTimeout(resolve, 250));
+    assertEmpty(doc);
+    log("PASS: choose file, clear during prediction");
+    stages.length = 0;
+    app.analyzeScreenshot = ({stage}) => {
+      stages.push(stage);
+      const ok = stage === "crop";
+      return { result: Promise.resolve({ok, error: ok ? null : "Missing second ring"}) };
+    };
+    doc.dispatchEvent(new ClipboardEvent("paste", { clipboardData: transfer }));
+    el("predictButton").click();
+    await new Promise(resolve => setTimeout(resolve, 50));
+    if (stages.join(",") !== "crop,detect" || el("statusBox").textContent !== "Missing second ring" ||
+        el("predictButton").disabled || el("predictionList").childElementCount) {
+      throw Error("Detection failure should stop the sequence and allow retry");
+    }
+    log("PASS: detection failure stops before prediction");
+  } catch(e) {
+    log("FAIL: " + e.message);
+    throw e;
+  }
+  finally { await fetch(location.pathname + "/done"); }
+};
+</script>

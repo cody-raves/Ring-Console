@@ -24,6 +24,7 @@ def analyze():
     stage = request.form.get("stage", "predict")
     map_id = request.form.get("mapId", "mp_rr_olympus_mu3")
     show_invalid_mask = request.form.get("showInvalidMask", "false") == "true"
+    trial_ranking = request.form.get("trialRanking", "false") == "true"
 
     try:
         result = analyze_image_bytes(
@@ -32,6 +33,7 @@ def analyze():
             stage=stage,
             map_id=map_id,
             show_invalid_mask=show_invalid_mask,
+            trial_ranking=trial_ranking,
         )
     except ValueError as exc:
         return jsonify({"ok": False, "error": str(exc)}), 400
