@@ -18,6 +18,11 @@ are unchanged. [Per-map scores, hit counts and limitations](docs/direction-field
 
 ## Offline research
 
+[S31 transfer trial](docs/direction-field.md#offline-transfer-trial)
+· Adding tournament history and a World’s Edge R3 adjustment moved mean
+overlap from 54.70% to 55.84% on 477 calls. Large misses fell from 105
+to 93, but ≥80% hits also fell from 98 to 96. Not deployed.
+
 [Direction field: time-ordered replay](docs/direction-field.md) · 320 later Public paths.
 Mean overlap on R3 / R4 / R5: 68.17% / 48.33% / 45.20%. The field regressed
 on the separate gameplay check. The compact option above is a different model.

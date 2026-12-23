@@ -70,6 +70,40 @@ They did **not** change the browser model.
   70.79% and 67 others averaged 68.45%. The 95% bootstrap interval for
   the difference included zero. No difficult calls were removed.
 
+## Offline transfer trial
+
+This compares the **selectable compact grid** with a new offline candidate,
+not the default with that candidate. Each S31 prediction used earlier
+Public splits and a separate pool of 144 S30 tournament-only paths
+(73 WE, 71 SP). Five paths with mixed Public and ALGS provenance were
+excluded. This candidate cannot use ALGS as independent validation.
+No change to Pages or to how the radius is estimated.
+
+| S31 sample | Calls | Compact | Candidate | Change (pp) | ≥80% | Below 30% |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| R3 | 159 | 69.75% | 70.19% | +0.44 | 61 → 60 | 11 → 11 |
+| R4 | 159 | 49.15% | 50.95% | +1.81 | 21 → 21 | 45 → 39 |
+| R5 | 159 | 45.20% | 46.38% | +1.18 | 16 → 15 | 49 → 43 |
+| All | 477 | 54.70% | 55.84% | +1.14 | 98 → 96 | 105 → 93 |
+
+The latest 36 games alone averaged 56.06% → 56.72%, with R3 at 74.50% →
+74.58%. Overall S31 counter-pulls caught stayed at 79/142 (R3 unchanged
+at 25/33, R4 gained two, R5 lost two). On the 27 hand-recorded calls,
+mean overlap rose from 52.20% to 53.61% but remained below the default's
+67.73%. Hand R3 went from 62.80% to 64.72% on ten examples.
+
+At each synthetic grid point, [blend](../ring-console/ring_console/region_blend.py)
+the Public-only estimate with an estimate from both banks. Nearer
+tournament examples increase the latter's weight, up to two thirds.
+On WE R3, [adjust each heading](../ring-console/ring_console/density_heading.py)
+using the difference between historical R3 and R2 density slopes at the
+forecast midpoint. The adjustment can also change travel distance.
+
+The 95% paired interval for the S31 mean change was +0.62 to +1.75 points
+(10,000 whole-game bootstrap samples). It does not account for selecting
+variants after looking at the archive. The result is exploratory; new
+paired forecasts should be saved before the reveal.
+
 ## Full research model on later Public splits
 
 Each prediction uses the two **measured** preceding circles; no chained guesses.
