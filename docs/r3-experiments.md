@@ -704,3 +704,18 @@ R3 unchanged, R4 32.27 → 31.36% replay, R5 unrevealed. Only WE4
 qualifies for further review: mixed hits 30 → 32, severe 96 unchanged;
 S31 hits 6 unchanged, severe 22 → 21. Paired S31 bootstrap (seed 62,
 10k samples) 95% interval -0.06 to +0.54 pp includes zero. No deployment.
+
+## Earlier observed movements
+
+prefix_vote.py adjusts the reference heading by the difference between
+local votes with and without earlier normalized displacements. At R3
+this adds R1→R2 conditioning to a location vote; at R4/R5 compare the
+full visible sequence with the last step. References may already use
+movement. Use the same development splits and retain each phase radius.
+
+S31 WE R3 74.9659 → 75.0152%, but hand 68.1485 → 68.0035%. SP R3
+68.57 → 68.17%. WE R4 gained five mixed hits but added a severe miss.
+SP R4 merits review: mixed 54.14 → 54.35%, S31 55.41 → 55.58%
+(12 → 13 hits, 14 → 13 severe); hand 56.77 → 57.75% on only two
+games. WE R5 fell 48.26 → 47.45% S31; SP R5 selected unchanged.
+New manual calls are separate. No deployment.
