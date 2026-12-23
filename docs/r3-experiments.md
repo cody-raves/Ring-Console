@@ -59,3 +59,21 @@ SP sensitivity check: the R3 destination gain over side ranking remained
 positive with coordinate-based 5, 10 and 30 folds and leave-one-out.
 Grouping R2 centers in 20 px cells for five folds scored 67.72% before
 and 68.25% after on the 80 SP S31 paths. This is not an independent test.
+
+### Measurement noise and late-round transfer
+
+The private harness now saves outward_r3_v1 for new blind R3 comparisons
+only, alongside the older calls. It matched the experiment on 159 S31
+and 10 gameplay inputs. No existing prediction was backfilled.
+
+outward_stress.py recomputes both forecasts with each R1 and R2 center
+coordinate independently shifted by a uniform −2 to +2 px, leaving radii
+and answers fixed. Seed 427, five paired repeats, not new matches:
+S31 71.22% → 71.73% averaged over repeats; hand 67.30% → 68.13%.
+This tests coordinate sensitivity, not screenshot detection accuracy.
+
+late_outward_probe.py transfers only the distance rule, using measured
+parents and same-round historical neighbors. Across 590 mixed paths,
+R4 fell 50.06% → 49.99% and R5 fell 44.53% → 44.37%. R5 severe
+misses rose from 165 to 175. No late-round switch. The two probes
+require the same private harness as outward_probe.py.
