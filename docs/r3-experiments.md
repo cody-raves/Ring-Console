@@ -2069,3 +2069,35 @@ travel, only on sign conflict. Mixed sign errors remain 58 WE / 32 SP.
 WE mixed 71.82 → 71.40; S31 74.97 → 74.25; hand 67.73 → 65.43 (9).
 SP mixed 65.786 → 65.787; S31 68.569 → 68.575; hand 70.09 → 69.96 (4).
 Reject. Keep the observed pair as inputs; do not hard-code reversal bias.
+
+## R3 lateral error: side vs distance
+
+lateral_risk.py (private replay). Relative to the R1→R2 axis, substitute
+one revealed component into the reference, keep predicted radius and
+project back inside R2 if necessary (this can rescale both components).
+These are hindsight diagnostics, not predictions or additive gains.
+
+| Mixed archive | Reference | Forward component | Lateral component | Lateral sign only | Lateral magnitude only |
+|---|---:|---:|---:|---:|---:|
+| WE 306 |71.82|80.68|82.57|75.61|76.64|
+| SP 284 |65.79|74.53|81.54|71.09|73.75|
+
+Pre-reveal experiment: shrink lateral distance by opposing historical
+travel divided by total absolute lateral travel plus 0.5. Weight moves
+by R2 proximity. Also try subtracting support before shrinking (floor
+zero). Select width 35/75 px and strength half/full separately per map
+and rule on S30S2/PL/Playoffs; keep forward component unchanged.
+
+| R3 mean / ≥80 / <30 | Reference | All opposition | Excess opposition |
+|---|---|---|---|
+| WE mixed |71.82/126/9|71.65/123/7|71.76/126/9|
+| SP mixed |65.79/99/28|65.80/94/27|65.75/96/28|
+| WE S31 |74.97/38/2|74.69/38/2|74.89/38/2|
+| SP S31 |68.57/34/8|68.47/31/8|68.27/32/8|
+| WE hand 9 |67.73/2/1|67.42/4/1|67.74/2/1|
+| SP hand 4 |70.09/1/0|69.08/1/0|70.09/1/0|
+
+Reject both: all opposition trades eight archive hits for three fewer
+severe misses; excess opposition loses four hits with no net severe
+reduction. Test whether lateral distance is underestimated conditional
+on available forward travel instead of always shrinking it.
