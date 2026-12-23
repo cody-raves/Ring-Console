@@ -70,6 +70,42 @@ They did **not** change the browser model.
   70.79% and 67 others averaged 68.45%. The 95% bootstrap interval for
   the difference included zero. No difficult calls were removed.
 
+## Does a visible gap predict a counter-pull?
+
+For each measured pair, divide the minimum edge gap by the difference
+in radii. Classify values above 3% as separated and the rest as tight.
+Count a counter when the next displacement turns more than 90°.
+Here are the observed rates across all 590 mixed paths:
+
+| Next ring | Tight | Separated |
+| --- | ---: | ---: |
+| R3 | 106/498 (21.3%) | 44/92 (47.8%) |
+| R4 | 62/275 (22.5%) | 151/315 (47.9%) |
+| R5 | 28/181 (15.5%) | 165/409 (40.3%) |
+
+The association is real in this sample, but even in the separated group
+most calls did not reverse. Location matters: the 22 separated S31 R2
+centers averaged 145 px from panel center, versus 341 px for 137 tight
+cases. Adjusting the transfer model's heading using local counter rates
+with and without the gap did not raise S31 mean overlap at any round.
+
+An [offline R5 experiment](../ring-console/ring_console/gap_travel.py)
+preserves the compact heading and radius. On SP it shortens travel by
+up to 25% as the gap reaches 15%. On WE it extends tight pulls by 35%
+of unused reach, fading to zero adjustment at a 15% gap.
+
+| R5 | Compact → adjusted | ≥80% | Below 30% |
+| --- | ---: | ---: | ---: |
+| S31 (159) | 45.20% → 45.73% | 16 → 17 | 49 → 44 |
+| Mixed WE (306) | 42.84% → 43.01% | 20 → 23 | 85 → 93 |
+| Mixed SP (284) | 45.01% → 45.72% | 29 → 29 | 91 → 84 |
+| Mixed both (590) | 43.88% → 44.31% | 49 → 52 | 176 → 177 |
+| Hand (7) | 48.59% → 48.72% | 0 → 0 | 2 → 2 |
+
+S31 is included in Mixed. These are retrospective results, selected
+using S30 development data. Keep WE unchanged because of the eight
+additional severe misses. SP needs fresh examples: only one hand call.
+
 ## How much does the archive help?
 
 Same **159 S31 paths** at every training size. For each map and split,
