@@ -2252,3 +2252,31 @@ alone plus primary gives 75.57/71.97 WE/SP. The selected diverse vote
 instead raises severe counts to 12/29. Reject both votes. A narrower
 25 px model vote on WE improved mixed 71.95 and S31 75.53, but lost
 one S31 hit and was not the development winner. No production change.
+
+## R3: separate the switch decision from ranking alternatives
+
+paired_gain.py rebuilds a compact outward primary and diverse proposals
+in five folds within each eligible bank. Fit ridge to IoU gain over
+primary using movement, map-relative projections, donor distance,
+incoming clearance and local agreement. Compare a separate ridge on
+pairwise differences between valid alternatives. The compact training
+proxy differs from the S31 research primary. Choose switch threshold
+(0/.05) and correction fraction (.35/1) on S30S2/PL/Playoffs using
+the gain model; compare both rankers with the same switch gate.
+
+| Mixed R3, mean / ≥80 / <30 | Reference | Gain only | Separate ranking mean |
+|---|---|---|---|
+| WE 306 |71.82/126/9|71.61/126/9|71.79|
+| SP 284 |65.79/99/28|65.80/100/28|65.77|
+
+Neither selected policy changes any of 159 S31 or 13 hand calls.
+Gain-only improves 3 and worsens 7 WE archive matches, improving
+one SP match. No severe rescues. Switching at zero with full weight
+instead improves two WE S31 calls (74.97 → 75.78) but loses on WE
+hand (67.73 → 66.69) and mixed (71.82 → 70.46).
+
+Forced top alternative where available (diagnostic): gain-only rescues
+3 WE and 4 SP severe misses, pairwise 3 and 7. That is at most 10 of
+31 available rescues for either ranker, even before the switch gate.
+Forced pairwise means drop to 54.32 WE and 47.65 SP. Reject both.
+This is a ranking limitation, not only an overly conservative gate.
