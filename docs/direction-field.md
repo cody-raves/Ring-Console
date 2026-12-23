@@ -104,6 +104,37 @@ The 95% paired interval for the S31 mean change was +0.62 to +1.75 points
 variants after looking at the archive. The result is exploratory; new
 paired forecasts should be saved before the reveal.
 
+### Where the candidate misses
+
+Only the **forecast** column is a prediction. The next two columns use the
+answer after the reveal. On each of the same 159 S31 paths per round, keep
+the estimated radius and change only one part of the displacement from
+the measured parent center. Rotate it to the observed bearing, or replace
+its length with the observed travel. Values are mean IoU (calls ≥80%).
+All movements were nonzero. These swaps are diagnostics, not bounds or
+improvements available before a reveal.
+
+| Target | Forecast | Given true bearing | Given true travel | Median bearing error |
+| --- | ---: | ---: | ---: | ---: |
+| R3 | 70.19% (60) | 91.18% (134) | 71.58% (70) | 17.3° |
+| R4 | 50.95% (21) | 79.98% (92) | 52.83% (38) | 32.0° |
+| R5 | 46.38% (15) | 75.71% (73) | 48.29% (28) | 43.2° |
+
+A counter-pull turns more than 90° from the **incoming** movement.
+Bearing error compares the **forecast** to the actual outgoing movement.
+They are not the same. Actual counter-pulls accounted for 6 of 15 R3
+bearing errors over 90°, 21 of 26 at R4, and 20 of 33 at R5.
+
+| Target | Counter-pulls: mean (calls) | Other: mean (calls) |
+| --- | ---: | ---: |
+| R3 | 66.91% (33) | 71.05% (126) |
+| R4 | 40.38% (56) | 56.70% (103) |
+| R5 | 36.19% (53) | 51.47% (106) |
+
+Treat gameplay separately: seven of eight recorded WE R3 calls were
+counter-pulls, versus 66 of 231 WE Public paths. A small selected sample
+cannot establish a change in the game's behavior.
+
 ## Full research model on later Public splits
 
 Each prediction uses the two **measured** preceding circles; no chained guesses.
