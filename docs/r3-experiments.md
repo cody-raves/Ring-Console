@@ -1196,3 +1196,29 @@ unchanged coordinates, same weights. S30 development retains the SP
 shadow unchanged. WE option 2 (25 px, 12°, negative half correction)
 raises S31 74.966 → 75.254%, but drops archive hits from 126 to 121
 and hand mean from 68.149 to 67.751%. Reject. No live change.
+
+## Origin ray misses
+
+chord_probe.py fits clockwise vs counterclockwise R3 displacement around
+map center from R1 and R2 centers using logistic regression with a Gaussian
+kernel. Adding intersection, chord and edge geometry dropped correct calls
+153 → 142 of 284 SP and 162 → 157 of 306 WE. Neither side model should
+be used globally. The origin ray through R1 missed R2 in 26 SP and 16 WE
+matches. Post hoc, use the centers-only probability to turn the reference
+only for misses. Preserve travel and radius. Ignore cases whose hit/miss
+classification changes under any ±2 px cardinal shift of either center.
+This is a gate sensitivity check, not a full perturbation replay.
+
+| R3 mean % | Reference | Stable miss rule | SP core + stable miss |
+|---|---:|---:|---:|
+| SP mixed 284 |65.786|65.867|66.145|
+| SP S31 80 |68.569|68.835|69.043|
+| WE mixed 306 |71.815|71.854|—|
+| WE S31 79 |74.966|75.110|—|
+
+Stable miss rule alone added one archive hit per map, no net severe
+change, also after rounding. The SP core has priority; there were zero
+overlapping score changes. Combined SP archive hits 99 → 102 and
+severe 28 → 27; latest 16 mean 71.309 → 72.342. Neither map's hand set
+nor the three new manual R3 cases triggered the miss rule. Exploratory
+only; no independent validation or replacement of the frozen reference.
