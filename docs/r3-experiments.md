@@ -486,3 +486,26 @@ Both extra hand R3 hits started just below threshold on WE (78.43%,
 79.42%). Target pivot moved them to 83.71% and 81.12%, but the lone
 severe hand miss remained below 28%. S31 is included in mixed; R5
 anchors coincide for R5. Reject as a general correction.
+
+## Close input pairs and underpredicted movement
+
+`close_pair_probe.py` compares all unordered same-map pairs among 590
+paths where both preceding centers differ by at most 20 px each.
+Mean overlap between actual next circles (number of pairs):
+
+| Map | R3 | R4 | R5 |
+|---|---:|---:|---:|
+| WE |71.76% (44)|36.32% (116)|40.34% (110)|
+| SP |60.80% (29)|50.55% (57)|38.98% (154)|
+
+Pairs share games. The same pixel threshold is proportionally larger
+in late rings. This is neither a forecast nor a ceiling.
+
+After an underpredicted live R3 pull, test replacing travel with the
+weighted average of historical fractions and one reference pseudo-vote.
+Weights use parent distance (40 px) and heading chord distance (0.5),
+chosen exploratorily. Among S31 forecasts using <70% available travel,
+SP dropped 62.50 → 59.20% (13); WE rose 67.41 → 67.48% (34) but added
+a severe miss. All S31 SP 68.57 → 68.05%, WE 74.97 → 75.01%.
+Earlier hand WE 68.15 → 64.75% (8), SP 67.16 → 68.69% (2). Reject.
+Do not include the motivating reveal in the historical benchmark.
