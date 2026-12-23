@@ -37,6 +37,7 @@ def analyze():
             show_invalid_mask=show_invalid_mask,
             trial_ranking=trial_ranking,
             we_tuned=request.form.get("weTuned", "false") == "true",
+            field_grid=request.form.get("fieldGrid", "false") == "true",
         )
     except ValueError as exc:
         return jsonify({"ok": False, "error": str(exc)}), 400

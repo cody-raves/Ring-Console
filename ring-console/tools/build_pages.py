@@ -15,6 +15,7 @@ STATIC = ROOT / "static"
 PAGES = ROOT / "pages"
 ENGINE = ["ring_console/__init__.py", "ring_console/vision.py", "ring_console/invalid_zones.py",
           "ring_console/trial.py", "ring_console/worlds_edge.py",
+          "ring_console/grid_model.py", "ring_console/data/field_grid_v1.json",
           "ring_console/data/worlds_edge_terrain.json",
           *(f"ring_console/data/invalid_zones/{map_id}.json" for map_id in MAPS)]
 ASSETS = {"app.js": STATIC, "styles.css": STATIC, "rings.svg": STATIC,

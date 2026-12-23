@@ -1,13 +1,13 @@
 // Local development only. This adapter is never included in the Pages build.
-function analyzeScreenshot({file, stage, firstRing, mapId, showInvalidMask, trialRanking, weTuned}) {
+function analyzeScreenshot({file, stage, firstRing, mapId, showInvalidMask, trialRanking, weTuned, fieldGrid}) {
   const controller = new AbortController();
   return {
     cancel: () => controller.abort(),
-    result: postImage(controller, file, stage, firstRing, mapId, showInvalidMask, trialRanking, weTuned),
+    result: postImage(controller, file, stage, firstRing, mapId, showInvalidMask, trialRanking, weTuned, fieldGrid),
   };
 }
 
-async function postImage(controller, file, stage, firstRing, mapId, showInvalidMask, trialRanking, weTuned) {
+async function postImage(controller, file, stage, firstRing, mapId, showInvalidMask, trialRanking, weTuned, fieldGrid) {
   const form = new FormData();
   form.append("image", file, file.name || "screenshot.png");
   form.append("firstRing", firstRing);
@@ -15,6 +15,7 @@ async function postImage(controller, file, stage, firstRing, mapId, showInvalidM
   form.append("showInvalidMask", showInvalidMask ? "true" : "false");
   form.append("trialRanking", trialRanking ? "true" : "false");
   form.append("weTuned", weTuned ? "true" : "false");
+  form.append("fieldGrid", fieldGrid ? "true" : "false");
   form.append("stage", stage);
 
   const timeoutMs = stage === "crop" ? 5000 : stage === "predict" ? 25000 : 15000;

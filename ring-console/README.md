@@ -17,7 +17,12 @@ shortest distance between the rims, shown in pixels and as a percentage
 of the larger radius. A borderline gap is within two reference pixels of
 the contact threshold. Touching does not guarantee a continued pull.
 
-Turn off both next-ring options to use the classic chain through R5.
+**Direction field** is an experimental single-ring option on World's Edge
+and Storm Point. It uses an aggregate movement grid, not a match database.
+It improved historical averages but regressed on hand-recorded games.
+See the [paired comparison](../docs/direction-field.md).
+
+Turn off all next-ring options to use the classic chain through R5.
 The older trial remains available on World's Edge and Storm Point.
 For E-District select **No
 invalid-zone mask**. See the [research findings](https://github.com/cody-raves/Ring-Console/blob/main/docs/e-district.md).

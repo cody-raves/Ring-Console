@@ -88,6 +88,7 @@ def analyze_image_bytes(
     show_invalid_mask: bool = False,
     trial_ranking: bool = False,
     we_tuned: bool = False,
+    field_grid: bool = False,
 ) -> dict:
     started_at = time.perf_counter()
     image = decode_image(image_bytes)
@@ -118,7 +119,7 @@ def analyze_image_bytes(
             "overlay": encode_png_data_url(crop_overlay),
         }
 
-    detected = detect_split_hough_pair(crop) if first_ring == 1 else detect_later_pair(crop, first_ring)
+    detected = detect_split_hough_pair(crop, map_id) if first_ring == 1 else detect_later_pair(crop, first_ring)
 
     if len(detected) != 2:
         overlay = draw_overlay(
@@ -171,7 +172,14 @@ def analyze_image_bytes(
         }
 
     details = {}
-    if we_tuned:
+    if field_grid:
+        from . import grid_model
+        if we_tuned or trial_ranking:
+            raise ValueError("Choose only one next-ring model.")
+        predictions = [grid_model.predict(detected, map_id, crop_info.width)]
+        prediction_candidates = []
+        details = {"model": grid_model.METHOD}
+    elif we_tuned:
         from . import worlds_edge
         if map_id != worlds_edge.MAP_ID or trial_ranking:
             raise ValueError("Choose World's Edge and disable the legacy trial for tuned predictions.")
@@ -343,7 +351,7 @@ def circle_within_crop_margin(
     )
 
 
-def detect_split_hough_pair(crop: np.ndarray) -> list[RingCircle]:
+def detect_split_hough_pair(crop: np.ndarray, map_id: str | None = None) -> list[RingCircle]:
     """Detect R1 and the revealed R2 without imposing a radius from the predictor."""
     # Hough only proposes circles. Keep the search bounded even on 4K captures,
     # then measure the two different transitions on the original pixels.
@@ -356,8 +364,7 @@ def detect_split_hough_pair(crop: np.ndarray) -> list[RingCircle]:
     storm = cv2.subtract(small[:, :, 2], small[:, :, 1])
     intensity = cv2.cvtColor(small, cv2.COLOR_BGR2GRAY)
 
-    def candidates(channel: np.ndarray, outer: bool) -> list[RingCircle]:
-        low, high = (0.19, 0.38) if outer else (0.08, 0.24)
+    def candidates(channel: np.ndarray, outer: bool, low: float, high: float) -> list[RingCircle]:
         found = cv2.HoughCircles(
             cv2.GaussianBlur(channel, (5, 5), 1.0),
             cv2.HOUGH_GRADIENT,
@@ -383,23 +390,32 @@ def detect_split_hough_pair(crop: np.ndarray) -> list[RingCircle]:
             rings.append(ring)
         return rings
 
-    parents = candidates(storm, True)
+    parents = candidates(storm, True, 0.19, 0.38)
     if not parents:
         return []
-    children = candidates(intensity, False)
-    best_pair = []
-    best_score = 0.0
-    for parent in parents:
-        for child in children:
-            if not 0.40 <= child.radius / parent.radius <= 0.78:
-                continue
-            gap = ring_edge_gap(parent, child)
-            if gap < -max(4.0, parent.radius * 0.04):
-                continue
-            if parent.score + child.score > best_score:
-                best_score = parent.score + child.score
-                child.gap = gap
-                best_pair = [parent, child]
+
+    def select_pair(children: list[RingCircle]) -> list[RingCircle]:
+        best_pair = []
+        best_score = 0.0
+        for parent in parents:
+            for child in children:
+                if not 0.40 <= child.radius / parent.radius <= 0.78:
+                    continue
+                gap = ring_edge_gap(parent, child)
+                if gap < -max(4.0, parent.radius * 0.04):
+                    continue
+                if parent.score + child.score > best_score:
+                    best_score = parent.score + child.score
+                    child.gap = gap
+                    best_pair = [parent, child]
+        return best_pair
+
+    best_pair = select_pair(candidates(intensity, False, 0.08, 0.24))
+    # On busy Storm Point maps, larger Hough votes can crowd out the pale
+    # reveal. Retry in the R2 band only on a miss; never accept a raw retry.
+    retry = not best_pair and map_id == "mp_rr_tropic_island_mu2"
+    if retry:
+        best_pair = select_pair(candidates(intensity, False, 0.11, 0.18))
     # A vote on the wrong side of a thick stroke can turn a touching pair
     # into a false gap. Only replace an already validated pair as a unit.
     if best_pair:
@@ -407,9 +423,13 @@ def detect_split_hough_pair(crop: np.ndarray) -> list[RingCircle]:
         child = fit_rim(crop, best_pair[1], storm=False)
         if parent and child and 0.40 <= child.radius / parent.radius <= 0.78:
             child.gap = ring_edge_gap(parent, child)
+            if retry and (min(parent.score, child.score) < 0.60
+                          or not 0.11 <= child.radius / min(crop.shape[:2]) <= 0.18
+                          or child.gap < -max(2.0, parent.radius * 0.015)):
+                return []
             if child.gap >= -max(4.0, parent.radius * 0.04):
                 return [parent, child]
-    return best_pair
+    return [] if retry else best_pair
 
 
 def boundary_support(

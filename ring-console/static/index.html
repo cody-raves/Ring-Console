@@ -32,8 +32,8 @@
             <select id="mapId">
               <option value="mp_rr_olympus_mu3" selected>Olympus</option>
               <option value="mp_rr_canyonlands_hu">Kings Canyon</option>
-              <option value="mp_rr_tropic_island_mu2" data-trial>Storm Point</option>
-              <option value="mp_rr_desertlands_hu" data-trial data-we-tuned>World's Edge</option>
+              <option value="mp_rr_tropic_island_mu2" data-trial data-field-grid>Storm Point</option>
+              <option value="mp_rr_desertlands_hu" data-trial data-we-tuned data-field-grid>World's Edge</option>
               <option value="mp_rr_divided_moon_mu1">Broken Moon</option>
               <option value="none">No invalid-zone mask</option>
             </select>
@@ -57,6 +57,10 @@
             <input id="weTuned" type="checkbox" autocomplete="off" aria-describedby="trialNote" disabled>
             <span>Tuned next ring · <span id="weModel"></span></span>
           </label>
+          <label class="control-check" id="fieldGridControl" hidden>
+            <input id="fieldGrid" type="checkbox" autocomplete="off" aria-describedby="trialNote" disabled>
+            <span>Direction field · experimental</span>
+          </label>
           <label class="control-check">
             <input id="trialRanking" type="checkbox" autocomplete="off" aria-describedby="trialNote" disabled>
             <span id="trialLabel">Trial next-ring weights</span>
@@ -74,8 +78,9 @@
           <summary>Ring research · 960 time-ordered calls</summary>
           <p><strong>Offline test</strong> · World’s Edge and Storm Point.
             We trained on earlier Public splits and scored 320 later matches.
-            The browser forecast is unchanged.</p>
-          <p>Mean overlap, browser → direction field:<br>
+            These results compare the default forecast with the full research model,
+            not the compact Direction field option.</p>
+          <p>Mean overlap, default → full direction field:<br>
             R3 <strong>47.69% → 68.17%</strong><br>
             R4 <strong>31.61% → 48.33%</strong><br>
             R5 <strong>34.95% → 45.20%</strong></p>
@@ -83,6 +88,10 @@
             On 27 separate gameplay calls, mean overlap fell from 67.73% to 52.22%.</p>
           <p>Separate World’s Edge R3 terrain test: <strong>71.00% → 71.87%</strong>
             mean overlap. Hits at 80% rose from 56 to 67 of 164, but it caught one fewer reversal.</p>
+          <p><strong>Compact Direction field</strong> · On those same 320 matches,
+            mean overlap was 68.30% for R3, 48.96% for R4 and 43.68% for R5.
+            It reached 80% on 176 of 960 calls. On the 27 gameplay calls
+            it averaged 52.20%, below the default’s 67.73%.</p>
           <a href="https://github.com/cody-raves/Ring-Console/blob/main/docs/direction-field.md"
              target="_blank" rel="noopener noreferrer">See results and limitations ↗</a>
         </details>
@@ -149,7 +158,7 @@
       </section>
     </main>
 
-    <script src="/static/flask.js?v=13"></script>
-    <script src="/static/app.js?v=13"></script>
+    <script src="/static/flask.js?v=14"></script>
+    <script src="/static/app.js?v=14"></script>
   </body>
 </html>

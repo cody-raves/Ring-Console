@@ -1,11 +1,38 @@
 # Direction field · time-ordered next-ring checks
 
-**Experimental, not enabled in the browser.** A new model trained on prior Public
-splits improves on the default browser rules in Atlas replay. It does not yet
-reach the 80% mean overlap target, and it loses to the browser on the small
-hand-captured set. We are keeping the browser default.
+**Try it:** In [Ring Console](https://cody-raves.github.io/Ring-Console/), choose
+World's Edge or Storm Point and check **Direction field**. This experimental
+option estimates one ring. Defaults are unchanged because the field lost on
+the hand-recorded matches. None of these models reached 80% mean overlap.
 
-## Results on later Public splits
+## Compact browser model
+
+Replay retrained the [compact model](../ring-console/ring_console/grid_model.py)
+on earlier Public splits for each test split. Each of the 320 later matches
+contributes one call per round. Mean overlap is circle intersection-over-union;
+the ≥80% column counts calls clearing that bar, not prediction confidence.
+Changes use unrounded values. The map columns show the compact result.
+
+| Target | Default | Compact | Change (pp) | ≥80% calls, default → compact | WE (164) | SP (156) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| R3 | 47.69% | 68.30% | +20.61 | 26 → 113 | 71.59% | 64.84% |
+| R4 | 31.61% | 48.96% | +17.35 | 19 → 43 | 47.01% | 51.01% |
+| R5 | 34.95% | 43.68% | +8.73 | 16 → 20 | 43.90% | 43.44% |
+
+Across all 960 calls, 155 crossed 80% upward and 40 dropped below it.
+Calls below 30% fell from 407 to 202. In **10 separate hand-recorded games**,
+mean overlap fell from 67.73% to 52.20% (27 calls): R3 64.61% → 62.80% (10),
+R4 65.84% → 44.12% (10), R5 74.89% → 48.59% (7). The default was tuned on
+some of these games. Neither set is a blind estimate of live performance.
+
+The shipped model uses all eligible Public training paths. It stores six
+64×64 grids of estimated movement at synthetic map locations and radius
+ratios, not match records. The lookup uses the inner measured circle and
+round; it does not adapt to the actual incoming direction. The WE R3 grid
+incorporates the terrain adjustment tested below. The following sections
+are **separate offline comparisons** of the full model, not browser scores.
+
+## Full research model on later Public splits
 
 Each prediction uses the two **measured** preceding circles; no chained guesses.
 The same inputs go to the browser's first forecast (WE tuned / SP Classic),
@@ -102,7 +129,8 @@ lost ground on both S31 splits. No automatic switch on either map.
   than fixing the destination. For outer SP R4, use the weighted median of
   nearby pulls only when it agrees with the field within 60 degrees.
 - Check against [data-free tests](../ring-console/tests/test_direction_field.py).
-  No screenshots, recorded paths or lookup tables are in this release.
+  No screenshots or recorded paths are included. Only the compact model
+  ships aggregate movement tables.
 
 ## Interpretation
 

@@ -8,11 +8,19 @@ Estimate the next Apex Legends ring from a full-map screenshot. The GitHub Pages
 2. Select **Predict** once. The app automatically crops the map, detects both rings, then predicts. It stops if it cannot detect the pair.
 3. Check that the detected outlines follow both visible rings. The new circles are estimates. Each additional step uses the previous guess, so errors can accumulate.
 
+## Opt-in next-ring forecast
+
+Choose **Direction field** on World's Edge or Storm Point for one prediction
+from the measured pair. On 320 time-ordered Atlas matches, mean overlap for
+R3 / R4 / R5 changed from 47.69% / 31.61% / 34.95% to **68.30% / 48.96% / 43.68%**.
+On 27 hand-recorded calls it dropped from 67.73% to 52.20%, so defaults
+are unchanged. [Per-map scores, hit counts and limitations](docs/direction-field.md).
+
 ## Offline research
 
 [Direction field: time-ordered replay](docs/direction-field.md) · 320 later Public paths.
 Mean overlap on R3 / R4 / R5: 68.17% / 48.33% / 45.20%. The field regressed
-on the separate gameplay check. Browser predictions are unchanged.
+on the separate gameplay check. The compact option above is a different model.
 An additional World’s Edge R3 terrain test moved mean overlap from 71.00%
 to 71.87% and ≥80% hits from 56 to 67 of 164, but missed one more reversal.
 

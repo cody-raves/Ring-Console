@@ -23,10 +23,10 @@ for map_id in invalid_zones.MAP_OPTIONS:
     if not layer or not layer.invalid_zones or layer.map_id != map_id:
         raise ValueError("Missing invalid-zone data")
 
-def analyze(buffer, first_ring, stage, map_id, show_mask, trial_ranking, we_tuned):
+def analyze(buffer, first_ring, stage, map_id, show_mask, trial_ranking, we_tuned, field_grid):
     result = vision.analyze_image_bytes(
         buffer.to_py().tobytes(), first_ring, stage, map_id, show_mask,
-        trial_ranking=trial_ranking, we_tuned=we_tuned,
+        trial_ranking=trial_ranking, we_tuned=we_tuned, field_grid=field_grid,
     )
     return json.dumps(result, default=float)
 
@@ -37,10 +37,11 @@ analyze
 try {
   const analyze = await loadEngine();
   self.onmessage = async ({ data }) => {
-    const { file, stage, firstRing, mapId, showInvalidMask, trialRanking = false, weTuned = false } = data;
+    const { file, stage, firstRing, mapId, showInvalidMask,
+      trialRanking = false, weTuned = false, fieldGrid = false } = data;
     try {
       const bytes = new Uint8Array(await file.arrayBuffer());
-      const result = JSON.parse(analyze(bytes, firstRing, stage, mapId, showInvalidMask, trialRanking, weTuned));
+      const result = JSON.parse(analyze(bytes, firstRing, stage, mapId, showInvalidMask, trialRanking, weTuned, fieldGrid));
       self.postMessage({ type: "result", result });
     } catch (error) {
       console.error(error);

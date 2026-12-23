@@ -43,7 +43,7 @@ frame.onload = async () => {
     if (!status.textContent.startsWith(prefix)) throw Error("Expected " + prefix + ", got " + status.textContent);
     const rings = id => Array.from(el(id).querySelectorAll(".metric-row strong"), s => s.textContent).join(",");
     if (!el("cropInfo").querySelector(".metric-row") || rings("ringList") !== "R1,R2" ||
-        rings("predictionList") !== (trial || el("weTuned").checked ? "R3" : "R3,R4,R5")) {
+        rings("predictionList") !== (trial || el("weTuned").checked || el("fieldGrid").checked ? "R3" : "R3,R4,R5")) {
       throw Error("Missing crop or incorrect detected/predicted rings");
     }
     await el("resultImage").decode();
@@ -95,6 +95,13 @@ frame.onload = async () => {
     }
     stages.length = 0;
     log("PASS: drop, one-click crop/detect/predict, automatic mask refresh");
+    if (el("fieldGrid").disabled || el("fieldGrid").checked) throw Error("Unexpected field default");
+    el("fieldGrid").click();
+    await checkPrediction();
+    if (el("weTuned").checked || el("trialRanking").checked ||
+        !el("statusBox").textContent.includes("Direction field")) throw Error("Expected grid only");
+    stages.length = 0;
+    log("PASS: compact Direction field predicts R3 only");
     const other = document.createElement("iframe");
     other.hidden = true;
     other.src = "./Ring-Console/";
