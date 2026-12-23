@@ -2391,3 +2391,38 @@ option afterward. Mixed WE 79.54 → 85.40; SP 75.30 → 81.76. Severe
 misses remaining: 0 WE and 2 SP. Neither the location lookup nor the
 best-option selection in this diagnostic is available before reveal.
 No live change.
+
+## R3: independent support from destinations and movements
+
+distinct_support.py builds all reachable R3 centers and the diverse
+motion options **before** scoring. Rank by joint support from nearby
+historical destinations and transferred moves, penalizing distance from
+primary. Remove same-match products to require distinct support.
+Unrestricted development choices on WE raised severe misses 9 → 12
+with distinct support; SP hand fell 70.09 → 67.18. Reject.
+
+Exploratory bounded version: 15 px bandwidth, move one quarter toward
+the winner only within 40 px. support_shadow.py adds this correction
+to the earlier map shadow and enforces containment. Older WE fits
+cross-fit inside eligible banks. Primary → combined distinct support,
+mean IoU % / ≥80 hits / <30 severe:
+
+| R3 | Primary | Combined |
+|---|---|---|
+| WE hand 9 |67.73/2/1|69.44/4/1|
+| WE S31 split 2, 20 |79.09/13/0|80.07/12/0|
+| WE S31 79 |74.97/38/2|75.47/37/2|
+| WE mixed 306 |71.82/126/9|72.03/128/9|
+| SP hand 4 |70.09/1/0|74.91/2/0|
+| SP S31 split 2, 16 |71.31/7/1|72.20/7/1|
+| SP S31 80 |68.57/34/8|69.15/36/8|
+| SP mixed 284 |65.79/99/28|66.19/104/27|
+
+On WE latest 20 the prior shadow scored 79.59/13/0. Combined beat it
+in 8/8 noise trials (2 px center, 1 px radius SD) but averaged 79.84
+and reached 80 in only two. Paired bootstrap incremental gain interval
+−0.48 to +1.52 pp (5000 draws); full S31 intervals include zero on
+both maps. SP latest beat the earlier shadow in only 1/8 noisy trials.
+Repeated retrospective exploration, not blind validation. Keep primary
+unchanged. blind() returns primary, previous, bounded allowing same
+match, bounded distinct, in that order.
