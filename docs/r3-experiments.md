@@ -2221,3 +2221,34 @@ S31 gain vs pinned control +1.39 pp (paired row bootstrap 5000 draws
 (-0.50 to +1.38). Both positive in eight noisy input runs (2 px center,
 1 px radius SD). Exploratory intervals ignore repeated testing. Retain
 shadow_sp4 for prospective comparison; no live change.
+
+## R3 option coverage vs selection
+
+r3_pool.py compares the pinned research forecast, two map-specific
+shadows, grid retrained on eligible history, and top-donor switch.
+diverse_pool.py instead adds up to four historical moves from R2 centers
+within 120 px, nearest first, each at least .45 available travel units
+away from previous normalized moves. Pad with primary. No R3 reveal
+enters proposal generation. Both use a local expected overlap vote with
+distance penalty from primary, tuning width and penalty on S30S2 and
+tournaments. Mixed includes development and earliest leave-one-out.
+
+**Best of five requires the answer.** The last two columns are option
+coverage diagnostics, not predictions. Mean IoU percentages:
+
+| Sample | Primary | Model vote | Diverse vote | Best model | Best diverse |
+|---|---:|---:|---:|---:|---:|
+| WE hand 9 |67.73|69.54|63.17|70.00|85.22|
+| SP hand 4 |70.09|70.77|57.86|74.51|70.09|
+| WE S31 79 |74.97|74.55|75.25|77.23|81.90|
+| SP S31 80 |68.57|68.14|68.57|70.45|80.23|
+| WE mixed 306 |71.82|71.58|71.39|73.23|79.54|
+| SP mixed 284 |65.79|65.74|65.66|67.28|75.30|
+
+Model options leave 36/37 severe archive misses even in hindsight;
+diverse options leave six. Limiting diverse donors to 40/80 px gives
+best WE mixed 74.65/78.48 and SP 68.32/73.30. The first alternative
+alone plus primary gives 75.57/71.97 WE/SP. The selected diverse vote
+instead raises severe counts to 12/29. Reject both votes. A narrower
+25 px model vote on WE improved mixed 71.95 and S31 75.53, but lost
+one S31 hit and was not the development winner. No production change.
