@@ -108,8 +108,17 @@ def direction_budget(k):
             calls,selected = route(b,x,z)
             routed = [score(c,y) for c in [z,*selected]]
             routed.append(np.max([score(c,y) for c in calls],axis=0))
+            # Same forecast budget, even spacing instead of guide bearings.
             p = x[:,1,:2]
             room = x[:,1,2]-z[:,2]
+            h = unit(z[:,:2]-p)
+            side = np.c_[-h[:,1],h[:,0]]
+            uniform = [score(z,y)]
+            for angle in np.arange(5)*2*np.pi/5:
+                ray = np.cos(angle)*h+np.sin(angle)*side
+                for f in (.5,.95):
+                    uniform.append(score(np.c_[p+ray*(room*f)[:,None],z[:,2]],y))
+            routed.append(np.max(uniform,axis=0))
             axis = x[:,0,:2]-677.5
             values = []
             for v in (z[:,:2]-p,axis,-axis,p-x[:,0,:2],p-677.5):
@@ -119,7 +128,7 @@ def direction_budget(k):
             rows.append(np.column_stack(values+routed))
     for a in (np.vstack(rows),np.vstack(rows[-2:])):
         print(k,len(a),[ladder.summary(a[:,:j].max(1)) for j in (1,3,4,5)])
-        print("reference, three routes, discrete hindsight",[ladder.summary(c) for c in a[:,5:].T])
+        print("reference, three routes, guide/uniform hindsight",[ladder.summary(c) for c in a[:,5:].T])
 
 
 if __name__=="__main__":

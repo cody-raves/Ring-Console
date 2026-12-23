@@ -1113,3 +1113,9 @@ Even the best tested margin (.10) regressed.
 
 These limits apply only to the tested direction sets. Repeated replay,
 not prospective validation. No production changes.
+
+Equal-budget control: replace the five directions with evenly spaced
+72° turns starting on the reference ray, same two lengths and fallback.
+Hindsight mean WE 83.16% (S31 81.96%), SP 76.94% (S31 78.33%).
+Guide-derived directions improved SP coverage by 4.05 pp but WE by
+−0.14 pp. This does not demonstrate pre-reveal selection ability.
