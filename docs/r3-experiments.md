@@ -719,3 +719,26 @@ SP R4 merits review: mixed 54.14 → 54.35%, S31 55.41 → 55.58%
 (12 → 13 hits, 14 → 13 severe); hand 56.77 → 57.75% on only two
 games. WE R5 fell 48.26 → 47.45% S31; SP R5 selected unchanged.
 New manual calls are separate. No deployment.
+
+## Source mix by map and phase
+
+source_mix.py refits all components using eligible public history plus
+both S30 tournament categories, neither, league alone or playoffs alone.
+Also move 25% toward/away from the public-only call, preserving radius
+and containment. No variant passed both S31 splits and prior gameplay.
+Only S31 and hand are scored because S30 tournaments supply training.
+
+| Profile | S31 public only | S31 full | Equal-size mix minus public (pp) |
+|---|---:|---:|---:|
+| WE3 |74.34|74.97|-0.62|
+| SP3 |67.30|68.57|-0.72|
+| WE4 |47.22|47.91|-0.99|
+| SP4 |51.05|55.41|+1.67|
+| WE5 |45.63|48.26|+0.57|
+| SP5 |46.42|48.31|-0.38|
+
+Equal-size uses 12 deterministic subsamples per split at the full
+mixture proportion, replacing some public rows instead of adding
+tournament examples. These are not independent tests. For R3 retain
+public coverage and add tournament data; no evidence here to replace
+public examples. SP4 improved in 10/12 equal-size comparisons. No live change.
