@@ -311,3 +311,31 @@ games raised hand R3 to 73.30% but lowered S31 R3 to 71.38%. On 25
 central WE S30 cases (including tournament and first-split leave-one-out),
 default scored 52.57% vs 64.99% for the compact-based outward variant.
 Do not ship the switch. Collect blind central and peripheral games.
+
+## Input precision sensitivity
+
+Run `precision_probe.py` with the private replay harness. Replace only
+the two visible radii with typical HUD values, round only the two
+visible centers to integer pixels, then combine both changes. Keep
+answers and training banks fixed. Mean IoU (%) on both maps:
+
+| Sample / model | Ring | Raw | Radii | Centers | Both | Large shifts (both) |
+|---|---|---:|---:|---:|---:|---:|
+| S31 default | 3 |47.441|47.052|47.486|47.322|2|
+| S31 research | 3 |71.747|71.660|71.762|71.677|0|
+| S31 default | 4 |29.124|28.939|29.131|29.188|3|
+| S31 research | 4 |51.685|51.559|51.638|51.513|0|
+| S31 default | 5 |34.611|34.739|34.502|34.630|9|
+| S31 research | 5 |47.585|47.442|47.496|47.362|0|
+| Gameplay default | 3 |64.607|64.605|64.648|64.645|0|
+| Gameplay research | 3 |67.950|67.939|68.056|68.044|0|
+| Gameplay default | 4 |65.845|61.051|61.161|61.172|1|
+| Gameplay research | 4 |47.194|47.201|47.469|47.476|0|
+| Gameplay default | 5 |74.892|74.809|74.498|74.507|0|
+| Gameplay research | 5 |48.692|48.763|48.862|48.939|0|
+
+Large shifts count forecast centers moving more than 25% of the
+revealed radius relative to raw. S31 n=159 per round; gameplay
+n=10/10/7. The late gameplay reversal persists. These perturbations
+do not cover systematic registration errors or wrong ring detection.
+Keep raw precision; no change to the live predictor.
