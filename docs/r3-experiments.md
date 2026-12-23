@@ -1877,3 +1877,36 @@ reference for tied nearest distances or undefined bisectors.
 28/32 noisy replays (center SD 2 px, radius SD 1); hits non-decreasing
 32/32, severe non-increasing 31/32. Lone hand example unchanged.
 Use shadow_sp5 for future comparisons only. Not blind or promoted.
+
+## Are we missing because the map frames disagree?
+
+frame_shift.py rechecks the stored pilot alignment (eight landmarks per
+map, max 1 px). Separate spot check: first and last sorted Public S31S2
+exports per map versus two supplied HUDs per map, using the 2048 map
+region scaled to 1355 and edge correlation at the same landmarks.
+After accounting for each recorded crop left (602 or 603), offsets
+were −1 px horizontally and −1 or 0 vertically. Not a corpus-wide
+calibration. No coordinate corrections applied to saved forecasts.
+
+Translate both measured inputs by (+1,+0.5) and undo on output;
+also test opposite and double offsets. S31 overlap % below. Last
+column substitutes revealed radius only, a diagnostic not a forecast.
+
+| Phase | Reference | +offset | −offset | Max center shift (+offset, px) | Known radius |
+|---|---:|---:|---:|---:|---:|
+| WE3 |74.966|75.006|74.863|2.43|74.986|
+| SP3 |68.569|68.507|68.683|12.56|68.599|
+| WE4 |47.913|48.146|47.681|3.20|47.910|
+| SP4 |55.411|55.473|55.346|6.30|55.417|
+| WE5 |48.255|48.238|48.215|1.55|48.314|
+| SP5 |48.314|48.122|48.474|2.82|48.320|
+
+Averaging center plus four axial offsets of 2 px lost one R3 hit on
+each map. SP3 max shift remained 11.19 px. The largest shift did not
+switch grid resolutions. A different SP3 call crossed the threshold
+of two reachable historical destinations. destination_fade.py ramps the
+vote from zero as the second destination moves inside reach. Widths
+2/5/10 px explored after seeing S31. At 10 px, mixed mean 65.786 →
+65.840 on 284, S31 68.569 → 68.647 on 80, latest 71.309 → 71.204 on
+16. No net hits or severe count changes. Two hand and two separate
+manual SP3 cases unchanged. No promotion.
