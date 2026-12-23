@@ -1650,3 +1650,30 @@ according to third-nearest historical R2 distance, then score S31.
 
 Sparse-first SP reduced average severe misses 8.19 → 7.69 but gained
 fewer hits than random. Continue collecting all outcomes.
+
+## Late-ring likelihood
+
+late_likelihood.py learns the radial distribution of historical R3→R4,
+R3→R5 or R4→R5 displacement relative to available travel. Score 19
+bearings within ±90° of the reference according to reachable historical
+late centers, with or without normalizing their exposure across the arc.
+Keep travel and radius fixed. Choose a challenger per profile on S30S2
+and tournament replays. R5 has no later measured circle in this bank.
+
+| Mixed archive | Mean IoU % | ≥80 | <30 |
+|---|---|---|---|
+| WE3 306 |71.82 → 71.87|126 → 124|9 → 9|
+| SP3 284 |65.79 → 65.75|99 → 100|28 → 29|
+| WE4 306 |46.26 → 46.20|30 → 33|96 → 96|
+| SP4 284 |54.14 → 53.94|56 → 56|65 → 64|
+
+Separate later R3 screenshots (unrounded replays): WE 64.35 → 64.52,
+SP 69.05 → 69.19 and 76.99 → 78.01. Earlier hand R3 mean fell
+68.15 → 68.05 WE and 67.16 → 66.94 SP. No deployment.
+
+Hindsight only: replace the historical locations with the true later
+center, square the fitted likelihood without a uniform fallback, and use
+a 20° prior. Knowing R5 gives R3 74.59 on both maps; knowing R4 gives
+76.18 WE and 76.85 SP. R4 from known R5 gives 57.26 WE and 64.02 SP.
+These are sensitivity tests of this rule, not mathematical ceilings,
+blind gains, or evidence for a specific game generation order.
