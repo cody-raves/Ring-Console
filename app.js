@@ -9,6 +9,9 @@ const defaultTrialNote = trialNote.textContent.trim();
 const trialLabel = document.querySelector("#trialLabel");
 const weTuned = document.querySelector("#weTuned");
 const weTunedControl = document.querySelector("#weTunedControl");
+const fieldGrid = document.querySelector("#fieldGrid");
+const fieldGridControl = document.querySelector("#fieldGridControl");
+const nextRingModes = [weTuned, fieldGrid, trialRanking];
 const weModel = document.querySelector("#weModel");
 const firstRing = document.querySelector("#firstRing");
 const fileName = document.querySelector("#fileName");
@@ -77,7 +80,7 @@ dropZone.addEventListener("drop", (event) => {
 });
 
 predictButton.addEventListener("click", runSequence);
-for (const control of [firstRing, mapId, weTuned, trialRanking, showInvalidMask]) {
+for (const control of [firstRing, mapId, ...nextRingModes, showInvalidMask]) {
   control.addEventListener("change", () => {
     updateButtons(control);
     if (hasPrediction) runSequence();
@@ -144,6 +147,7 @@ async function runSequence() {
       run.request = analyzeScreenshot({
         ...input, stage, trialRanking: stage === "predict" && trialRanking.checked,
         weTuned: stage === "predict" && weTuned.checked,
+        fieldGrid: stage === "predict" && fieldGrid.checked,
       }, progress);
       const result = await run.request.result;
       if (activeJob !== run) return;
@@ -179,6 +183,7 @@ async function runSequence() {
       let summary = `Predicted ${range}`;
       if (trialRanking.checked) summary = `Trial prediction: ${first} only`;
       if (weTuned.checked) summary = `Predicted ${first} only · ${result.model || weModel.textContent}`;
+      if (fieldGrid.checked) summary = `Predicted ${first} only · Direction field (experimental)`;
       progress(`${summary}. Check the two detected rings.`);
     }
   } catch (error) {
@@ -344,32 +349,41 @@ function updateButtons(changed) {
   mapId.disabled = firstRing.disabled = showInvalidMask.disabled = isRunning;
   const map = mapId.selectedOptions[0];
   const supportsTrial = map.hasAttribute("data-trial");
+  const supportsField = map.hasAttribute("data-field-grid");
   const isWE = map.hasAttribute("data-we-tuned");
   weBacktest.hidden = !isWE || !hasBacktest;
-  if (changed === mapId) weTuned.checked = isWE;
-  if (!isWE || (changed === trialRanking && trialRanking.checked)) weTuned.checked = false;
-  if (!supportsTrial || weTuned.checked) trialRanking.checked = false;
+  if (changed === mapId) {
+    weTuned.checked = isWE;
+    fieldGrid.checked = trialRanking.checked = false;
+  } else if (nextRingModes.includes(changed) && changed.checked) {
+    for (const mode of nextRingModes) mode.checked = mode === changed;
+  }
   weTunedControl.hidden = !isWE;
   weTuned.disabled = isRunning || !isWE;
+  fieldGridControl.hidden = !supportsField;
+  fieldGrid.disabled = isRunning || !supportsField;
   trialRanking.disabled = isRunning || !supportsTrial;
   const target = Number(firstRing.value) + 2;
   weModel.textContent = target === 3 ? "Gap V2" : "V5";
   trialLabel.textContent = isWE ? "Legacy trial · next ring" : "Trial next-ring weights";
   trialNote.textContent = defaultTrialNote;
-  if (isWE) {
+  if (fieldGrid.checked) {
+    trialNote.textContent = `Estimates R${target} only using aggregate movement from past matches. R3 performed best in historical tests. New games may differ.`;
+  } else if (isWE) {
     trialNote.textContent = weTuned.checked || trialRanking.checked
-      ? `Estimates R${target} only. Both modes are experimental. Uncheck both for the classic full chain.`
+      ? `Estimates R${target} only. Uncheck the selected mode for the classic full chain.`
       : "Classic mode predicts through R5. Select a next-ring mode for a single estimate.";
   }
   predictButton.disabled = !activeFile || isRunning;
   predictButton.setAttribute("aria-busy", String(isRunning));
-  predictButton.textContent = isRunning ? "Working…" : weTuned.checked ? `Predict R${target} only` : "Predict";
+  const single = nextRingModes.some(mode => mode.checked);
+  predictButton.textContent = isRunning ? "Working…" : single ? `Predict R${target} only` : "Predict";
 }
 
 function stageStatus(stage) {
   if (stage === "crop") return "1 of 3 · Cropping map…";
   if (stage === "detect") return "2 of 3 · Detecting rings…";
-  return weTuned.checked || trialRanking.checked
+  return nextRingModes.some(mode => mode.checked)
     ? "3 of 3 · Predicting the next ring…" : "3 of 3 · Predicting rings…";
 }
 
