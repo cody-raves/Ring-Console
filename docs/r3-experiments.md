@@ -2329,3 +2329,32 @@ radius with full projection. Matching verified by IDs and visible pairs.
 On S31, R3 with true R4 reaches 84.27 WE / 78.52 SP; with true R5
 79.13 / 73.54. R4 with true R5 reaches 70.66 / 72.14. These results
 cannot be used as forecasts and are not bounds on other methods.
+
+## Estimate the R5 region before R3 or R4
+
+region_first.py uses only the measured pair plus historical paths.
+Weight normalized displacements to measured R5 by parent proximity,
+incoming direction and travel. Find the densest group of displacements,
+then project the primary toward the closest center that can contain
+that predicted R5. This is not an R6 endpoint. Select 35/75 px width
+and .35/full blend per map and target on S30S2, PL and Playoffs.
+
+| Mean IoU % | Hand | S31 | Mixed | Mixed ≥80 / <30 |
+|---|---|---|---|---|
+| WE3 |67.73 unchanged|74.97 → 74.94|71.82 → 71.69|126/9 → 124/9|
+| SP3 |70.09 → 70.34|68.57 → 68.55|65.79 → 65.90|99/28 → 99/29|
+| WE4 |48.73 → 50.94|47.91 → 47.94|46.26 → 46.29|30/96 → 29/95|
+| SP4 |44.52 → 39.07|55.41 → 52.79|54.14 → 52.95|56/65 → 50/63|
+
+S31 R5 median center error using R1/R2 and 35 px width: WE 65.0 px,
+SP 59.2 px vs 82.7/74.7 using the research R3 center as a proxy.
+Within 60 px: 35/79 and 40/80. Region accuracy is not R3 overlap.
+
+Exploratory SP3: if the two regions agree within 30 px, project the
+combined chord shadow toward the narrow estimate. Full projection
+raises hand 74.51 → 78.77 entirely from one of four matches. S31
+69.04 → 68.96 (7 changes in 80), mixed 66.14 → 66.14 with 102 → 99
+hits. The .35 blend reaches 76.00 hand, 69.02 S31 and 66.26 mixed.
+Eight noise trials (2 px center, 1 px radius SD) show positive S31
+mean deltas in 2/8 full and 3/8 partial runs vs chord alone. Reject.
+No new blind cases or live changes.
