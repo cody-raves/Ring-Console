@@ -195,6 +195,25 @@ Treat gameplay separately: seven of eight recorded WE R3 calls were
 counter-pulls, versus 66 of 231 WE Public paths. A small selected sample
 cannot establish a change in the game's behavior.
 
+### Can a perfect counter detector solve it?
+
+On the same 159 S31 matches, resolve each predicted movement into a
+component along the incoming path and one perpendicular to it. After
+the reveal, flip just the signs that were incorrect. This keeps predicted
+travel and radius unchanged. The two types of mistakes can overlap.
+
+| Target | Missed reversals | False alarms | Wrong side | Both signs corrected | Perfect circles on reversal errors only |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| R3 | 8 | 15 | 39 | 77.56% | 79.42% |
+| R4 | 28 | 11 | 45 | 63.02% | 69.11% |
+| R5 | 27 | 12 | 58 | 57.20% | 64.21% |
+
+Both percentages use the answer. The last column gives 100% overlap to
+every missed reversal and false alarm, leaving all other calls untouched.
+Even this would miss 80% on R3. It only limits strategies that change
+those mistakes alone. Real improvements also need to refine the angle or
+distance on calls already classified correctly.
+
 ## Full research model on later Public splits
 
 Each prediction uses the two **measured** preceding circles; no chained guesses.
