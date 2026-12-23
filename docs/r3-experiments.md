@@ -982,3 +982,31 @@ draws, descriptive only, ignores repeated model selection and shared
 training) gives a 95% interval of −0.075 to +0.232 points for the +0.079
 archive change. Versus agreement alone: 41 wins, 46 losses, 219 ties.
 No clear improvement and no promotion.
+
+## Transverse vs radial movement
+
+spin_probe.py fits two historical heading fields per phase: gradients
+and rotated gradients (90° rotation before and after fitting). Test the
+rotated field and both signed differences at widths 30/65/140 px. Keep
+travel and radius fixed. Gain .4 alone selected neither R3 correction;
+added .1 and .025, choosing by mean IoU on S30S2 + PL + Playoffs.
+Each profile uses two observed rings and its pinned research control.
+
+| Profile | Index | Archive mean % | S31 mean % | Hand mean % |
+|---|---:|---|---|---|
+| WE3 |5|71.82 → 71.86|74.97 → 75.02|68.15 → 68.34|
+| SP3 |9|65.79 → 65.78|68.57 → 68.53|67.16 → 66.91|
+| WE4 |25|46.26 → 46.43|47.91 → 48.14|44.80 → 44.42|
+| SP4 |25|54.14 → 54.21|55.41 → 55.01|56.77 → 50.85|
+| WE5 |25|43.95 → 44.26|48.26 → 47.60|49.29 → 48.57|
+| SP5 |10|45.92 → 46.08|48.31 → 47.94|47.88 → 46.82|
+
+WE3 lost eight archive hits including four in the latest 20. Separate
+Sorting Factory replay improved 64.35 → 65.72% R3 and 80.18 → 80.97%
+R4. Both were short calls, so retest only when forecast travel ≤ half
+the allowable distance. WE3 drops to 71.80% archive. WE4 reaches 46.36%
+but one hand hit drops from 80.65 to 79.32%. Reducing WE4 gain to .1
+(index 26) after looking at that miss preserves hit counts, eliminates
+two severe archive misses (96 → 94 of 306), and gives 46.29% archive,
+47.94% S31 and 44.95% hand (8). Exploratory only: the hand set influenced
+the rule, and the gains are too small to warrant a live change.
