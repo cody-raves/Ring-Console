@@ -2101,3 +2101,32 @@ Reject both: all opposition trades eight archive hits for three fewer
 severe misses; excess opposition loses four hits with no net severe
 reduction. Test whether lateral distance is underestimated conditional
 on available forward travel instead of always shrinking it.
+
+## Expanding sideways into available room
+
+lateral_room.py fixes forward travel and adds 15% or 40% of the
+smaller of current lateral length and unused lateral room. Select on
+S30S2/PL/Playoffs separately with no gate, incoming gap ≤2 px, or
+that gap plus positive historical side support. No recursive inputs.
+
+| Phase | Hand mean % | S31 mean % | Mixed mean % | Mixed ≥80 / <30 |
+|---|---|---|---|---|
+| WE3 |67.73 → 67.88|74.97 → 74.76|71.82 → 71.86|126/9 → 128/12|
+| SP3 |70.09 → 70.47|68.57 → 68.49|65.79 → 65.76|99/28 → 98/28|
+| WE4 |48.73 → 49.38|47.91 → 47.95|46.26 → 46.37|30/96 → 32/98|
+| SP4 |44.52 → 44.63|55.41 → 55.81|54.14 → 54.21|56/65 → 60/64|
+| WE5 |49.29 → 49.55|48.26 → 48.26|43.95 → 43.92|17/82 → 17/82|
+| SP5 |47.88 → 53.11|48.31 → 47.86|45.92 → 45.81|30/84 → 32/83|
+
+Hand WE 9/9/6, SP 4/4/1: all six improve there but only SP4
+survives archive and S31 checks without a hit or severe regression.
+Among close R1/R2 pairs, R3 moved further on the predicted side only
+49.4% WE and 43.5% SP, despite larger absolute lateral moves on average.
+
+SP4 ungated 15% after sector_vote #3: mixed 54.48/59/62, S31
+56.34/14/14, hand 45.55/1/2. Sector alone: 54.43/60/62, 55.96/15/14,
+45.42/1/2. Versus reference the combination gained 0.93 pp S31
+(paired 5000-draw bootstrap 0.28 to 1.63 pp, exploratory, no selection
+adjustment), positive in both splits and all eight noise replicas
+(2 px center, 1 px radius SD; mean +0.97 pp). One fewer hit than
+sector alone, so keep both for blind comparison. No live change.
