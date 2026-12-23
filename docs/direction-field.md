@@ -557,10 +557,18 @@ Review the measured white ring before attaching the verification object
 and setting status to scored. Leave uncertain cases pending and report
 coverage. Do not backfill a lock after seeing the answer.
 
-Historical measurement check only: 12 of 16 previously scored pairs
-passed automatically, including all four WE R5 pairs. Maximum difference
-from saved center coordinates or radius was 0.03 panel pixels. Three
-green R3 scans and one SP landmark mismatch were not accepted. These
-are not fresh predictions, and SP R5 still needs a real capture.
+For a green console scan taken **after** the lock, use the actual HUD
+round one below the target (2, 3 or 4) and add `--green`. The original must
+be unscanned. The green rim is the reveal and the shared white parent
+must match. Never count the later white confirmation a second time.
+New locks screen for green scans; this heuristic does not replace visual
+review. Use a new cohort directory because the fingerprint changed.
+
+Historical measurement check only: adding scan support increased accepted
+pairs from 12/16 to 15/16, including all four WE R5 pairs. Maximum difference
+from saved center coordinates or radius was 0.03 panel pixels. All three
+WE R3 green scans were rejected when presented as inputs. One SP landmark
+mismatch remains unresolved. These are not fresh predictions, and SP R5
+and green scans outside WE R3 still need real captures.
 The R5 search uses the previous measured circle and the visible rim,
 never the predicted center.
