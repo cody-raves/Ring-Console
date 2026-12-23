@@ -936,3 +936,27 @@ Halving flagged SP travel gives 68.57 → 68.82% S31, 34 hits unchanged,
 8 → 4 severe. But mixed SP falls 65.79 → 64.93%, 99 → 92 hits, and
 prior hand falls 67.16 → 64.98% (2). A 65% travel cap still costs
 three mixed hits. Do not change the live forecast.
+
+## Mid-band heading estimates
+
+band_gate.py uses older errors to estimate membership in the WE 60–80%
+or SP 30–60% overlap band, then estimates a signed heading adjustment
+from older cases in that band. Only R1/R2 and forecast features at
+inference. S31/hand use S30S2 + ALGS replay errors. Older tests use
+five-fold errors inside the eligible bank, excluding the evaluated path.
+These repeatedly inspected cohorts are not new blind validation.
+
+WE flagged 12/29 S31 near-misses among 26 flags; no net S31 hits gained.
+SP flagged 1/14 among 23 flags, losing three net S31 hits; reject SP.
+WE follow-up retains the frozen agreement correction where active
+and applies the band rule elsewhere. Reference → agreement → combined:
+
+| WE | Mean overlap % | Hits | Severe |
+|---|---|---|---|
+| Mixed 306 |71.815 → 71.849 → 71.902|126 → 126 → 127|9 unchanged|
+| S31 79 |74.966 → 75.152 → 75.218|38 unchanged|2 unchanged|
+| Latest 20 |79.091 → 79.461 → 79.590|13 unchanged|0 unchanged|
+| Hand 8 |68.149 → 68.410 → 68.295|2 unchanged|1 unchanged|
+
+Fresh Sorting Factory unrounded replay 64.35 → 64.85% with the band
+rule. Blind result remains 64.64%. No change to production.
