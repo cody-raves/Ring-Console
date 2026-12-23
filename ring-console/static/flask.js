@@ -1,19 +1,20 @@
 // Local development only. This adapter is never included in the Pages build.
-function analyzeScreenshot({file, stage, firstRing, mapId, showInvalidMask, trialRanking}) {
+function analyzeScreenshot({file, stage, firstRing, mapId, showInvalidMask, trialRanking, weTuned}) {
   const controller = new AbortController();
   return {
     cancel: () => controller.abort(),
-    result: postImage(controller, file, stage, firstRing, mapId, showInvalidMask, trialRanking),
+    result: postImage(controller, file, stage, firstRing, mapId, showInvalidMask, trialRanking, weTuned),
   };
 }
 
-async function postImage(controller, file, stage, firstRing, mapId, showInvalidMask, trialRanking) {
+async function postImage(controller, file, stage, firstRing, mapId, showInvalidMask, trialRanking, weTuned) {
   const form = new FormData();
   form.append("image", file, file.name || "screenshot.png");
   form.append("firstRing", firstRing);
   form.append("mapId", mapId);
   form.append("showInvalidMask", showInvalidMask ? "true" : "false");
   form.append("trialRanking", trialRanking ? "true" : "false");
+  form.append("weTuned", weTuned ? "true" : "false");
   form.append("stage", stage);
 
   const timeoutMs = stage === "crop" ? 5000 : stage === "predict" ? 25000 : 15000;

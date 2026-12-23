@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Ring Console</title>
     <link rel="icon" type="image/svg+xml" href="/static/rings.svg">
-    <link rel="stylesheet" href="/static/styles.css?v=11">
+    <link rel="stylesheet" href="/static/styles.css?v=13">
   </head>
   <body>
     <main class="app-shell">
@@ -33,7 +33,7 @@
               <option value="mp_rr_olympus_mu3" selected>Olympus</option>
               <option value="mp_rr_canyonlands_hu">Kings Canyon</option>
               <option value="mp_rr_tropic_island_mu2" data-trial>Storm Point</option>
-              <option value="mp_rr_desertlands_hu" data-trial>World's Edge</option>
+              <option value="mp_rr_desertlands_hu" data-trial data-we-tuned>World's Edge</option>
               <option value="mp_rr_divided_moon_mu1">Broken Moon</option>
               <option value="none">No invalid-zone mask</option>
             </select>
@@ -53,9 +53,13 @@
             </select>
           </label>
 
+          <label class="control-check" id="weTunedControl" hidden>
+            <input id="weTuned" type="checkbox" autocomplete="off" aria-describedby="trialNote" disabled>
+            <span>Tuned next ring · <span id="weModel"></span></span>
+          </label>
           <label class="control-check">
             <input id="trialRanking" type="checkbox" autocomplete="off" aria-describedby="trialNote" disabled>
-            <span>Trial next-ring weights</span>
+            <span id="trialLabel">Trial next-ring weights</span>
           </label>
           <p class="processing-note" id="trialNote">
             World's Edge and Storm Point only. Estimates just the next ring using
@@ -86,8 +90,33 @@
           <div id="ringList" class="metric-list"></div>
           <h2>Predicted</h2>
           <div id="predictionList" class="metric-list"></div>
+          <h2>Gap (% of outer radius) &amp; turn</h2>
+          <div id="analysisList" class="metric-list"></div>
+          <h2>Other estimates · not drawn</h2>
+          <div id="comparisonList" class="metric-list"></div>
           <h2>Candidates</h2>
           <div id="candidateList" class="metric-list"></div>
+        </section>
+
+        <section class="backtest" id="weBacktest" aria-labelledby="backtestTitle" hidden>
+          <h2 id="backtestTitle">World's Edge · Historical results</h2>
+          <div id="weBacktestData" hidden><!-- we-backtest --></div>
+          <table aria-describedby="backtestNote">
+            <caption>Mean next-ring overlap (IoU)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Ring</th>
+                <th scope="col" title="Number of predictions">n</th>
+                <th scope="col">Classic</th>
+                <th scope="col">Updated</th>
+                <th scope="col">Change</th>
+              </tr>
+            </thead>
+            <tbody id="backtestRows"></tbody>
+          </table>
+          <p id="backtestNote">Both models used the same <span id="backtestMatches"></span> matches.
+            This is not independent validation. Overlap is not confidence or win chance.
+            Changes are in percentage points (pp).</p>
         </section>
       </section>
 
@@ -103,7 +132,7 @@
       </section>
     </main>
 
-    <script src="/static/flask.js?v=11"></script>
-    <script src="/static/app.js?v=11"></script>
+    <script src="/static/flask.js?v=13"></script>
+    <script src="/static/app.js?v=13"></script>
   </body>
 </html>

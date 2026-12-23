@@ -1,4 +1,5 @@
 """Build the standalone Pages site. No Flask or user data enters this directory."""
+import sys
 from pathlib import Path
 from shutil import copyfile
 from zipfile import ZIP_DEFLATED, ZipFile
@@ -7,11 +8,14 @@ from fetch_invalid_zones import MAPS
 from pages_runtime import FILES, LICENSES, stage_runtime
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from ring_console.backtest import render_index
 OUTPUT = ROOT / "build" / "Ring-Console"
 STATIC = ROOT / "static"
 PAGES = ROOT / "pages"
 ENGINE = ["ring_console/__init__.py", "ring_console/vision.py", "ring_console/invalid_zones.py",
-          "ring_console/trial.py",
+          "ring_console/trial.py", "ring_console/worlds_edge.py",
+          "ring_console/data/worlds_edge_terrain.json",
           *(f"ring_console/data/invalid_zones/{map_id}.json" for map_id in MAPS)]
 ASSETS = {"app.js": STATIC, "styles.css": STATIC, "rings.svg": STATIC,
           "browser.js": PAGES, "worker.js": PAGES}
@@ -29,7 +33,7 @@ def build(dest: Path = OUTPUT):
     if extra:
         raise ValueError(f"Unexpected files in Pages output: {extra}. Use a clean directory.")
 
-    html = (STATIC / "index.html").read_text(encoding="utf-8")
+    html = render_index(STATIC)
     html = html.replace('/static/flask.js', './browser.js').replace('/static/', './')
     html = html.replace('<!-- processing-note -->', (
         '<p class="processing-note"><strong>Private to this tab</strong>'

@@ -8,12 +8,24 @@ Estimate the next Apex Legends ring from a full-map screenshot. The GitHub Pages
 2. Select **Predict** once. The app automatically crops the map, detects both rings, then predicts. It stops if it cannot detect the pair.
 3. Check that the detected outlines follow both visible rings. The new circles are estimates. Each additional step uses the previous guess, so errors can accumulate.
 
+## World’s Edge: before and after
+
+8 recorded matches, 22 observed next rings. The percentages measure **mean ring overlap** (intersection divided by union), not the chance a prediction is right. Each reveal has equal weight. Both models use the same two observed circles; no chained predictions or missing reveals count.
+
+| Target | Reveals | Classic | Updated | Change |
+| --- | ---: | ---: | ---: | ---: |
+| R3 | 8 | 38.45% | 67.90% | +29.45 pp |
+| R4 | 8 | 28.57% | 71.03% | +42.46 pp |
+| R5 | 6 | 28.90% | 86.20% | +57.30 pp |
+| **All** | 22 | 32.25% | 74.03% | +41.78 pp |
+
+Changes are in percentage points (pp) using the displayed scores. These are retrospective results on a small set that informed tuning, not independent validation. [Aggregate data](ring-console/static/we-backtest.json).
+
 ## What's new
 
-- **World's Edge and Storm Point:** turn on **Trial next-ring weights** to compare an experimental single-step estimate with the default. For example, use R2 + R3 to estimate R4. Leave it off for the standard forecast through R5.
+- **World's Edge:** the default now predicts just the next ring (Gap V2 for R3, WE V5 for R4–R5). Check the rim gap, turn and other estimates below the prediction. Uncheck both next-ring options to see the classic chain through R5.
+- **Storm Point:** the optional trial still estimates one ring. Leave it off for the classic chain.
 - **Five map layers:** World's Edge, Storm Point, Broken Moon, Kings Canyon and Olympus use invalid ending circles from [Apex Legends Status](https://apexlegendsstatus.com/interactive-map). **Show invalid zones** toggles visibility only.
 - **E-District:** select **No invalid-zone mask** for a geometry-only estimate. We verified ring sizes and timing, but not an exclusion map. [See what the data mining actually showed](docs/e-district.md).
-
-The trial was tuned on past games. We need predictions recorded before the reveal in fresh matches to know whether it improves on the default. There is no verified live accuracy rate yet.
 
 Source lives in [ring-console/](ring-console/). The separate [gh-pages branch](https://github.com/cody-raves/Ring-Console/tree/gh-pages) contains only the static site and browser runtime.

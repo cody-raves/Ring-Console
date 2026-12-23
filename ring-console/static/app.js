@@ -4,6 +4,12 @@ const predictButton = document.querySelector("#predictButton");
 const mapId = document.querySelector("#mapId");
 const showInvalidMask = document.querySelector("#showInvalidMask");
 const trialRanking = document.querySelector("#trialRanking");
+const trialNote = document.querySelector("#trialNote");
+const defaultTrialNote = trialNote.textContent.trim();
+const trialLabel = document.querySelector("#trialLabel");
+const weTuned = document.querySelector("#weTuned");
+const weTunedControl = document.querySelector("#weTunedControl");
+const weModel = document.querySelector("#weModel");
 const firstRing = document.querySelector("#firstRing");
 const fileName = document.querySelector("#fileName");
 const statusBox = document.querySelector("#statusBox");
@@ -13,7 +19,12 @@ const emptyState = document.querySelector("#emptyState");
 const cropInfo = document.querySelector("#cropInfo");
 const ringList = document.querySelector("#ringList");
 const predictionList = document.querySelector("#predictionList");
+const analysisList = document.querySelector("#analysisList");
+const comparisonList = document.querySelector("#comparisonList");
 const candidateList = document.querySelector("#candidateList");
+const resultLists = [cropInfo, ringList, predictionList, analysisList, comparisonList, candidateList];
+const weBacktest = document.querySelector("#weBacktest");
+const hasBacktest = renderBacktest();
 
 let activeFile = null;
 let activeJob = null;
@@ -23,7 +34,7 @@ clearButton.addEventListener("click", clearImage);
 window.addEventListener("pagehide", clearImage);
 let hasPrediction = false;
 const steps = ["crop", "detect", "predict"];
-updateButtons();
+updateButtons(mapId);
 
 fileInput.addEventListener("change", () => {
   const file = fileInput.files?.[0];
@@ -66,9 +77,9 @@ dropZone.addEventListener("drop", (event) => {
 });
 
 predictButton.addEventListener("click", runSequence);
-for (const control of [firstRing, mapId, trialRanking, showInvalidMask]) {
+for (const control of [firstRing, mapId, weTuned, trialRanking, showInvalidMask]) {
   control.addEventListener("change", () => {
-    updateButtons();
+    updateButtons(control);
     if (hasPrediction) runSequence();
   });
 }
@@ -85,10 +96,7 @@ function clearImage() {
   emptyState.hidden = false;
   fileName.textContent = "Choose an image";
   statusBox.textContent = "Waiting for screenshot.";
-  cropInfo.innerHTML = "";
-  ringList.innerHTML = "";
-  predictionList.innerHTML = "";
-  candidateList.innerHTML = "";
+  for (const list of resultLists) list.replaceChildren();
   resultImage.removeAttribute("src");
   resultImage.classList.remove("is-visible");
   updateButtons();
@@ -121,7 +129,7 @@ async function runSequence() {
   resultImage.classList.remove("is-visible");
   resultImage.removeAttribute("src");
   previewImage.classList.add("is-visible");
-  for (const list of [cropInfo, ringList, predictionList, candidateList]) list.replaceChildren();
+  for (const list of resultLists) list.replaceChildren();
   const input = {
     file: activeFile, firstRing: Number(firstRing.value),
     mapId: mapId.value, showInvalidMask: showInvalidMask.checked,
@@ -135,6 +143,7 @@ async function runSequence() {
       progress(stageStatus(stage));
       run.request = analyzeScreenshot({
         ...input, stage, trialRanking: stage === "predict" && trialRanking.checked,
+        weTuned: stage === "predict" && weTuned.checked,
       }, progress);
       const result = await run.request.result;
       if (activeJob !== run) return;
@@ -162,13 +171,15 @@ async function runSequence() {
         return;
       }
       renderMetricList(predictionList, predictions);
-      renderCandidateList(candidateList, result.candidates);
+      if (result.analysis) renderAnalysis(result.model, result.analysis);
+      if (!result.analysis || result.candidates?.length) renderCandidateList(candidateList, result.candidates);
       hasPrediction = true;
       const first = "R" + predictions[0].number;
       const range = predictions.length === 1 ? first : first + "–R" + predictions.at(-1).number;
-      progress(trialRanking.checked
-        ? `Trial prediction: ${first} only. Check the two detected rings.`
-        : `Predicted ${range}. Check the two detected rings.`);
+      let summary = `Predicted ${range}`;
+      if (trialRanking.checked) summary = `Trial prediction: ${first} only`;
+      if (weTuned.checked) summary = `Predicted ${first} only · ${result.model || weModel.textContent}`;
+      progress(`${summary}. Check the two detected rings.`);
     }
   } catch (error) {
     if (activeJob !== run) return;
@@ -248,6 +259,27 @@ function renderMetricList(container, rings) {
   }
 }
 
+function renderAnalysis(model, analysis) {
+  function addRow(container, label, ...values) {
+    const row = document.createElement("div");
+    row.className = "metric-row";
+    for (const [index, value] of [label, ...values].entries()) {
+      const cell = document.createElement(index === 0 ? "strong" : "span");
+      cell.textContent = value;
+      row.appendChild(cell);
+    }
+    container.appendChild(row);
+  }
+  const { contact, gapPx, gapPct, rule, compared } = analysis;
+  addRow(analysisList, contact, `${gapPx.toFixed(1)} px`, `${gapPct.toFixed(1)}%`);
+  addRow(analysisList, model, rule.replaceAll("_", " "));
+  for (const pick of compared || []) {
+    if (pick.name === model) continue;
+    addRow(comparisonList, pick.name,
+      `${Math.round(pick.cropX)}, ${Math.round(pick.cropY)}`, `r ${Math.round(pick.radius)}`);
+  }
+}
+
 function renderCandidateList(container, candidates) {
   container.innerHTML = "";
 
@@ -273,22 +305,72 @@ function renderCandidateList(container, candidates) {
   }
 }
 
-function updateButtons() {
+function renderBacktest() {
+  // The build embeds aggregate scores. Live screenshots never enter this table.
+  const data = document.querySelector("#weBacktestData").textContent.trim();
+  if (!data) return false;
+  try {
+    const { matches, overall, rounds } = JSON.parse(data);
+    const rows = document.querySelector("#backtestRows");
+    for (const { round, n, before, after } of [overall, ...rounds]) {
+      const row = document.createElement("tr");
+      const heading = document.createElement("th");
+      heading.scope = "row";
+      heading.textContent = round ? `R${round}` : "All";
+      row.appendChild(heading);
+      for (const value of [n, `${before.toFixed(2)}%`, `${after.toFixed(2)}%`]) {
+        const cell = document.createElement("td");
+        cell.textContent = value;
+        row.appendChild(cell);
+      }
+      const change = document.createElement("td");
+      const delta = Math.round((after - before) * 100) / 100;
+      change.textContent = `${delta > 0 ? "+" : ""}${delta.toFixed(2)} pp`;
+      change.className = delta > 0 ? "gain" : delta < 0 ? "loss" : "";
+      row.appendChild(change);
+      rows.appendChild(row);
+    }
+    document.querySelector("#backtestMatches").textContent = matches;
+    return true;
+  } catch {
+    // An unavailable historical report must not block prediction.
+    return false;
+  }
+}
+
+function updateButtons(changed) {
   const isRunning = Boolean(activeJob);
   clearButton.hidden = !activeFile;
   mapId.disabled = firstRing.disabled = showInvalidMask.disabled = isRunning;
-  const supportsTrial = mapId.selectedOptions[0]?.hasAttribute("data-trial");
-  if (!supportsTrial) trialRanking.checked = false;
+  const map = mapId.selectedOptions[0];
+  const supportsTrial = map.hasAttribute("data-trial");
+  const isWE = map.hasAttribute("data-we-tuned");
+  weBacktest.hidden = !isWE || !hasBacktest;
+  if (changed === mapId) weTuned.checked = isWE;
+  if (!isWE || (changed === trialRanking && trialRanking.checked)) weTuned.checked = false;
+  if (!supportsTrial || weTuned.checked) trialRanking.checked = false;
+  weTunedControl.hidden = !isWE;
+  weTuned.disabled = isRunning || !isWE;
   trialRanking.disabled = isRunning || !supportsTrial;
+  const target = Number(firstRing.value) + 2;
+  weModel.textContent = target === 3 ? "Gap V2" : "V5";
+  trialLabel.textContent = isWE ? "Legacy trial · next ring" : "Trial next-ring weights";
+  trialNote.textContent = defaultTrialNote;
+  if (isWE) {
+    trialNote.textContent = weTuned.checked || trialRanking.checked
+      ? `Estimates R${target} only. Both modes are experimental. Uncheck both for the classic full chain.`
+      : "Classic mode predicts through R5. Select a next-ring mode for a single estimate.";
+  }
   predictButton.disabled = !activeFile || isRunning;
   predictButton.setAttribute("aria-busy", String(isRunning));
-  predictButton.textContent = isRunning ? "Working…" : "Predict";
+  predictButton.textContent = isRunning ? "Working…" : weTuned.checked ? `Predict R${target} only` : "Predict";
 }
 
 function stageStatus(stage) {
   if (stage === "crop") return "1 of 3 · Cropping map…";
   if (stage === "detect") return "2 of 3 · Detecting rings…";
-  return "3 of 3 · Predicting rings…";
+  return weTuned.checked || trialRanking.checked
+    ? "3 of 3 · Predicting the next ring…" : "3 of 3 · Predicting rings…";
 }
 
 function stageLabel(stage) {

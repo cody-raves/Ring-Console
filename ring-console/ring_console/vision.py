@@ -87,6 +87,7 @@ def analyze_image_bytes(
     map_id: str | None = None,
     show_invalid_mask: bool = False,
     trial_ranking: bool = False,
+    we_tuned: bool = False,
 ) -> dict:
     started_at = time.perf_counter()
     image = decode_image(image_bytes)
@@ -169,13 +170,19 @@ def analyze_image_bytes(
             "overlay": encode_png_data_url(detected_overlay),
         }
 
-    predictions, prediction_candidates = predict_sequence(
-        detected,
-        crop_info,
-        playable_mask,
-        bool(mask_info.get("enabled")),
-        trial_map=map_id if trial_ranking else None,
-    )
+    details = {}
+    if we_tuned:
+        from . import worlds_edge
+        if map_id != worlds_edge.MAP_ID or trial_ranking:
+            raise ValueError("Choose World's Edge and disable the legacy trial for tuned predictions.")
+        winner, analysis = worlds_edge.predict(detected, crop_info.width)
+        predictions, prediction_candidates = [winner], []
+        details = {"model": analysis["model"], "analysis": analysis}
+    else:
+        predictions, prediction_candidates = predict_sequence(
+            detected, crop_info, playable_mask, bool(mask_info.get("enabled")),
+            trial_map=map_id if trial_ranking else None,
+        )
     overlay = draw_overlay(
         crop,
         CropInfo(0, 0, crop.shape[1], crop.shape[0], crop_info.mode),
@@ -190,6 +197,7 @@ def analyze_image_bytes(
     return {
         "ok": True,
         "stage": "predict",
+        **details,
         "crop": crop_info.__dict__,
         "mask": mask_info,
         "candidateCount": len(detected),

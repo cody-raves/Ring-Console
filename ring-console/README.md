@@ -10,8 +10,16 @@ Select **Predict** once to crop the map, detect both rings and predict in order.
 Check the two detected outlines before relying on the forecast. If detection
 fails, check the ring pair and use a full, unzoomed screenshot.
 
-The optional trial estimates just the next ring on World's Edge and Storm
-Point. It needs validation on fresh games. For E-District select **No
+World's Edge defaults to one next-ring estimate: **Gap V2** for R3, **WE V5**
+for R4 and R5. Each estimate uses only the two visible rings, a local terrain
+layer and the map's invalid zones and listed endings. The gap is the
+shortest distance between the rims, shown in pixels and as a percentage
+of the larger radius. A borderline gap is within two reference pixels of
+the contact threshold. Touching does not guarantee a continued pull.
+
+Turn off both next-ring options to use the classic chain through R5.
+The older trial remains available on World's Edge and Storm Point.
+For E-District select **No
 invalid-zone mask**. See the [research findings](https://github.com/cody-raves/Ring-Console/blob/main/docs/e-district.md).
 
 The Pages build runs the same Python detector through Pyodide in a dedicated
@@ -62,8 +70,18 @@ Run `python -B -m unittest discover -s tests` from this directory for the offlin
    The two radii are measured independently; touching rings are allowed.
    If the top appears cut off, recapture the full, zoomed-out map.
 3. Assigns the larger circle as the earlier ring.
-4. Predicts rings forward with vector candidates.
+4. Predicts one ring in tuned or trial mode, or a sequence in classic mode.
 5. Draws detected and predicted rings over the cropped map.
+
+## Historical scores
+
+The browser and Flask versions embed the same aggregate
+[summary](static/we-backtest.json). Compare the two models on the same
+observed pair for each reveal, never on an earlier predicted circle.
+Report the mean intersection-over-union (IoU) of the predicted and actual
+disks. Count each reveal once, including misses, and omit missing reveals.
+Rebuild after refreshing the summary and update the repository README with
+the same numbers. Do not publish private match records or screenshots.
 
 ## Invalid-zone data
 

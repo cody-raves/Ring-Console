@@ -153,6 +153,18 @@ select {
   accent-color: var(--red);
 }
 
+.control-grid [hidden] {
+  display: none !important;
+}
+
+#weTunedControl:has(:checked) {
+  border-color: var(--cyan);
+}
+
+#weTuned {
+  accent-color: var(--cyan);
+}
+
 .predict-button {
   min-height: 46px;
   border: 0;
@@ -221,8 +233,66 @@ select {
   color: var(--text);
 }
 
+#analysisList .metric-row,
+#comparisonList .metric-row {
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  overflow-wrap: anywhere;
+}
+
 .metric-row.muted {
   grid-template-columns: 1fr;
+}
+
+.backtest {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.45;
+  overflow-x: auto;
+}
+
+.backtest h2 {
+  color: var(--text);
+  font-size: 14px;
+  margin: 0;
+}
+
+.backtest table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.backtest caption,
+.backtest th:first-child {
+  text-align: left;
+}
+
+.backtest th,
+.backtest td {
+  padding: 5px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.backtest tbody tr:first-child {
+  font-weight: 700;
+  color: var(--text);
+}
+
+.backtest .gain {
+  color: var(--green);
+}
+
+.backtest .loss {
+  color: var(--orange);
+}
+
+.backtest p {
+  margin: 8px 0 0;
+  font-size: 12px;
 }
 
 .result-panel {

@@ -1,6 +1,8 @@
 from __future__ import annotations
 
-from flask import Flask, jsonify, request, send_from_directory
+from flask import Flask, jsonify, request
+
+from ring_console.backtest import render_index
 
 from ring_console.vision import analyze_image_bytes
 
@@ -11,7 +13,7 @@ app.config["MAX_CONTENT_LENGTH"] = 24 * 1024 * 1024
 
 @app.get("/")
 def index():
-    return send_from_directory(app.static_folder, "index.html")
+    return render_index(app.static_folder)
 
 
 @app.post("/api/analyze")
@@ -34,6 +36,7 @@ def analyze():
             map_id=map_id,
             show_invalid_mask=show_invalid_mask,
             trial_ranking=trial_ranking,
+            we_tuned=request.form.get("weTuned", "false") == "true",
         )
     except ValueError as exc:
         return jsonify({"ok": False, "error": str(exc)}), 400

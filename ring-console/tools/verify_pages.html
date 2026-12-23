@@ -43,7 +43,7 @@ frame.onload = async () => {
     if (!status.textContent.startsWith(prefix)) throw Error("Expected " + prefix + ", got " + status.textContent);
     const rings = id => Array.from(el(id).querySelectorAll(".metric-row strong"), s => s.textContent).join(",");
     if (!el("cropInfo").querySelector(".metric-row") || rings("ringList") !== "R1,R2" ||
-        rings("predictionList") !== (trial ? "R3" : "R3,R4,R5")) {
+        rings("predictionList") !== (trial || el("weTuned").checked ? "R3" : "R3,R4,R5")) {
       throw Error("Missing crop or incorrect detected/predicted rings");
     }
     await el("resultImage").decode();
@@ -77,8 +77,14 @@ frame.onload = async () => {
     el("mapId").value = "mp_rr_desertlands_hu";
     el("mapId").dispatchEvent(new Event("change"));
     if (el("trialRanking").disabled || el("trialRanking").checked) throw Error("Trial should be available but off");
+    if (!el("weTuned").checked || el("weBacktest").hidden || el("backtestRows").rows.length !== 4) {
+      throw Error("Missing World's Edge model or replay scores");
+    }
     el("dropZone").dispatchEvent(new DragEvent("drop", { dataTransfer: transfer }));
     await predictOnce();
+    if (!el("analysisList").textContent.includes("Gap V2") ||
+        !el("comparisonList").textContent.includes("Classic")) throw Error("Missing gap comparison");
+    log("PASS: tuned forecast and historical score table");
     for (const id of ["cropInfo","ringList","predictionList"]) log(el(id).innerText.replaceAll("\n"," "));
     log("Overlay: " + el("resultImage").naturalWidth);
     const firstOverlay = el("resultImage").src;
@@ -106,6 +112,10 @@ frame.onload = async () => {
     el("trialRanking").click();
     await predictOnce(true);
     log("PASS: paste, World's Edge trial predicts only R3");
+    el("trialRanking").click();
+    await checkPrediction();
+    stages.length = 0;
+    log("PASS: classic chain predicts through R5");
     el("clearButton").click();
     assertEmpty(doc);
     el("fileInput").files = transfer.files;
