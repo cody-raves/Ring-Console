@@ -901,3 +901,21 @@ inner terrain contrast turn the same way, choose the smaller turn.
 S31 changed 34 calls including one lost and one gained hit. Descriptive
 paired interval -0.104 to +0.489 pp. Pro League fell 0.152 pp. None
 of the three newest R3 cases qualifies. Blind review only, not deployed.
+
+## R3 input-center stress
+
+center_stress.py shifts each measured R1 and R2 center independently by
+up to one panel pixel per axis, keeping radii and reveals fixed. Eight
+seeded draws plus their opposites; paired baseline and challenger on
+identical inputs. These are sensitivity checks, not 16 new cohorts.
+
+WE S31 baseline → agreement averaged 74.942 → 75.119%, with mean changes
+of +0.163 to +0.190 pp across runs. Average hits slipped 37.25 → 37.19,
+severe misses stayed at two. Separately averaging the predicted centers
+before scoring lost a split 2 hit for both rules (13 → 12); reject.
+
+SP uses the radial median instead of WE incoming median. Clean archive
+65.79 → 65.72%, 99 → 95 hits, 28 → 29 severe. S31 clean 68.57 → 68.25%,
+34 → 31 hits, 8 → 9 severe. Stress mean changes -0.390 to -0.302 pp
+despite gains on the two prior hand cases on average. Reject SP variant.
+WE agreement remains a shadow only; no fresh eligible reveal yet.
