@@ -480,3 +480,29 @@ A separate R3 correction added the full field's difference between real
 R1 geometry and the grid's radial R1 proxy at the same R2 position.
 Mixed WE fell from 71.53% to 71.49%, SP from 65.68% to 65.54%.
 This tests one correction, not whether R1 contains any useful signal.
+
+### R3: how much can reversal fixes recover?
+
+The combined reference with SP side ranking scored **71.25% mean IoU**
+on 159 S31 paths, including 70 calls at or above 80%. A reversal turns
+more than 90° from the incoming movement. Classification accuracy is
+not overlap: the reference classified 138/159 correctly but caught only
+25/33 actual reversals, with 13 false alarms.
+
+| Forecast vs measured movement | Calls | Mean IoU | At least 80% |
+| --- | ---: | ---: | ---: |
+| Same reversal class, bearing error ≤30° | 115 | 80.84% | 70 |
+| Same reversal class, bearing error >30° | 23 | 52.54% | 0 |
+| Wrong reversal class | 21 | 39.18% | 0 |
+
+**After-reveal diagnostics only.** Giving the 21 wrong-class forecasts
+their measured bearing while retaining travel and radius gives 77.08%
+overall. Replacing those 21 circles with perfect answers gives only
+79.28% if all other calls stay fixed. Correcting the bearing on the
+138 right-class calls instead adds 13.30 points, versus 5.83 for the 21.
+
+With travel and radius fixed, an all-knowing selector choosing rotations
+in 5° steps including zero could reach 80.04% within ±15° or 83.44%
+within ±30°. On the 10 hand calls the same menus reach only 70.71%
+and 73.50% versus 67.22% forecast. These are not deployable scores.
+Small turns alone cannot address the hand sample's large misses.
