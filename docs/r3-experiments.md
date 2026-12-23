@@ -1575,3 +1575,41 @@ the query R2 quadrant or remove equal counts outside it per pool
 This stress test shows strong dependence on regional examples, not
 the expected gain from adding new games. The quadrant boundary is
 arbitrary; test finer distances before prioritizing collection areas.
+
+## Where to collect R3 evidence
+
+coverage_radius.py refits the compact grid on the eligible public and
+tournament bank, not the full research model. Each S31 query loses one
+distance band around its R2 center. Control removes equal counts per
+pool at random beyond max(160, upper edge). One seeded control per
+query and band. Positive values are mean overlap points lost across
+the split pair, including cases with no examples removed.
+
+| R2 distance on 1355 panel | WE loss / control | SP loss / control |
+|---|---:|---:|
+| [0,40) |4.51 / 0.06|3.76 / 0.03|
+| [40,80) |0.75 / 0.19|0.59 / −0.02|
+| [80,160) |0.49 / 0.07|−0.19 / 0.04|
+| [160,320) |−0.10 / 0.14|−0.13 / 0.30|
+
+First three bands: 79 WE and 80 SP. Last: 78 each due to insufficient
+remote controls. Removing examples is not a forecast of future gains.
+
+Current coverage including the recent examples themselves: 7 of 79 WE
+and 21 of 80 SP recent centers have fewer than three eligible archive
+centers within 40 px. For future collection use the R2 center, not
+player location. Approximate landmarks from gameplay screenshots:
+
+| Map | Thin coverage | Multiple conflicting directions |
+|---|---|---|
+| WE | southwest of Overlook, north of Harvester | south of Countdown, west side of Sorting Factory |
+| SP | south of Checkpoint, southwest of Lightning Rod | The Pylon, southwest of Ceto Station |
+
+These are descriptive prompts, not a reason to discard other matches.
+Keep every blind result, including losses. On conflicting neighborhoods
+(≥3 examples, mean unit heading length below 0.8), removing them all
+reduced mixed WE 71.45 → 71.29 and SP 65.19 → 65.08. Removing only
+opposite approaches barely changed scores. Retaining the closer half
+by approach angle improved S31 WE 74.25 → 74.40 and hand 67.92 → 68.21
+but lost one mixed hit. SP hand fell 56.48 → 38.73 on two games.
+No production change.
