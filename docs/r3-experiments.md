@@ -1978,3 +1978,34 @@ with only public history 57.90 → 56.19 and severe 14 → 17. Mixed
 284 including early single-pool cases (no pruning) and development:
 54.14/56/65 → 54.19/57/63, behind sector alone at 54.43/60/62.
 Keep sector alone for prospective comparison. No production change.
+
+## Can earlier matches identify misleading examples?
+
+pull_value.py, private replay. Predict each training move from neighboring
+examples excluding itself. Remove each contributor in turn and measure
+the lost overlap in a fixed-radius local proxy. Use the resulting gains
+to reweight a local heading correction. Choose negative-only or signed
+weighting and width 25 or 55 px on S30S2/PL/Playoffs independently.
+Mixed includes development and S30S1 leave-one-out. No matches removed
+from the archive. Hand includes scored manual replays, not blind gains.
+
+| Target | Mixed mean % / ≥80 / <30 before → after | S31 mean % | Hand mean % |
+|---|---|---|---|
+| WE3 |71.82/126/9 → 71.83/125/9|74.97 → 74.93|67.73 → 67.89|
+| SP3 |65.79/99/28 → 65.78/99/29|68.57 → 68.43|70.09 → 69.95|
+| WE4 |46.26/30/96 → 46.26/30/93|47.91 → 47.95|48.73 → 48.74|
+| SP4 |54.14/56/65 → 54.06/56/65|55.41 → 55.42|44.52 → 44.31|
+| WE5 |43.95/17/82 → 44.03/20/81|48.26 → 48.22|49.29 → 48.87|
+| SP5 |45.92/30/84 → 45.86/29/84|48.31 → 48.08|47.88 unchanged|
+
+S31 R3 loses one hit on each map. At 25 px width, among contributions
+with kernel weight above .25, examples with negative prior value hurt
+44.8% WE / 48.4% SP of later proxy predictions versus 42.8% / 42.3%
+for other examples. Removing all negative-value examples lowered SP3
+proxy mean from 63.32 to 62.20. These are correlated contributions,
+not independent games. No production change.
+
+Directional follow-up weights gains by the bearing from the contributor
+to historical queries and projects them onto the new query bearing.
+S31 WE3 74.97 → 74.98 (38 hits unchanged); SP3 68.57 → 68.61
+(34 → 32 hits). Mixed WE3 slipped to 71.80. Reject both.
