@@ -339,3 +339,27 @@ revealed radius relative to raw. S31 n=159 per round; gameplay
 n=10/10/7. The late gameplay reversal persists. These perturbations
 do not cover systematic registration errors or wrong ring detection.
 Keep raw precision; no change to the live predictor.
+
+## R3: heading disagreement near the observed R2 center
+
+`coherence_probe.py` weights historical unit R2→R3 movements by a
+Gaussian around the observed R2 center. When the resultant length is
+below 0.5, shorten the outward forecast by up to half, preserving its
+direction and radius. No reveals enter that adjustment.
+
+| 50 px width | n | Mean IoU % before → after | ≥80% | <30% |
+|---|---:|---:|---:|---:|
+| SP mixed archive |284|65.79 → 65.88|99 → 99|28 → 26|
+| SP S31 |80|68.57 → 68.67|34 → 34|8 → 6|
+| WE mixed archive |306|71.82 → 71.13|126 → 112|9 → 6|
+| WE S31 |79|74.97 → 73.96|38 → 33|2 → 1|
+
+S31 is included in mixed. A 100 px width reduced SP S31 misses to 5
+but lost one hit and lowered SP mixed mean to 65.69%. The 50 px
+variant did not change either SP hand score. Keep SP-only 50 px as
+an exploratory risk control, not a release. No reliable gain established.
+
+Diagnostic only: substituting revealed distance on S31 raised the
+two-map reference from 71.75% to 72.95%; substituting revealed direction
+instead gave 90.76%. Neither is a forecast or a bound. Distance alone
+increased severe misses from 10 to 11. Prioritize choosing direction.
