@@ -742,3 +742,26 @@ mixture proportion, replacing some public rows instead of adding
 tournament examples. These are not independent tests. For R3 retain
 public coverage and add tournament data; no evidence here to replace
 public examples. SP4 improved in 10/12 equal-size comparisons. No live change.
+
+## Direct point inference
+
+point_inference.py compares the grid with direct R2–R4 center lookup
+(retaining synthetic radial approach and quantization), then full
+measured pairs without quantization. Test replacement, halfway blend,
+and exploratory halfway blend only within 10% of predicted radius.
+No R3 variant passed. SP3 measured halfway improved S31 68.57 → 68.76%
+but split 2 lost one hit. In two recent manual replays, unrounded IoU
+changed 69.05 → 41.28% and 76.99 → 79.52%. These were not blind calls.
+
+On WE4 only, applying the earlier 25 px confidence-squared correction
+after the 10% measured blend passed the baseline checks:
+
+| Set | Reference → combined mean | Hits | Severe |
+|---|---:|---:|---:|
+| Mixed 306 |46.26 → 46.34|30 → 33|96 → 96|
+| S31 79 |47.91 → 48.24|6 → 6|22 → 21|
+| Hand 8 |44.80 → 45.08|2 → 2|3 → 3|
+
+Both public splits improved vs reference. Mixed mean is slightly below
+the local-only adjustment (46.36%). Retrospective selection; needs
+fresh scoring. No changes to live or pending calls.
