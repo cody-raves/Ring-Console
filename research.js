@@ -16,6 +16,7 @@ draw(0);
 document.querySelector('#compare').innerHTML=[[46.63,68.31],[32.66,49.37],[34.73,43.88]].map(([a,b],i)=>
   `<div class="row"><b>Ring ${i+3}</b><svg viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><rect width="${a}" height="8" fill="#95a8bd"/><rect y="12" width="${b}" height="8" fill="#68e6c4"/></svg><div>${a}%<br><strong>${b}%</strong></div></div>`).join('');
 const log = [
+ ['Testing','Green scans as post-prediction reveals','61f3132','The scoring tool now measures 15 of 16 historical screenshot pairs, up from 12. All three World’s Edge R3 scans were rejected as prediction inputs. This improves measurement coverage, not forecast accuracy. One Storm Point pair still needs manual review.'],
  ['Research','Three new prediction methods','9db80bf','Across 159 S31 matches, learning from both maps gave 66.62% R3 overlap. Working backward from possible centers gave 71.24% with a heading adjustment. Both trailed 71.75%. Using the full sequence gave 50.03% on R4 and 46.91% on R5, also below the reference.'],
  ['Testing','Blind scoring from screenshots','a523676','The private research tool measures the revealed ring after the prediction is locked. It accepted 12 of 16 historical checks. These are measurement checks, not fresh forecasts.'],
  ['Research','Do similar matches agree?','f97cbff','Voting on reachable destinations across categories scored 71.40% on S31 R3. A single similar match scored 70.77%. Neither beat the reference.'],
