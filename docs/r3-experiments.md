@@ -532,3 +532,30 @@ Only one of five shuffled partitions beat the S31 R3 mean. All five
 lost R3 hits. On earlier S30 split 2 plus tournament transfer (310),
 R3 moved from 68.662% to 68.448% with shuffled corrections. No switch.
 These runs exclude first-split leave-one-out and new manual scans.
+
+## Can a forecast error predict the next pull?
+
+`lateral_probe.py` compares the measured incoming movement to the prior
+one-step reference forecast (R2 estimated from earlier R1 neighbors at
+100 px). Carry one quarter of the perpendicular error fraction into the
+next move, clipped for containment. Consecutive cases joined by game
+name or ID. Exploratory after comparing both signs and axial errors.
+
+| S31 | Mean IoU % before → after | Hits | Severe |
+|---|---:|---:|---:|
+| WE R3 |74.966 → 74.890|38 → 40|2 → 2|
+| SP R3 |68.569 → 68.473|34 → 29|8 → 8|
+| WE R4 |47.913 → 48.030|6 → 6|22 → 21|
+| SP R4 |55.411 → 55.525|12 → 16|14 → 13|
+| WE R5 |46.846 → 46.829|6 → 7|20 → 21|
+| SP R5 |48.314 → 48.606|8 → 11|18 → 16|
+
+SP R5 improved 0.08 and 1.15 pp on the two S31 splits. S30 split 2
+and playoffs also improved but PL lost 0.24 pp and the sole older SP
+gameplay case fell from 47.88 to 35.14%. No deployment.
+
+Separately, require incoming travel >85% of room, predicted vs measured
+cosine >0.8 and travel beyond the forecast projected onto the incoming
+heading >20% of room. Only 2/80 SP S31 R4 cases qualified; neither
+reversed. S30 split 2 and tournaments: 2 reversals in 6 qualifying
+cases. This pattern alone does not justify a reversal rule.
