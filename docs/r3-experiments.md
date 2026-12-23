@@ -784,3 +784,23 @@ no meaningful gain. The archive is reused, not an untouched test set.
 reach_check.py also tested extending short R3 forecasts after R2 used
 ≥95% of available movement. Adding 10% of room gained five WE hits but
 added three severe misses. Keep both changes offline.
+
+## Adding fresh R3 triples directly
+
+manual_training.py adds each scored manual R1–R3 triple once to the
+same-map training bank. Keep SP side ranking on its original complete
+paths because it needs historical R5. Assert empty additions reproduce
+the reference and check for near duplicates on both input centers.
+This is retrospective; these fresh games postdate the archive.
+
+| Set | Reference mean / hits / severe | Full refit | Local taper |
+|---|---:|---:|---:|
+| WE 306 |71.82 / 126 / 9|71.80 / 122 / 8|71.86 / 125 / 9|
+| SP 284 |65.79 / 99 / 28|65.89 / 97 / 28|65.89 / 98 / 28|
+| WE S31 79 |74.97 / 38 / 2|74.75 / 35 / 2|74.94 / 37 / 2|
+| SP S31 80 |68.57 / 34 / 8|68.46 / 32 / 7|68.49 / 33 / 8|
+
+One WE and two SP training games. SP within 100px of a new R2 center
+improved 64.55 → 65.80% (29 games) with the full refit. A linear taper
+to zero at 100px was explored after inspection. Both versions lost S31
+hits on both maps. No change to the live predictor or prior blind calls.
