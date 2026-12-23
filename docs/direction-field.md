@@ -51,6 +51,44 @@ paths only. Browser → field on gameplay: R3 64.61% → 62.13%, R4 65.84% →
 45.41%, R5 74.89% → 47.79%. Both the small sample and prior rule development
 on it limit conclusions. Do not extrapolate this to future games.
 
+## Follow-up: terrain and World’s Edge R3
+
+The [terrain experiment](../ring-console/ring_console/terrain_heading.py)
+scores 72 bearings by alignment with the field and mountain clearance
+around a full-length pull. It rotates the prediction but changes neither
+travel nor radius. This is a **separate test**, not part of the field
+totals above. Counts in parentheses are ≥80% hits.
+
+| WE R3 only | Calls | Direction field | With terrain |
+| --- | ---: | ---: | ---: |
+| Later Public splits | 164 | 71.00% (56) | 71.87% (67) |
+| S31 subset | 79 | 72.94% (30) | 73.59% (35) |
+| Latest split subset | 20 | 77.47% (11) | 77.96% (12) |
+| ALGS transfer | 75 | 73.69% (31) | 74.37% (34) |
+| Mixed archive | 306 | 70.54% (110) | 71.39% (128) |
+| Gameplay | 8 | 63.02% (2) | 64.01% (3) |
+
+On the 164 later Public games, 13 calls crossed 80% upward and two
+downward. Both had three misses below 30%. The new version caught **35
+instead of 36 of 47 reversals** and raised false alarms from 13 to 15 of
+117. The S31-only gain is uncertain (paired game bootstrap, 20,000 draws:
+−0.15 to +1.45 pp, 95% interval). Multiple terrain variants were explored;
+these are descriptive results. A separate Storm Point R3 terrain trial
+lost ground on both S31 splits. No automatic switch on either map.
+
+### What else failed
+
+- Adding earlier history to a two-ring correction did not help on
+  322 development R4/R5 calls. The travel-preserving pair version scored
+  45.91%, versus 45.89% with extra history.
+- On 159 S31 games, even choosing the better of the field and prior-only
+  Behavior **after** seeing each target would yield 53.74% R4 and 51.74%
+  R5. This limits that selector, not other predictors.
+- In Public S30, 44 pairs of cases had same-map, same-stage parents within
+  10 px, incoming bearings within 15° and gaps within 5 px. In 24 pairs
+  the actual next circles shared less than 60% overlap. Similar inputs can
+  lead to very different outcomes; these pairs are not independent.
+
 ## What changed
 
 - Learn how much to trust different headings from past observations, separately by
