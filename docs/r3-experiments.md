@@ -415,3 +415,28 @@ All five extra SP R4 hits came from S31 split 1 (64 cases); split 2
 kept one hit out of 16 and fell from 49.88 to 49.22% mean. Mixed SP R4
 netted one extra hit in 284. Neither gameplay SP R4 call changed hit
 status. No deployment.
+
+## How much can resolving opposing headings recover?
+
+`coverage_probe.py` compares (1) the reference, (2) a hindsight menu
+retaining that reference or copying the nearest or opposing heading
+only on flagged cases and (3) a real forecast reweighting each local
+pull by support from its other historical neighbors at 30 px. Radius
+and travel stay fixed throughout. The middle column is not a forecast.
+
+| Sample | Flagged | Reference IoU % | Hindsight % | Support IoU % | Hits before → support |
+|---|---:|---:|---:|---:|---:|
+| Mixed R3 |212/590|68.913|72.167|68.931|225 → 222|
+| Mixed R4 |311/590|50.055|58.123|49.837|86 → 89|
+| Mixed R5 |267/590|44.528|49.697|44.451|47 → 49|
+| S31 R3 |56/159|71.747|75.516|71.792|72 → 69|
+| S31 R4 |108/159|51.685|60.466|51.504|18 → 18|
+| S31 R5 |104/159|47.585|54.212|47.229|14 → 14|
+
+S31 is included in mixed. All seven flagged severe S31 R3 misses
+could escape the <30% bucket with hindsight, but even perfect choice
+within this menu cannot reach 80% mean. Support left all ten severe
+misses by count. Gameplay support means changed from 67.95 to 68.22
+(R3, n=10), 47.19 to 46.61 (R4, n=10), 48.69 to 48.58 (R5, n=7).
+Reject the adjustment; changes must also address unflagged cases or
+generate directions beyond these two historical examples.

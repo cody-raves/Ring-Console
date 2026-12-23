@@ -40,8 +40,7 @@ def candidates(bank, x, ref, t):
         yield turn(unit(r)+.5*change)
 
 
-def check(key, t, split):
-    rows = []
+def batches(key, t, split):
     for bank, x, y in gap_travel_check.cases(key, t, split):
         if split in ("S31S1", "S31S2", "gameplay"):
             bank = np.vstack(transfer_field.banks(key, split))
@@ -54,6 +53,12 @@ def check(key, t, split):
         if t == 3:
             ref = outward_probe.extend(bank, x, outward_probe.adjust(key, bank, x, z))
         flag = conflict_probe.margin(bank, x, t)<40
+        yield bank, x, y, ref, flag
+
+
+def check(key, t, split):
+    rows = []
+    for bank, x, y, ref, flag in batches(key, t, split):
         calls = [ref, *candidates(bank, x, ref, t)]
         for c in calls:
             np.testing.assert_allclose(norm(c[:, :2]-x[:, 1, :2]), norm(ref[:, :2]-x[:, 1, :2]))
