@@ -509,3 +509,26 @@ SP dropped 62.50 → 59.20% (13); WE rose 67.41 → 67.48% (34) but added
 a severe miss. All S31 SP 68.57 → 68.05%, WE 74.97 → 75.01%.
 Earlier hand WE 68.15 → 64.75% (8), SP 67.16 → 68.69% (2). Reject.
 Do not include the motivating reveal in the historical benchmark.
+
+## Does leaving out groups of examples stabilize headings?
+
+`omit_probe.py` refits compact headings five times, omitting a fifth of
+eligible history each time. Add twice the difference of the componentwise
+median unit heading and the full compact heading to the research unit
+heading, then renormalize. Preserve travel and radius. The gain was
+explored on the original grouping. Repeat with five shuffled partitions
+(seed 204), then average those five corrections before renormalization.
+
+| Sample | Reference IoU % | Original grouping | Shuffled ensemble |
+|---|---:|---:|---:|
+| S31 R3 (159) |71.747|72.379|71.695|
+| S31 R4 (159) |51.685|51.759|51.253|
+| S31 R5 (159) |47.585|47.615|47.502|
+| Hand R3 (10) |67.950|69.678|68.522|
+| Hand R4 (10) |47.194|47.932|49.013|
+| Hand R5 (7) |48.692|48.566|48.641|
+
+Only one of five shuffled partitions beat the S31 R3 mean. All five
+lost R3 hits. On earlier S30 split 2 plus tournament transfer (310),
+R3 moved from 68.662% to 68.448% with shuffled corrections. No switch.
+These runs exclude first-split leave-one-out and new manual scans.
