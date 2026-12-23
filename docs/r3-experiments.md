@@ -1363,3 +1363,29 @@ Hindsight check: remove up to 20° of actual heading error per case
 without overshooting. Mean IoU reaches 79.38 WE and 78.95 SP. At 30°
 it reaches 81.07 and 82.04. These are upper bounds for capped heading
 corrections at fixed travel and radius, not forecast results.
+
+## R3 continuous angle calibration
+
+angle_loss.py fits signed turns up to 60° by optimizing smoothed
+equal-radius overlap with a coefficient penalty. Features compare
+the reference to map-center bearings and R1→R2 movement, interacting
+with travel, gap and radial distance. Preserve predicted radius and
+travel. Score with exact circle IoU. Use earlier replay errors only,
+excluding mixed aliases; S30S1 is unchanged for lack of calibration
+history. Double the newest public split in a separate comparison.
+
+| Sample | Reference mean / ≥80 / <30 | Equal | Recent ×2 |
+|---|---|---|---|
+| WE 306 |71.82 / 126 / 9|71.73 / 126 / 9|71.72 / 123 / 9|
+| SP 284 |65.79 / 99 / 28|64.88 / 81 / 25|64.75 / 78 / 26|
+
+Older calls use a compact model. To check this mismatch, rebuild
+the S31 reference in five folds of the eligible prior bank for each
+target cohort, train on out-of-fold errors, verify the full fit matches
+the control. S31 WE 74.97 → 74.57 (38 → 37 hits of 79); SP
+68.57 → 68.09 (34 → 32 of 80). Severe counts unchanged.
+Hand WE 68.15 → 69.34 (2 → 4 hits of 8), SP 67.16 → 67.00 (1/2).
+Separate screenshot replays with unrounded reference calls, not blind:
+Sorting Factory 64.35 → 65.47, Storm Point 69.05 → 68.47 and
+76.99 → 77.86. Reject global calibration; matching the predictor
+does not eliminate regression. No R4/R5 or live changes.
