@@ -1307,3 +1307,29 @@ On the separate Sorting Factory replay, all seeds lost an 80% hit
 S30 split 2 as recent with 25% of split 1 retained; change ranges
 −0.36 to +0.04 points, two seeds add severe misses. Not a consistent
 gain. No new production settings.
+
+## Map zero and the full turn history
+
+origin_turns.py, private replay. Start at panel center, then use only
+measured centers through the parent. Compare the local 55 px heading vote
+with one reweighted by signed turns, with or without softened log length
+ratios. Apply half the vote difference to the pinned heading, preserving
+travel and radius. Choose between challengers on S30S2/PL/Playoffs
+(turns only except WE3). Mixed archive includes development and S30S1
+leave-one-out, not a blind test. Last two columns substitute one true
+component AFTER reveal, never used to select predictions.
+
+| Phase | Mixed n | Reference IoU % | Adjusted | S31 before → after | True heading | True length |
+|---|---:|---:|---:|---:|---:|---:|
+| WE3 |306|71.815|71.785|74.97 → 74.98|88.49|73.14|
+| SP3 |284|65.786|65.697|68.57 → 68.89|90.67|67.91|
+| WE4 |306|46.263|46.151|47.91 → 47.75|77.79|47.57|
+| SP4 |284|54.141|54.036|55.41 → 55.36|81.41|56.44|
+| WE5 |306|43.947|43.877|48.26 → 47.82|72.18|46.43|
+| SP5 |284|45.925|45.906|48.31 → 48.11|79.41|47.21|
+
+Reject all six. S31 R3 ≥80 hits fell 38 → 37 WE and 34 → 31 SP.
+Hand R3 WE 68.15 → 67.37 (8), SP 67.16 → 67.67 (2).
+Direction is the larger R3 opportunity; matching turn histories
+locally did not recover it. This does not test removing map center
+from the reference or establish the game's generation mechanism.
