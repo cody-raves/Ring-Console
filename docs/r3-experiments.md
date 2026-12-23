@@ -128,3 +128,37 @@ S31 low agreement flagged 9 of 10 severe misses, but also 17 of 72
 hits. Below/above threshold mean overlap: S31 62.48% (63) / 77.83%
 (96); mixed 63.39% (216) / 72.10% (374); hand 72.36% (7) / 57.67%
 (3). The signal is not a calibrated confidence score. No switch.
+
+### Is R3 relying on near-duplicates?
+
+Across the frozen 590 paths, no same-map pair has all five centers
+within 8 px on the 1355 px panel. This does not prove the source
+catalogue is exhaustive or the matches independent. In one SP pair,
+R1 and R2 centers were both within 7 px but R3 centers differed by
+168 px. Matching the two circles alone is not a reliable lookup.
+
+proximity_probe.py refits the outward challenger for each affected
+query, excluding prior paths when **both visible centers** are within
+the stated distance. Neither later centers nor R6 determine exclusion.
+Requires the private replay harness.
+
+| Exclusion | S31 affected | S31 mean IoU | Gameplay affected | Gameplay mean IoU |
+| --- | ---: | ---: | ---: | ---: |
+| None | 0 | 71.75% | 0 | 67.95% |
+| 4 px | 1 | 71.75% | 0 | 67.95% |
+| 10 px | 5 | 71.72% | 0 | 67.95% |
+| 20 px | 27 | 71.54% | 1 | 67.53% |
+
+Hit counts were unchanged at 72/159 S31 and 3/10 gameplay.
+
+Two previously rejected SP captures yielded unique R1–R5 sequences
+after filtering extra concentric strokes. Three mask widths gave
+identical snapped geometry; framing, marker and nesting checks passed.
+Separate retrospective R3/R4/R5 IoUs: S30 Split 2 (compact) 43.67% /
+63.48% / 92.49%; S31 Split 1 (outward R3, combined later) 22.12% /
+68.16% / 43.48%. These are not prospective blind calls.
+
+Adding only earlier-split recovered paths to training on the unchanged
+80 SP S31 cases moved R3 68.57% → 68.30% (34 → 33 hits), R4 55.41% →
+55.32%, R5 48.31% → 48.32%. Keep the original benchmark fixed and
+retain the two cases separately. No production change.
