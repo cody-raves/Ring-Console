@@ -218,3 +218,17 @@ and radius adds 5.29 points across 159, versus 3.99 for the 13 largest.
 The error bins are not available at prediction time. This motivates
 testing fine angular corrections on tight starts, not selecting cases
 using observed errors.
+
+### Tight-start fine corrections
+
+fine_probe.py (private replay required) tests a turn toward the incoming
+direction, local circular regression at 40 and 90 px, then a correction
+only when both widths agree on turn sign. Each turn is capped at 10°
+and preserves radius and travel. Only visible gaps ≤2 px trigger edits.
+
+The 40 px regression increased S31 mean IoU from 71.747% to 71.795%
+but gained one ≥80% hit and lost eight. Seven losses were in the group
+already within 15°; none of the 40 moderate errors gained a hit.
+Mixed mean 68.913% → 68.959% (11 gains, 23 losses), gameplay 67.950% →
+67.651% (no hit changes). All four variants lost more S31 hits than
+they gained. Keep the reference frozen for new pre-reveal calls.
