@@ -126,6 +126,28 @@ replay: SP R3 58.77% → 58.80% (2), WE R5 47.72% → 47.84% (6).
 Intervals resample games 10,000 times, without correcting for variant
 selection. This is an exploratory comparison, not a live model change.
 
+## Grid resolution
+
+For the compact field, look at how far each of the four neighboring
+movement vectors is from their mean, in units of available travel.
+If the maximum exceeds the threshold, sample a 128×128 grid instead of
+64×64. Both grids use the same earlier matches. Only required cells
+were fitted during replay. This is offline; no larger model was shipped.
+
+| Mixed archive | Threshold | Refined calls | Mean overlap | ≥80% gained / lost | Below 30% |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| WE R3 | 0.2 | 114/306 | 71.21% → 71.41% | 5 / 0 | 9 → 10 |
+| SP R3 | 0.4 | 31/284 | 65.18% → 65.30% | 2 / 3 | 29 → 28 |
+| SP R5 | 0.2 | 147/284 | 45.01% → 45.45% | 2 / 1 | 91 → 91 |
+
+WE R3 improved from 73.30% to 73.78% on the included 79 S31 games
+and 63.81% to 63.88% on eight separate hand games. No SP hand calls
+triggered refinement. Combining the SP R5 lookup with the gap travel
+adjustment yielded 46.20% vs 45.01% on 284 paths, but ≥80% hits fell
+from 29 to 28 even as severe misses dropped from 91 to 85. Thresholds
+were explored on S30. Higher grid resolution alone explains little of
+the gap to 80%.
+
 ## How much does the archive help?
 
 Same **159 S31 paths** at every training size. For each map and split,
