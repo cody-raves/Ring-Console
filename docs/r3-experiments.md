@@ -1814,3 +1814,29 @@ severe non-increasing in 16 (center SD 2, radius SD 1). Two hand
 games; two separate manual replays mixed, 11.66 → 11.93 and
 52.87 → 52.41. Use shadow_sp4 with measured R2/R3 before future
 reveals, not as the primary call. No production change.
+
+## Do terrain barriers separate useful neighbors?
+
+terrain_cut.py, private harness. Cut: discount historical parent centers
+across marked terrain (15 interior samples, skip if either end marked),
+with or without incoming-direction matching. Path: compare eight terrain
+samples on parallel rays from the two centers along the historical or
+predicted heading, testing both signs. Use 35 or 70 px Gaussian widths.
+Pick by S30S2/PL/Playoffs mean per method and phase. Mixed includes
+development and S30S1 leave-one-out.
+
+| Phase | Mixed reference / cut / path IoU % | S31 reference / cut / path |
+|---|---|---|
+| WE3 |71.82 / 71.78 / 71.80|74.97 / 74.97 / 74.83|
+| SP3 |65.79 / 65.82 / 65.70|68.57 / 68.51 / 68.46|
+| WE4 |46.26 / 46.25 / 46.32|47.91 / 47.90 / 47.92|
+| SP4 |54.14 / 54.17 / 54.21|55.41 / 55.45 / 55.52|
+| WE5 |43.95 / 43.92 / 43.96|48.26 / 48.29 / 48.25|
+| SP5 |45.92 / 46.12 / 45.93|48.31 / 48.34 / 48.31|
+
+Only 2/79 WE and 1/80 SP S31 R3 queries had both discounted and
+undiscounted neighbors within 40 px. Cut lost one mixed R3 hit on
+each map. SP5 cut gained two mixed hits but only +0.030 pp on S31
+vs +0.194 with a deliberately misregistered 270° mask. SP4 path added
+a severe miss on mixed and lost 1.89 pp on two hand games. No promotion;
+these results concern the neighbor weights, not terrain in general.
