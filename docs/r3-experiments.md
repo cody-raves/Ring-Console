@@ -1540,3 +1540,38 @@ games and 79.20 on the 10 latest within S31. Just one of eight WE
 hand games qualified and neither SP hand game qualified. Only 120 of
 590 archive games aligned. This is a coverage diagnostic, not a new
 accuracy result. Most calls lack three nearby examples.
+
+## Sparse R3: distant lines versus regional coverage
+
+passing_rays.py only adjusts calls with fewer than three eligible R2
+centers within 40 px. Weight historical pulls 40–140 px away by distance
+along and across their heading. Choose incoming/outgoing line, transverse
+width and vote sign on S30S2 + tournaments; preserve radius and travel.
+WE option 8 / SP option 2 both improved development, but failed overall.
+
+| Mixed | Changed / improved | Sparse mean | All mean | ≥80 | <30 |
+|---|---:|---:|---:|---:|---:|
+| WE 306 |153/78|69.68 → 69.55|71.82 → 71.73|126 → 125|9 → 9|
+| SP 284 |77/40|64.42 → 64.26|65.79 → 65.66|99 → 98|28 → 28|
+
+Latest split WE 79.09 → 79.31 (5 active), SP 71.31 → 71.73 (3).
+S31 pooled by map instead fell 74.97 → 74.77 and 68.57 → 68.00.
+Hand WE 68.15 → 69.22, SP unchanged. Only one of three additional
+screenshot replays changed (69.05 → 69.11). No deployment.
+
+Refit the original research model on earlier history, keeping public
+and tournament pools separate. Half and 75% use eight nested random
+subsamples each. Independently remove all historical R2 centers in
+the query R2 quadrant or remove equal counts outside it per pool
+(four random draws). Each query still scored once per condition.
+
+| S31 | Half | 75% | Full | Omit same quadrant | Omit other quadrants range |
+|---|---:|---:|---:|---:|---:|
+| WE split 1 (59) |72.50|72.78|73.57|54.44|72.51–74.09|
+| WE split 2 (20) |76.15|78.07|79.09|57.17|78.61–79.39|
+| SP split 1 (64) |63.46|66.79|67.88|50.74|66.24–67.69|
+| SP split 2 (16) |71.05|70.62|71.31|45.68|69.20–71.92|
+
+This stress test shows strong dependence on regional examples, not
+the expected gain from adding new games. The quadrant boundary is
+arbitrary; test finer distances before prioritizing collection areas.
