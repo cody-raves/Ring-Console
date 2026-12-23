@@ -2358,3 +2358,36 @@ hits. The .35 blend reaches 76.00 hand, 69.02 S31 and 66.26 mixed.
 Eight noise trials (2 px center, 1 px radius SD) show positive S31
 mean deltas in 2/8 full and 3/8 partial runs vs chord alone. Reject.
 No new blind cases or live changes.
+
+## R3 destinations: contact intersections and fixed centers
+
+contact_locus.py, private replay. No exact R3 center repeats within
+either map. At ≤10 panel px separation there are 143 WE and 130 SP
+unordered pairs (not independent). For tight incoming pairs and
+predicted travel over 60% of available room, intersect the current and
+historical contact circles for R3 centers. Weight the intersection
+nearest the historical R3 by distance to that R3 and to the forecast.
+Compare requiring another historical destination within 15 px.
+Separately rank historical R3 centers inside reach plus 2 px rounding
+tolerance by distance to the forecast, parent similarity, or both.
+Clip to reach before blending. Choose variants on S30S2/PL/Playoffs.
+
+| R3 mean % | Reference | Intersections | Repeat required | Fixed location |
+|---|---:|---:|---:|---:|
+| WE hand 9 |67.73|68.00|67.95|67.49|
+| SP hand 4 |70.09|70.09|70.09|62.30|
+| WE S31 79 |74.97|74.46|74.46|74.48|
+| SP S31 80 |68.57|68.42|68.53|68.53|
+| WE mixed 306 |71.82|71.68|71.71|71.84|
+| SP mixed 284 |65.79|65.66|65.75|65.68|
+
+Fixed location trades 3 archive hits for 4 fewer severe misses across
+maps. All three approaches lose S31 mean on both maps. Reject.
+
+Hindsight only: 6/9 WE and 11/28 SP severe calls had a reachable
+historical center within 15 px of the reveal. Add the reachable center
+nearest the **reveal** to the diverse movement pool and score the best
+option afterward. Mixed WE 79.54 → 85.40; SP 75.30 → 81.76. Severe
+misses remaining: 0 WE and 2 SP. Neither the location lookup nor the
+best-option selection in this diagnostic is available before reveal.
+No live change.
