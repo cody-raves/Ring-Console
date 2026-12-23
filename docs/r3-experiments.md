@@ -1677,3 +1677,33 @@ a 20° prior. Knowing R5 gives R3 74.59 on both maps; knowing R4 gives
 76.18 WE and 76.85 SP. R4 from known R5 gives 57.26 WE and 64.02 SP.
 These are sensitivity tests of this rule, not mathematical ceilings,
 blind gains, or evidence for a specific game generation order.
+
+## Can nearby matches distinguish competing pull directions?
+
+pull_boundary.py (private replay harness). Count unordered archive pairs
+with both observed centers within 10 panel pixels of their counterparts.
+Of 3 WE and 4 SP opening pairs, 0 and 2 respectively differed by over
+30 px at R3. One SP pair differed by 168 px. At 20 px tolerance the
+counts over 30 px were 20/44 WE and 17/29 SP. These are not independent
+samples or evidence of an accuracy ceiling.
+
+Split local headings into two groups and compare voting with a fitted
+boundary. Development choices on S30S2, PL and Playoffs; mixed replay
+includes development. Values are mean IoU %, ≥80% hits, <30% misses.
+
+| Phase | Option | Reference | Challenger |
+|---|---:|---:|---:|
+| WE3 (306) |5|71.82/126/9|71.84/124/10|
+| SP3 (284) |3|65.79/99/28|65.73/97/28|
+| WE4 (306) |5|46.26/30/96|46.52/31/96|
+| SP4 (284) |5|54.14/56/65|53.99/55/63|
+| WE5 (306) |5|43.95/17/82|43.91/16/82|
+| SP5 (284) |3|45.92/30/84|46.06/32/83|
+
+No promotion. WE4 S31 +0.46 pp (paired bootstrap interval −0.29 to
++1.26), hand 44.80 → 47.16 (8), but a separate Sorting Factory replay
+fell 80.18 → 76.61. SP5 simpler majority option 1 scored 46.07/33/83
+mixed, S31 48.31 → 48.77 (interval on change −0.03 to +1.22 pp);
+only 10/16 noisy runs avoided extra severe misses. Neither R3 change
+moved the three separate manual replays. See origin_probe and origin_turns
+above for the map-center → R1 → R2 tests; this local vote is separate.
