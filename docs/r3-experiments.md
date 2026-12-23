@@ -1270,3 +1270,40 @@ replays, restricting to forward incoming pulls using ≥90% of available
 travel gave 45.864%, 29 hits and 92 severe. SP R4 restricted mean
 54.141 → 51.850%. Reject. These variants test analogies in the
 guide's coordinate frame, not all its contextual decision rules.
+
+## Were the R4 rescues meaningful?
+
+rescue_probe.py: all 17 upward crossings of 30% still finished below
+35%. Median gain among those crossings was 2.95 points WE and 4.60 SP.
+At 35% the net count improved by zero WE and one SP. Gating changes by
+nearby history agreement selected on S30 development lowered S31 mean
+47.913 → 47.889% WE and 55.411 → 55.128% SP. Reject.
+
+## Season priority at fixed training size
+
+recency_swap.py holds eligible S30 tournament history constant. Score
+S31 split 2 using S30 public history alone, adding S31 split 1, or
+replacing the same number of old games with split 1 and averaging the
+12 resulting forecasts (seed 921). Test sets are 20 WE and 16 SP.
+
+| Mean IoU % | S30 | Add latest | Average replacements |
+|---|---:|---:|---:|
+| WE R3 |78.877|79.091|78.165|
+| SP R3 |68.761|71.309|71.423|
+| WE R4 |49.029|51.809|53.049|
+| SP R4 |52.958|49.877|51.384|
+| WE R5 |42.494|42.067|40.390|
+| SP R5 |50.609|52.079|50.882|
+
+Adding 59 WE and 64 SP games raised R3 hits from 9 to 13 and 6 to 7.
+Replacing older rows beat S30 alone in just 1/12 WE vs 11/12 SP R3
+draws. These are correlated replays, not independent tests.
+
+WE4 follow-up: seeds 921–923 beat full history on split 2 by 1.21–1.97
+points and on eight hand games by 5.03–6.46 points. For hand tests the
+full reference also includes split 2, while the ensemble stops at split 1.
+On the separate Sorting Factory replay, all seeds lost an 80% hit
+(80.18 → 79.28 / 77.82 / 76.16). For the earlier split 1 check use
+S30 split 2 as recent with 25% of split 1 retained; change ranges
+−0.36 to +0.04 points, two seeds add severe misses. Not a consistent
+gain. No new production settings.
