@@ -1,0 +1,38 @@
+const data = [
+  [159,[71.75,72],[51.69,18],[47.58,14]],
+  [79,[74.97,38],[47.91,6],[46.85,6]],
+  [80,[68.57,34],[55.41,12],[48.31,8]]
+];
+const controls = [...document.querySelectorAll('#maps button')];
+function draw(index){
+  const [n,...rounds] = data[index];
+  controls.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
+  document.querySelector('#sample').textContent = n+' matches per ring';
+  document.querySelector('#plot').innerHTML = rounds.map(([value,count],i)=>
+    `<div class="row"><b>Ring ${i+3}</b><div class="track"><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect width="${value}" height="10" fill="#68e6c4"/></svg></div><strong>${value.toFixed(2)}%</strong><span>${count} / ${n} hits</span></div>`).join('');
+}
+controls.forEach((button,i)=>button.addEventListener('click',()=>draw(i)));
+draw(0);
+document.querySelector('#compare').innerHTML=[[46.63,68.31],[32.66,49.37],[34.73,43.88]].map(([a,b],i)=>
+  `<div class="row"><b>Ring ${i+3}</b><svg viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><rect width="${a}" height="8" fill="#95a8bd"/><rect y="12" width="${b}" height="8" fill="#68e6c4"/></svg><div>${a}%<br><strong>${b}%</strong></div></div>`).join('');
+const log = [
+ ['Research','Three new prediction methods','9db80bf','Across 159 S31 matches, learning from both maps gave 66.62% R3 overlap. Working backward from possible centers gave 71.24% with a heading adjustment. Both trailed 71.75%. Using the full sequence gave 50.03% on R4 and 46.91% on R5, also below the reference.'],
+ ['Testing','Blind scoring from screenshots','a523676','The private research tool measures the revealed ring after the prediction is locked. It accepted 12 of 16 historical checks. These are measurement checks, not fresh forecasts.'],
+ ['Research','Do similar matches agree?','f97cbff','Voting on reachable destinations across categories scored 71.40% on S31 R3. A single similar match scored 70.77%. Neither beat the reference.'],
+ ['Research','Working back from Ring 5','77b3886','Using historical R5 circles to constrain forecasts lowered S31 R3 overlap from 71.75% to 71.50%. The change stayed experimental.'],
+ ['Research','Testing the gap theory','bf169af','Adjusting forecasts only for gaps over two pixels nudged S31 R3 from 71.75% to 71.81%, but cost four hits across the archive.'],
+ ['Published','Full archive comparison','94f1d34','The predictor now shows replay results for the optional Direction field on 590 archived matches. The normal prediction mode is unchanged.'],
+ ['Published','Direction field and Storm Point retry','707c1c9','Added an optional one-ring forecast on World’s Edge and Storm Point, plus a second detection attempt for Storm Point.']
+];
+document.querySelector('#entries').innerHTML = log.map(([type,title,id,body],i)=>
+  `<details ${i===0?'open':''}><summary><small>${type}</small><b>${title}</b><code>${id}</code></summary><div><p>${body}</p><a href="https://github.com/cody-raves/Ring-Console/commit/${id}">View commit</a></div></details>`).join('');
+const contours=document.querySelector('#contours');
+for(let j=-15;j<=18;j++){
+  let path='';
+  for(let y=-10;y<=415;y+=3){
+    const x=260+j*19+54*Math.sin(y/74+j/9)+20*Math.cos(y/30+j/6)+7*Math.sin(y/14+j/4)+2*Math.sin(y/5+j);
+    path+=(path?'L':'M')+x.toFixed(1)+' '+y;
+  }
+  const line=document.createElementNS('http://www.w3.org/2000/svg','path');
+  line.setAttribute('d',path);contours.append(line);
+}

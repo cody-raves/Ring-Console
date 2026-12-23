@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'">
+<title>Ring Console · Apex Legends ring research</title>
+<link rel="icon" href="./rings.svg"><link rel="stylesheet" href="./research.css">
+<script defer src="./research.js"></script></head>
+<body>
+<header><nav><a class="brand" href="./"><img src="rings.svg" width="34" height="34" alt="">Ring Console</a>
+<a href="#performance">Results</a><a href="#discoveries">Discoveries</a><a href="#log">Production log</a>
+<a class="outline" href="predictor.html">Open predictor</a></nav></header>
+<main>
+<div class="hero"><div class="intro">
+<small>Apex Legends &nbsp; / &nbsp; Ring research</small>
+<h1>Ring Console<span>.</span></h1>
+<p>Predict the next ring from a map screenshot. Explore how the forecasts hold up across World’s Edge and Storm Point.</p>
+<div class="actions"><a class="cta" href="predictor.html"><img src="rings.svg" width="23" height="23" alt="">Open predictor</a><a href="#log">View production log</a></div>
+</div>
+<svg viewBox="0 0 530 400" role="img" aria-label="Illustration of two observed circles and a projected third ring over contour lines">
+<defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#274044" stroke-width=".7"/></pattern></defs>
+<rect width="100%" height="100%" fill="url(#grid)"/><g id="contours" fill="none" stroke="#315354" stroke-width=".8"></g>
+<g fill="none"><circle cx="249" cy="198" r="170" stroke="#6d979b" stroke-width="2"/>
+<circle cx="315" cy="170" r="88" stroke="#e4eeea" stroke-width="2" fill="#bafff5" fill-opacity=".05"/>
+<path d="M249 198L315 170L340 183" stroke="#fff" stroke-dasharray="4 4"/>
+<circle cx="340" cy="183" r="54" fill="#59eac2" fill-opacity=".18" stroke="#68e6c4" stroke-width="3" stroke-dasharray="7 4"/>
+<path stroke="#68e6c4" d="M340 167v32m-16-16h32M383 217l33 32h84"/>
+</g><g fill="#fff"><circle cx="249" cy="198" r="4"/><circle cx="315" cy="170" r="4"/></g>
+<g font-family="monospace" font-size="15" fill="#dae9e6"><text x="104" y="75">R1</text><text x="321" y="71">R2</text><text x="410" y="269" fill="#68e6c4">R3 ESTIMATE</text></g></svg></div>
+<section id="performance"><small>Benchmark &nbsp; / &nbsp; S31</small>
+<div class="heading"><h2>Ring performance</h2><div class="switch" id="maps" role="group" aria-label="Map"><button aria-pressed="true">Both maps</button><button aria-pressed="false">World’s Edge</button><button aria-pressed="false">Storm Point</button></div></div>
+<p>Experimental forecasts on earlier matches, not live accuracy. Each prediction uses the two visible rings.</p>
+<div class="panel" aria-live="polite"><div class="legend"><strong id="sample"></strong><span>Mean overlap</span><em>80% target</em></div><div id="plot"></div></div>
+<p class="note">Overlap is the area shared by the forecast and actual circle divided by their combined area. A hit means at least 80% overlap. R3 uses the outward model; R4 and R5 use the combined model.</p></section>
+<section id="discoveries"><small>Research notes</small><h2>Discoveries</h2>
+<div class="cols"><article><h3>A gap can signal a reversal</h3><p>On S31, R3 turned more than 90° from the previous move more often when the two visible rims had a gap.</p>
+<div class="pair"><b>Gap over 2 px</b><strong>11 / 27</strong></div><meter max="1" value=".4074">41%</meter>
+<div class="pair"><b>Gap up to 2 px</b><strong>22 / 132</strong></div><meter max="1" value=".1667">17%</meter>
+<p class="note">41% versus 17% on a 1,355 px map. The gap alone didn’t reliably predict the next direction.</p></article>
+<article><h3>Archive gains didn’t carry over</h3><p>Default versus optional Direction field, across all three rounds. The smaller gameplay sample favored the default.</p>
+<div class="pair"><b>Archive · 1,770 calls</b><strong>38.00% → 53.85%</strong></div>
+<div class="pair"><b>Gameplay · 27 calls</b><strong class="amber">67.73% → 52.20%</strong></div>
+<p class="note">590 archived matches and 10 hand-recorded games. Some gameplay examples informed tuning. Neither set is a blind test.</p></article></div>
+<article class="compare"><h3>Default vs. Direction field</h3>
+<p>Mean overlap across the same 590 archive matches per ring. The optional browser model is different from the experimental models above.</p>
+<div class="legend"><strong>Archive replay</strong><span>Default</span><span>Direction field</span></div>
+<div id="compare"></div></article></section>
+<section id="log"><small>Build history</small><h2>Production log</h2><p>Latest first. Expand an entry for results and source code.</p>
+<div id="entries"></div></section>
+</main><footer><a href="https://github.com/cody-raves/Ring-Console">GitHub repository</a><a href="https://github.com/cody-raves/Ring-Console/blob/main/docs/direction-field.md">Test methodology</a><a href="predictor.html">Open predictor</a></footer>
+</body></html>

@@ -19,13 +19,14 @@ ENGINE = ["ring_console/__init__.py", "ring_console/vision.py", "ring_console/in
           "ring_console/data/worlds_edge_terrain.json",
           *(f"ring_console/data/invalid_zones/{map_id}.json" for map_id in MAPS)]
 ASSETS = {"app.js": STATIC, "styles.css": STATIC, "rings.svg": STATIC,
+          "index.html": PAGES, "research.css": PAGES, "research.js": PAGES,
           "browser.js": PAGES, "worker.js": PAGES}
 
 
 def build(dest: Path = OUTPUT):
     dest.mkdir(parents=True, exist_ok=True)
     expected = {
-        "index.html", "engine.zip", ".nojekyll", *ASSETS,
+        "predictor.html", "engine.zip", ".nojekyll", *ASSETS,
         *(f"runtime/{name}" for name in FILES),
         *(f"runtime/licenses/{name}.txt" for name in [*LICENSES, "NOTICE"]),
     }
@@ -48,7 +49,9 @@ def build(dest: Path = OUTPUT):
     ))
     if './browser.js' not in html or 'flask.js' in html or '/api/' in html:
         raise ValueError("Pages must use the browser adapter exclusively.")
-    (dest / "index.html").write_text(html, encoding="utf-8")
+    html = html.replace('<p>Apex zone predictor</p>',
+                        '<p><a href="./index.html">Research &amp; production log</a></p>')
+    (dest / "predictor.html").write_text(html, encoding="utf-8")
     (dest / ".nojekyll").touch()
     for name, folder in ASSETS.items():
         copyfile(folder / name, dest / name)

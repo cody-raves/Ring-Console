@@ -67,6 +67,8 @@ select {
   line-height: 1.1;
 }
 
+.brand a { color: var(--cyan); }
+
 .brand p {
   margin-top: 2px;
   color: var(--muted);

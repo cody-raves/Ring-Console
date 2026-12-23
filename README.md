@@ -1,6 +1,6 @@
 # <img src="ring-console/static/rings.svg" width="32" alt=""> Ring Console
 
-[**Open Ring Console**](https://cody-raves.github.io/Ring-Console/) · [E-District findings](docs/e-district.md) · [Run locally or rebuild Pages](ring-console/README.md)
+[**Open predictor**](https://cody-raves.github.io/Ring-Console/predictor.html) · [Research and production log](https://cody-raves.github.io/Ring-Console/) · [E-District findings](docs/e-district.md) · [Run locally or rebuild Pages](ring-console/README.md)
 
 Estimate the next Apex Legends ring from a full-map screenshot. The GitHub Pages app processes the image in your browser. It doesn't upload your screenshot or keep a match history.
 
