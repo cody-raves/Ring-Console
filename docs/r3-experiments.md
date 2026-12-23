@@ -1501,3 +1501,42 @@ Paired synthetic Gaussian R2 errors (2 px SD per coordinate, 1 px radius,
 Averaging 128 forecasts at center and four 3 px offsets reduced mixed
 severe misses 26 → 23 but still lost 150 comparisons. Keep the 64
 candidate for blind testing; no loader or live model changes.
+
+## Local movement slope and directional agreement
+
+local_slope.py fits an affine move from nearby parent centers with
+ridge on the two slopes, weighted by distance. Compare a slope-only
+correction with steering toward the fitted displacement, either allowing
+travel to change or holding it fixed. Choose among eight alternatives
+on S30S2 + tournaments by mean IoU, then compare against the research
+control. The alternative is shown even when worse on development.
+
+| Mixed | Reference → challenger | ≥80 | <30 |
+|---|---:|---:|---:|
+| WE3 |71.82 → 71.73|126 → 123|9 → 9|
+| SP3 |65.79 → 65.78|99 → 96|28 → 28|
+| WE4 |46.26 → 46.44|30 → 29|96 → 93|
+| SP4 |54.14 → 54.34|56 → 60|65 → 64|
+| WE5 |43.95 → 43.93|17 → 20|82 → 81|
+| SP5 |45.92 → 46.01|30 → 33|84 → 82|
+
+SP4: S31 55.41 → 55.97, 12 → 16 hits in 80, 14 severe unchanged.
+All 16 paired perturbations (2 px center, 1 px radius SD) improved
+mean, but paired row bootstrap interval −0.08 to +1.17 pp includes
+zero. Hand n=2 56.77 → 56.22 and separate replays 11.66 → 11.73,
+52.87 → 51.77. Do not promote any profile.
+
+Diagnostic only: group the unchanged R3 calls by eligible historical
+R2 centers within 40 panel pixels. With ≥3 neighbors, aligned means
+length of mean unit R2→R3 direction ≥0.8. This is not a probability.
+
+| Mixed n / mean % / ≥80 / <30 | <3 neighbors | ≥3 divergent | ≥3 aligned |
+|---|---|---|---|
+| WE |202/69.68/68/5|33/59.86/8/4|71/83.44/50/0|
+| SP |223/64.42/71/25|12/52.28/0/2|49/75.30/28/1|
+
+Aligned WE averaged 84.30 on 40 earlier games, 82.34 on 31 S31
+games and 79.20 on the 10 latest within S31. Just one of eight WE
+hand games qualified and neither SP hand game qualified. Only 120 of
+590 archive games aligned. This is a coverage diagnostic, not a new
+accuracy result. Most calls lack three nearby examples.
