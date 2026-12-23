@@ -960,3 +960,25 @@ and applies the band rule elsewhere. Reference → agreement → combined:
 
 Fresh Sorting Factory unrounded replay 64.35 → 64.85% with the band
 rule. Blind result remains 64.64%. No change to production.
+
+## Whole-pixel WE R3 replay
+
+`pixel_replay.py` rounds each forecast center and radius, not the observed
+inputs or answer. All rounded calls stayed inside R2. Research reference
+→ agreement → combination, mean IoU in percent; wins/losses compare the
+combination with the reference, excluding ties.
+
+| Cohort | Rounded means | ≥80% hits | W/L | <30% all three |
+|---|---|---|---|---|
+| Mixed archive 306 |71.787 → 71.813 → 71.866|124 → 124 → 125|87/86|9|
+| S31 79 |74.963 → 75.090 → 75.145|36 unchanged|24/17|2|
+| Latest 20 |79.076 → 79.376 → 79.512|11 unchanged|7/4|0|
+| Hand 8 |68.136 → 68.409 → 68.408|2 unchanged|5/1|1|
+
+The last split is inside S31, itself inside the archive. Rounding alone
+cost two threshold hits there for each model. The combination gained four
+archive hits but lost three vs reference. Paired match bootstrap (10,000
+draws, descriptive only, ignores repeated model selection and shared
+training) gives a 95% interval of −0.075 to +0.232 points for the +0.079
+archive change. Versus agreement alone: 41 wins, 46 losses, 219 ties.
+No clear improvement and no promotion.
