@@ -879,3 +879,25 @@ WE S31 selected mean delta paired bootstrap interval -0.47 to +1.23 pp.
 One hit gained on split 1, one lost on split 2. Exploratory requirement
 of three effective neighbors and 75% weighted agreement on turn side
 did not recover lost archive hits. Do not deploy.
+
+## Hit sensitivity and WE R3 agreement
+
+hit_bounds.py varies only the revealed center within a disk of radius
+sqrt(2) × 1355/2048 panel pixels (stress scale, not estimated error);
+hand radius one pixel. Keep official scores unchanged. All six S31 SP
+long-turn hit losses persist even under favorable shifts.
+
+WE R3 shadow: on eligible long pulls when incoming-frame median and
+inner terrain contrast turn the same way, choose the smaller turn.
+
+| Set | Mean % | Hits / severe before and after |
+|---|---:|---:|
+| WE 306 |71.815 → 71.849|126 / 9|
+| S31 79 |74.966 → 75.152|38 / 2|
+| S31 split 1 (59) |73.568 → 73.691|25 / 2|
+| S31 split 2 (20) |79.091 → 79.461|13 / 0|
+| Prior hand 8 |68.149 → 68.410|2 / 1|
+
+S31 changed 34 calls including one lost and one gained hit. Descriptive
+paired interval -0.104 to +0.489 pp. Pro League fell 0.152 pp. None
+of the three newest R3 cases qualifies. Blind review only, not deployed.
