@@ -460,3 +460,29 @@ SP +1.03/+0.47 pp). Mixed R4 n=590 moved 50.055 → 50.183%, 86 → 91
 hits and 161 → 159 severe misses. Gameplay R4 n=10 slipped 47.194 →
 47.083%, with three hits and four severe misses unchanged by count.
 Keep as R4 research only. No evidence for switching R3.
+
+## Pivoting historical headings around later centers
+
+`pivot_probe.py` rotates each historical move by the change in bearing
+from the historical vs observed parent to a fixed historical anchor.
+Weight by parent proximity, similar distance to anchor and reachability.
+Use the historical target or historical R5, never the query's reveal.
+Preserve forecast radius and travel. Exploratory 25 px neighborhood,
+10 px distance tolerance after comparing widths and correction signs.
+
+| Set | Reference IoU % | Target pivot | R5 pivot | ≥80% hits in same order |
+|---|---:|---:|---:|---:|
+| Mixed R3 (590) |68.913|68.770|68.871|225 / 218 / 215|
+| S31 R3 (159) |71.747|71.567|71.532|72 / 67 / 65|
+| Hand R3 (10) |67.950|68.494|68.184|3 / 5 / 5|
+| Mixed R4 (590) |50.055|49.760|49.763|86 / 87 / 87|
+| S31 R4 (159) |51.685|51.540|51.601|18 / 20 / 21|
+| Hand R4 (10) |47.194|47.179|47.208|3 / 2 / 2|
+| Mixed R5 (590) |44.528|44.300|44.300|47 / 47 / 47|
+| S31 R5 (159) |47.585|47.628|47.628|14 / 14 / 14|
+| Hand R5 (7) |48.692|47.811|47.811|0 / 0 / 0|
+
+Both extra hand R3 hits started just below threshold on WE (78.43%,
+79.42%). Target pivot moved them to 83.71% and 81.12%, but the lone
+severe hand miss remained below 28%. S31 is included in mixed; R5
+anchors coincide for R5. Reject as a general correction.
