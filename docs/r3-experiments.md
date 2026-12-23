@@ -1740,3 +1740,43 @@ Add perpendiculars: perfect hindsight choice among 16 directions yields
 toward the nearest expanded rule improved hand WE to 68.37 and SP to
 67.54 but lost archive hits (126 → 125 and 99 → 93) and lowered both
 S31 means. Extra headings alone do not solve selection.
+
+## Can a large heading error be anticipated?
+
+angle_alert.py fits two ridge regressions on five-fold compact forecasts
+inside each eligible history: >30° error and signed sine residual on
+those errors (zero otherwise). A development upper quartile cutoff
+defines alerts. Separately select a soft risk gate and turn, shorten
+or both on S30S2/PL/Playoffs. Test one step at a time. Mixed includes
+development and S30S1 leave-one-out. No calibrated probability claim.
+
+| Profile | Mixed mean % before → after | S31 before → after | S31 caught / alerts / total errors |
+|---|---:|---:|---:|
+| WE3 |71.82 → 71.76|74.97 → 74.89|5/10/25|
+| SP3 |65.79 → 66.01|68.57 → 68.51|6/14/19|
+| WE4 |46.26 → 46.32|47.91 → 47.41|27/39/49|
+| SP4 |54.141 → 54.145|55.41 → 55.38|5/10/32|
+| WE5 |43.95 → 43.97|48.26 → 48.19|2/3/44|
+| SP5 |45.92 → 46.01|48.31 → 48.17|9/12/49|
+
+All six lost S31 mean. R3 flagged 11/44 errors on 24 alerts. Hand SP3
+67.16 → 76.15 on only two games; separate manual SP3 replays went
+69.05 → 69.10 and 76.99 → 75.86. No promotion.
+
+## R3: adjust distance when local headings support the forecast
+
+supported_travel.py. Require weighted mean cosine ≥0.5 within a 75 px
+Gaussian. Move halfway toward historical travel fractions with a 35 px
+Gaussian and exp(5 × (cosine − 1)), reducing the change for low mass.
+Exploratory: compared 35/75 px, exponents 0/2/5, high vs low agreement
+on development. Low-agreement WE leader added six mixed severe misses.
+
+| Map | Mixed mean %, hits ≥80, severe <30 | S31 mean % | Latest | Hand |
+|---|---|---|---|---|
+| WE |71.815/126/9 → 71.902/126/9|74.97 → 75.04|79.09 → 79.07|68.15 unchanged (8)|
+| SP |65.786/99/28 → 65.826/100/28|68.57 → 68.62|71.31 → 71.49|67.16 → 68.41 (2)|
+
+S31 paired bootstrap intervals on change (pp): WE −0.005 to +0.158,
+SP −0.024 to +0.124. Three separate manual R3 replays unchanged.
+After band_gate combined WE3, S31 75.22 → 75.29 (38 hits); after
+sp_shadow combined SP3, 69.04 → 69.09 (35 → 34 hits). No promotion.
