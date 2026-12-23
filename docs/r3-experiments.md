@@ -653,11 +653,11 @@ actual travel on S31 gives WE 75.24 / SP 70.68%, while substituting
 actual heading gives 89.89 / 91.63%. Prioritize heading over distance.
 These are not attainable forecast scores or upper bounds.
 
-## Eight one-step profiles
+## Six one-step profiles
 
 phase_profiles.py chooses unchanged or 25/65/140 px smoothing per map
-and phase by mean overlap on S30S2 + PL + Playoffs. R2 uses just R1
-and local historical displacements vs a new concentric control. R3–5
+and phase by mean overlap on S30S2 + PL + Playoffs. R1 and R2
+are observations only. R3–5
 use observed pairs, never the previous prediction. A shared 65 px
 blend would lose eight S31 R3 hits; independent selection retains both
 R3 references (72/159). Reject losses in mean, ≥80 hits or <30 misses
@@ -667,6 +667,14 @@ designed after inspecting results, not independent confirmation.
 WE R4 rejected (22 → 23 severe S31 misses), SP R5 rejected (48.31 →
 47.95% S31). SP R4 unchanged. WE R5 25 px merits blind review:
 46.85 → 48.26% (79), 6 → 7 hits, 20 severe both; gameplay 48.83 →
-49.29% (6). R2 vs concentric: WE 23.47 → 49.05%, SP 23.32 → 33.14%
-on S31; not production gains. Gameplay R2 cases come from R3 input
-pairs, not separate blind calls. No changes to live or pending calls.
+49.29% (6). No changes to live or pending calls.
+
+profile_ladder.py pins these six research controls (including the WE5
+challenger). profile-baselines.json reports [sample count, mean IoU %,
+hits ≥80%, misses <30%] per cohort. S31 pools its two listed splits.
+Hand is the historical replay set, not the pending blind predictions.
+
+First priority WE R3: compare terrain clearance on either side of the
+forecast path. S30 development chose variant 6 (121 px smoothing,
+mean contrast, +0.25). S31 74.9659 → 74.9869%, hits 38 → 37; hand
+68.1485 → 68.3187%. Reject on lost hit. No other profile modified.
