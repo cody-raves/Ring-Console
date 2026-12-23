@@ -1358,3 +1358,8 @@ Post-reveal only: best of original and backward reflection averaged
 and left 0 / 3 severe misses. Even perfect selection among these four
 headings cannot reach 80 on either archive. Test continuous angles
 rather than tuning this switch threshold.
+
+Hindsight check: remove up to 20° of actual heading error per case
+without overshooting. Mean IoU reaches 79.38 WE and 78.95 SP. At 30°
+it reaches 81.07 and 82.04. These are upper bounds for capped heading
+corrections at fixed travel and radius, not forecast results.

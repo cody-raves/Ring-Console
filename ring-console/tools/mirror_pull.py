@@ -61,13 +61,24 @@ def evaluate(k, s):
         np.testing.assert_allclose(norm(both[:, :2]-x[:, 1, :2]),
                                    norm(z[:, :2]-x[:, 1, :2]), atol=1e-6)
         cols.extend([score(both, y), np.maximum(best, score(reverse, y))])
+        # Hindsight only: rotate toward the actual ray, stopping at the cap.
+        p = x[:, 1, :2]
+        v, truth = z[:, :2]-p, y[:, :2]-p
+        angle = np.arccos(np.clip((unit(v)*unit(truth)).sum(1), -1, 1))
+        for cap in (20, 30):
+            residual = np.maximum(0, angle-np.deg2rad(cap))[:, None]
+            ray = unit(truth)
+            rotated = ray*np.cos(residual)+ray[:, ::-1]*[-1, 1]*np.sin(residual)
+            rotated = np.where((norm(truth)>0)[:, None], rotated, unit(v))
+            cols.append(score(np.c_[p+norm(v)[:, None]*rotated, z[:, 2]], y))
         rows.extend(np.column_stack(cols))
     return np.vstack(rows)
 
 
 def report(name, a):
     print(name, ladder.summary(a[:, 0]))
-    print("both", ladder.summary(a[:, -2]), "best of four", ladder.summary(a[:, -1]))
+    print("both", ladder.summary(a[:, -4]), "best of four", ladder.summary(a[:, -3]))
+    print("post-reveal caps 20/30", (100*a[:, -2:].mean(0)).round(3))
     for i in (1, 6):
         call, best, flip, neg, wrong = a[:, i:i+5].T
         print("side" if i==6 else "pull", ladder.summary(call),
