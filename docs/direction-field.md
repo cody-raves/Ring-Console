@@ -542,3 +542,25 @@ its call. The private harness saves this alternative separately on
 new SP R3 trials; it does not change historical calls. The gain needs
 fresh validation, especially since reordering training rows changed
 the reference side ranker's five-fold partitions and S31 scores.
+
+### Measuring fresh reveals
+
+The private replay harness now has a read-only scoring preview:
+
+    python -m replay.direction_reveal LOCK.json ORIGINAL.png 3 REVEAL.png --revealed-at UTC_TIME
+
+Use the actual ISO 8601 UTC observation time and the reveal HUD round
+(3, 4 or 5). Supply the exact input PNG and a distinct unscanned,
+full-map screenshot from the same game. Confirm map, HUD, game and time
+manually; checksums and shared geometry cannot prove those facts.
+Review the measured white ring before attaching the verification object
+and setting status to scored. Leave uncertain cases pending and report
+coverage. Do not backfill a lock after seeing the answer.
+
+Historical measurement check only: 12 of 16 previously scored pairs
+passed automatically, including all four WE R5 pairs. Maximum difference
+from saved center coordinates or radius was 0.03 panel pixels. Three
+green R3 scans and one SP landmark mismatch were not accepted. These
+are not fresh predictions, and SP R5 still needs a real capture.
+The R5 search uses the previous measured circle and the visible rim,
+never the predicted center.
