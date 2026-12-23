@@ -1084,3 +1084,32 @@ Moving forecasts across narrow bands of historical destinations (25 px
 width, unit gain selected on S30 development) changed mixed R3 mean
 71.82 → 71.83 WE and 65.79 → 65.74 SP, adding a severe miss on each.
 No promotion.
+
+## Contact sets distance, history sets direction?
+
+contact_probe.py preserves the pinned heading and radius. Fit median
+travel separately for gaps >3 px and near-contact (±2 px), using eligible
+history only and retaining the reference elsewhere. R3 archive means:
+WE 71.815 → 70.056%, SP 65.786 → 64.548%. Full replacement also reduced
+both archive R4 and R5 means. A quarter blend gained seven WE R3 hits
+but added four severe misses. Narrow gaps (3,15] chosen after reviewing
+fresh calls improved SP R3 by 0.105 points (16 changes, only three S31)
+but hurt WE by 0.307. No promotion.
+
+R3 tests below hold radius fixed. Hindsight numbers select after reveal,
+not forecasts. Continuous travel uses closest point along each legal ray.
+The five rays are reference, ± origin-to-C1, C1→C2 and origin→C2, all
+starting at C2. Eleven options = 50% and 95% travel on each plus reference.
+Selector weights historical normalized moves by R2 proximity, contact gap
+and incoming similarity; switch for expected IoU margins 0/.05/.10.
+Even the best tested margin (.10) regressed.
+
+| Cohort | Reference | Selector | Hindsight reference ray | Hindsight five rays | Hindsight eleven options |
+|---|---:|---:|---:|---:|---:|
+| WE 306 |71.82|69.29|77.35|84.78|83.02|
+| SP 284 |65.79|64.41|70.75|83.34|80.99|
+| WE S31 79 |74.97|73.81|78.10|82.99|81.43|
+| SP S31 80 |68.57|67.36|73.78|83.85|81.45|
+
+These limits apply only to the tested direction sets. Repeated replay,
+not prospective validation. No production changes.
