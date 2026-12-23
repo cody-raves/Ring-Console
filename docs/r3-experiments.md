@@ -1613,3 +1613,40 @@ opposite approaches barely changed scores. Retaining the closer half
 by approach angle improved S31 WE 74.25 → 74.40 and hand 67.92 → 68.21
 but lost one mixed hit. SP hand fell 56.48 → 38.73 on two games.
 No production change.
+
+## Incorporating measured R1–R3 triples
+
+hand_increment.py applies the normalized change from adding triples to
+a compact fit to the existing R3 reference, either globally or only
+within 40 px of an added R2. Never extend partial records to R4/R5.
+
+| Replay | Control | Global | Local | Local active |
+|---|---:|---:|---:|---:|
+| WE hand, leave one out |68.15|69.53|69.64|2/8|
+| SP hand, leave one out |67.16|67.47|67.16|0/2|
+| WE archive, retrospective only |71.82|72.18|71.88|34/306|
+| SP archive, retrospective only |65.79|65.50|65.67|5/284|
+
+Hand games postdate archive outcomes, so archive rows test sensitivity,
+not forward performance. Local WE preserved 126 hits and reduced severe
+misses 9 → 8. Global WE lost one hit. On later screenshot replays
+global WE 64.35 → 65.14, SP 69.05 → 61.87 and 76.99 → 77.43;
+none triggered the local rule. All are replays, not new blind calls.
+
+Forward compact test: adding public S31 split 1 to S30 history for
+split 2 improved SP 65.22 → 68.43 (3 → 4 hits of 16), WE fell
+78.79 → 78.17 (10 → 11 hits of 20). Local-only 68.29 SP, 77.73 WE.
+Same-split five-fold local updates also reverse by split: WE +0.08
+then −0.67 pp, SP −1.09 then +0.63. No promotion.
+
+Collection simulation: reserve 32 prior public games, add eight
+according to third-nearest historical R2 distance, then score S31.
+16 draws per split; same games scored repeatedly, not new evidence.
+
+| Compact S31 | No additions | Random | Sparse first | Dense first |
+|---|---:|---:|---:|---:|
+| WE 79 |74.24|74.18|74.17|74.29|
+| SP 80 |65.69|65.87|66.04|65.81|
+
+Sparse-first SP reduced average severe misses 8.19 → 7.69 but gained
+fewer hits than random. Continue collecting all outcomes.
