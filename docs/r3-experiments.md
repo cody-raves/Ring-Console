@@ -822,3 +822,25 @@ fraction of available travel, similar vs control: WE .883 vs .858,
 SP .748 vs .757. Both descriptive paired bootstrap intervals include
 zero; shared historical neighbors limit independence. No strong evidence
 to filter by incoming direction alone at this distance.
+
+## Terrain matching for R3
+
+terrain_match.py samples valid, non-mountain coverage along 24 bearings
+around R2. Compare location-only votes to matching inner or full terrain
+profiles. Direct terrain matching hurt all three new examples. After
+inspection we also tested subtracting the terrain vote from the location
+vote. This exploratory inner-profile contrast ranked first among terrain
+variants on each map. Unrounded fresh replays improved 64.35 → 65.97%
+WE, 69.05 → 69.21% and 76.99 → 77.45% SP. Not blind improvements.
+
+| Set | Reference mean / hits | Location only | Inner contrast |
+|---|---:|---:|---:|
+| WE 306 |71.82 / 126|71.66 / 123|71.89 / 127|
+| WE S31 79 |74.97 / 38|75.03 / 36|75.22 / 37|
+| SP 284 |65.79 / 99|65.55 / 89|65.44 / 89|
+| SP S31 80 |68.57 / 34|67.59 / 28|68.00 / 28|
+
+WE S31 paired 95% bootstrap interval for mean change -0.16 to +0.68 pp.
+Split 2 (20) improved 79.09 → 79.64%, but one hit fell 80.11 → 78.99%.
+Quarter, half and three-quarter blends also lost a hit. SP mixed severe
+misses increased from 28 to 31. Neither profile promoted.
