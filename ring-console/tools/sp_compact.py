@@ -1,4 +1,4 @@
-"""Distill Storm Point R3 to the existing browser grid format, offline."""
+"""Distill R3 to the browser grid format. Defaults to Storm Point."""
 import base64
 import numpy as np
 from replay import grid_train, grid_learning_curve, hybrid, side_rank, gap_travel_check, transfer_field
@@ -12,26 +12,32 @@ else:
 SIZE, SIDE = grid_model.SIZE, grid_model.SIDE
 
 
-def cells(bank, points):
-    vec, ratio = grid_train._cells("SP", 3, bank, points)
+def cells(bank, points, key="SP"):
+    vec, ratio = grid_train._cells(key, 3, bank, points)
     outer, inner = np.median(bank[:, :2, 2], axis=0)
     prev = points-unit(points-SIDE/2)*(outer-inner)
     pairs = np.stack([np.c_[v, np.full(len(v), r)]
                       for v,r in ((prev, outer), (points, inner))], axis=1)
     room = inner*(1-ratio)
     call = np.c_[points+vec/127*room, np.full(len(points), inner*ratio)]
-    layers = terrain_route.layers(hybrid.layers("SP")[2])
-    fit = terrain_route.fit(bank[:, :3], layers, 100)
-    terrain = terrain_route.rotate(pairs, call, layers, fit)
-    ranked = side_rank.rotate(bank, pairs, terrain)
-    full = op.extend(bank, pairs, op.adjust("SP", bank, pairs, ranked))
+    if key == "SP":
+        layers = terrain_route.layers(hybrid.layers("SP")[2])
+        fit = terrain_route.fit(bank[:, :3], layers, 100)
+        first = terrain_route.rotate(pairs, call, layers, fit)
+        second = side_rank.rotate(bank, pairs, first)
+        full = op.extend(bank, pairs, op.adjust(key, bank, pairs, second))
+    else:
+        # WE already includes terrain in the base grid.
+        first = op.adjust(key, bank, pairs, call)
+        second = op.extend(bank, pairs, call)
+        full = op.extend(bank, pairs, first)
     def pack(z):
         v = (z[:, :2]-points)/room
         return np.rint(127*v/np.maximum(1, norm(v)[:, None])).astype(np.int8)
-    return [vec, pack(terrain), pack(ranked), pack(full)], ratio
+    return [vec, pack(first), pack(second), pack(full)], ratio
 
 
-def grids(bank, query=None):
+def grids(bank, query=None, key="SP"):
     if query is None:
         index = np.arange(SIZE**2)
     else:
@@ -41,7 +47,7 @@ def grids(bank, query=None):
     tables = np.zeros((4, SIZE**2, 2), dtype=np.int8)
     # Synthetic points only. Keep destination features bounded in memory.
     for chunk in np.array_split(np.arange(len(index)), (len(index)+511)//512):
-        values, ratio = cells(bank, points[chunk])
+        values, ratio = cells(bank, points[chunk], key)
         tables[:, index[chunk]] = values
     return tables.reshape(4, SIZE, SIZE, 2), ratio
 
@@ -55,13 +61,13 @@ def predict(table, ratio, x):
     return np.c_[p+delta, radius*ratio]
 
 
-def evaluate(s):
+def evaluate(s, key="SP"):
     rows = []
-    for public, x, y in gap_travel_check.cases("SP", 3, s):
+    for public, x, y in gap_travel_check.cases(key, 3, s):
         p = x[:, 1, :2]
-        bank = np.vstack(transfer_field.banks("SP", s)) if s in ladder.TEST else public
-        tables, ratio = grids(bank, p)
-        control = grid_learning_curve.estimate("SP", 3, public, x)
+        bank = np.vstack(transfer_field.banks(key, s)) if s in ladder.TEST else public
+        tables, ratio = grids(bank, p, key)
+        control = grid_learning_curve.estimate(key, 3, public, x)
         calls = [control, *[predict(table, ratio, x) for table in tables]]
         if bank is public:
             np.testing.assert_allclose(control, calls[1])
@@ -69,15 +75,15 @@ def evaluate(s):
     return np.vstack(rows)
 
 
-def verify(s):
-    public, x, y = next(gap_travel_check.cases("SP", 3, s))
-    bank = np.vstack(transfer_field.banks("SP", s))
-    full, ratio = grids(bank)
-    sparse, r = grids(bank, x[:, 1, :2])
+def verify(s, key="SP"):
+    public, x, y = next(gap_travel_check.cases(key, 3, s))
+    bank = np.vstack(transfer_field.banks(key, s))
+    full, ratio = grids(bank, key=key)
+    sparse, r = grids(bank, x[:, 1, :2], key)
     np.testing.assert_allclose(predict(full[-1], ratio, x), predict(sparse[-1], r, x))
-    control, cr = grid_train.train("SP", 3, public)
+    control, cr = grid_train.train(key, 3, public)
     if s == "gameplay":
-        shipped, sr = grid_model.load("mp_rr_tropic_island_mu2", 3)
+        shipped, sr = grid_model.load(next(m for m,k in grid_model.MAPS.items() if k==key), 3)
         np.testing.assert_array_equal(control, shipped)
         assert cr == sr
     deltas = []
@@ -90,10 +96,16 @@ def verify(s):
     return {"ratio":ratio, "vectors":base64.b64encode(full[-1].tobytes()).decode("ascii")}
 
 
-if __name__ == "__main__":
-    data = {s:evaluate(s) for s in (*ladder.phase.TRAIN, *ladder.TEST, "S30S1")}
+def run(key):
+    data = {s:evaluate(s, key) for s in (*ladder.phase.TRAIN, *ladder.TEST, "S30S1")}
     for s,a in [*data.items(), ("S31", np.vstack([data["S31S1"],data["S31S2"]])),
                 ("mixed", np.vstack([v for k,v in data.items() if k!="gameplay"]))]:
         print(s, *[ladder.summary(c) for c in a.T], flush=True)
     for split in ladder.TEST:
-        verify(split)
+        verify(split, key)
+
+
+if __name__ == "__main__":
+    for key in ("WE", "SP"):
+        print(key, flush=True)
+        run(key)

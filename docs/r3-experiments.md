@@ -1446,3 +1446,33 @@ and hand; public-only gameplay grid exactly matches the prior bundle.
 16 paired R2 center perturbations (2 px SD per axis) gave split 1
 +1.59 to +2.28 points, split 2 −0.08 to +1.11. Keep experimental:
 small split 2 gain is fragile and the research S31 baseline is 68.57.
+
+## R3 grid resolution on both maps
+
+sp_compact.py now supports WE as well. Existing terrain grid plus
+eligible tournament history for S31 and gameplay, axis rotation and
+outward extension before quantization. WE public grid → distilled 64:
+71.21 → 71.72 mixed (121 → 122 hits, 9 severe), 73.30 → 74.63 S31
+(33 → 35 hits), 63.81 → 68.18 hand (2 → 3 hits). Outward alone
+averaged 71.70 with 126 hits mixed. WE split 2 dropped 12 → 11 hits
+and paired 2 px center noise changed the gain to −0.25 to +0.54 pp.
+SP results reproduced. No bundle changes here.
+
+compact_resolution.py evaluates the same distilled model at 64 and
+128 cells per side. Adaptive uses 128 when coarse base vector spread
+exceeds 0.2 WE or 0.4 SP (existing research thresholds); average
+combines the two centers equally. Only queried cells fitted offline.
+
+| Mean IoU % / ≥80 / <30 | 64 | Adaptive | 128 | Average |
+|---|---|---|---|---|
+| WE 306 |71.72/122/9|71.97/127/10|71.96/129/10|71.85/124/10|
+| WE S31 79 |74.63/35/2|74.98/36/2|74.85/37/2|74.74/34/2|
+| WE latest 20 |78.26/11/0|79.05/12/0|79.03/13/0|78.64/11/0|
+| SP 284 |66.17/100/26|66.30/99/24|66.31/100/24|66.26/101/24|
+| SP S31 80 |67.82/33/8|68.22/33/8|68.51/34/8|68.16/34/8|
+
+At 128 the separate Sorting Factory replay improves 62.14 → 64.44,
+SP replays 54.90 → 62.96 and 76.81 → 77.56. Hand cohort: WE eight
+68.18 → 68.57 loses one hit; SP two 67.52 → 67.38. No blind claims.
+All finer WE variants add one severe miss on S30S1. SP 128 is a
+candidate for further validation; the present loader accepts only 64.
