@@ -2009,3 +2009,38 @@ Directional follow-up weights gains by the bearing from the contributor
 to historical queries and projects them onto the new query bearing.
 S31 WE3 74.97 → 74.98 (38 hits unchanged); SP3 68.57 → 68.61
 (34 → 32 hits). Mixed WE3 slipped to 71.80. Reject both.
+
+## Contact, predicted turn and the fixed origin
+
+contact_turn.py (private replay) estimates travel from historical median
+movement as a fraction of available room. Match clearance class (signed
+gap <=2 px vs wider), weight historical turns by proximity to the
+forecast turn, optionally also weight by the angle between map center
+→ older measured center and the incoming pull (30° bandwidth). Only
+historical examples use actual outgoing angles. The R3 radial vector
+starts at (677.5,677.5) in panel pixels. R4/R5 keep that same origin
+but use the latest measured pair, not a recursive prediction.
+
+WE3 unrestricted development-selected turn setting plus radial weighting
+raises mixed mean 71.82 → 72.00 but severe misses rise 9 → 15 and
+hand mean falls 67.73 → 66.06. Reject.
+
+Exploratory guard: only close pairs with predicted travel above 65%
+for R3 or 45% later; quarter blend, 20° R3 or 45° later. Mean IoU %,
+reference → guarded → guarded with extra origin weighting:
+
+| Profile | Mixed archive | S31 | Hand |
+|---|---|---|---|
+| WE3 |71.82 → 71.89 → 71.89|74.97 → 74.99 → 74.97|67.73 → 67.81 → 67.79 (9)|
+| SP3 |65.79 → 65.75 → 65.75|68.57 → 68.52 → 68.54|70.09 → 70.43 → 70.43 (4)|
+| WE4 |46.26 → 46.23 → 46.23|47.91 → 47.96 → 48.00|48.73 unchanged (9)|
+| SP4 |54.14 → 54.18 → 54.16|55.41 → 55.58 → 55.58|44.52 → 44.66 → 44.67 (4)|
+| WE5 |43.95 → 44.10 → 44.07|48.26 → 48.55 → 48.52|49.29 → 49.69 → 49.91 (6)|
+| SP5 |45.92 → 45.92 → 45.94|48.31 → 48.29 → 48.29|47.88 → 51.69 → 51.77 (1)|
+
+Paired S31 bootstrap (5000 resamples) includes zero for both R3
+variants on both maps. WE5 guard without extra radial weighting:
++0.30 pp [0.07,0.60], 7 hits and 20 severe unchanged, +0.11 pp
+average across eight input perturbations (2 px center, 1 px radius
+standard deviation). Exploratory intervals ignore repeated selection.
+Not blind. Keep WE5 for prospective comparison only. No live change.
