@@ -8,6 +8,10 @@ Estimate the next Apex Legends ring from a full-map screenshot. The GitHub Pages
 2. Select **Predict** once. The app automatically crops the map, detects both rings, then predicts. It stops if it cannot detect the pair.
 3. Check that the detected outlines follow both visible rings. The new circles are estimates. Each additional step uses the previous guess, so errors can accumulate.
 
+## Offline research
+
+[World’s Edge and Storm Point: paired next-ring results](docs/ring-behavior.md) · 590 Atlas paths and 10 gameplay matches. These experiments are separate from the browser predictor.
+
 ## World’s Edge: before and after
 
 8 recorded matches, 22 observed next rings. The percentages measure **mean ring overlap** (intersection divided by union), not the chance a prediction is right. Each reveal has equal weight. Both models use the same two observed circles; no chained predictions or missing reveals count.
