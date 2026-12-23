@@ -1333,3 +1333,28 @@ Hand R3 WE 68.15 → 67.37 (8), SP 67.16 → 67.67 (2).
 Direction is the larger R3 opportunity; matching turn histories
 locally did not recover it. This does not test removing map center
 from the reference or establish the game's generation mechanism.
+
+## R3: is counterpull recognition sufficient?
+
+mirror_pull.py. Project the pinned move onto the incoming R1→R2
+axis and its perpendicular. Independently reverse each component
+if a local historical vote strongly opposes its sign. Match on
+R2 location, incoming heading, travel fraction and unsigned forecast
+projection. Keep radius and travel fixed. The backward sign is a
+geometric proxy, not proof of the guide's vector subtraction rule.
+
+| Mixed archive | Reference | Forward/back | Left/right | Both | Both hits ≥80 | Both misses <30 |
+|---|---:|---:|---:|---:|---:|---:|
+| WE 306 |71.82|71.76|71.10|71.04|126 → 122|9 → 10|
+| SP 284 |65.79|65.09|64.11|63.49|99 → 91|28 → 35|
+
+Both on S31: WE 74.97 → 74.55 (79); SP 68.57 → 67.03 (80).
+No flips on 8 WE or 2 SP hand cases. Reject. The backward vote
+alone helped just 2/6 switches WE and 1/7 SP.
+
+Post-reveal only: best of original and backward reflection averaged
+74.71 WE / 68.72 SP; best of original and lateral reflection 75.61 /
+71.09. Best of all four including full reversal reached 79.17 / 74.26
+and left 0 / 3 severe misses. Even perfect selection among these four
+headings cannot reach 80 on either archive. Test continuous angles
+rather than tuning this switch threshold.
