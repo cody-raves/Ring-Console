@@ -85,20 +85,25 @@ def corrected(b,x,z):
     return np.where(origin.geometry(x)[3][:,5:6]>0,z,candidate)
 
 
+def variants(k,bank,x,z):
+    c = corrected(bank,x,z)
+    hit = origin.geometry(x)[3][:,5]
+    stable = np.ones(len(x),bool)
+    for j in (0,1):
+        for move in ((2,0),(-2,0),(0,2),(0,-2)):
+            shifted = x.copy()
+            shifted[:,j,:2] += move
+            stable &= origin.geometry(shifted)[3][:,5]==hit
+    safe = np.where(stable[:,None],c,z)
+    core = central_band.core(bank,x,z) if k=="SP" else z
+    both = np.where((norm(core[:,:2]-z[:,:2])>1e-8)[:,None],core,safe)
+    return c,safe,core,both
+
+
 def stress(k,s):
     rows = []
     for bank,x,y,z,_ in origin.ladder.phase.batches(k,3,s):
-        c = corrected(bank,x,z)
-        hit = origin.geometry(x)[3][:,5]
-        stable = np.ones(len(x),bool)
-        for j in (0,1):
-            for move in ((2,0),(-2,0),(0,2),(0,-2)):
-                shifted = x.copy()
-                shifted[:,j,:2] += move
-                stable &= origin.geometry(shifted)[3][:,5]==hit
-        safe = np.where(stable[:,None],c,z)
-        core = central_band.core(bank,x,z) if k=="SP" else z
-        both = np.where((norm(core[:,:2]-z[:,:2])>1e-8)[:,None],core,safe)
+        c,safe,core,both = variants(k,bank,x,z)
         rows.append(np.column_stack([score(v,y) for v in (z,c,safe,np.rint(z),np.rint(c),np.rint(safe),
                                                           core,both,np.rint(core),np.rint(both))]))
     return np.vstack(rows)

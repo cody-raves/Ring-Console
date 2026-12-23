@@ -1222,3 +1222,25 @@ overlapping score changes. Combined SP archive hits 99 → 102 and
 severe 28 → 27; latest 16 mean 71.309 → 72.342. Neither map's hand set
 nor the three new manual R3 cases triggered the miss rule. Exploratory
 only; no independent validation or replacement of the frozen reference.
+
+## Storm Point R3 blind comparison entry point
+
+In the private harness call sp_shadow.forecast(pairs) with shape (n,2,3)
+on the 1355 px panel before reveal. Record the three outputs in order:
+original research forecast, central correction, combined correction.
+The function rejects extra rings and checks containment. Both earlier
+manual SP research forecasts reproduced to 1e-6 px; neither is a new
+blind test. Keep the original as the announced primary.
+
+Full reruns with independent R1 and R2 center offsets uniform ±2 px per
+coordinate (eight draws plus their negatives, radii and reveals fixed)
+improved the combined S31 mean over the original on 16/16 runs. Across
+the same 80 cases, 68.576 → 69.074% on average (+0.447 to +0.618 pp);
+the latest 16 averaged 71.259 → 72.291%. Two hand cases unchanged
+between models. These runs test sensitivity, not 16 independent cohorts.
+
+Excluding S30 tournament history across all components: S31 67.298 →
+67.522% (30 hits and 10 severe either way), below full history 68.569
+→ 69.043% (34 → 35 hits, eight severe). Public-only combined won on
+the latest 16 (73.556 vs 72.342%) but lost on the preceding 64 (66.013
+vs 68.218%). Keep the source mix fixed for blind calls.
