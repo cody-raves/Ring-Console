@@ -89,6 +89,24 @@ def refine(points, p, room, bank, width, tolerance, gain, target):
     return p + room * bound((points + gain*delta - p) / room)
 
 
+def outer_consensus(points, p, room, bank):
+    """SP R4: prefer a local median pull if the field agrees within 60 degrees."""
+    ref = (points - p) / room
+    start = bank[:, 1, :2]
+    delta = bound((bank[:, 2, :2] - start) / (.5 * bank[:, 1, 2:]))
+    distance2 = np.sum((p[:, None] - start)**2, axis=-1)
+    w = np.exp(-.5 * (distance2 - distance2.min(axis=1, keepdims=True)) / 20**2)
+    w /= w.sum(axis=1, keepdims=True)
+    w = np.column_stack([w, np.full(len(p), .3)])[..., None]
+    steps = np.concatenate([np.broadcast_to(delta, (len(p), *delta.shape)), ref[:, None]], axis=1)
+    center = (w * steps).sum(axis=1) / w.sum(axis=1)
+    for _ in range(8):
+        weights = w / np.maximum(.01, norm(steps - center[:, None]))
+        center = (weights * steps).sum(axis=1) / weights.sum(axis=1)
+    agree = (unit(center)*unit(ref)).sum(axis=1, keepdims=True) >= .5
+    return np.where(agree & (norm(p - 677.5) >= 400), p + room * bound(center), points)
+
+
 def fit_predict(key, target, history, pairs, *, gain=1.5, correction=.9, penalty=6.):
     """Only same-map older games, cropped to (previous, parent, child); no IDs."""
     if key not in ('WE', 'SP') or target not in (3, 4, 5):
@@ -108,4 +126,6 @@ def fit_predict(key, target, history, pairs, *, gain=1.5, correction=.9, penalty
     if correction:
         width = {3: 45 if key == "WE" else 35, 4: 30, 5: 18}[target]
         points = refine(points, p, room, bank, width, {3: 25, 4: 18, 5: 10}[target], correction, target)
+    if key == "SP" and target == 4:
+        points = outer_consensus(points, p, room, bank)
     return np.column_stack([points, radius])

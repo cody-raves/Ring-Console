@@ -10,6 +10,10 @@ Estimate the next Apex Legends ring from a full-map screenshot. The GitHub Pages
 
 ## Offline research
 
+[Direction field: time-ordered replay](docs/direction-field.md) · 320 later Public paths.
+Mean overlap on R3 / R4 / R5: 68.17% / 48.33% / 45.20%. The field regressed
+on the separate gameplay check. Browser predictions are unchanged.
+
 [World’s Edge and Storm Point: paired next-ring results](docs/ring-behavior.md) · 590 Atlas paths and 10 gameplay matches. These experiments are separate from the browser predictor.
 
 ## World’s Edge: before and after
