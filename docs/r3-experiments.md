@@ -191,3 +191,30 @@ Mean IoU in percent. R3 ≥80% counts: mixed 225 → 221, S31 72 → 72,
 gameplay 3 → 5. Unconditional half vector reduced S31 R3 severe misses
 10 → 8 but lost four hits. No promotion: small gameplay gains do not
 offset inconsistent transfer. Treat gap as a risk indicator, not a flip.
+
+### R3 terrain by gap and heading error
+
+sector_probe.py uses the private replay harness. Fit 24 directions on
+earlier same-map examples in the same gap group. Compare geometry alone
+to geometry plus terrain and validity at four distances along each ray.
+Keep travel and radius fixed. Columns: outward baseline, geometry alone,
+geometry with baseline prior, terrain alone (including geometry), terrain
+with prior. Classify turns as forward (<60°), sideways (60–120°) or back
+(>120°), distinct from the previous binary 90° counter test.
+
+| Apply terrain with prior to | S31 correct sector | S31 mean IoU | Mixed mean IoU | Gameplay mean IoU |
+| --- | ---: | ---: | ---: | ---: |
+| Gap >2 px | 12 → 12 / 27 | 71.75 → 71.81 | 68.91 → 68.84 | 67.95 → 68.02 |
+| Gap ≤2 px (--tight) | 105 → 104 / 132 | 71.75 → 70.97 | 68.91 → 68.73 | 67.95 → 66.06 |
+
+Sector counts are for affected cases; IoU percentages include unchanged
+forecasts. No promotion. Even replacing every large-gap S31 prediction
+with a perfect circle would yield just 78.21% overall at this baseline.
+
+Post-reveal diagnostic: of 132 tight S31 starts, 61 had heading error
+below 15°, 40 at 15–30°, 18 at 30–60° and 13 at ≥60°. Rotating only the
+40 moderate errors to the true angle while retaining forecast travel
+and radius adds 5.29 points across 159, versus 3.99 for the 13 largest.
+The error bins are not available at prediction time. This motivates
+testing fine angular corrections on tight starts, not selecting cases
+using observed errors.
