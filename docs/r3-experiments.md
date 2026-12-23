@@ -2159,3 +2159,35 @@ one quarter of the difference between the two top-ranked moves
 Hand WE 69.50 (9) and SP 71.17 (4); S31 WE 75.27 and SP 68.77;
 mixed WE 71.72 and SP 65.51. Neither R3 method passes. SP4 mixed
 hits 56 → 58 and severe 65 → 63 but gain only .015 pp. No live change.
+
+## Do the conflicting inputs come from bad circle fits?
+
+input_pair_audit.py takes a local Downloads root. Rechecked all 124
+unique captures in the 73 pairs above against snapshot SHA-256.
+On each of 372 R1–3 outlines, sample 720 rays ±10 raw px around
+the recorded radius. Check near-stroke support on ≥95% of rays and
+estimate center/radius corrections by trimmed first-harmonic fit to
+white-stroke midpoints. The initial 540 usable-ray check flagged 533
+on one WE outline with overlapping ink. Require ≥360 usable rays plus
+the near-stroke check; minimum retained after trimming was 533 WE,
+565 SP. Largest center corrections 0.94/0.96 raw px; radius corrections
+0.23/0.21. This confirms local stroke alignment, not metadata accuracy,
+independence or identical game inputs. No exclusions or raw uploads.
+
+R3 center separations above 100 panel px: WE 3/44 (0/9 same primary
+category); SP 5/29 (3/10 same category). Thus category mixing alone
+cannot explain them. Pairs may share matches.
+
+fork_probe.py tests whether previous disagreements should temper a new
+forecast. Find historical pairs with both visible centers within 20 or
+40 px and R3 displacement vectors differing by >100 px (not absolute
+center separation). Use the closest pair midpoint in input space,
+ease toward its mean move only on the axis of disagreement, with 50 px
+Gaussian falloff. Choose strength .3/.7 and width on S30S2/PL/Playoffs.
+Exploratory after catalogue inspection; targets excluded from their
+own forecast history. Reject both:
+
+| R3 | Hand | S31 | Mixed | Mixed ≥80 / <30 |
+|---|---|---|---|---|
+| WE |67.73 → 67.41|74.97 → 74.92|71.82 → 71.77|126/9 → 126/9|
+| SP |70.09 → 70.00|68.57 → 67.01|65.79 → 65.37|99/28 → 93/27|
