@@ -765,3 +765,22 @@ after the 10% measured blend passed the baseline checks:
 Both public splits improved vs reference. Mixed mean is slightly below
 the local-only adjustment (46.36%). Retrospective selection; needs
 fresh scoring. No changes to live or pending calls.
+
+## Fresh-first R3 iteration
+
+fresh_loop.py fits only scored manual R3 errors, normalized by available
+travel and rotated into incoming coordinates, with four zero-error
+pseudo-observations per map. Freeze before scoring history. Fit scores
+use unrounded forecasts, never replace blind results. One WE and two SP
+games improved in-sample (64.35 → 70.38; 69.05 → 71.53, 76.99 → 77.25).
+
+| Archive | Reference | Map-wide | Local within 55 px |
+|---|---:|---:|---:|
+| WE 306 |71.82 / 126 / 9|71.27 / 120 / 11|71.83 / 126 / 9|
+| SP 284 |65.79 / 99 / 28|65.73 / 92 / 29|65.77 / 99 / 28|
+
+Mean % / hits / severe. Local follow-up changed 4 WE and 16 SP calls,
+no meaningful gain. The archive is reused, not an untouched test set.
+reach_check.py also tested extending short R3 forecasts after R2 used
+≥95% of available movement. Adding 10% of room gained five WE hits but
+added three severe misses. Keep both changes offline.
