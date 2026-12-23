@@ -36,7 +36,7 @@ def features(b,x,z):
     return calls,valid,np.concatenate([delta,donor[:,:,None],np.ones_like(donor[:,:,None])],2)
 
 
-def fit(k,b):
+def fit(k,b,extract=features):
     rows = []
     contrasts = []
     for fold in range(5):
@@ -44,7 +44,7 @@ def fit(k,b):
         bank,x,y = b[~held],b[held,:2],b[held,2]
         raw = estimate(k,3,bank,x)
         z = op.extend(bank,x,op.adjust(k,bank,x,raw))
-        calls,valid,f = features(bank,x,z)
+        calls,valid,f = extract(bank,x,z)
         values = dp.pool.fresh_local.scores(calls,y)
         data = np.concatenate([f,(values[:,1:]-values[:,:1])[:,:,None]],2)
         rows.append(data[valid])
@@ -57,9 +57,9 @@ def fit(k,b):
     return ridge(a),ridge(np.vstack(contrasts))
 
 
-def predict(k,b,x,z):
-    calls,valid,f = features(b,x,z)
-    switch,rank = fit(k,b)
+def predict(k,b,x,z,extract=features):
+    calls,valid,f = extract(b,x,z)
+    switch,rank = fit(k,b,extract)
     gain = np.where(valid,f@switch,-np.inf)
     yield z
     for coef in (switch,rank):
@@ -75,24 +75,24 @@ def predict(k,b,x,z):
         yield calls[np.arange(len(x)),1+order.argmax(1)]
 
 
-def evaluate(k,s):
+def evaluate(k,s,extract=features):
     rows = []
     for b,x,y,z,_ in dp.pool.bg.ladder.phase.batches(k,3,s):
         if s=='gameplay':
             a,_ = dp.pool.fresh_local.collect(k,3)
             x,y = a[:,:2],a[:,2]
             z = dp.pool.frame_shift.forecast(k,3,x,s)
-        rows.append(np.column_stack([score(c,y) for c in predict(k,b,x,z)]))
+        rows.append(np.column_stack([score(c,y) for c in predict(k,b,x,z,extract)]))
     return np.vstack(rows)
 
 
-def run(k):
+def run(k,extract=features):
     ladder = dp.pool.bg.ladder
-    dev = np.vstack([evaluate(k,s) for s in ladder.phase.TRAIN])
+    dev = np.vstack([evaluate(k,s,extract) for s in ladder.phase.TRAIN])
     j = 1+dev[:,1:5].mean(0).argmax()
-    hand = evaluate(k,'gameplay')
-    test = np.vstack([evaluate(k,s) for s in ladder.TEST[:2]])
-    mixed = np.vstack([evaluate(k,'S30S1'),dev,test])
+    hand = evaluate(k,'gameplay',extract)
+    test = np.vstack([evaluate(k,s,extract) for s in ladder.TEST[:2]])
+    mixed = np.vstack([evaluate(k,'S30S1',extract),dev,test])
     print(k,j,flush=True)
     for label,a in [('hand',hand),('S31',test),('mixed',mixed)]:
         old,new = a[:,0],a[:,j]

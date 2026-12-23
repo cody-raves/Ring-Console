@@ -2280,3 +2280,26 @@ Forced top alternative where available (diagnostic): gain-only rescues
 31 available rescues for either ranker, even before the switch gate.
 Forced pairwise means drop to 54.32 WE and 47.65 SP. Reject both.
 This is a ranking limitation, not only an overly conservative gate.
+
+## Relative playable terrain in the R3 selector
+
+terrain_gain.py passes the previous paired_gain replay an augmented
+feature extractor, retaining the same proposal bank and folds. Compare
+each candidate to primary on 32 bearings × six equal-area radial bands:
+valid and non-mountain area, angular variability, inner and forward
+coverage, clear sectors and clearance. These masks are proxies only.
+Rechecked identical primary scores on S31 and hand with and without
+these features. Choose switch settings on older development splits.
+
+| Mixed archive | Primary | Previous selector | Terrain selector |
+|---|---|---|---|
+| WE 306 |71.82/126/9|71.61/126/9|71.73/125/9|
+| SP 284 |65.79/99/28|65.80/100/28|66.02/100/28|
+
+WE selected .05 threshold and .35 blend; no S31 or hand changes.
+SP selected zero threshold and full replacement. Its one S31 change
+was in split 1 and reduced S31 68.57 → 67.90, severe 8 → 9. Same
+setting without terrain made no S31 changes. None on four SP hand
+games either. Forced pairwise alternative rescued 12/31 possible
+severe misses vs 10/31 previously but lowered mean to 55.39 WE and
+48.58 SP. Reject. No production change.
