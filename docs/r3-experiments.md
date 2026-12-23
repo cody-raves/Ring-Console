@@ -162,3 +162,32 @@ Adding only earlier-split recovered paths to training on the unchanged
 80 SP S31 cases moved R3 68.57% → 68.30% (34 → 33 hits), R4 55.41% →
 55.32%, R5 48.31% → 48.32%. Keep the original benchmark fixed and
 retain the two cases separately. No production change.
+
+### Does the measured approach beat a radial approximation?
+
+The close SP pair above differs by only 1.82° in incoming direction.
+Signed edge clearances are −0.38 and +0.64 px, within rounding noise.
+Both appear to touch; the gap cannot distinguish these two outcomes.
+
+Across both maps, a counter means the next center moves more than
+90° away from the previous move. For R3, gaps over 2 px on the 1355 px
+panel had 62/120 counters vs 88/470 for tighter pairs. On S31 alone:
+11/27 vs 22/132. This association does not tell us the new heading.
+
+approach_probe.py learns a correction from five-fold out-of-fold grid
+errors in the eligible history. It contrasts observed and radial
+approaches with the forecast, weighted by gap and map position.
+Output order: baseline, half/full vector, half/full heading-only,
+then the same four restricted to gaps over 2 px. Private replay required.
+The gap restriction was explored after the unconditional runs.
+
+| Half vector, gap >2 px | Mixed (590) | S31 (159) | Gameplay (10/10/7) |
+| --- | ---: | ---: | ---: |
+| R3 | 68.91 → 68.90 | 71.75 → 71.81 | 67.95 → 68.57 |
+| R4 | 50.06 → 49.51 | 51.69 → 51.33 | 47.19 → 49.13 |
+| R5 | 44.53 → 44.54 | 47.58 → 46.93 | 48.69 → 48.86 |
+
+Mean IoU in percent. R3 ≥80% counts: mixed 225 → 221, S31 72 → 72,
+gameplay 3 → 5. Unconditional half vector reduced S31 R3 severe misses
+10 → 8 but lost four hits. No promotion: small gameplay gains do not
+offset inconsistent transfer. Treat gap as a risk indicator, not a flip.
