@@ -2044,3 +2044,28 @@ variants on both maps. WE5 guard without extra radial weighting:
 average across eight input perturbations (2 px center, 1 px radius
 standard deviation). Exploratory intervals ignore repeated selection.
 Not blind. Keep WE5 for prospective comparison only. No live change.
+
+## R3 forward or backward: error accounting
+
+axis_quantile.py in private replay. Negative projection of the R2→R3
+step onto R1→R2 means backward; zero counts as forward. Mixed archive
+includes development rows, not a blind test. Confusion counts for the
+pinned forecast, and mean IoU split by correctness of this binary sign:
+
+| Map | Correct forward | False reversal | Missed reversal | Correct reversal | Right sign | Wrong sign | Wrong sign among <30% |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| WE |185|25|33|63|77.44|47.77|9/9|
+| SP |218|12|20|34|70.07|32.02|18/28|
+
+On S31 the imbalance flips: 13 false reversals and 8 missed reversals.
+These are retrospective labels, not an alert available before the reveal.
+The sign alone ignores lateral error, especially on SP.
+
+Keep lateral travel fixed; estimate forward travel from the weighted
+median of past moves in the query frame, shrinking to the reference
+with three units of prior weight. Choose by S30S2/PL/Playoffs mean:
+both choose 40 px spatial width, 0.3 lateral width in units of available
+travel, only on sign conflict. Mixed sign errors remain 58 WE / 32 SP.
+WE mixed 71.82 → 71.40; S31 74.97 → 74.25; hand 67.73 → 65.43 (9).
+SP mixed 65.786 → 65.787; S31 68.569 → 68.575; hand 70.09 → 69.96 (4).
+Reject. Keep the observed pair as inputs; do not hard-code reversal bias.
