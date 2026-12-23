@@ -77,3 +77,33 @@ parents and same-round historical neighbors. Across 590 mixed paths,
 R4 fell 50.06% → 49.99% and R5 fell 44.53% → 44.37%. R5 severe
 misses rose from 165 to 175. No late-round switch. The two probes
 require the same private harness as outward_probe.py.
+
+### R3 terrain: a subset reached 80%, not the full sample
+
+disk_probe.py learns a lateral turn from the difference in terrain on
+either side of the forecast, averaging over disks at half, full and
+1.5 times nominal R3 radius. Five-fold training on historical compact
+predictions only. This table shows the least regularized setting (ridge 2),
+selected after comparing three settings. Brackets count calls ≥80%.
+
+| Sample | Outward | Disk correction |
+| --- | ---: | ---: |
+| WE mixed (306) | 71.82% [126] | 71.54% [120] |
+| WE S31 (79) | 74.97% [38] | 75.46% [36] |
+| WE S31 Split 2 (20) | 79.09% [13] | 80.60% [12] |
+| WE gameplay (8) | 68.15% [2] | 67.71% [2] |
+| SP mixed (284) | 65.79% [99] | 65.26% [88] |
+| SP S31 (80) | 68.57% [34] | 68.38% [29] |
+| SP gameplay (2) | 67.16% [1] | 62.02% [1] |
+
+Ridge 20 reached 80.10% [13] on WE Split 2 but still lost five
+mixed WE hits. The independent rim_probe.py experiment avoided obstacles
+on the circumference and lost 1.02 points on pooled S31. Both scripts
+require the private replay harness. Keep the outward challenger unchanged.
+
+SP risk check: a dot product below 0.5 between the forecast direction
+and the Gaussian-weighted mean of historical R2→R3 unit directions
+(50 px bandwidth around the measured R2) flagged seven of eight severe
+S31 misses. Halving travel on such calls reduced severe misses from 28
+to 19 across 284 SP paths but lowered mean overlap from 65.79% to 65.09%
+and hits from 99 to 93. A warning is not necessarily a better forecast.
