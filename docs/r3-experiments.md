@@ -919,3 +919,20 @@ SP uses the radial median instead of WE incoming median. Clean archive
 34 → 31 hits, 8 → 9 severe. Stress mean changes -0.390 to -0.302 pp
 despite gains on the two prior hand cases on average. Reject SP variant.
 WE agreement remains a shadow only; no fresh eligible reveal yet.
+
+## R3 error budget and severe-miss warning
+
+error_budget.py asks what happens if every sub-30% call alone becomes
+perfect. S31 WE reaches 76.91%, SP 76.71%, so fixing only the worst
+misses cannot achieve 80%. Hindsight replacement of only the heading
+for WE's 29 calls in the 60–80% band would add 6.07 pp; for SP's 14
+calls in the 30–60% band it would add 7.30 pp. These are diagnostics.
+
+Use disagreement with nearby historical headings (50 px Gaussian) as
+a warning. Set a per-map cutoff at the 80th percentile of S30 split 2,
+PL and Playoffs pooled, then score S31. WE flags 3/79, neither severe
+miss. SP flags 21/80, catching 7/8 severe misses (7/21 precision).
+Halving flagged SP travel gives 68.57 → 68.82% S31, 34 hits unchanged,
+8 → 4 severe. But mixed SP falls 65.79 → 64.93%, 99 → 92 hits, and
+prior hand falls 67.16 → 64.98% (2). A 65% travel cap still costs
+three mixed hits. Do not change the live forecast.
