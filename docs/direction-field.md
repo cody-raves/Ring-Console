@@ -527,3 +527,18 @@ from 44.80% to 45.45%. It cost two hits on the 306-path mixed
 archive (46.26% to 45.93%) while reducing severe misses from 96 to 94.
 The S31 subset used the combined reference; earlier cases used compact
 forecasts with the same splits as the smoothing audit.
+
+### R3 experimental track
+
+[Three offline probes and synthetic checks](https://github.com/cody-raves/Ring-Console/blob/945762f/docs/r3-experiments.md)
+are isolated from Pages. Of 159 S31 games, 52 had a previous R3 center
+within 10 px of the reveal despite an R2 separation over 40 px. This is
+a hindsight observation, not a filter available during a forecast.
+
+Ranking prior destinations improved SP S31 from 67.99% to 68.50%
+(32 → 34 hits in 80), but only 65.68% → 65.74% across 284 mixed
+SP cases. Neither SP hand game had enough nearby examples to change
+its call. The private harness saves this alternative separately on
+new SP R3 trials; it does not change historical calls. The gain needs
+fresh validation, especially since reordering training rows changed
+the reference side ranker's five-fold partitions and S31 scores.
