@@ -2130,3 +2130,32 @@ SP4 ungated 15% after sector_vote #3: mixed 54.48/59/62, S31
 adjustment), positive in both splits and all eight noise replicas
 (2 px center, 1 px radius SD; mean +0.97 pp). One fewer hit than
 sector alone, so keep both for blind comparison. No live change.
+
+## Learning which past moves transfer
+
+44 WE and 29 SP unordered match pairs have both R1 and R2 centers
+within 20 panel px of their counterparts. Median R3 separation is
+23.9 and 38.2 px respectively (max 139.0 and 182.9). Pairs share games.
+
+transfer_overlap.py trains ridge on historical pairs within 150 px of
+each other at the parent. Target: equal-radius overlap after transferring
+normalized motion. Compare a spatial vote to the same vote including
+approach, separation and orientation features. Add a fraction of their
+difference to the pinned call. Select temperature and fraction only on
+S30S2/PL/Playoffs. Mixed archive includes development, not blind.
+
+| Mean IoU % | Hand | S31 | Mixed |
+|---|---|---|---|
+| WE3 |67.73 → 67.73|74.97 → 75.03|71.82 → 71.81|
+| SP3 |70.09 → 70.50|68.57 → 68.69|65.79 → 65.75|
+| WE4 |48.73 → 48.87|47.91 → 47.99|46.26 → 46.24|
+| SP4 |44.52 → 44.98|55.41 → 55.62|54.14 → 54.16|
+| WE5 |49.29 → 47.72|48.26 → 48.43|43.95 → 44.02|
+| SP5 |47.88 → 49.91|48.31 → 47.74|45.92 → 45.77|
+
+R3 lost two S31 hits per map. Exploratory alternative: only apply
+one quarter of the difference between the two top-ranked moves
+(temperature .15). Top choice changed in 4/79 WE and 12/80 SP on S31.
+Hand WE 69.50 (9) and SP 71.17 (4); S31 WE 75.27 and SP 68.77;
+mixed WE 71.72 and SP 65.51. Neither R3 method passes. SP4 mixed
+hits 56 → 58 and severe 65 → 63 but gain only .015 pp. No live change.
