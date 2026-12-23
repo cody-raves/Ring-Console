@@ -388,3 +388,30 @@ model gain. Shortening travel by up to 25% based on this margin lost
 correction. WE gameplay R3 had only five flagged and three other cases
 (67.56% vs 69.12%); neither SP gameplay R3 case was flagged.
 Use for error analysis, not to discard hard cases or claim confidence.
+
+## Choosing a direction when neighbors disagree
+
+`ellipse_probe.py` compares the research call with copying the nearest
+heading or choosing between it and its nearest opponent by incoming
+displacement similarity. Travel and radius are held fixed. On flagged
+S31 R3 cases the three means were WE 66.27 / 62.54 / 54.26% (32),
+SP 62.16 / 55.96 / 49.70% (24). The approach rule scored 71.11%
+vs 67.56% on five flagged WE gameplay calls. Reject: the mixed archive
+also favored the reference (65.55 vs 52.29% WE, 61.27 vs 42.49% SP).
+
+Also compare circular historical weights to ellipses aligned with
+each historical pull. Shift the forecast direction by half the
+difference between the weighted heading vectors. Exploratory choices
+after a width/ratio sweep, not independent validation:
+
+| S31 test | IoU before → after | ≥80% | <30% | Mixed archive IoU |
+|---|---:|---:|---:|---:|
+| WE R3 along 50 px / across 25 px |74.97 → 75.17|38 → 35|2 → 2|71.82 → 71.96|
+| SP R3 along 50 px / across 25 px |68.57 → 68.28|34 → 31|8 → 8|65.79 → 65.77|
+| SP R4 along 25 px / across 50 px |55.41 → 55.74|12 → 17|14 → 12|54.14 → 53.96|
+| WE R5 along 25 px / across 50 px |46.85 → 47.07|6 → 6|20 → 19|43.23 → 43.38|
+
+All five extra SP R4 hits came from S31 split 1 (64 cases); split 2
+kept one hit out of 16 and fell from 49.88 to 49.22% mean. Mixed SP R4
+netted one extra hit in 284. Neither gameplay SP R4 call changed hit
+status. No deployment.
