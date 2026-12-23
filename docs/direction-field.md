@@ -195,6 +195,28 @@ slipped from 74.50% to 74.18%. Across 27 hand calls, mean improved from
 went from 62.80% to 65.56%. The new combination is for future paired
 pre-reveal checks only; no live change or retroactive forecasts.
 
+### Storm Point R3: rank nearby angles
+
+Compare the original bearing with two alternatives at ±25°. Train a
+ridge regression on five out-of-fold groups of earlier compact calls.
+Use incoming direction, map position, and local concentrations of
+historical R2, R3 and R5 centers to estimate relative overlap. Combine
+the three directions by soft weighting, favoring the unmodified call
+by 0.04 in predicted overlap. Preserve radius and travel distance.
+
+| Sample | Starting model | Before → after | ≥80% | Below 30% |
+| --- | --- | ---: | ---: | ---: |
+| S30 split 2 (76) | Compact | 63.36% → 63.63% | 21 → 17 | 8 → 6 |
+| ALGS (74) | Compact | 66.42% → 66.82% | 24 → 27 | 9 → 9 |
+| S31 (80) | Combined | 67.05% → 67.99% | 28 → 32 | 7 → 8 |
+| Hand (2) | Combined | 56.51% → 64.79% | 0 → 1 | 0 → 0 |
+
+Tournament tests use only Public S30 training. S31 and hand tests use
+the combined training pools above. This is an offline trial, not a
+blind result. Additional S31 hits came with an extra severe miss. The
+two gameplay examples do not establish a reliable effect. New SP R3
+forecasts can now record the angle alternative separately before reveal.
+
 ## Offline transfer trial
 
 This compares the **selectable compact grid** with a new offline candidate,
