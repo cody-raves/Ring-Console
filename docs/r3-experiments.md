@@ -1119,3 +1119,27 @@ Equal-budget control: replace the five directions with evenly spaced
 Hindsight mean WE 83.16% (S31 81.96%), SP 76.94% (S31 78.33%).
 Guide-derived directions improved SP coverage by 4.05 pp but WE by
 −0.14 pp. This does not demonstrate pre-reveal selection ability.
+
+## Can terrain and prior endings select a vector?
+
+guide_rank.py learns differences in IoU relative to the research call
+from eligible S30 split 2 and tournament replays, fitting each map
+separately. Features compare bearings, contact, travel, terrain clearance,
+validity and historical R3/R5 density. No R6 labels. Compare replacement
+at predicted gain thresholds of 0, 2.5 and 5 points. Listed below: the
+strictest threshold. Direction-only refits the ranker on four alternatives
+with the reference travel locked and checked.
+
+| S31 R3 | Reference | All 11 | Direction only | 95% travel on original ray only |
+|---|---:|---:|---:|---:|
+| SP 80 |68.569|68.405|67.807|68.569|
+| WE 79 |74.966|75.119|74.966|74.646|
+
+Full selection added a severe miss on each map. WE latest 20 fell
+79.091 → 77.828%. One separate SP replay went from 69.05 to 93.7%
+by selecting the 95% travel option, motivating a restricted retest.
+Require that option to win the full ranking. For older games fit on
+five-fold out-of-fold predictions within each eligible bank. Mixed SP
+284: 65.786 → 65.788%, 99 → 100 hits, 28 → 29 severe. Mixed WE 306:
+71.815 → 71.784%, 126 → 127 hits, 9 → 10 severe. Reject all three;
+fresh result is retrospective, not a blind gain.
