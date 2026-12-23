@@ -107,3 +107,24 @@ and the Gaussian-weighted mean of historical R2→R3 unit directions
 S31 misses. Halving travel on such calls reduced severe misses from 28
 to 19 across 284 SP paths but lowered mean overlap from 65.79% to 65.09%
 and hits from 99 to 93. A warning is not necessarily a better forecast.
+
+### Can a second direction recover the misses?
+
+agreement_probe.py groups historical directions around the R2 center
+using the same 50 px weights. Initialize two groups on the forecast and
+its opposite, then reassign by cosine similarity for eight rounds.
+When agreement is below 0.5 and the second group carries over 10% of
+the weight, test its direction with the original travel and radius.
+All cases count, including unchanged calls.
+
+| Set | Original | Switch | Better switches | Best of two after reveal |
+| --- | ---: | ---: | ---: | ---: |
+| Mixed (590) | 68.91% | 60.84% | 54/213 | 71.43% |
+| S31 (159) | 71.75% | 63.24% | 16/63 | 74.76% |
+| Hand (10) | 67.95% | 51.50% | 2/7 | 70.93% |
+
+The last column uses answers and limits only this pair of candidates.
+S31 low agreement flagged 9 of 10 severe misses, but also 17 of 72
+hits. Below/above threshold mean overlap: S31 62.48% (63) / 77.83%
+(96); mixed 63.39% (216) / 72.10% (374); hand 72.36% (7) / 57.67%
+(3). The signal is not a calibrated confidence score. No switch.
