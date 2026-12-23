@@ -172,6 +172,29 @@ On the separate hand sample, a quarter → all available Public history gave
 61.69% → 62.80% (10 R3), 44.87% → 44.12% (10 R4), and
 49.76% → 48.59% (7 R5). No default change.
 
+## Combined offline trial
+
+Compared with the selectable compact field, not the app default. Pool
+older Public paths with the 144 S30 tournament-only paths described below
+at equal weight. Use the selective grid refinement above, the terrain
+profile rotation on SP R3 and WE R5, and the gap adjustment on SP R5 only.
+No S30 or tournament path counts as a test here. Each round starts from
+measured rings. This is a retrospective combination of explored variants.
+
+| S31 (159 games) | Compact → combined | ≥80% | Below 30% | Counters caught |
+| --- | ---: | ---: | ---: | ---: |
+| R3 | 69.75% → 70.78% | 61 → 66 | 11 → 9 | 25 → 25 of 33 |
+| R4 | 49.15% → 51.69% | 21 → 18 | 45 → 36 | 26 → 31 of 56 |
+| R5 | 45.20% → 47.58% | 16 → 14 | 49 → 38 | 28 → 30 of 53 |
+| All 477 | 54.70% → 56.68% | 98 → 98 | 105 → 83 | 79 → 86 of 142 |
+
+R3 gained 12 hits and lost seven. Its 95% paired bootstrap interval
+for mean change was −0.15 to +2.27 points. The latest 36 R3 calls
+slipped from 74.50% to 74.18%. Across 27 hand calls, mean improved from
+52.20% to 54.39%, still below the default's 67.73%. Ten hand R3 calls
+went from 62.80% to 65.56%. The new combination is for future paired
+pre-reveal checks only; no live change or retroactive forecasts.
+
 ## Offline transfer trial
 
 This compares the **selectable compact grid** with a new offline candidate,
