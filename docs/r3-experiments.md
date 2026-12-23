@@ -1010,3 +1010,34 @@ but one hand hit drops from 80.65 to 79.32%. Reducing WE4 gain to .1
 two severe archive misses (96 → 94 of 306), and gives 46.29% archive,
 47.94% S31 and 44.95% hand (8). Exploratory only: the hand set influenced
 the rule, and the gains are too small to warrant a live change.
+
+## Is the previous movement surprising for this location?
+
+innovation_probe.py fits normalized incoming and outgoing displacement
+from parent center using kernel ridge regression. Delete each training
+row from its own fit using the inverse diagonal (checked against 216
+explicit refits). Regress the outgoing residual on the incoming residual
+using a shared scalar or 2×2 matrix, globally or within 120 px. Use
+40/100 px kernels and half/full gains. Query answers are for scoring only.
+
+With a simpler location-only control at 40 px, adding the global scalar
+raised S31 R3 mean 70.203 → 70.220% WE and 62.471 → 62.838% SP.
+At 100 px the SP change reversed. This does not rule out other R1 signals.
+Selecting by S30 split 2 + tournaments, then adjusting the stronger
+research controls, gave the following S31 means (WE 79, SP 80):
+
+| Target | WE | SP |
+|---|---|---|
+| R3 |74.966 → 74.659|68.569 unchanged|
+| R4 |47.913 → 47.827|55.411 → 55.203|
+| R5 |48.255 → 48.382|48.314 → 48.472|
+
+The selected WE5 correction added two severe archive misses; SP5 added
+one severe S31 miss. Exploratory half-strength retest after seeing these
+regressions: WE5 index 1 halfway from the pinned forecast (clip before
+blending) improved S31 to 48.320%, hand 49.293 → 49.816% (6), mixed
+43.947 → 43.950% (306), hits 17 → 18, severe 82 unchanged. Rounded
+mixed 43.909 → 43.966%, hits 18 → 20, severe 82 unchanged. SP5 half
+strength lost ground on the single hand game and added a rounded severe
+miss in S31 split 1. Keep WE5 for offline comparison only. No change
+to locked calls, reference profiles, or production.
