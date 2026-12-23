@@ -262,3 +262,28 @@ Picking the closest historical correction or baseline after seeing the
 answer gave 84.31% and 69.91% respectively (mixed: 78.71% and 61.16%).
 The menu can approximate R3 on S31, but the selection rule does not
 transfer. No promotion.
+
+### Do several similar matches beat one?
+
+quorum_probe.py (private replay) ranks prior pairs by parent position and
+normalized incoming displacement. Among five neighbors require three
+eligible directions within 25° of one anchor. The stricter vote requires
+two canonical source categories. Output columns: baseline, nearest, vote,
+nearest on strict cases, strict vote. Unchanged calls count. Both the
+single and group forecasts preserve baseline travel and radius.
+
+| S31, 159 per ring | Strict cases | Reference | Single | Group | Group ≥80% | Group <30% |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| R3 historical heading | 119 | 71.75 | 68.44 | 67.90 | 72 → 51 | 10 → 10 |
+| R4 historical heading | 71 | 51.69 | 50.74 | 52.04 | 18 → 23 | 36 → 40 |
+| R5 historical heading | 34 | 47.58 | 46.90 | 46.76 | 14 → 15 | 38 → 41 |
+| R3 reachable destination | 48 | 71.75 | 70.77 | 71.40 | 72 → 69 | 10 → 12 |
+| R4 reachable destination | 19 | 51.69 | 51.06 | 51.65 | 18 → 20 | 36 → 37 |
+| R5 reachable destination | 1 | 47.58 | 47.75 | 47.79 | 14 → 14 | 38 → 38 |
+
+Mean IoU percentages. With --destination, use rays from the current
+parent to historical child centers within the travel budget (+2 px).
+On the mixed 590, strict destination voting affected 78/33/1 cases
+and gave 68.69/49.99/44.58 versus 68.91/50.06/44.53. On gameplay,
+R3 gained one hit (3 → 4) but R4 lost two (3 → 1); R5 never changed.
+The R4 heading gain also reversed on mixed (50.06 → 49.49). No rollout.
