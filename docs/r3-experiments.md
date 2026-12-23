@@ -1910,3 +1910,38 @@ vote from zero as the second destination moves inside reach. Widths
 65.840 on 284, S31 68.569 → 68.647 on 80, latest 71.309 → 71.204 on
 16. No net hits or severe count changes. Two hand and two separate
 manual SP3 cases unchanged. No promotion.
+
+## What did the latest public batch buy us?
+
+fresh_local.py, private replay. Use the 10 hand R3 cases plus three
+separately scored manual matches. Hold out the query when adding other
+hand triples. Reuse only measured observations for each target, including
+R4 replay labels; no R5 imputation. Pending calls excluded. No change
+to the original blind ledger. Weights 1 or 4 within 40 or 80 panel px,
+tapering to zero, applied to the change in local heading. One WE R3 pair
+within 80 px and none on SP. At 40 px ×4 WE hand LOO 67.73 → 68.27
+on nine calls, 2 → 3 hits. None of the three later R3 replays changed
+from adding the earlier hand triples. Adding all fresh triples back to
+older games is retrospective only: 40 px ×4 mixed WE 71.82 → 71.87
+(126 → 125 hits), SP 65.79 → 65.74. No local override.
+
+Forward ablation: withhold the latest eligible public split, then refit
+the research pipeline including it. Same tournament pool. Whole paths
+with mixed source aliases excluded unless all sources eligible. Near
+input pairs can represent distinct paths; verify split and exact path
+disjointness, not just center proximity. Means are next-circle IoU %.
+
+| Phase | S31S1: add S30S2 | S31S2: add S31S1 | Hand: add S31S2 |
+|---|---:|---:|---:|
+| WE3 |69.54 → 73.57|78.88 → 79.09|66.79 → 67.73|
+| SP3 |65.10 → 67.88|68.76 → 71.31|69.01 → 70.09|
+| WE4 |41.78 → 46.59|49.03 → 51.81|50.07 → 48.73|
+| SP4 |49.45 → 56.79|52.96 → 49.88|43.70 → 44.52|
+| WE5 |47.23 → 50.35|42.49 → 42.07|49.46 → 49.29|
+| SP5 |43.53 → 47.37|50.61 → 52.08|46.02 → 47.88|
+
+Test sizes WE 59/20/9 (hand R5 6), SP 64/16/4 (hand R5 1).
+R3 hits WE 21 → 25, 9 → 13, 3 → 2; SP 22 → 27, 6 → 7,
+1 → 1. WE S31S1 severe 1 → 2. This measures the contribution of
+history already in the research baseline, not a gain over that model
+or proof that newer games deserve more weight than older ones.
