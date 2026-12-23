@@ -1389,3 +1389,32 @@ Separate screenshot replays with unrounded reference calls, not blind:
 Sorting Factory 64.35 → 65.47, Storm Point 69.05 → 68.47 and
 76.99 → 77.86. Reject global calibration; matching the predictor
 does not eliminate regression. No R4/R5 or live changes.
+
+## Pages defaults versus profile ladder
+
+pages_pair.py uses the default first prediction from two measured
+circles at 1355 px, not screenshot detection or recursive forecasting.
+Checked local engine sources and data against gh-pages d7214b8 engine.zip
+after newline normalization. WE tuned; SP Classic. Research is the
+profile ladder, not the optional compact grid. Choose among 12.5%, 25%
+and 50% Pages weight on S30S2 and tournaments. All chose 12.5%.
+Mixed includes development and earliest split leave-one-out. Best of
+two uses revealed answers, not a forecast.
+
+| Mixed | Pages | Research | Blend | Best of two | Hand n: Pages → research |
+|---|---:|---:|---:|---:|---|
+| WE3 306 |53.48|71.82|70.94|75.34|8: 67.90 → 68.15|
+| SP3 284 |39.24|65.79|64.76|68.85|2: 51.45 → 67.16|
+| WE4 306 |36.09|46.26|45.92|53.55|8: 71.03 → 44.80|
+| SP4 284 |28.96|54.14|52.48|59.05|2: 45.10 → 56.77|
+| WE5 306 |35.53|43.95|43.89|50.66|6: 86.20 → 49.29|
+| SP5 284 |33.86|45.92|46.24|53.14|1: 7.04 → 47.88|
+
+Not incremental gains. Pages rules were tuned on some hand games.
+SP3 Classic uses 400/650 vs measured maximum 0.54, so even at the
+correct center IoU cannot exceed 77.01% across this archive. Neither
+default turned any R3 research miss below 30 into an 80 hit. Blending
+lost 11 WE and 15 SP R3 hits. SP5 lost two hits and declined on S31
+48.31 → 47.95 despite its mixed gain. Reject all blends. Prioritize
+testing a compact rendering of the SP3 research model against the
+optional grid, keeping WE late defaults separate.
