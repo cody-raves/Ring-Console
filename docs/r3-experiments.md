@@ -1707,3 +1707,36 @@ mixed, S31 48.31 → 48.77 (interval on change −0.03 to +1.22 pp);
 only 10/16 noisy runs avoided extra severe misses. Neither R3 change
 moved the three separate manual replays. See origin_probe and origin_turns
 above for the map-center → R1 → R2 tests; this local vote is separate.
+
+## Transfer the rule instead of the compass bearing
+
+rule_transfer.py (private replay). From panel zero to the earlier center,
+clip V1 at the nearer edge as in origin_probe. V2 is the measured move.
+Use ±V1, ±V2 and ±(V2 ± V1) as eight directions from the parent,
+keeping the reference travel and radius. These are adapted directions,
+not literal endzone predictions. Use the last two observations only,
+restarting from panel zero in each later phase. Score each rule in past
+matches by exp(2 × (cosine − 1)). Select neighborhood by older development
+IoU separately for replacement and 25% unit-vector blending: position,
+turn and relative lengths, or both. Same-weight compass vote shown for
+replacement. Mixed includes development and earliest leave-one-out.
+
+| Mixed | Research | Rule | Compass | Rule blend | Best of 8 after reveal |
+|---|---:|---:|---:|---:|---:|
+| WE3 (306) |71.82|60.16|64.98|71.51|78.85|
+| SP3 (284) |65.79|57.33|60.78|65.45|76.53|
+| WE4 |46.26|38.71|43.14|45.68|58.41|
+| SP4 |54.14|41.00|47.68|53.07|62.57|
+| WE5 |43.95|39.75|39.38|43.61|57.42|
+| SP5 |45.92|41.18|41.45|45.69|60.47|
+
+Reject all six. S31 R3 blends: WE 74.97 → 74.62 (38 → 36 hits),
+SP 68.57 → 67.66 (34 → 27). Hand: WE 68.15 → 67.38 (8),
+SP 67.16 → 67.70 (2).
+
+Add perpendiculars: perfect hindsight choice among 16 directions yields
+83.28 WE / 82.06 SP mixed R3, below 16 equally spaced directions at
+85.96 / 85.15. These are coverage checks, not forecasts. Moving 25%
+toward the nearest expanded rule improved hand WE to 68.37 and SP to
+67.54 but lost archive hits (126 → 125 and 99 → 93) and lowered both
+S31 means. Extra headings alone do not solve selection.
