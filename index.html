@@ -1,168 +1,50 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'none'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-    <title>Ring Console</title>
-    <link rel="icon" type="image/svg+xml" href="./rings.svg">
-    <link rel="stylesheet" href="./styles.css?v=13">
-  </head>
-  <body>
-    <main class="app-shell">
-      <section class="tool-panel">
-        <header class="brand">
-          <img src="./rings.svg" alt="" width="42" height="42">
-          <div>
-            <h1>Ring Console</h1>
-            <p>Apex zone predictor</p>
-          </div>
-        </header>
-
-        <label class="drop-zone" id="dropZone">
-          <input id="fileInput" type="file" accept="image/png,image/jpeg,image/webp">
-          <span class="drop-title">Paste or drop a screenshot</span>
-          <span class="drop-subtitle" id="fileName">Choose an image</span>
-        </label>
-        <button type="button" class="clear-button" id="clearButton" hidden>Clear screenshot and results</button>
-        <p class="processing-note"><strong>Private to this tab</strong>Your screenshot and results stay in this browser. Nothing is uploaded.</p>
-
-        <div class="control-grid">
-          <label>
-            <span>Map</span>
-            <select id="mapId">
-              <option value="mp_rr_olympus_mu3" selected>Olympus</option>
-              <option value="mp_rr_canyonlands_hu">Kings Canyon</option>
-              <option value="mp_rr_tropic_island_mu2" data-trial data-field-grid>Storm Point</option>
-              <option value="mp_rr_desertlands_hu" data-trial data-we-tuned data-field-grid>World's Edge</option>
-              <option value="mp_rr_divided_moon_mu1">Broken Moon</option>
-              <option value="none">No invalid-zone mask</option>
-            </select>
-          </label>
-
-          <label class="control-check">
-            <input id="showInvalidMask" type="checkbox">
-            <span>Show invalid zones</span>
-          </label>
-
-          <label>
-            <span>Visible rings</span>
-            <select id="firstRing">
-              <option value="1" selected>Ring 1 + Ring 2</option>
-              <option value="2">Ring 2 + Ring 3</option>
-              <option value="3">Ring 3 + Ring 4</option>
-            </select>
-          </label>
-
-          <label class="control-check" id="weTunedControl" hidden>
-            <input id="weTuned" type="checkbox" autocomplete="off" aria-describedby="trialNote" disabled>
-            <span>Tuned next ring · <span id="weModel"></span></span>
-          </label>
-          <label class="control-check" id="fieldGridControl" hidden>
-            <input id="fieldGrid" type="checkbox" autocomplete="off" aria-describedby="trialNote" disabled>
-            <span>Direction field · experimental</span>
-          </label>
-          <label class="control-check">
-            <input id="trialRanking" type="checkbox" autocomplete="off" aria-describedby="trialNote" disabled>
-            <span id="trialLabel">Trial next-ring weights</span>
-          </label>
-          <p class="processing-note" id="trialNote">
-            World's Edge and Storm Point only. Estimates just the next ring using
-            weights fitted to past matches. Still needs testing on new games.
-          </p>
-        </div>
-
-        <button class="predict-button" id="predictButton" type="button" disabled>Predict</button>
-        <div class="status-box" id="statusBox" role="status">Waiting for screenshot.</div>
-
-        <details class="research-note" id="ring-research">
-          <summary>Direction field · results on 590 matches</summary>
-          <p><strong>Default → Direction field</strong><br>
-            Mean circle overlap on World’s Edge and Storm Point. Each prediction
-            used the two visible rings, never an earlier guess.</p>
-          <p><strong>320 later Public matches</strong> · 960 time-ordered calls.
-            We trained on earlier splits only.<br>
-            R3 <strong>47.69% → 68.30%</strong> (+20.61 pts)<br>
-            R4 <strong>31.61% → 48.96%</strong> (+17.35 pts)<br>
-            R5 <strong>34.95% → 43.68%</strong> (+8.73 pts)</p>
-          <p>Calls at 80% overlap or better: 61 → 176 of 960.
-            Storm Point’s default R3 radius was too large to reach 80% on this sample.</p>
-          <p><strong>All 590 archived matches</strong> · Includes the 320 above,
-            121 earlier matches tested one at a time against the others,
-            and 149 tournament matches.<br>
-            R3 <strong>46.63% → 68.31%</strong><br>
-            R4 <strong>32.66% → 49.37%</strong><br>
-            R5 <strong>34.73% → 43.88%</strong></p>
-          <p><strong>10 hand-recorded games</strong> · Across 27 separate calls,
-            mean overlap fell from 67.73% to 52.20%. Direction field stays
-            optional. These historical averages don’t predict a single call’s accuracy.</p>
-          <a href="https://github.com/cody-raves/Ring-Console/blob/main/docs/direction-field.md"
-             target="_blank" rel="noopener noreferrer">See results and limitations ↗</a>
-        </details>
-
-        <details class="research-note" id="e-district">
-            <summary>E-District: why there's no mask</summary>
-            <p>For E-District, select <strong>No invalid-zone mask</strong>.
-              This uses ring geometry without excluding any locations.</p>
-            <p>We matched 1,798 exclusion records on five other maps. For E-District,
-              the game files confirmed ring sizes and timing, but we couldn't verify
-              a list of excluded areas or a rule for choosing centers.</p>
-            <p>A test using 164 distinct public ring sequences gave mixed results.
-              We need fresh matches to check each round before changing the predictions.</p>
-            <a href="https://github.com/cody-raves/Ring-Console/blob/main/docs/e-district.md"
-               target="_blank" rel="noopener noreferrer">Read the data-mining findings ↗</a>
-        </details>
-
-        <section class="metrics">
-          <h2>Crop</h2>
-          <div id="cropInfo" class="metric-list"></div>
-          <h2>Detected</h2>
-          <div id="ringList" class="metric-list"></div>
-          <h2>Predicted</h2>
-          <div id="predictionList" class="metric-list"></div>
-          <h2>Gap (% of outer radius) &amp; turn</h2>
-          <div id="analysisList" class="metric-list"></div>
-          <h2>Other estimates · not drawn</h2>
-          <div id="comparisonList" class="metric-list"></div>
-          <h2>Candidates</h2>
-          <div id="candidateList" class="metric-list"></div>
-        </section>
-
-        <section class="backtest" id="weBacktest" aria-labelledby="backtestTitle" hidden>
-          <h2 id="backtestTitle">World's Edge · Historical results</h2>
-          <div id="weBacktestData" hidden>{"matches": 8, "overall": {"n": 22, "before": 32.25, "after": 74.03}, "rounds": [{"round": 3, "n": 8, "before": 38.45, "after": 67.9}, {"round": 4, "n": 8, "before": 28.57, "after": 71.03}, {"round": 5, "n": 6, "before": 28.9, "after": 86.2}]}</div>
-          <table aria-describedby="backtestNote">
-            <caption>Mean next-ring overlap (IoU)</caption>
-            <thead>
-              <tr>
-                <th scope="col">Ring</th>
-                <th scope="col" title="Number of predictions">n</th>
-                <th scope="col">Classic</th>
-                <th scope="col">Updated</th>
-                <th scope="col">Change</th>
-              </tr>
-            </thead>
-            <tbody id="backtestRows"></tbody>
-          </table>
-          <p id="backtestNote">Both models used the same <span id="backtestMatches"></span> matches.
-            This is not independent validation. Overlap is not confidence or win chance.
-            Changes are in percentage points (pp).</p>
-        </section>
-      </section>
-
-      <section class="result-panel">
-        <div class="image-stage" id="imageStage">
-          <label class="empty-state" for="fileInput" id="emptyState">
-            <strong>Choose a map screenshot</strong>
-            <span>Use the full map with two visible rings.</span>
-          </label>
-          <img id="previewImage" alt="Input screenshot">
-          <img id="resultImage" alt="Ring prediction result">
-        </div>
-      </section>
-    </main>
-
-    <script src="./browser.js?v=14"></script>
-    <script src="./app.js?v=14"></script>
-  </body>
-</html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'">
+<title>Ring Console · Apex Legends ring research</title>
+<link rel="icon" href="./rings.svg"><link rel="stylesheet" href="./research.css">
+<script defer src="./research.js"></script></head>
+<body>
+<header><nav><a class="brand" href="./"><img src="rings.svg" width="34" height="34" alt="">Ring Console</a>
+<a href="#performance">Results</a><a href="#discoveries">Discoveries</a><a href="#log">Production log</a>
+<a class="outline" href="predictor.html">Open predictor</a></nav></header>
+<main>
+<div class="hero"><div class="intro">
+<small>Apex Legends &nbsp; / &nbsp; Ring research</small>
+<h1>Ring Console<span>.</span></h1>
+<p>Predict the next ring from a map screenshot. Explore how the forecasts hold up across World’s Edge and Storm Point.</p>
+<div class="actions"><a class="cta" href="predictor.html"><img src="rings.svg" width="23" height="23" alt="">Open predictor</a><a href="#log">View production log</a></div>
+</div>
+<svg viewBox="0 0 530 400" role="img" aria-label="Illustration of two observed circles and a projected third ring over contour lines">
+<defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#274044" stroke-width=".7"/></pattern></defs>
+<rect width="100%" height="100%" fill="url(#grid)"/><g id="contours" fill="none" stroke="#315354" stroke-width=".8"></g>
+<g fill="none"><circle cx="249" cy="198" r="170" stroke="#6d979b" stroke-width="2"/>
+<circle cx="315" cy="170" r="88" stroke="#e4eeea" stroke-width="2" fill="#bafff5" fill-opacity=".05"/>
+<path d="M249 198L315 170L340 183" stroke="#fff" stroke-dasharray="4 4"/>
+<circle cx="340" cy="183" r="54" fill="#59eac2" fill-opacity=".18" stroke="#68e6c4" stroke-width="3" stroke-dasharray="7 4"/>
+<path stroke="#68e6c4" d="M340 167v32m-16-16h32M383 217l33 32h84"/>
+</g><g fill="#fff"><circle cx="249" cy="198" r="4"/><circle cx="315" cy="170" r="4"/></g>
+<g font-family="monospace" font-size="15" fill="#dae9e6"><text x="104" y="75">R1</text><text x="321" y="71">R2</text><text x="410" y="269" fill="#68e6c4">R3 ESTIMATE</text></g></svg></div>
+<section id="performance"><small>Benchmark &nbsp; / &nbsp; S31</small>
+<div class="heading"><h2>Ring performance</h2><div class="switch" id="maps" role="group" aria-label="Map"><button aria-pressed="true">Both maps</button><button aria-pressed="false">World’s Edge</button><button aria-pressed="false">Storm Point</button></div></div>
+<p>Experimental forecasts on earlier matches, not live accuracy. Each prediction uses the two visible rings.</p>
+<div class="panel" aria-live="polite"><div class="legend"><strong id="sample"></strong><span>Mean overlap</span><em>80% target</em></div><div id="plot"></div></div>
+<p class="note">Overlap is the area shared by the forecast and actual circle divided by their combined area. A hit means at least 80% overlap. R3 uses the outward model; R4 and R5 use the combined model.</p></section>
+<section id="discoveries"><small>Research notes</small><h2>Discoveries</h2>
+<div class="cols"><article><h3>A gap can signal a reversal</h3><p>On S31, R3 turned more than 90° from the previous move more often when the two visible rims had a gap.</p>
+<div class="pair"><b>Gap over 2 px</b><strong>11 / 27</strong></div><meter max="1" value=".4074">41%</meter>
+<div class="pair"><b>Gap up to 2 px</b><strong>22 / 132</strong></div><meter max="1" value=".1667">17%</meter>
+<p class="note">41% versus 17% on a 1,355 px map. The gap alone didn’t reliably predict the next direction.</p></article>
+<article><h3>Archive gains didn’t carry over</h3><p>Default versus optional Direction field, across all three rounds. The smaller gameplay sample favored the default.</p>
+<div class="pair"><b>Archive · 1,770 calls</b><strong>38.00% → 53.85%</strong></div>
+<div class="pair"><b>Gameplay · 27 calls</b><strong class="amber">67.73% → 52.20%</strong></div>
+<p class="note">590 archived matches and 10 hand-recorded games. Some gameplay examples informed tuning. Neither set is a blind test.</p></article></div>
+<article class="compare"><h3>Default vs. Direction field</h3>
+<p>Mean overlap across the same 590 archive matches per ring. The optional browser model is different from the experimental models above.</p>
+<div class="legend"><strong>Archive replay</strong><span>Default</span><span>Direction field</span></div>
+<div id="compare"></div></article></section>
+<section id="log"><small>Build history</small><h2>Production log</h2><p>Latest first. Expand an entry for results and source code.</p>
+<div id="entries"></div></section>
+</main><footer><a href="https://github.com/cody-raves/Ring-Console">GitHub repository</a><a href="https://github.com/cody-raves/Ring-Console/blob/main/docs/direction-field.md">Test methodology</a><a href="predictor.html">Open predictor</a></footer>
+</body></html>
