@@ -287,3 +287,27 @@ On the mixed 590, strict destination voting affected 78/33/1 cases
 and gave 68.69/49.99/44.58 versus 68.91/50.06/44.53. On gameplay,
 R3 gained one hit (3 → 4) but R4 lost two (3 → 1); R5 never changed.
 The R4 heading gain also reversed on mixed (50.06 → 49.49). No rollout.
+
+### Paired comparison with the Pages default
+
+matched_probe.py uses the private replay harness. The same measured pairs
+feed both models; count a win only for strictly higher overlap. Research
+means outward for R3 and combined for R4–5. No chained forecasts.
+
+| Ring | S31 default → research | Research wins | Hand default → research | Research wins |
+| --- | ---: | ---: | ---: | ---: |
+| R3 | 47.44 → 71.75 | 134/159 | 64.61 → 67.95 | 6/10 |
+| R4 | 29.12 → 51.69 | 122/159 | 65.84 → 47.19 | 3/10 |
+| R5 | 34.61 → 47.58 | 109/159 | 74.89 → 48.69 | 1/7 |
+
+These are retrospective mean IoUs (%), not new gains over the last
+experiment. Some hand games informed default tuning. Assigning three
+distinct S31 controls per hand call by same-map parent location and
+incoming displacement retained the research advantage in all rounds,
+but matched SP parent centers were often over 150 px away.
+
+Using the default within 200 px of WE map center after inspecting hand
+games raised hand R3 to 73.30% but lowered S31 R3 to 71.38%. On 25
+central WE S30 cases (including tournament and first-split leave-one-out),
+default scored 52.57% vs 64.99% for the compact-based outward variant.
+Do not ship the switch. Collect blind central and peripheral games.
