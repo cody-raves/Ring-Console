@@ -1945,3 +1945,36 @@ R3 hits WE 21 → 25, 9 → 13, 3 → 2; SP 22 → 27, 6 → 7,
 1 → 1. WE S31S1 severe 1 → 2. This measures the contribution of
 history already in the research baseline, not a gain over that model
 or proof that newer games deserve more weight than older ones.
+
+## Newer or just more? Match the parent location first
+
+matched_split.py: for each eligible training pool, match latest public
+paths one-to-one with older public paths by minimum total parent distance
+after maximizing matches within 40 px. Use only the observed parent
+coordinates for pairing. Keep unmatched examples and tournament training
+fixed. Drop either the newer or older member of every pair and refit.
+The full research model retains both and has more examples. Matched
+counts are per test split; the two trials reuse some history.
+
+| S31 mean IoU % | Pairs S1 / S2 | Keep older | Keep newer | Keep all |
+|---|---:|---:|---:|---:|
+| WE3 |45 / 47|74.73|74.79|74.97|
+| SP3 |28 / 46|68.97|69.17|68.57|
+| WE4 |52 / 57|44.57|47.57|47.91|
+| SP4 |31 / 47|54.65|56.34|55.41|
+| WE5 |46 / 47|47.75|45.94|48.26|
+| SP5 |30 / 42|48.27|46.92|48.31|
+
+R3 matched newer vs older added three hits and one severe miss per map.
+SP3 averaging both fits reached 69.18 but fell from 70.09 to 67.50
+across four hand replays. No universal recency rule.
+
+SP4 follow-up: apply the sector vote to the newer fit. S31 80 cases
+55.41 → 56.76 (12 → 15 hits, 14 → 12 severe), latest 16 49.88 →
+51.62, four hand 44.52 → 46.19. Paired bootstrap change −0.46 to
++3.27 pp (95%); mean won 32/32 noisy repeats, hits non-decreasing
+30/32, severe non-increasing 32/32. But on 74 S30 tournament games
+with only public history 57.90 → 56.19 and severe 14 → 17. Mixed
+284 including early single-pool cases (no pruning) and development:
+54.14/56/65 → 54.19/57/63, behind sector alone at 54.43/60/62.
+Keep sector alone for prospective comparison. No production change.
