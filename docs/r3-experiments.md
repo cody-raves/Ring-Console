@@ -607,3 +607,25 @@ S31 mean overlap fell in all rounds by 0.02, 0.12 and 0.05 pp.
 Earlier gameplay R3 improved 67.95 → 68.47% (3 → 4 hits out of 10)
 but R5 fell 48.69 → 48.35% (7). No deployment. Fresh manual calls
 are separate and did not contribute to any of these figures.
+
+## Near-reversal alignment
+
+`reverse_axis_probe.py` checks forecasts within 30° of a full reversal
+after exploring 30° and 60°. Compare retaining forecast travel along
+the reverse axis, projecting the movement onto that axis (dropping
+sideways travel), and projecting only when ≥25% incoming travel was
+unused. Ignore incoming displacements ≤3 px. No reveal informs the
+choice on an individual archive case.
+
+| Set | Reference IoU % | Keep travel | Project | Project with gap |
+|---|---:|---:|---:|---:|
+| Mixed R3 (590) |68.913|68.683|68.688|68.916|
+| S31 R3 (159) |71.747|71.564|71.576|71.747|
+| S31 R4 (159) |51.685|51.610|51.631|51.794|
+| S31 R5 (159) |47.585|48.015|48.025|47.585|
+
+Projection improved the earlier ten gameplay R3 mean from 67.95% to
+69.32%, but mixed R3 hits fell from 225 to 217. The gap restriction
+changed just one mixed R3 case and none on S31. Projection changed
+eight S31 R5 calls with no net hit gain; across all 590 it lost one
+R5 hit and added a severe miss. No deployment.
