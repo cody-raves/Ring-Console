@@ -1418,3 +1418,31 @@ lost 11 WE and 15 SP R3 hits. SP5 lost two hits and declined on S31
 48.31 → 47.95 despite its mixed gain. Reject all blends. Prioritize
 testing a compact rendering of the SP3 research model against the
 optional grid, keeping WE late defaults separate.
+
+## SP R3 compact challenger
+
+sp_compact.py distills a synthetic radial approach into 64×64 int8
+vectors using the existing Pages loader. Add prior S30 tournament paths
+for S31 and gameplay only, terrain rotation, side ranking, reachable
+destination adjustment and outward extension before quantization.
+Unlike the research reference this has no fine grid or actual R1
+direction at inference. Only SP3 vectors changed in the branch bundle.
+Rebuild via verify("gameplay") in the private harness. Never evaluate
+the shipped all-history grid on its own training games.
+
+| Replay | Public grid → challenger mean IoU % | ≥80 | <30 |
+|---|---:|---:|---:|
+| Mixed 284 |65.18 → 66.17|91 → 100|29 → 26|
+| S31 split 1 (64) |65.30 → 67.19|23 → 27|8 → 7|
+| S31 split 2 (16) |69.98 → 70.33|5 → 6|1 → 1|
+| S31 both (80) |66.24 → 67.82|28 → 33|9 → 8|
+| Hand (2) |58.77 → 67.52|0 → 1|0 → 0|
+
+Mixed includes S30S1 leave-one-out, forward Public and tournament
+transfer. S31 means after adding tournaments alone 66.27, terrain
+66.78, side ranking 67.50. Separate screenshot replays 19.40 → 54.90
+and 73.93 → 76.81. Not blind. Verified full vs sparse calls on S31
+and hand; public-only gameplay grid exactly matches the prior bundle.
+16 paired R2 center perturbations (2 px SD per axis) gave split 1
++1.59 to +2.28 points, split 2 −0.08 to +1.11. Keep experimental:
+small split 2 gain is fragile and the research S31 baseline is 68.57.
