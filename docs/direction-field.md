@@ -419,3 +419,36 @@ One sequence per distinct retained path. Coverage is partial, including a
 provisional earliest-split classification. No R6 endpoint was treated as a ring.
 Input detection is not part of the Atlas scores. Future paired forecasts must be
 saved before the reveal; no historical forecast is backfilled.
+
+### Recency replay: weighting is not a substitute for direction
+
+Offline comparison, not the deployed default. The reference is the combined
+field with Storm Point R3 side ranking. Each entry is mean IoU (count at or
+above 80%). S31 uses the same 159 paths per ring; recent means the immediately
+preceding Public split, excluding ambiguous aliases. No gameplay trains Atlas.
+
+| S31 target | Reference | Extra local vote ×1 | Extra local vote ×4 |
+| --- | ---: | ---: | ---: |
+| R3 | 71.25% (70) | 70.85% (59) | 68.54% (52) |
+| R4 | 51.69% (18) | 51.34% (22) | 49.88% (21) |
+| R5 | 47.58% (14) | 46.59% (18) | 44.35% (14) |
+
+The vote rotates the forecast toward recent movements, using Gaussian
+weights on parent position (50 panel pixels) and incoming unit-vector
+distance (0.65). It retains predicted travel. A separate R3 test repeated
+recent triples inside the field and terrain fit instead, keeping side-ranker
+training fixed. Gameplay excludes the entire scored game and adds other
+same-map hand triples; this is retrospective leave-one-game-out, not chronological.
+
+| R3 fit | Reference | Recent ×2 | Recent ×4 |
+| --- | ---: | ---: | ---: |
+| S31 pooled (159) | 71.25% (70) | 71.32% (72) | 71.08% (72) |
+| S31 Split 2 (36, included above) | 74.83% (17) | 74.19% (18) | 74.18% (19) |
+| Hand (10) | 67.22% (3) | 69.36% (4) | 68.29% (4) |
+
+The doubled fit increased S31 calls below 30% from 10 to 11. Hand data
+alone at single weight scored 68.23% (4) when added to the archive.
+Keep the reference: the hand gain is exploratory and the newest split
+regressed. A separate outward fallback (parent over 350 px from map center,
+nearest training parent over 100 px away) changed just one hand call and
+zero S31 calls. It is not validated by this archive.
