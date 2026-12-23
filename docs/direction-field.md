@@ -506,3 +506,24 @@ in 5° steps including zero could reach 80.04% within ±15° or 83.44%
 within ±30°. On the 10 hand calls the same menus reach only 70.71%
 and 73.50% versus 67.22% forecast. These are not deployable scores.
 Small turns alone cannot address the hand sample's large misses.
+
+### Does the closest R2 repeat?
+
+On the 1355 px panel, copying the nearest earlier R3 center when the
+R2 centers were less than 10 px apart (clipping movement to fit inside
+R2) gave 71.48% versus 71.25% on S31. Hits increased from 70 to 71,
+but misses below 30% increased from 10 to 11. On ten hand calls it fell
+from 67.22% to 62.47% and lost one of three hits. No switch.
+
+Even choosing after reveal between the reference and four nearest-case
+variants gave only 77.80% across S31 and 73.07% on hand games. The
+variants copy displacement, copy destination, preserve predicted travel
+along the average of those two vectors, or preserve travel along the
+earlier displacement. These are limits for this menu only.
+
+For WE R4, an offline bearing blend fitted to overlap using along-pull
+and cross-pull offsets improved S31 from 47.91% to 48.69% and hand
+from 44.80% to 45.45%. It cost two hits on the 306-path mixed
+archive (46.26% to 45.93%) while reducing severe misses from 96 to 94.
+The S31 subset used the combined reference; earlier cases used compact
+forecasts with the same splits as the smoothing audit.
