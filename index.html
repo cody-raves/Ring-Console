@@ -76,23 +76,26 @@
         <div class="status-box" id="statusBox" role="status">Waiting for screenshot.</div>
 
         <details class="research-note" id="ring-research">
-          <summary>Ring research · 960 time-ordered calls</summary>
-          <p><strong>Offline test</strong> · World’s Edge and Storm Point.
-            We trained on earlier Public splits and scored 320 later matches.
-            These results compare the default forecast with the full research model,
-            not the compact Direction field option.</p>
-          <p>Mean overlap, default → full direction field:<br>
-            R3 <strong>47.69% → 68.17%</strong><br>
-            R4 <strong>31.61% → 48.33%</strong><br>
-            R5 <strong>34.95% → 45.20%</strong></p>
-          <p>Calls at 80% overlap or better: 61 → 182 of 960.
-            On 27 separate gameplay calls, mean overlap fell from 67.73% to 52.22%.</p>
-          <p>Separate World’s Edge R3 terrain test: <strong>71.00% → 71.87%</strong>
-            mean overlap. Hits at 80% rose from 56 to 67 of 164, but it caught one fewer reversal.</p>
-          <p><strong>Compact Direction field</strong> · On those same 320 matches,
-            mean overlap was 68.30% for R3, 48.96% for R4 and 43.68% for R5.
-            It reached 80% on 176 of 960 calls. On the 27 gameplay calls
-            it averaged 52.20%, below the default’s 67.73%.</p>
+          <summary>Direction field · results on 590 matches</summary>
+          <p><strong>Default → Direction field</strong><br>
+            Mean circle overlap on World’s Edge and Storm Point. Each prediction
+            used the two visible rings, never an earlier guess.</p>
+          <p><strong>320 later Public matches</strong> · 960 time-ordered calls.
+            We trained on earlier splits only.<br>
+            R3 <strong>47.69% → 68.30%</strong> (+20.61 pts)<br>
+            R4 <strong>31.61% → 48.96%</strong> (+17.35 pts)<br>
+            R5 <strong>34.95% → 43.68%</strong> (+8.73 pts)</p>
+          <p>Calls at 80% overlap or better: 61 → 176 of 960.
+            Storm Point’s default R3 radius was too large to reach 80% on this sample.</p>
+          <p><strong>All 590 archived matches</strong> · Includes the 320 above,
+            121 earlier matches tested one at a time against the others,
+            and 149 tournament matches.<br>
+            R3 <strong>46.63% → 68.31%</strong><br>
+            R4 <strong>32.66% → 49.37%</strong><br>
+            R5 <strong>34.73% → 43.88%</strong></p>
+          <p><strong>10 hand-recorded games</strong> · Across 27 separate calls,
+            mean overlap fell from 67.73% to 52.20%. Direction field stays
+            optional. These historical averages don’t predict a single call’s accuracy.</p>
           <a href="https://github.com/cody-raves/Ring-Console/blob/main/docs/direction-field.md"
              target="_blank" rel="noopener noreferrer">See results and limitations ↗</a>
         </details>
