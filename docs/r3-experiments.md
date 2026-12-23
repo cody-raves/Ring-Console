@@ -559,3 +559,30 @@ cosine >0.8 and travel beyond the forecast projected onto the incoming
 heading >20% of room. Only 2/80 SP S31 R4 cases qualified; neither
 reversed. S30 split 2 and tournaments: 2 reversals in 6 qualifying
 cases. This pattern alone does not justify a reversal rule.
+
+## Is gap informative at similar locations and approach angles?
+
+`gap_control_probe.py` pairs large gaps (≥25% of the possible center
+movement unused) with tight rings (≤3%). Match within map, parent
+center distance ≤80 px and incoming angle difference ≤30°, minimizing
+normalized distance plus angle without reuse. For descriptive counts
+exclude moves ≤3 px either side; a reversal means a turn over 90°.
+This pooled retrospective comparison does not control for season.
+
+| Round | Matched pairs across maps | Large-gap reversals | Tight reversals |
+|---|---:|---:|---:|
+| R3 |2|2|1|
+| R4 |12|7|7|
+| R5 |19|13|6|
+
+R5: all seven discordant pairs reversed only on the large-gap side.
+At 60 px/20° counts were 10 vs 4 in 15; at 120 px/45° they were
+21 vs 11 in 33. Exploratory, few pairs. SP R3 had 4/11 vs 32/241
+before matching, but only one comparable pair. Do not infer causality.
+
+Separate replay uses no reveal filters: nudge 15% of available travel
+against incoming direction on large gaps, clamp to fit. On 590 paths
+R3 hits fell 225 → 221. R5 severe misses rose 165 → 172 although S31
+WE R5 IoU rose 46.85 → 47.34%. Requiring a similar tight example in
+eligible history changed only 14 mixed R5 forecasts and lost one hit.
+No deployment. R5 association does not imply a better center estimate.
