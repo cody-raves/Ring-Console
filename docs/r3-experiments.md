@@ -363,3 +363,28 @@ Diagnostic only: substituting revealed distance on S31 raised the
 two-map reference from 71.75% to 72.95%; substituting revealed direction
 instead gave 90.76%. Neither is a forecast or a bound. Distance alone
 increased severe misses from 10 to 11. Prioritize choosing direction.
+
+## Opposing historical headings as a warning
+
+`conflict_probe.py` finds the nearest historical parent and the nearest
+parent whose next move points over 90 degrees away from that example.
+Flag when their distances to the observed parent differ by less than
+40 px on the 1355 px panel. This is a distance difference, not the
+gap between two ring rims. Threshold explored on replay, not blind.
+
+| Map / ring | Mixed flagged n / IoU | Mixed other n / IoU | S31 flagged n / IoU | S31 other n / IoU |
+|---|---:|---:|---:|---:|
+| WE R3 |138 / 65.55%|168 / 76.96%|32 / 66.27%|47 / 80.89%|
+| SP R3 |74 / 61.27%|210 / 67.38%|24 / 62.16%|56 / 71.32%|
+| WE R4 |187 / 41.70%|119 / 53.44%|66 / 45.04%|13 / 62.49%|
+| SP R4 |124 / 48.12%|160 / 58.81%|42 / 51.53%|38 / 59.70%|
+| WE R5 |154 / 43.20%|152 / 43.27%|61 / 46.80%|18 / 46.99%|
+| SP R5 |113 / 40.25%|171 / 49.67%|43 / 43.97%|37 / 53.36%|
+
+S31 is part of mixed. Flagged S31 R3 cases contain 7/10 severe
+misses but also 18/72 hits. WE's 80.89% is a subgroup mean, not a
+model gain. Shortening travel by up to 25% based on this margin lost
+12 S31 R3 hits (72 → 60) and 33 mixed hits (225 → 192). Reject that
+correction. WE gameplay R3 had only five flagged and three other cases
+(67.56% vs 69.12%); neither SP gameplay R3 case was flagged.
+Use for error analysis, not to discard hard cases or claim confidence.
