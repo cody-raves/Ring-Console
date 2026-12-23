@@ -23,6 +23,28 @@ def forecast(pairs,split="gameplay"):
     return calls
 
 
+def blind_calls(pairs):
+    """Future gameplay only: append the frozen 64 grid without changing primary."""
+    import base64
+    import hashlib
+    import json
+    from pathlib import Path
+    from ring_console import grid_model
+    path = Path(__file__).resolve().parents[1]/"ring_console/data/field_grid_v1.json"
+    model = json.loads(path.read_text(encoding="utf-8"))["models"]["SP"]["3"]
+    raw = base64.b64decode(model["vectors"], validate=True)
+    digest = "0e3f9843f93417453442c79bbf11a021b4241b4d969f7e27d7db484327b309f3"
+    if hashlib.sha256(raw).hexdigest()!=digest or model["ratio"]!=8/15:
+        raise ValueError("Storm Point grid changed; start a new blind cohort")
+    x = np.asarray(pairs,float)
+    existing = forecast(x)
+    grid = np.frombuffer(raw,dtype=np.int8).reshape(64,64,2)
+    p, r = x[:,1,:2], x[:,1,2:]
+    step = grid_model.interpolate(grid,p)
+    candidate = np.c_[p+step*r*(1-model["ratio"]),r*model["ratio"]]
+    return np.concatenate([existing,candidate[:,None]],axis=1)
+
+
 def stress(split,scale=2.):
     _,pairs,y = zip(*transfer_check.inputs("SP",3,split))
     x = np.array(pairs,float)
