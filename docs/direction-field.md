@@ -70,6 +70,30 @@ They did **not** change the browser model.
   70.79% and 67 others averaged 68.45%. The 95% bootstrap interval for
   the difference included zero. No difficult calls were removed.
 
+## How much does the archive help?
+
+Same **159 S31 paths** at every training size. For each map and split,
+retrain the compact grid on nested random subsets of earlier Public paths
+without replacement (12 permutations, seed 193). Average each subset's
+mean overlap across runs. Full history uses a single deterministic fit.
+The eligible banks for S31 splits 1 and 2 respectively were 152 and 211
+paths on WE, 130 and 194 on SP. No tournament or hand training here.
+
+| S31 mean overlap | 25% of history | 50% | 75% | All | All vs 25% |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| R3 | 64.75% | 67.45% | 69.23% | 69.75% | +5.00 pp |
+| R4 | 41.31% | 45.98% | 48.21% | 49.15% | +7.84 pp |
+| R5 | 37.04% | 41.08% | 43.71% | 45.20% | +8.16 pp |
+
+Full history beat half in 11/12 R3 comparisons and 12/12 for R4 and R5.
+These are repeated subsets of the **same** archive, not independent tests
+or gains over the shipped model. R3 gained only 0.52 points from the last
+quarter. More history alone may not close the gap to 80%.
+
+On the separate hand sample, a quarter → all available Public history gave
+61.69% → 62.80% (10 R3), 44.87% → 44.12% (10 R4), and
+49.76% → 48.59% (7 R5). No default change.
+
 ## Offline transfer trial
 
 This compares the **selectable compact grid** with a new offline candidate,
