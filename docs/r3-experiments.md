@@ -1041,3 +1041,46 @@ mixed 43.909 → 43.966%, hits 18 → 20, severe 82 unchanged. SP5 half
 strength lost ground on the single hand game and added a rounded severe
 miss in S31 split 1. Keep WE5 for offline comparison only. No change
 to locked calls, reference profiles, or production.
+
+## Return to the map origin
+
+Reference: [ccamfpsApex, Endzone & Ring Prediction (2022)](https://github.com/ccamfpsApex/ApexLegendsGuide/wiki/Endzone-%26-Ring-Prediction).
+The guide describes a first-pass endzone estimate plus contextual judgment.
+Its approximate 75 m tolerance is not next-circle IoU. We have measured
+R1–R5, not verified R6 endpoints or an independent metre calibration.
+
+guide_audit.py: median R2/R1 radius ratios are 0.490 WE and 0.484 SP,
+not the guide's 0.65. R1 center lies outside R2 in 261/306 and 255/284.
+With edge separation within ±2 panel pixels, median R3 travel used
+95.0% WE (233) and 99.7% SP (229) of available room; with >3 px gap,
+68.4% (63) and 67.4% (45). Borderline observations excluded here only.
+These are associations, not proof of how the game generates rings.
+
+origin_probe.py: panel center (677.5,677.5) is coordinate zero. Set V1
+along origin → C1. Use the shorter of the first forward intersection
+distance to R2 and the nearest R1 edge distance (edge alone if missed).
+This is one interpretation. V2 = C2 − C1. C1 + V2 ± V1 = C2 ± V1.
+Clamp to fit R3, estimating its radius ratio from eligible history.
+Fit the sign or signed travel from historical projections. For a separate
+unrestricted comparison add geometry to a location kernel, then add half
+the resulting difference to the pinned research forecast.
+
+| R3 mean IoU % | Add | Subtract | Learned sign | Learned travel | Location → +geometry | Reference → adjusted |
+|---|---:|---:|---:|---:|---|---|
+| WE 306 |53.27|32.48|53.98|60.31|65.81 → 64.94|71.82 → 71.33|
+| SP 284 |49.78|13.77|49.31|49.80|57.64 → 56.89|65.79 → 65.28|
+| WE S31 79 |50.59|31.88|55.29|61.42|70.37 → 69.10|74.97 → 74.50|
+| SP S31 80 |44.71|14.64|43.70|49.81|63.25 → 62.59|68.57 → 68.10|
+
+Even choosing the closest legal point on the C2 ± V1 line with known
+R3 radius after reveal scored 69.74% WE / 62.08% SP archive. This only
+constrains the fixed-axis interpretation. Separately extend rays from
+C1 along V2 ± V1: either ray crossed the R5 disk in 105/306 WE and
+61/284 SP, versus V2 alone 115/306 and 87/284. These are intersection
+counts, not endzone accuracy. No production change.
+
+Earlier ridge_probe.py: importer snaps coordinates to two export pixels.
+Moving forecasts across narrow bands of historical destinations (25 px
+width, unit gain selected on S30 development) changed mixed R3 mean
+71.82 → 71.83 WE and 65.79 → 65.74 SP, adding a severe miss on each.
+No promotion.
