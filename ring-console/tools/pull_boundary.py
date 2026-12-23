@@ -86,7 +86,7 @@ def run(k,t):
               "wins/losses",sum(diff>1e-7),sum(diff< -1e-7),flush=True)
 
 
-def stress(k,t,choice):
+def stress(k,t,choice,options=options,evaluate=evaluate):
     from replay import combined_field, transfer_field, marker_check
     rng = np.random.default_rng(8506)
     sets = []

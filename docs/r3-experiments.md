@@ -1780,3 +1780,37 @@ S31 paired bootstrap intervals on change (pp): WE −0.005 to +0.158,
 SP −0.024 to +0.124. Three separate manual R3 replays unchanged.
 After band_gate combined WE3, S31 75.22 → 75.29 (38 hits); after
 sp_shadow combined SP3, 69.04 → 69.09 (35 → 34 hits). No promotion.
+
+## Do examples clustered to one side distort the local vote?
+
+sector_vote.py (private harness). Of the 33 unflagged S31 R3 errors over
+30°, 11/20 WE and 8/13 SP had at least one earlier example with R2
+within 40 panel pixels and direction within 30° of the reveal. Nine WE
+and four SP had neighbors but none aligned. One SP had no neighbor.
+These counts are retrospective, not selection features.
+
+Insert the observed parent center among prior parent centers. For each
+of 128 rays credit the first neighbor whose perpendicular bisector is
+reached within 80 px. Compare angular vs sector area weights, direct
+vote vs difference from a 40 px Gaussian, gains .25 and .75, keeping
+travel and radius. Select by S30S2/PL/Playoffs mean per profile.
+Mixed includes development and earliest split leave-one-out.
+
+| Phase | Option | Mixed IoU % / ≥80 / <30 before → after | S31 mean % | Hand mean % |
+|---|---:|---|---|---|
+| WE3 |1|71.815/126/9 → 71.812/123/9|74.97 → 75.09|68.15 → 68.01|
+| SP3 |3|65.79/99/28 → 65.78/95/25|68.57 → 68.74|67.16 → 66.73|
+| WE4 |7|46.26/30/96 → 46.26/35/97|47.91 → 47.68|44.80 → 44.97|
+| SP4 |3|54.14/56/65 → 54.43/60/62|55.41 → 55.96|56.77 → 58.67|
+| WE5 |3|43.95/17/82 → 44.06/21/81|48.26 → 48.61|49.29 → 48.70|
+| SP5 |2|45.92/30/84 → 45.89/32/82|48.31 → 48.04|47.88 → 43.92|
+
+Only one of 33 returned within 30°. Reject both R3 changes.
+SP4 option 3 (angular difference ×.25) is a shadow only. S31 80
+games: 12 → 15 hits, 14 severe unchanged. Paired row bootstrap
+95% interval +0.023 to +1.076 pp, exploratory given repeated tests.
+Mean improved in 16/16 perturbed replays, hits non-decreasing in 14,
+severe non-increasing in 16 (center SD 2, radius SD 1). Two hand
+games; two separate manual replays mixed, 11.66 → 11.93 and
+52.87 → 52.41. Use shadow_sp4 with measured R2/R3 before future
+reveals, not as the primary call. No production change.
