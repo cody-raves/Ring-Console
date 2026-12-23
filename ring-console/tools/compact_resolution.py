@@ -12,7 +12,11 @@ def lookup(key, bank, x, size):
     left = np.minimum(coords.astype(int), size-2)
     corners = left[:, None]+[[0,0],[1,0],[0,1],[1,1]]
     loc, index = np.unique(corners.reshape(-1,2), axis=0, return_inverse=True)
-    values, ratio = compact.cells(bank, (loc+.5)*compact.SIDE/size, key)
+    chunks = [compact.cells(bank, (part+.5)*compact.SIDE/size, key)
+              for part in np.array_split(loc, (len(loc)+511)//512)]
+    ratio = chunks[0][1]
+    assert all(r == ratio for _,r in chunks)
+    values = np.concatenate([v for v,_ in chunks], axis=1)
     dx, dy = (coords-left).T
     w = np.stack([(1-dx)*(1-dy), dx*(1-dy), (1-dx)*dy, dx*dy], 1)
     raw = values[0][index].reshape(-1,4,2)/127.

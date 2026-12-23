@@ -1476,3 +1476,28 @@ SP replays 54.90 → 62.96 and 76.81 → 77.56. Hand cohort: WE eight
 68.18 → 68.57 loses one hit; SP two 67.52 → 67.38. No blind claims.
 All finer WE variants add one severe miss on S30S1. SP 128 is a
 candidate for further validation; the present loader accepts only 64.
+
+## Storm Point R3: stability of the two successive changes
+
+sp_stability.py compares the public-only grid recipe to the experimental
+64 grid, then 64 to 128. All refit on eligible training history; mixed
+includes earliest-split leave-one-out and tournament transfer. Positive
+deltas are mean IoU percentage points. Intervals resample paired rows
+5,000 times with fixed forecasts, not retraining or accounting for model
+selection. These are exploratory, not independent confirmation.
+
+| Change / sample | Better : worse | ≥80 gained : lost | Mean delta [95% interval] | Without 3 biggest gains |
+|---|---:|---:|---:|---:|
+| Public → 64 mixed 284 |168:116|19:10|+0.99 [0.16,1.87]|+0.65|
+| Public → 64 forward 156 |91:65|11:6|+0.96 [−0.31,2.28]|+0.34|
+| Public → 64 S31 80 |48:32|6:1|+1.58 [−0.28,3.64]|+0.36|
+| 64 → 128 mixed 284 |134:150|6:6|+0.14 [−0.33,0.63]|−0.14|
+| 64 → 128 forward 156 |73:83|2:3|+0.24 [−0.17,0.72]|−0.03|
+| 64 → 128 S31 80 |42:38|1:0|+0.70 [0.05,1.50]|+0.19|
+
+Paired synthetic Gaussian R2 errors (2 px SD per coordinate, 1 px radius,
+32 repeats, no new games): both changes won 32/32 S31 overall, but only
+25 and 20 times on split 2, and 32 and 13 times on two hand cases.
+Averaging 128 forecasts at center and four 3 px offsets reduced mixed
+severe misses 26 → 23 but still lost 150 comparisons. Keep the 64
+candidate for blind testing; no loader or live model changes.
