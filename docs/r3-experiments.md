@@ -1840,3 +1840,40 @@ each map. SP5 cut gained two mixed hits but only +0.030 pp on S31
 vs +0.194 with a deliberately misregistered 270° mask. SP4 path added
 a severe miss on mixed and lost 1.89 pp on two hand games. No promotion;
 these results concern the neighbor weights, not terrain in general.
+
+## Can approach break a tie between opposing pulls?
+
+approach_contrast.py: nearest historical parent within 80 px, second
+candidate pointing over 90° away and under 40 px farther. Preserve
+travel and radius. Compare nearest with choosing by incoming cosine
+and with learning preference from leave-one-out historical contrasts.
+Swap the incoming descriptors as a control. Mixed includes development
+and S30S1 leave-one-out; ties here are approximate, not exact.
+
+| R3 conflict cases | Research | Nearest | Approach | Learned pick | Soft turn | Swapped soft |
+|---|---:|---:|---:|---:|---:|---:|
+| WE 129 |66.10|58.50|52.68|59.93|65.73|65.71|
+| SP 68 |63.19|54.57|43.51|51.94|62.57|62.00|
+
+On disagreements approach won 21/61 WE and 8/29 SP. Even with
+distance differences under 10 px it won just 13/22 and 2/5. Across
+all matches the soft correction reduced WE3 71.82 → 71.66 and SP3
+65.79 → 65.64. WE4 added three severe misses; SP4 lost a hit; WE5
+lost a S31 hit; SP5 mixed mean fell. Reject.
+
+Exploratory SP5 follow-up after inspecting results: nearest alone
+raised mixed hits 30 → 34 but severe misses 84 → 88. After exploring
+distance caps, angle gates and blend strengths, bisect the reference
+and nearest headings only when separated by more than 90°. Keep the
+reference for tied nearest distances or undefined bisectors.
+
+| SP5 mean / hits / severe | Reference | >30° | >60° | >90° |
+|---|---|---|---|---|
+| Mixed 284 |45.92/30/84|46.93/32/78|46.80/32/79|46.93/31/77|
+| S31 80 |48.31/8/18|48.39/8/17|48.79/8/17|48.68/8/17|
+| Latest 16 |52.08/2/2|52.74/2/3|53.40/2/3|53.47/2/2|
+
+90° S31 paired bootstrap change −0.49 to +1.51 pp (95%). Mean won
+28/32 noisy replays (center SD 2 px, radius SD 1); hits non-decreasing
+32/32, severe non-increasing 31/32. Lone hand example unchanged.
+Use shadow_sp5 for future comparisons only. Not blind or promoted.
