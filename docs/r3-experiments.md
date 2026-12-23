@@ -440,3 +440,23 @@ misses by count. Gameplay support means changed from 67.95 to 68.22
 (R3, n=10), 47.19 to 46.61 (R4, n=10), 48.69 to 48.58 (R5, n=7).
 Reject the adjustment; changes must also address unflagged cases or
 generate directions beyond these two historical examples.
+
+## Local curvature across all parent centers
+
+`curve_probe.py` fits a weighted quadratic to historical unit headings
+around each observed parent. Add half its difference from a linear fit
+to the reference heading, then normalize without changing distance or
+radius. Tested Gaussian widths 50 and 100 px on the same data.
+
+| S31 | Reference mean | 50 px | 100 px | Hits reference → 100 px |
+|---|---:|---:|---:|---:|
+| R3 |71.747|71.677|71.664|72 → 69|
+| R4 |51.685|51.940|52.281|18 → 20|
+| R5 |47.585|47.700|47.576|14 → 15|
+
+The 103 unflagged R3 cases barely moved (75.684 → 75.686% at 100 px).
+R4 at 100 px improved both S31 splits on both maps (WE +0.16/+0.60,
+SP +1.03/+0.47 pp). Mixed R4 n=590 moved 50.055 → 50.183%, 86 → 91
+hits and 161 → 159 severe misses. Gameplay R4 n=10 slipped 47.194 →
+47.083%, with three hits and four severe misses unchanged by count.
+Keep as R4 research only. No evidence for switching R3.
