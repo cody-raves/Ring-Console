@@ -106,6 +106,26 @@ S31 is included in Mixed. These are retrospective results, selected
 using S30 development data. Keep WE unchanged because of the eight
 additional severe misses. SP needs fresh examples: only one hand call.
 
+## Terrain along candidate bearings
+
+This [offline adjustment](../ring-console/ring_console/terrain_route.py)
+samples mountain clearance along 36 rays, adding distance to the valid
+ending boundary on WE. Fit on prior paths, controlling for position and
+incoming bearing. Use only the learned terrain weights to rotate the compact
+forecast, preserving both travel and radius. Training uses a penalty of
+100 on SP R3 and 2 on WE R5, scaled by training size divided by 70.
+
+| Mixed paths | Compact → adjusted | ≥80% | Below 30% | Paired 95% interval (pp) |
+| --- | ---: | ---: | ---: | ---: |
+| SP R3 (284) | 65.18% → 65.44% | 91 → 92 | 29 → 28 | −0.04 to +0.54 |
+| WE R5 (306) | 42.84% → 43.16% | 20 → 23 | 85 → 83 | +0.14 to +0.50 |
+
+WE R5 mean rose in all six categories, but S30 split 1 had one more
+severe miss. SP R3 lost two ≥80% calls in Pro League. Separate hand
+replay: SP R3 58.77% → 58.80% (2), WE R5 47.72% → 47.84% (6).
+Intervals resample games 10,000 times, without correcting for variant
+selection. This is an exploratory comparison, not a live model change.
+
 ## How much does the archive help?
 
 Same **159 S31 paths** at every training size. For each map and split,
