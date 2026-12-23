@@ -29,3 +29,33 @@ Removing the largest three improvements left +0.27 points. Both SP
 hand games fell back to the reference. The private forecast harness
 records this SP alternative separately on new pre-reveal trials.
 No candidate changes Pages or the default predictor.
+
+## Outward-only extension
+
+Six forward-ray intersection variants lost ground on both maps in S31.
+An alternative based on the orientation of nearby R2 and R3 centers
+helped WE but not SP. The exploratory combination uses this correction
+on WE and destination ranking on SP. Only for outward headings, extend
+the travel by up to half the remaining room, with stronger adjustment
+farther from map center and farther from known R2 examples.
+
+| R3 cases | Reference | Heading only | Travel only | Combined | ≥80% before → after | <30% before → after |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Mixed archive (590) | 68.71% | 68.75% | 68.88% | 68.91% | 221 → 225 | 37 → 37 |
+| S31 (159) | 71.25% | 71.62% | 71.37% | 71.75% | 70 → 72 | 10 → 10 |
+| S31 Split 2 (36) | 74.83% | 75.55% | 74.90% | 75.63% | 17 → 20 | 1 → 1 |
+| Separate gameplay (10) | 67.22% | 67.49% | 67.68% | 67.95% | 3 → 3 | 1 → 1 |
+
+S31 is included in mixed; Split 2 is included in S31. The earlier Public
+and ALGS cases use compact forecasts, with earliest Public whole-path
+leave-one-out. S31 and gameplay use the combined reference described
+above. All 600 forecast circles passed radius and containment checks.
+The S31 paired bootstrap interval for the difference was −0.09 to
++1.05 points (5,000 draws). It does not correct for model selection.
+The private replay harness is required for outward_probe.py, axes_probe.py
+and fan_probe.py. These experiments do not change any blind locks.
+
+SP sensitivity check: the R3 destination gain over side ranking remained
+positive with coordinate-based 5, 10 and 30 folds and leave-one-out.
+Grouping R2 centers in 20 px cells for five folds scored 67.72% before
+and 68.25% after on the 80 SP S31 paths. This is not an independent test.
