@@ -29,8 +29,46 @@ The shipped model uses all eligible Public training paths. It stores six
 64×64 grids of estimated movement at synthetic map locations and radius
 ratios, not match records. The lookup uses the inner measured circle and
 round; it does not adapt to the actual incoming direction. The WE R3 grid
-incorporates the terrain adjustment tested below. The following sections
-are **separate offline comparisons** of the full model, not browser scores.
+incorporates the terrain adjustment tested below.
+
+### Full archive · compact model
+
+The following **includes** the 320 matches above. It adds 149 ALGS paths
+tested against Public S30 training and 121 earliest-split paths, each tested
+against the remaining paths in its own map and split (whole-game leave-one-out).
+This is mixed retrospective evidence, not a second independent test.
+
+| Ring | Calls | Default | Compact | Change (pp) | ≥80% | Below 30% |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| R3 | 590 | 46.63% | 68.31% | +21.68 | 51 → 212 | 156 → 38 |
+| R4 | 590 | 32.66% | 49.37% | +16.71 | 32 → 89 | 318 → 170 |
+| R5 | 590 | 34.73% | 43.88% | +9.16 | 24 → 49 | 288 → 176 |
+| All | 1,770 | 38.00% | 53.85% | +15.85 | 107 → 350 | 762 → 384 |
+
+**Storm Point R3 size matters.** Classic uses 400/650 (61.54%) of R2's
+radius. The historical SP R3/R2 median in each forward training split was
+53.33%. Even at the correct center, the best possible overlap is the
+smaller area divided by the larger one: at most about 77% across the 156
+later SP paths. The compact model cleared 80% on 49 of those paths.
+This is not purely a direction gain. Resizing Classic without changing
+its centers cleared 80% on six paths but lowered mean overlap.
+
+### Additional diagnostic checks
+
+These compare offline alternatives to the full field (including WE terrain).
+They did **not** change the browser model.
+
+- Extra ending dots were tested only from prior Public categories. They
+  were not counted as paths or measured rings. Blending earlier endings
+  plus unmatched dots into the R3 bearing scored 71.76% on WE and 65.20%
+  on SP, against 71.87% and 65.20%. R4 lost ground on both maps.
+- Adjusting WE R3 travel using earlier pulls at similar distances and
+  bearings raised overlap to 72.20% (74 vs 67 hits) but increased bad
+  misses from three to four. The eight hand examples fell to 62.28%.
+- A nearby historical R2 center is not a reliable confidence score. On
+  S31 and ALGS combined, 241 cases within 40 px of a prior R2 averaged
+  70.79% and 67 others averaged 68.45%. The 95% bootstrap interval for
+  the difference included zero. No difficult calls were removed.
 
 ## Full research model on later Public splits
 
