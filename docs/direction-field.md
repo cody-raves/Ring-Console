@@ -452,3 +452,31 @@ Keep the reference: the hand gain is exploratory and the newest split
 regressed. A separate outward fallback (parent over 350 px from map center,
 nearest training parent over 100 px away) changed just one hand call and
 zero S31 calls. It is not validated by this archive.
+
+### Opening geometry and spatial smoothing audit
+
+Mean IoU before → after smoothing. Each map uses every retained Atlas
+sequence once per stage. S31 is a subset, not additional data. This
+paired diagnostic uses the compact reference for earlier Public and ALGS
+cases, then the combined reference (plus SP R3 side ranking) on S31 and
+hand cases. Do not compare the mixed column to a single deployed model.
+
+| Target | Mixed (306 WE / 284 SP) | S31 (79 WE / 80 SP) | Hand |
+| --- | ---: | ---: | ---: |
+| WE R3 | 71.53 → 70.82 | 74.55 → 74.82 | 67.83 → 67.12 (8) |
+| SP R3 | 65.68 → 64.90 | 67.99 → 66.43 | 64.79 → 66.76 (2) |
+| WE R4 | 46.26 → 46.41 | 47.91 → 47.98 | 44.80 → 45.18 (8) |
+| SP R4 | 54.14 → 53.91 | 55.41 → 55.94 | 56.77 → 57.84 (2) |
+| WE R5 | 43.23 → 45.28 | 46.85 → 49.05 | 48.83 → 41.41 (6) |
+| SP R5 | 45.92 → 46.14 | 48.31 → 47.17 | 47.88 → 35.56 (1) |
+
+Gaussian interpolation of normalized historical moves used a 60 px scale
+for R3 and 40 px thereafter, with 0.3 diagonal regularization. R3/R4
+preserve travel and blend bearings; R5 blends displacement instead.
+WE R5 misses below 30% fell from 81 to 72 in the mixed set but the
+hand regression argues against shipping this version.
+
+A separate R3 correction added the full field's difference between real
+R1 geometry and the grid's radial R1 proxy at the same R2 position.
+Mixed WE fell from 71.53% to 71.49%, SP from 65.68% to 65.54%.
+This tests one correction, not whether R1 contains any useful signal.
