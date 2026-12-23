@@ -31,10 +31,10 @@ def options(b,x,z):
                 yield np.where((radius<200)[:,None],c,z)
 
 
-def core(b,x,z):
+def core(b,x,z,*,origin=677.5):
     # Storm Point only. Scale the boundary by the predicted R3 radius.
-    p = x[:,1,:2]-677.5
-    q = b[:,1,:2]-677.5
+    p = x[:,1,:2]-origin
+    q = b[:,1,:2]-origin
     w = np.exp(-.5*((norm(p)[:,None]-norm(q))/30)**2)
     w /= np.maximum(w.sum(1,keepdims=True),1e-8)
     radial = w@((unit(q)*(b[:,2,:2]-b[:,1,:2])).sum(1))
@@ -42,7 +42,7 @@ def core(b,x,z):
     step = old+.5*(radial-(old*unit(p)).sum(1))[:,None]*unit(p)
     step /= np.maximum(1,norm(step)/(x[:,1,2]-z[:,2]))[:,None]
     revised = np.c_[x[:,1,:2]+step,z[:,2]]
-    return np.where((norm(p)<z[:,2])[:,None],revised,z)
+    return np.where((norm(x[:,1,:2]-677.5)<z[:,2])[:,None],revised,z)
 
 
 def check_core(s):

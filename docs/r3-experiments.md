@@ -1175,3 +1175,24 @@ still leaves +0.14 pp across remaining archive cases. Rounded archive
 65.820 → 66.100%, hits 97 → 99, severe 28 → 27. Tested containment
 and agreement with the development formula on every case. Keep the
 original forecast as primary; record both on new eligible screenshots.
+
+## Does the map origin matter?
+
+polar_probe.py checks the frozen SP R3 correction at 0.8, 0.9, 1,
+1.1, 1.2 and 1.4 forecast radii. All six improve archive mean by
+0.14–0.38 points and S31 by 0.10–0.22 points. Do not reselect on
+these overlapping samples. The frozen default remains one radius.
+
+Move the origin in eight directions at 50, 100 and 200 px. On 284
+archive cases the true map center beats all 24 alternatives, with
+eligibility either following the shift or fixed to the same 21 rows.
+On S31 (80), three moving and nine fixed-cohort shifts do better.
+Simply halving the radial component on the same cases scores 68.792%
+S31 vs 68.777% for the learned correction, but only 65.738% vs 66.064%
+archive. The S31 change alone does not establish a unique origin effect.
+
+Also compare nearby moves in their own radial/tangential frames vs
+unchanged coordinates, same weights. S30 development retains the SP
+shadow unchanged. WE option 2 (25 px, 12°, negative half correction)
+raises S31 74.966 → 75.254%, but drops archive hits from 126 to 121
+and hand mean from 68.149 to 67.751%. Reject. No live change.
