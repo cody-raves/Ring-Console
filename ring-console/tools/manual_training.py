@@ -4,7 +4,7 @@ import json
 import numpy as np
 from replay import transfer_field, grid_learning_curve, forward_data, side_rank
 from unittest.mock import patch
-from replay.recent_heading import score, norm
+from replay.recent_heading import score, norm, unit
 if __package__:
     from . import source_mix, profile_ladder as ladder, outward_probe
 else:
@@ -19,6 +19,14 @@ def manual(key):
     a = np.asarray([r["inputs"]+[r["actual"]] for r in rows])
     assert a.shape==(len(rows),3,3) and np.all(np.diff(a[:,:,2],axis=1)<0)
     return a
+
+
+def match(x, examples):
+    def incoming(a):
+        return unit(a[:,1,:2]-a[:,0,:2])
+    proximity = np.maximum(0.,1.-norm(x[:,None,1,:2]-examples[None,:,1,:2])/100)
+    aligned = incoming(x)@incoming(examples).T >= np.cos(np.pi/4)
+    return proximity*aligned
 
 
 def replay(k,s,examples):
@@ -45,7 +53,18 @@ def replay(k,s,examples):
         distance = norm(x[:,None,1,:2]-examples[None,:,1,:2]).min(1)
         # Exploratory follow-up: taper the refit over the inspected 100px region.
         local = ref + np.maximum(0.,1.-distance[:,None]/100)*(new-ref)
-        out.append(np.column_stack([score(ref,y),score(new,y),distance,score(local,y)]))
+        weights = match(x,examples)
+        # Use only the matching triples, never train on the other new examples.
+        matched = ref.copy()
+        for mask in np.unique(weights>0,axis=0):
+            if not mask.any():
+                continue
+            chosen = ((weights>0)==mask).all(1)
+            call = new if mask.all() else predict(examples[mask])
+            matched[chosen] += weights[chosen].max(1,keepdims=True)*(call-ref)[chosen]
+        assert np.all(norm(matched[:,:2]-x[:,1,:2])+matched[:,2]<=x[:,1,2]+1e-6)
+        out.append(np.column_stack([score(ref,y),score(new,y),distance,score(local,y),
+                                    score(matched,y),norm(matched[:,:2]-ref[:,:2])]))
     return np.vstack(out)
 
 
@@ -58,8 +77,9 @@ def main():
         for label,rows in (("mixed",archive),("S31",np.vstack(groups[4:6])),
                            ("hand",groups[-1]),("near",archive[archive[:,2]<100]),
                            ("far",archive[archive[:,2]>=100])):
-            delta = rows[:,1]-rows[:,0]
-            print(k,len(a),label,[ladder.summary(c) for c in rows[:,[0,1,3]].T],
+            delta = rows[:,4]-rows[:,0]
+            print(k,len(a),label,[ladder.summary(c) for c in rows[:,[0,3,4]].T],
+                  "changed",sum(rows[:,5]>1e-6),
                   "moves >1pp",sum(delta>.01),sum(delta<-.01),flush=True)
 
 

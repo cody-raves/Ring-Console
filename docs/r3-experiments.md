@@ -804,3 +804,21 @@ One WE and two SP training games. SP within 100px of a new R2 center
 improved 64.55 → 65.80% (29 games) with the full refit. A linear taper
 to zero at 100px was explored after inspection. Both versions lost S31
 hits on both maps. No change to the live predictor or prior blind calls.
+
+## Matching the incoming approach
+
+manual_training.py now also restricts the 100 px taper to fresh
+examples within 45° of the visible R1→R2 approach, fitting just those
+examples. WE changed 15/306 calls (71.815 → 71.857%, 126 → 125 hits),
+SP 6/284 (65.786 → 65.798%, 99 hits unchanged). S31 WE lost one hit,
+SP unchanged. Neither the coverage nor the gains justify switching.
+
+matched_approach.py compares historical R2 neighbors within 100 px
+whose distances to the query differ by ≤5 px. Pair without replacement
+per query and average within query. Only 8 WE and 17 SP queries had
+both a similar (≤45°) and opposing (>90°) example. Expanding controls
+to >45° yielded WE 100 and SP 65. Mean R3 displacement error as a
+fraction of available travel, similar vs control: WE .883 vs .858,
+SP .748 vs .757. Both descriptive paired bootstrap intervals include
+zero; shared historical neighbors limit independence. No strong evidence
+to filter by incoming direction alone at this distance.
