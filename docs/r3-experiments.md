@@ -1143,3 +1143,35 @@ five-fold out-of-fold predictions within each eligible bank. Mixed SP
 284: 65.786 → 65.788%, 99 → 100 hits, 28 → 29 severe. Mixed WE 306:
 71.815 → 71.784%, 126 → 127 hits, 9 → 10 severe. Reject all three;
 fresh result is retrospective, not a blind gain.
+
+## Storm Point R3 near the origin
+
+central_band.py: S31 mean IoU was 42.78% on eight SP matches with
+R2 center within 100 panel px of map center versus 88.99% on eleven
+at least 400 px away. The same bands on WE had just one and twelve
+matches. No claim about population rates.
+
+For parents inside 200 px, S30 split 2 + tournament development picked
+SP option 5: estimate radial movement at similar distances from map
+center (Gaussian width 30 px), adjust the radial component halfway,
+preserve the transverse component before clamping. This lost one S31
+hit. WE option 3 regressed S31 by 0.32 points. Reject both broad rules.
+
+Freeze SP R3 core() as a shadow only: option 5 when distance to origin
+is less than the forecast R3 radius. This narrower boundary is post hoc:
+two fresh SP replays had already shown 69.05 → 45.90 at 159.5 px and
+76.99 → 94.65 at 102.0 px with the broad rule. The former now stays
+unchanged. Neither is a blind win. No use of the actual R3 radius.
+
+| Cohort | Mean IoU % | Hits ≥80% | Misses <30% | Improved / worse |
+|---|---|---|---|---|
+| Archive 284 |65.786 → 66.064|99 → 101|28 → 27|14 / 7|
+| S31 80 |68.569 → 68.777|34 → 34|8 → 8|4 / 4|
+| Latest 16 |71.309 → 72.323|7 → 7|1 → 1|2 / 0|
+| Hand 2 |67.158 unchanged|1|0|0 / 0|
+
+S30 split 1 regressed 64.347 → 64.169%. Removing three largest gains
+still leaves +0.14 pp across remaining archive cases. Rounded archive
+65.820 → 66.100%, hits 97 → 99, severe 28 → 27. Tested containment
+and agreement with the development formula on every case. Keep the
+original forecast as primary; record both on new eligible screenshots.
