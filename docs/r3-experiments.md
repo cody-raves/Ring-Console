@@ -2191,3 +2191,33 @@ own forecast history. Reject both:
 |---|---|---|---|---|
 | WE |67.73 → 67.41|74.97 → 74.92|71.82 → 71.77|126/9 → 126/9|
 | SP |70.09 → 70.00|68.57 → 67.01|65.79 → 65.37|99/28 → 93/27|
+
+## Position along the axis of competing moves
+
+branch_axis.py uses historical pairs within 100 panel px at the current
+center with displacement differences exceeding 1.4 times mean travel.
+Project current center relative to their midpoint onto the difference
+axis. Select the corresponding move, optionally reversing the mapping
+when historical parent ordering disagrees. Weight the shift along that
+axis by proximity and separation. Choose 25/50 px, ordering and .25/.75
+strength on S30S2/PL/Playoffs per profile. No target used in its own
+prediction. Mixed includes development. Mean circle IoU %, counts:
+
+| Target | Hand | S31 | Mixed | Mixed ≥80 / <30 |
+|---|---|---|---|---|
+| WE3 |67.73 → 67.08|74.97 → 74.83|71.82 → 71.75|126/9 → 121/7|
+| SP3 |70.09 → 68.19|68.57 → 67.61|65.79 → 65.61|99/28 → 95/25|
+| WE4 |48.73 → 51.27|47.91 → 48.05|46.26 → 46.53|30/96 → 34/93|
+| SP4 |44.52 → 45.03|55.41 → 55.99|54.14 → 54.56|56/65 → 60/61|
+| WE5 |49.29 → 47.27|48.26 → 47.65|43.95 → 44.25|17/82 → 15/76|
+| SP5 |47.88 unchanged|48.31 → 48.56|45.92 → 46.08|30/84 → 30/83|
+
+Reject R3 and R5. WE4 S31 split 2 regresses 51.81 → 50.56.
+SP4 option 5 (50 px, direct, .25) after sector and lateral expansion
+reaches mixed 54.80/61/60, S31 56.80/15/13, hand 45.38/1/2.
+Prior combination 54.48/59/62, 56.34/14/14 and 45.55/1/2.
+S31 gain vs pinned control +1.39 pp (paired row bootstrap 5000 draws
++0.27 to +2.48); incremental gain vs prior combination +0.47 pp
+(-0.50 to +1.38). Both positive in eight noisy input runs (2 px center,
+1 px radius SD). Exploratory intervals ignore repeated testing. Retain
+shadow_sp4 for prospective comparison; no live change.
