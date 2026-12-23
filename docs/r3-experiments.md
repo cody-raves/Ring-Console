@@ -2303,3 +2303,29 @@ setting without terrain made no S31 changes. None on four SP hand
 games either. Forced pairwise alternative rescued 12/31 possible
 severe misses vs 10/31 previously but lowered mean to 55.39 WE and
 48.58 SP. Reject. No production change.
+
+## Minimum adjustment to contain a historical later ring
+
+lens_projection.py projects the reference center into the intersection
+of the disk allowed by the observed parent and the disk required to
+contain a historical R4 or R5. Ignore disjoint disks. Average corrections
+by parent proximity and shrink toward zero. All four development cohorts
+selected the nearest later round, 30 px width and quarter blend among
+positive corrections on S30S2/PL/Playoffs. Mixed includes development.
+R5 has no later measured circle in these paths; no endpoint substitution.
+
+| Mean IoU % | Hand | S31 | Mixed | Mixed ≥80 / <30 |
+|---|---|---|---|---|
+| WE3 |67.73 → 67.43|74.97 → 74.74|71.82 → 71.77|126/9 → 126/8|
+| SP3 |70.09 → 68.74|68.57 → 68.25|65.79 → 65.67|99/28 → 99/27|
+| WE4 |48.73 → 49.66|47.91 → 47.66|46.26 → 46.02|30/96 → 28/93|
+| SP4 |44.52 → 43.79|55.41 → 55.07|54.14 → 53.76|56/65 → 58/63|
+
+Exploratory negative quarter correction: S31 R3 WE 75.14, SP 68.68,
+but WE loses mixed mean and SP loses one mixed hit. No promotion.
+
+Hindsight diagnostic only, using the query's true later center and
+radius with full projection. Matching verified by IDs and visible pairs.
+On S31, R3 with true R4 reaches 84.27 WE / 78.52 SP; with true R5
+79.13 / 73.54. R4 with true R5 reaches 70.66 / 72.14. These results
+cannot be used as forecasts and are not bounds on other methods.
