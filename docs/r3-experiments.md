@@ -859,3 +859,23 @@ and 64/80 SP in S31 (178/306 and 228/284 mixed). Replacing only the
 heading with the revealed direction for that group adds 10.56 and 17.01
 points respectively to whole-map S31 means, versus 14.91 and 23.06
 for correcting all headings. Diagnostic only, not an expected gain.
+
+## Long R3 heading replay
+
+long_arc.py tests predicted travel >65% after incoming travel ≥95%.
+All three recent R3 calls were short; no fresh validation. Three prior
+WE and two SP gameplay examples selected among local weighted median
+headings relative to compass, map radius or incoming direction. WE
+favored incoming; SP favored radial. Travel and radius stay fixed.
+
+| Set | Baseline mean / hits | Selected | Require consensus |
+|---|---:|---:|---:|
+| WE 306 |71.82 / 126|71.59 / 123|71.77 / 123|
+| WE S31 79 |74.97 / 38|75.36 / 38|75.00 / 37|
+| SP 284 |65.79 / 99|65.69 / 95|65.50 / 95|
+| SP S31 80 |68.57 / 34|67.63 / 28|67.95 / 32|
+
+WE S31 selected mean delta paired bootstrap interval -0.47 to +1.23 pp.
+One hit gained on split 1, one lost on split 2. Exploratory requirement
+of three effective neighbors and 75% weighted agreement on turn side
+did not recover lost archive hits. Do not deploy.
