@@ -678,3 +678,29 @@ First priority WE R3: compare terrain clearance on either side of the
 forecast path. S30 development chose variant 6 (121 px smoothing,
 mean contrast, +0.25). S31 74.9659 → 74.9869%, hits 38 → 37; hand
 68.1485 → 68.3187%. Reject on lost hit. No other profile modified.
+
+## Local reliability across all six profiles
+
+local_reliability.py estimates local heading from R2, R3 or R4 centers
+and historical moves. Deleted residuals measure how consistently the
+neighbors predict one another. Compare 25/50/85 px widths and ±(.35,
+confidence, confidence squared), plus unchanged. Pick highest mean on
+S30S2 + PL + Playoffs independently; no S31 or gameplay selection.
+Initial WE3 positive weights were inspected before adding negative
+weights. This is exploratory replay, not a fresh holdout.
+
+| Profile | Choice | Mixed mean % | S31 mean % | Prior hand mean % |
+|---|---|---|---|---|
+| WE3 |25 confidence²|71.82 → 71.81|74.97 → 74.73|68.15 → 68.27|
+| SP3 |unchanged|65.79|68.57|67.16|
+| WE4 |25 confidence²|46.26 → 46.36|47.91 → 48.16|44.80 → 44.93|
+| SP4 |25 negative confidence²|54.14 → 54.04|55.41 → 55.02|56.77 → 56.73|
+| WE5 |85 confidence²|43.95 → 43.95|48.26 → 48.07|49.29 → 49.34|
+| SP5 |25 fixed|45.92 → 46.02|48.31 → 47.99|47.88 → 47.88|
+
+Mixed includes development and S30S1 leave-one-out, 306 WE + 284 SP.
+Prior hand n=8/8/6 WE, 2/2/1 SP. Two newer SP games scored separately:
+R3 unchanged, R4 32.27 → 31.36% replay, R5 unrevealed. Only WE4
+qualifies for further review: mixed hits 30 → 32, severe 96 unchanged;
+S31 hits 6 unchanged, severe 22 → 21. Paired S31 bootstrap (seed 62,
+10k samples) 95% interval -0.06 to +0.54 pp includes zero. No deployment.
