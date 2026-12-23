@@ -232,3 +232,33 @@ already within 15°; none of the 40 moderate errors gained a hit.
 Mixed mean 68.913% → 68.959% (11 gains, 23 losses), gameplay 67.950% →
 67.651% (no hit changes). All four variants lost more S31 hits than
 they gained. Keep the reference frozen for new pre-reveal calls.
+
+### Can historical R5 circles constrain R3 and R4?
+
+containment_probe.py and containment_rank.py use the private replay
+harness. Move the baseline center the minimum distance needed to contain
+a reachable historical R5. Keep the baseline as a candidate. No R6 or
+assumption about actual game generation order. R5 itself is not a target
+for this test since a known R5 would be the answer.
+
+First four output columns are retrospective forecasts: baseline, weighted
+correction, best historical match with weight >0.3, and a learned switch.
+Train the switch on five-fold held-out compact predictions within each
+training bank. Switch only for estimated overlap gain >0.03.
+
+| Set | Reference | Weighted | Best match | Learned | ≥80% reference → learned |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| R3 mixed 590 | 68.91 | 68.01 | 67.96 | 68.71 | 225 → 226 |
+| R3 S31 159 | 71.75 | 70.16 | 70.35 | 71.50 | 72 → 73 |
+| R3 hand 10 | 67.95 | 66.31 | 61.60 | 68.73 | 3 → 4 |
+| R4 mixed 590 | 50.06 | 47.76 | 48.43 | 48.91 | 86 → 87 |
+| R4 S31 159 | 51.69 | 49.44 | 50.42 | 50.88 | 18 → 20 |
+| R4 hand 10 | 47.19 | 47.16 | 43.08 | 47.70 | 3 → 2 |
+
+Last three columns (Atlas only) use future data and are **not forecasts**.
+On S31, interpolating toward the actual R5 gave 67.07% R3 and 70.86% R4.
+Constraining the baseline by actual R5 instead gave 76.01% and 70.72%.
+Picking the closest historical correction or baseline after seeing the
+answer gave 84.31% and 69.91% respectively (mixed: 78.71% and 61.16%).
+The menu can approximate R3 on S31, but the selection rule does not
+transfer. No promotion.
