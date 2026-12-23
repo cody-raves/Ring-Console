@@ -1244,3 +1244,29 @@ Excluding S30 tournament history across all components: S31 67.298 →
 → 69.043% (34 → 35 hits, eight severe). Public-only combined won on
 the latest 16 (73.556 vs 72.342%) but lost on the preceding 64 (66.013
 vs 68.218%). Keep the source mix fixed for blind calls.
+
+## Does the origin advance with each round?
+
+rolling_origin.py compares map center against the preceding measured
+center (R1 for predicting R4, R2 for R5). R3 starts at map center in
+both tests, with equality checked. Compare normalized pulls in the
+rotated frame and their mirror images, using visible centers and whether
+the origin ray intersects the parent. Fit only on eligible paths.
+Choose the best nonbaseline option per frame on S30 split 2 and
+tournaments for comparison, even when all options lose in development.
+
+| S31 phase | Research reference | Fixed origin | Moving origin |
+|---|---:|---:|---:|
+| WE R3 |74.966|74.217|74.217|
+| SP R3 |68.569|67.199|67.199|
+| WE R4 |47.913|47.905|47.670|
+| SP R4 |55.411|52.527|51.630|
+| WE R5 |48.255|46.435|47.419|
+| SP R5 |48.314|48.013|47.474|
+
+Moving-origin WE R4 reduced mixed severe misses 96 → 87 but reduced
+mean 46.263 → 45.315% and hits 30 → 28. After reviewing manual
+replays, restricting to forward incoming pulls using ≥90% of available
+travel gave 45.864%, 29 hits and 92 severe. SP R4 restricted mean
+54.141 → 51.850%. Reject. These variants test analogies in the
+guide's coordinate frame, not all its contextual decision rules.
