@@ -844,3 +844,18 @@ WE S31 paired 95% bootstrap interval for mean change -0.16 to +0.68 pp.
 Split 2 (20) improved 79.09 → 79.64%, but one hit fell 80.11 → 78.99%.
 Quarter, half and three-quarter blends also lost a hit. SP mixed severe
 misses increased from 28 to 31. Neither profile promoted.
+
+## Short forecasts after near-edge pulls
+
+short_terrain.py restricts the inner contrast to WE R3 forecasts using
+≤65% of available movement. This lost mean on archive and prior hand.
+Also requiring R1→R2 travel ≥95% changed 90/306 calls: 71.8153 →
+71.8248% mixed, 74.9659 → 74.9898% S31, 68.1485 → 68.1614% hand.
+All three hit and severe counts unchanged. S31 split 1 slipped 0.011 pp.
+S31 paired bootstrap interval -0.146 to +0.175 pp. Not promoted.
+
+Instead, near-edge incoming with forecast travel >65% covers 52/79 WE
+and 64/80 SP in S31 (178/306 and 228/284 mixed). Replacing only the
+heading with the revealed direction for that group adds 10.56 and 17.01
+points respectively to whole-map S31 means, versus 14.91 and 23.06
+for correcting all headings. Diagnostic only, not an expected gain.
