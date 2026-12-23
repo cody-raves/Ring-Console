@@ -629,3 +629,26 @@ Projection improved the earlier ten gameplay R3 mean from 67.95% to
 changed just one mixed R3 case and none on S31. Projection changed
 eight S31 R5 calls with no net hit gain; across all 590 it lost one
 R5 hit and added a severe miss. No deployment.
+
+## Spatial potential by map and phase
+
+potential_probe.py estimates a direction from gradients of a Gaussian
+field (65 px scale). Compare reference, blend (0.6 weight added to the
+reference unit heading), replacement, then the same two with 0.5
+coupling between rounds. Preserve predicted travel and radius.
+
+| S31 mean overlap, reference → same-phase blend | WE (79) | SP (80) |
+|---|---:|---:|
+| R3 |74.97 → 74.72|68.57 → 67.48|
+| R4 |47.91 → 48.22|55.41 → 55.95|
+| R5 |46.85 → 47.39|48.31 → 48.01|
+
+Mixed 590 R3 hits fell 225 → 205. R5 severe misses fell 165 → 158,
+but the paired bootstrap interval for mean change includes zero
+(-0.03 to +0.83 pp). Gameplay R5 48.69 → 50.84 has only seven cases.
+No deployment. Intervals are descriptive, not adjusted for model selection.
+
+Last two R3 columns use the answer for diagnosis only. Substituting
+actual travel on S31 gives WE 75.24 / SP 70.68%, while substituting
+actual heading gives 89.89 / 91.63%. Prioritize heading over distance.
+These are not attainable forecast scores or upper bounds.
