@@ -586,3 +586,24 @@ R3 hits fell 225 → 221. R5 severe misses rose 165 → 172 although S31
 WE R5 IoU rose 46.85 → 47.34%. Requiring a similar tight example in
 eligible history changed only 14 mixed R5 forecasts and lost one hit.
 No deployment. R5 association does not imply a better center estimate.
+
+## Does gap improve estimated travel?
+
+`gap_distance_probe.py` fits two ridge models on eligible history.
+Predict travel as a fraction of available movement using map-center
+distance and incoming radial alignment, then add four gap terms.
+Compare absolute errors after clipping. Apply the difference between
+raw estimates to the reference travel while preserving heading and
+radius and clamping for containment. This tests an incremental change;
+the reference itself may already use gap information.
+
+| Mixed n=590 | Travel MAE % without → with | Mean IoU % reference → adjusted | Hits |
+|---|---:|---:|---:|
+| R3 |10.671 → 10.563|68.913 → 68.878|225 → 218|
+| R4 |11.219 → 11.221|50.055 → 49.953|86 → 91|
+| R5 |13.360 → 13.252|44.528 → 44.500|47 → 52|
+
+S31 mean overlap fell in all rounds by 0.02, 0.12 and 0.05 pp.
+Earlier gameplay R3 improved 67.95 → 68.47% (3 → 4 hits out of 10)
+but R5 fell 48.69 → 48.35% (7). No deployment. Fresh manual calls
+are separate and did not contribute to any of these figures.
