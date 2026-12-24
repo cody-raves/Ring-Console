@@ -18,6 +18,10 @@ are unchanged. [Per-map scores, hit counts and limitations](docs/direction-field
 
 ## Offline research
 
+[Stage-specific terrain sweep](docs/terrain-sweep.md) · 660 historical reveals.
+Terrain-first reduced severe misses from 113 to 56 but missed all 323 hard pulls.
+Hand-recorded mean overlap was essentially flat. No deployment.
+
 [Triangle chains and terrain](docs/triangle-chains.md) · 749 historical matches.
 R4 counter-pulls were more common with mountains ahead (68.7% vs 29.1%).
 Only 19 projected R5 circles had substantial mountain coverage. No deployment.
