@@ -114,3 +114,46 @@ predicted 37 hard pulls and the quarter blend predicted **zero**, while 47
 were actually hard. Next test: compare direction-only correction retaining
 baseline strength against the quarter blend on unseen matches. Do not promote
 either rule on this replay alone.
+
+## Follow-up: direction versus distance
+
+Reused the same 431 calls, changing only the 158 hard/soft switches. This is
+exploratory, **not** the unseen-match test proposed above. No model fitting.
+Reproduced archived baseline and quarter-blend IoU within 1e-8. For the
+quarter blend Q = 0.75 baseline + 0.25 terrain (normalized displacement),
+test Q's heading at baseline distance, then Q's distance along the baseline
+heading. Two centered E-District R5 calls had no heading: leave both isolated
+tests unchanged there. A fourth variant keeps baseline distance only when
+the baseline predicts a hard pull, otherwise using Q. All retain baseline radius.
+
+| Method | Mean IoU | Gain in points (95% paired interval) | Severe | Excellent |
+|---|---:|---:|---:|---:|
+| Frozen baseline | 47.47 | — | 70 | 61 |
+| Quarter blend | 48.61 | +1.15 (+0.74 to +1.57) | 62 | 62 |
+| Direction only | 47.81 | +0.34 (+0.10 to +0.58) | 68 | 62 |
+| Distance only | 48.35 | +0.88 (+0.55 to +1.22) | 62 | 59 |
+| Keep predicted hard distances | 48.28 | +0.81 (+0.45 to +1.19) | 63 | 64 |
+
+Intervals use the same match bootstrap as above. Gains use unrounded scores
+and are not additive. Distance-only gained 0.85 points at R4 and 0.92 at R5;
+by map, +0.97 World's Edge, +1.02 Storm Point, −0.08 E-District.
+
+**What got lost when averaging?** Among switches, the baseline called 37
+hard pulls but only 10 matched the 47 actual hard pulls. Preserving distance
+kept those 10 and all 27 false positives. The quarter blend lost all 10 but
+improved overlap on soft outcomes. On actual hard outcomes, direction-only
+gained 1.31 points vs −0.11 for Q; on 111 soft outcomes the gains were
+0.77 vs 4.51. Actual strength is known only after reveal, not a usable trigger.
+
+**Can the chain tell us beforehand?** At R5, 11/52 hard→soft and 8/32
+soft→hard switches preceded a hard outcome. The switch direction alone
+did not separate these groups well. Alternation is more interesting:
+
+| R5 switches | Hard outcomes | Direction gain | Distance gain | Q gain |
+|---|---:|---:|---:|---:|
+| Alternating last three strengths | 8/27 | −0.38 | +4.79 | +4.16 |
+| Other switches | 11/57 | +1.06 | +1.12 | +1.81 |
+
+This suggests testing distance-only on alternating chains against Q on
+new matches. It does not establish a directional reversal rule. Track hard
+recall and false positives alongside overlap; no production change.
