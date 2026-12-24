@@ -18,6 +18,10 @@ are unchanged. [Per-map scores, hit counts and limitations](docs/direction-field
 
 ## Offline research
 
+[Invalid-zone audit](docs/invalid-zone-audit.md) · Both maps passed stored
+alignment checks. Added invalid-zone corrections reduced mean overlap at
+R4 and R5. Final-point restrictions remain unverified.
+
 [Six checks on consecutive pulls](docs/strength-changes.md) · Across 431
 historical R4/R5 calls, the locked correction improved mean overlap by 1.18
 points but reduced excellent calls from 61 to 54. No model change.
