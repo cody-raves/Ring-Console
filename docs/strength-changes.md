@@ -219,3 +219,61 @@ Keep the quarter blend on strength switches as the comparator (48.61% IoU,
 R5 chains gave 48.65% (63 severe, 62 excellent): a 0.04-point gain with
 one more severe miss. None warrants replacing the comparator. Next test
 these flags prospectively as risk indicators, not automatic heading flips.
+
+## Where do counterpulls land?
+
+Historical replay of the same 431 R4/R5 calls. No training. First examine
+the 126 actual counterpulls (66 R4, 60 R5), then apply rules without using
+the outcome. The comparator is the quarter blend on strength switches,
+otherwise the frozen baseline. Each alternative keeps the comparator's
+predicted travel distance and radius; only its heading changes.
+
+| Heading on actual counters | Within 30° | Median angular error | Mean IoU |
+|---|---:|---:|---:|
+| Comparator | 39/125 | 56.2° | 41.01% |
+| Previous center (identical to straight reverse) | 38/126 | 47.0° | 45.78% |
+| Center two steps back | 22/126 | 67.1° | 34.94% |
+| Last three centers' centroid | 38/126 | 52.0° | 40.45% |
+| Most open sector anywhere | 41/126 | 70.9° | 36.01% |
+| Most open sector behind | 48/126 | 42.3° | 41.52% |
+
+One centered comparator had no heading; all 126 count for overlap. Median
+actual travel was 84.4% of available distance. Sector score is mean combined
+free footprint over ±30° at full nominal travel as above. Rear sector centers
+range from 91° to 269° relative to the latest shift. Break ties within 1e-6
+toward reverse. Excluding ties in either scan leaves 100 counters, with 38
+rear-sector hits vs 28 straight back. Restricting analysis to actual counters
+already favors rear headings: even a uniform rear semicircle would place
+one third within 30° of reverse. Straight reverse vs comparator gained 4.77
+IoU points on counters only (paired 95% interval −1.05 to +10.59).
+
+**Pre-reveal check.** Replace the heading only on the 42 prior-bend plus
+backward-advantage warnings. Across all 431 calls, the comparator scored
+48.61%, reverse 47.96%, older center 47.87%, centroid 48.26%, unrestricted
+opening 48.19%, rear opening 48.29%. On the 24 true warnings, rear opening
+improved 41.21% to 43.24%; on the other 18 it fell from 41.38% to 30.98%.
+None improved overall overlap. Applying these overrides after any bend
+also fell short (43.70–45.77%).
+
+### Which side of the reverse line?
+
+Compare mean free footprints on the two rear halves (91–179° vs 181–269°).
+Require a 10-point difference. Of the 126 counters, 66 qualified. The freer
+side was correct on 46/66 (70%, match-bootstrap interval 58–81%), vs 48/66
+for the comparator on those same cases. By round: terrain got 26/35 at R4,
+20/31 at R5. By map: 28/40 World's Edge, 16/24 Storm Point, 2/2 E-District
+(no invalid layer there). With no gap filter, the side containing the older
+center or centroid was correct on 63/126. This is a different denominator.
+
+Using only pre-reveal information, the comparator predicted a counter
+(>half travel, >90° turn) with a clear terrain side 48 times. It picked
+the correct side 41 times vs terrain's 34, including non-counter outcomes.
+On 35 agreements, four severe misses and 51.59% mean IoU; on 13 disagreements,
+four severe misses and 43.45% mean IoU. Reflecting those 13 predictions
+across the latest heading to follow terrain reduced overall overlap to
+48.22% (−0.39 points, 95% interval −1.02 to +0.17). Reflecting on the prior
+dual warning instead gave 48.50%; doing it on every clear gap gave 44.75%.
+
+Intervals use 5,000 paired whole-match resamples. The side checks were
+exploratory follow-ups, not independent validation. Track disagreement
+as a possible confidence warning on unseen matches; do not steer from it.
