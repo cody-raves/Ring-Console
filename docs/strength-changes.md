@@ -277,3 +277,74 @@ dual warning instead gave 48.50%; doing it on every clear gap gave 44.75%.
 Intervals use 5,000 paired whole-match resamples. The side checks were
 exploratory follow-ups, not independent validation. Track disagreement
 as a possible confidence warning on unseen matches; do not steer from it.
+
+## Four follow-ups: symmetry, rotation, corridors and confidence
+
+Reused 431 R4/R5 calls from 224 matches. No fitting or new blind validation.
+Reproduced the quarter-blend comparator and previous open-sector IoU for every
+call. Hold comparator distance and radius fixed when changing direction.
+Angle checks exclude 40 central outcomes (≤50% travel); overlap includes all.
+Intervals below use 5,000 whole-match bootstrap resamples, not adjusted for
+multiple comparisons.
+
+### 1. Does the next triangle mirror the previous turn?
+
+For successive shifts A and B, mirroring the signed turn from A to B means
+aiming parallel to A from the newest center. Repeating it rotates B again
+by that same signed angle. These are headings, not previous center targets.
+
+| Heading | Within 30° on moving outcomes | Mean IoU, all calls |
+|---|---:|---:|
+| Quarter-blend comparator | 170/390 | 48.61% |
+| Mirror turn | 88/391 | 35.98% |
+| Repeat turn | 97/391 | 36.24% |
+| Continue straight | 107/391 | 38.23% |
+| Largest opening | 98/391 | 33.74% |
+| Widest clear corridor by footprint score | 95/391 | 33.89% |
+
+One moving outcome had a centered comparator with no heading. Mirror minus
+repeat hit rate: −2.30 points (95% interval −8.29 to +3.75). Neither was
+competitive with the comparator. On the 98-call holdout subset, mirror
+scored 38.21% vs 45.42% for the comparator.
+
+### 2. Does turn direction alternate?
+
+Exclude undefined turn signs (straight or exactly reversed). Of 390 eligible
+pairs, 196 alternated (50.3%, interval 45.2–55.2%): R4 107/204, R5 89/186.
+World's Edge 90/185, Storm Point 86/169, E-District 20/36. Restricting both
+turn angles to 15–165° gave 129/252; requiring both prior moves above half
+travel gave 169/338. At R5, the next turn alternated 41/87 after two turns
+in the same direction and 48/99 after opposite turns. No reliable zigzag.
+
+### 3. Does a clear route beat an open destination?
+
+Use the same ±30° sectors and masks as the landing study. For each ray,
+replace the endpoint's free footprint fraction with the minimum at 25%,
+50%, 75% and 100% travel, then maximize the sector average. This samples
+terrain, not continuous path connectivity. E-District has no invalid layer.
+Mean IoU change vs endpoint only: +0.15 points (−1.23 to +1.59). R4 improved
+35.73% → 36.88%; R5 fell 31.61% → 30.71%. Removing tied maxima from either
+scan left 294 moving outcomes: 79 corridor hits vs 85 endpoint hits.
+
+### 4. Does agreement identify reliable predictions?
+
+Award one vote each when the mirror and corridor headings are within 30°
+of the comparator. Use only pre-reveal information. Exclude two centered
+predictions. Score the unchanged comparator, not a replacement heading.
+
+| Votes | Calls | Mean IoU | Severe | Excellent |
+|---|---:|---:|---:|---:|
+| 0 | 213 | 47.59% | 33 | 31 |
+| 1 | 193 | 50.47% | 25 | 29 |
+| 2 | 23 | 42.02% | 4 | 2 |
+
+Two vs zero votes: −5.57 points (−14.65 to +3.72). Mirror agreement alone
+vs disagreement: +0.78 (−5.04 to +6.36); corridor alone: −0.09 (−4.99 to
++5.02). A separate check compared corridor quality along the predicted
+heading and its opposite. A ≥10-point advantage along the prediction
+(156 calls) vs against it (75) gave 49.26% vs 48.86% overlap, difference
++0.41 (−6.68 to +7.39). The other 198 directional calls were neutral.
+
+No evidence for a general confidence ladder or a new heading override.
+This does not test away the earlier narrower counterpull-side warning.
+Keep that hypothesis separate for prospective scoring.
