@@ -157,3 +157,65 @@ did not separate these groups well. Alternation is more interesting:
 This suggests testing distance-only on alternating chains against Q on
 new matches. It does not establish a directional reversal rule. Track hard
 recall and false positives alongside overlap; no production change.
+
+## Can consecutive turns and terrain flag a counterpull?
+
+Same 431 historical calls, no training. A bend means the last two observed
+shifts turned more than 90° (no minimum distance). Next moves using at most
+half the available travel count as central; otherwise classify by angle from
+the latest heading: continuing ≤45°, sideways >45° through 90°, counter >90°.
+These are relative turns: two counterpulls need not return to the same point.
+
+For terrain, project a candidate with half the current radius at full travel
+along each heading within ±30° of forward and of backward (1° steps).
+Average free area over the 61 disk footprints per side, with radius rounded
+to even pixels and off-map unavailable. Flag a backward advantage of at least
+10 percentage points. Combined uses the union of mountain and invalid masks;
+E-District lacks the invalid layer and never triggered this flag.
+
+| Prior bend | Backward advantage | Calls | Central | Continuing | Sideways | Counter |
+|---|---|---:|---:|---:|---:|---:|
+| No | No | 223 | 17 | 92 | 67 | 47 (21%) |
+| No | Yes | 69 | 2 | 26 | 20 | 21 (30%) |
+| Yes | No | 97 | 14 | 25 | 24 | 34 (35%) |
+| Yes | Yes | 42 | 7 | 6 | 5 | 24 (57%) |
+
+Both flags caught only 24 of 126 counters. The 42 cases split into 11/21
+counters at R4 and 13/21 at R5; 18/31 on World's Edge and 6/11 on Storm
+Point. Only 3/8 in the holdout subset were counters (transfer 18/30,
+hand-picked 3/4). Do not use 57% as a calibrated probability.
+
+The strength chain also separated R5 outcomes: hard-hard continued 36/71
+times and countered 13/71; hard-soft continued 12/52 and countered 24/52.
+At R4 the counter rates were similar (39/130 vs 22/72). Strength and
+direction are not interchangeable.
+
+### Beyond strength history
+
+Counter rate differences in percentage points, flag present minus absent.
+Compare within map, round and last two hard/soft states; for terrain also
+match on prior bend. Weight each group by n_present × n_absent / n_total;
+groups missing either side contribute nothing. Parentheses: 95% percentile
+intervals from 5,000 whole-match resamples, recalculating weights.
+
+| Flag | Pooled comparable calls | Overall | R4 | R5 |
+|---|---:|---:|---:|---:|
+| Prior bend | 426 | +16.9 (5.6, 27.7) | +21.4 (5.2, 38.4) | +13.7 (−1.7, 27.7) |
+| Mountains | 273 | +20.5 (2.3, 37.4) | +21.2 (0.1, 40.6) | +18.6 (−18.1, 58.0) |
+| Invalid zones | 372 | +7.6 (−2.1, 19.1) | +5.8 (−7.7, 21.3) | +9.8 (−5.3, 25.6) |
+| Combined | 369 | +14.9 (4.1, 26.4) | +20.6 (5.9, 36.3) | +8.8 (−5.9, 23.5) |
+
+Separate contrasts, not additive effects. Mountain-only flagged just 24 R4
+and nine R5 calls. Combined differences were +16.0 on World's Edge and
++13.5 on Storm Point. No E-District terrain contrast. These associations
+are exploratory, not causal or corrected for multiple testing.
+
+### Does acting on the flags improve overlap?
+
+Keep the quarter blend on strength switches as the comparator (48.61% IoU,
+62 severe, 62 excellent). Requiring both flags as well lowered IoU to
+47.81% (70 severe, 63 excellent). Requiring only the bend gave 48.13%
+(67 severe, 64 excellent). Substituting distance-only on the 27 alternating
+R5 chains gave 48.65% (63 severe, 62 excellent): a 0.04-point gain with
+one more severe miss. None warrants replacing the comparator. Next test
+these flags prospectively as risk indicators, not automatic heading flips.
