@@ -18,6 +18,10 @@ are unchanged. [Per-map scores, hit counts and limitations](docs/direction-field
 
 ## Offline research
 
+[Bearing vs travel](docs/split-pull.md) · Better distance estimates recovered
+242 of 323 hard pulls, but extending uncertain headings increased severe misses.
+No change to prediction defaults.
+
 [Stage-specific terrain sweep](docs/terrain-sweep.md) · 660 historical reveals.
 Terrain-first reduced severe misses from 113 to 56 but missed all 323 hard pulls.
 Hand-recorded mean overlap was essentially flat. No deployment.
