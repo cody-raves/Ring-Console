@@ -18,6 +18,10 @@ are unchanged. [Per-map scores, hit counts and limitations](docs/direction-field
 
 ## Offline research
 
+[Bearing confidence](docs/bearing-confidence.md) · Selective travel improved
+R3 overlap by 4.80 points, but severe misses rose across all stages combined
+and direct frozen-model predictions still averaged higher. No deployment.
+
 [Bearing vs travel](docs/split-pull.md) · Better distance estimates recovered
 242 of 323 hard pulls, but extending uncertain headings increased severe misses.
 No change to prediction defaults.
