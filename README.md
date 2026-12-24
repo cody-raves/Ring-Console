@@ -18,6 +18,10 @@ are unchanged. [Per-map scores, hit counts and limitations](docs/direction-field
 
 ## Offline research
 
+[Mountain area: no rule vs 0–100% cutoffs](docs/mountain-area-sweep.md) ·
+Gradual clearance preference best explained overall historical headings.
+A 50% candidate filter changed four of 540 Pair v1 predictions.
+
 [Testing the 50% playable-area claim](docs/playable-floor.md) · Measured
 3,733 complete Public and ALGS rings. Mountain clearance fits a majority
 rule but does not identify a 50% cutoff.
