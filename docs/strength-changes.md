@@ -1,0 +1,116 @@
+# Six checks on consecutive ring pulls
+
+Historical replay only. No model updates, new training, or fresh blind outcomes.
+The strongest R5 contrast was between **two hard pulls** and **a newly hard pull**.
+This describes distance, not compass direction. A soft pull is not necessarily
+a center pull, and a change in strength is not a directional counterpull.
+
+Strength = center displacement divided by the decrease in radius. Hard means
+at least 0.90; soft means below 0.90. Compare R1→R2 with R2→R3 before R4,
+and R2→R3 with R3→R4 before R5. Delta is latest minus preceding strength.
+
+## Protocol
+
+On 246 development calls (123 World's Edge and Storm Point S31S1 matches),
+compare 80 eligible rule/weight pairs, requiring at least 25 activations.
+Candidates included absolute and signed changes, hard/soft switches and
+subgroups by round, direction of change, terrain, agreement and alternation.
+Exclude E-District from selection because its frozen predictor used that season.
+Blend normalized displacements toward the terrain-first challenger, restoring
+the original travel scale and radius. Baseline: Hybrid V2 on World's Edge and
+Storm Point, Terrain V4 on E-District.
+
+Both maximum mean overlap (IoU) and maximum gain with fewer severe misses
+(<20% IoU) and no net loss of excellent calls (≥80%) selected the same rule:
+**25% terrain when absolute delta ≥0.05**. Development: 132 activations,
++1.30 percentage points, 13 fewer severe misses, unchanged excellent count.
+Lock before comparison. Verify disjoint match IDs and reproduce archived
+baseline and half-blend scores to within 1e-8.
+
+Comparison: 431 R4/R5 calls from 224 other matches in the
+[previous historical study](geometry-risk.md); exclude 229 R3 calls.
+This archive has been examined before. Only the selected rule was locked
+for this comparison; other contrasts are exploratory. Intervals are paired
+percentile estimates from 5,000 whole-match resamples, not adjusted for
+multiple comparisons or reuse.
+
+| Locked rule | Calls | Mean IoU before → after | Gain in points (95% interval) |
+|---|---:|---:|---:|
+| Overall | 431 | 47.47 → 48.65 | +1.18 (+0.66 to +1.73) |
+| R4 | 222 | 47.65 → 48.98 | +1.33 (+0.55 to +2.11) |
+| R5 | 209 | 47.27 → 48.29 | +1.02 (+0.19 to +1.86) |
+| World's Edge | 206 | 43.14 → 44.99 | +1.85 (+1.06 to +2.69) |
+| Storm Point | 182 | 53.44 → 54.14 | +0.70 (−0.12 to +1.52) |
+| E-District | 43 | 42.90 → 42.93 | +0.03 (−1.10 to +1.25) |
+
+The holdout subset alone (98 calls) gained 0.78 points (−0.23 to +1.77);
+transfer (288) gained 1.14 and hand-picked (45) gained 2.32. Broken Moon
+was not represented in this paired comparison.
+
+## 1. Increasing versus decreasing strength
+
+Applying 25% terrain to every increase lost 0.65 points within 130 increases;
+every decrease gained 0.63 within 301 decreases. Small changes under 0.10
+lost 2.19 points on increases and 1.09 on decreases. These are changes in
+normalized distance, not speed over time.
+
+## 2. How large a change?
+
+At 25% terrain, absolute thresholds 0.05 / 0.10 / 0.20 / 0.30 / 0.40
+activated 255 / 189 / 120 / 80 / 54 times. Gains over all 431 calls were
+1.18 / 1.06 / 0.71 / 0.56 / 0.34 points. Broader coverage helped mean
+overlap but did not preserve the best calls.
+
+## 3. Switch direction and chain history
+
+| Last two strengths | Actual hard R4 | Actual hard R5 |
+|---|---:|---:|
+| Hard → hard | 74/130 | 49/71 |
+| Soft → hard | 2/2 | 8/32 |
+| Hard → soft | 26/72 | 11/52 |
+| Soft → soft | 5/18 | 14/54 |
+
+At R5 the prior step mattered most when the latest pull was hard. The
+hard-hard vs soft-hard contrast was 13/27 vs 6/17 on World's Edge, 34/40 vs
+2/10 on Storm Point and 2/4 vs 0/5 on E-District. Small groups and map mix
+limit generalization. The two soft-hard R4 examples cannot establish a rate.
+
+At 25% terrain, hard→soft gained 3.21 points within 124 calls and soft→hard
+gained 2.84 within 34. R5 alternating chains (hard-soft-hard or soft-hard-soft)
+gained 4.16 within 27 calls versus 1.81 within 57 other R5 switches. A simple
+delta sign reversal gained only 0.75 within 109 R5 cases.
+
+## 4. Mountain pressure
+
+Flag at least 3 of 15 mountain-mask samples ahead (0°, ±15°, ±30° at
+50%, 75%, 100% projected travel). Before the latest movement, strength
+switched in 32/81 pressured vs 126/350 other cases; drops ≥0.20 occurred
+in 18/81 vs 74/350. Looking forward from the current center, only 25/222
+R4 and **1/209 R5** cases triggered pressure. This test does not establish
+a mountain explanation or rule out late terrain effects. A footprint scan
+around the candidate circle would test something different from these rays.
+
+## 5. Weight sweep on the 158 switches
+
+| Terrain share | Overall IoU gain (points) | Severe | Excellent |
+|---|---:|---:|---:|
+| 0% | 0 | 70 | 61 |
+| 10% | +0.62 | 67 | 62 |
+| 25% | +1.15 | 62 | 62 |
+| 50% | +1.11 | 56 | 55 |
+| 75% | +0.40 | 50 | 56 |
+| 100% | −0.88 | 56 | 52 |
+
+## 6. Protecting excellent calls
+
+The locked rule rescued 15 severe misses and introduced none, but lost 13
+excellent calls and added six (61 → 54). It failed the balance requirement
+on comparison. The exploratory 25% switch rule rescued eight severe misses,
+introduced none, lost four excellent calls and added five. It gained 1.48
+points on World's Edge, 1.07 on Storm Point and lost 0.07 on E-District.
+
+There is a cost to averaging directions: on those 158 switches the baseline
+predicted 37 hard pulls and the quarter blend predicted **zero**, while 47
+were actually hard. Next test: compare direction-only correction retaining
+baseline strength against the quarter blend on unseen matches. Do not promote
+either rule on this replay alone.

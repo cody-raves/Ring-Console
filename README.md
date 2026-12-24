@@ -18,6 +18,10 @@ are unchanged. [Per-map scores, hit counts and limitations](docs/direction-field
 
 ## Offline research
 
+[Six checks on consecutive pulls](docs/strength-changes.md) · Across 431
+historical R4/R5 calls, the locked correction improved mean overlap by 1.18
+points but reduced excellent calls from 61 to 54. No model change.
+
 [Geometry checks on frozen predictions](docs/geometry-risk.md) · Blending only
 after a switch in pull strength reduced severe misses from 75 to 61 but also
 reduced high hits from 137 to 131. Historical replay only.
