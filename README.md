@@ -18,6 +18,10 @@ are unchanged. [Per-map scores, hit counts and limitations](docs/direction-field
 
 ## Offline research
 
+[Geometry checks on frozen predictions](docs/geometry-risk.md) · Blending only
+after a switch in pull strength reduced severe misses from 75 to 61 but also
+reduced high hits from 137 to 131. Historical replay only.
+
 [Bearing confidence](docs/bearing-confidence.md) · Selective travel improved
 R3 overlap by 4.80 points, but severe misses rose across all stages combined
 and direct frozen-model predictions still averaged higher. No deployment.
