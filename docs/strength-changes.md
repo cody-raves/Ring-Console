@@ -348,3 +348,95 @@ heading and its opposite. A ≥10-point advantage along the prediction
 No evidence for a general confidence ladder or a new heading override.
 This does not test away the earlier narrower counterpull-side warning.
 Keep that hypothesis separate for prospective scoring.
+
+## Gap inheritance, edge attachment, compression and directional freedom
+
+Replayed the same 431 historical R4/R5 calls from 224 matches. Reproduced
+the switch-only quarter blend within 1e-8 IoU. All interventions use only
+the prefix and archived predictions. No training or fresh validation.
+Intervals use 5,000 whole-match bootstrap resamples, without adjustment for
+multiple comparisons. These are associations, not game rules.
+
+### 1. Does the minimum gap repeat?
+
+Minimum edge gap = decrease in radius minus distance between centers.
+Dividing by the decrease in radius gives 1 minus pull strength. A tight
+gap (≤10% of available travel) therefore measures exactly the same thing as
+a hard pull. It is not an independent feature. Central means ≤50% travel.
+
+| Prior gap | Next tight | Next central | Mean next normalized gap |
+|---|---:|---:|---:|
+| Tight | 133/235 (56.6%) | 10/235 (4.3%) | 13.6% |
+| Wider | 56/196 (28.6%) | 30/196 (15.3%) | 24.7% |
+
+Next-tight rate difference +28.0 points (95% interval +17.7 to +37.6).
+R4: 76/132 vs 31/90. R5: 57/103 vs 25/106. Holdout subset: 22/47 vs
+10/51. World's Edge: 46/94 vs 33/112; Storm Point: 79/119 vs 17/63;
+E-District: 8/22 vs 6/21 (inconclusive). The direction held at 80%, 85%
+and 95% strength cutoffs, but consecutive normalized gaps correlated only
+0.24. Copying the exact gap did not help.
+
+### 2. Does the same edge stay attached?
+
+Near-contact is not literal tangency. Its bearing is the direction of
+center movement. Of 133 tight-to-tight pairs, 29 stayed within 15°, 50
+within 30° (37.6%, interval 28.2–47.3%), and 72 within 45°. At 30°, R4
+was 28/76 and R5 22/57. After wider gaps, 12/56 next-tight pulls stayed
+within 30°. From the pre-reveal perspective, just 50/235 prior tight gaps
+led to both another tight gap and the same 30° neighborhood.
+
+### 3. Does triangle compression precede centering?
+
+Raw triangle area shrank 355 times. Central outcomes were 33/355 after
+shrinkage vs 7/76 otherwise. At R5 normalize each area by the product of
+the two available travel distances. Central outcomes were 13/106 after
+compression vs 9/103 otherwise (difference interval −4.9 to +11.6 points).
+At R4 the earlier triangle starts at map center, with no prior ring radius.
+Compare shape instead: area divided by the product of the two actual step
+lengths, equivalent to comparing absolute turn sines. Central rates were
+6/110 vs 12/112. Applying this shape check at R5 gave 10/80 vs 12/129.
+No consistent centering signal.
+
+### 4. How much directional freedom do the masks remove?
+
+Sample 360 candidate center bearings per call at full nominal travel
+(next radius half the current radius). Report mean percentage flagged,
+not physically impossible. Combined is the union; E-District lacks an
+invalid-zone layer. These are endpoint tests, not whole-circle footprints.
+
+| Map / round | Mountains | Invalid layer | Combined |
+|---|---:|---:|---:|
+| World's Edge R4 | 4.9% | 33.4% | 36.4% |
+| World's Edge R5 | 0.8% | 32.3% | 32.8% |
+| Storm Point R4 | 11.8% | 21.7% | 31.4% |
+| Storm Point R5 | 1.2% | 19.8% | 20.8% |
+| E-District R4 | 7.9% | — | 7.9% |
+| E-District R5 | 0.9% | — | 0.9% |
+
+Combined coverage averaged 31.1% at R4 and 25.0% at R5. Across rounds,
+coverage at 25%, 50%, 75%, 100% travel was 27.3%, 29.1%, 29.2%, 28.1%.
+Among 189 actual hard pulls, 46 headings hit the union at projected full
+travel vs 57.1 expected under uniform headings on the same circles.
+At actual rounded centers (not projected endpoints), mountains flagged
+1/431; the invalid layer flagged 54/206 World's Edge and 31/182 Storm Point.
+This argues against treating the layer as an absolute intermediate-center
+ban. It does not establish what constraints apply to final end locations.
+
+### Prediction checks
+
+| Rule | Mean IoU | Severe | Excellent |
+|---|---:|---:|---:|
+| Quarter-blend comparator | 48.61% | 62 | 62 |
+| Copy preceding normalized travel, capped at 100% | 46.09% | 85 | 60 |
+| Move travel 25% toward preceding strength | 48.63% | 70 | 68 |
+| Continue previous heading after tight gap | 42.53% | 93 | 36 |
+| Shorten predicted travel 25% after compression | 47.77% | 55 | 36 |
+| Nearest unflagged full-travel heading for predicted hard pulls | 47.80% | 65 | 58 |
+
+The lighter travel adjustment gained 0.02 points (−0.31 to +0.35) and
+added eight severe misses. The heading correction preserved predicted
+distance; all 25 changes also occurred with the invalid layer alone.
+Mountain-only changed no scores. Storm Point fell 54.51% → 52.44%;
+World's Edge rose 44.61% → 44.74%. Keep the comparator unchanged. For
+prospective checks, log tight-gap risk separately from exact bearing and
+audit the scope and alignment of invalid zones before enforcing them.
