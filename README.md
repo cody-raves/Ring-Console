@@ -18,6 +18,10 @@ are unchanged. [Per-map scores, hit counts and limitations](docs/direction-field
 
 ## Offline research
 
+[Testing the 50% playable-area claim](docs/playable-floor.md) · Measured
+3,733 complete Public and ALGS rings. Mountain clearance fits a majority
+rule but does not identify a 50% cutoff.
+
 [Invalid-zone audit](docs/invalid-zone-audit.md) · Both maps passed stored
 alignment checks. Added invalid-zone corrections reduced mean overlap at
 R4 and R5. Final-point restrictions remain unverified.
