@@ -18,6 +18,10 @@ are unchanged. [Per-map scores, hit counts and limitations](docs/direction-field
 
 ## Offline research
 
+[Triangle chains and terrain](docs/triangle-chains.md) · 749 historical matches.
+R4 counter-pulls were more common with mountains ahead (68.7% vs 29.1%).
+Only 19 projected R5 circles had substantial mountain coverage. No deployment.
+
 [S31 transfer trial](docs/direction-field.md#offline-transfer-trial)
 · Adding tournament history and a World’s Edge R3 adjustment moved mean
 overlap from 54.70% to 55.84% on 477 calls. Large misses fell from 105
