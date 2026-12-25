@@ -18,6 +18,10 @@ are unchanged. [Per-map scores, hit counts and limitations](docs/direction-field
 
 ## Offline research
 
+[Reverse-generation challenger](docs/reverse-challenger.md) ·
+22% lower reverse error versus the earlier simulator. Forward overlap
+beat the original on the archive but not the stronger frozen control.
+
 [Working backward from R5](docs/reverse-r5.md) ·
 193 evaluation matches. Mountain-free area differed most at R4 and R3;
 map boundaries explained much of the R1 pattern. No live changes.
