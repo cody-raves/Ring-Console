@@ -18,6 +18,7 @@ are unchanged. [Per-map scores, hit counts and limitations](docs/direction-field
 
 ## Offline research
 
+[Reverse generator vs 8,192-sequence baseline](docs/reverse-sampler.md) ·
 [Hybrid reverse-generation challenger](docs/hybrid-reverse.md) ·
 The hybrid gained 5.94 points over frozen on E-District but lost 1.53
 overall. Includes separate R3, R4 and R5 searches and a matched control.
