@@ -18,6 +18,10 @@ are unchanged. [Per-map scores, hit counts and limitations](docs/direction-field
 
 ## Offline research
 
+[Working backward from R5](docs/reverse-r5.md) ·
+193 evaluation matches. Mountain-free area differed most at R4 and R3;
+map boundaries explained much of the R1 pattern. No live changes.
+
 [Four independent pull detectors](docs/binary50.md) ·
 1,080,000 evaluations. Counter-pull and continuation beat historical
 frequencies, but no detector clearly beat the four-way model.
