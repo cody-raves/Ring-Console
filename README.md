@@ -18,6 +18,7 @@ are unchanged. [Per-map scores, hit counts and limitations](docs/direction-field
 
 ## Offline research
 
+[R1 seed triangle: early pull or fixed destination?](docs/seed-triangle.md) ·
 [Ending-zone entities across R1–R5 vs chance](docs/entity-paths.md) ·
 [When to trust each selector: 28 decisive matches](docs/selector-trust.md) ·
 [Complete hits first, overlap second](docs/hit-first.md) ·
