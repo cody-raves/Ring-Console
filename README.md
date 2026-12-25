@@ -18,6 +18,7 @@ are unchanged. [Per-map scores, hit counts and limitations](docs/direction-field
 
 ## Offline research
 
+[SPL placement and edge-biased reverse travel](docs/spl-edge.md) ·
 [Generator fingerprints and prediction ceilings](docs/fingerprint-audit.md) ·
 [Rolling triangle axes and chain selection](docs/triangle-axes.md) ·
 [Timmy-inspired geometry and frozen selection](docs/timmy-geometry.md) ·
