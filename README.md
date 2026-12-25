@@ -18,6 +18,10 @@ are unchanged. [Per-map scores, hit counts and limitations](docs/direction-field
 
 ## Offline research
 
+[Hybrid reverse-generation challenger](docs/hybrid-reverse.md) ·
+The hybrid gained 5.94 points over frozen on E-District but lost 1.53
+overall. Includes separate R3, R4 and R5 searches and a matched control.
+
 [R5Reloaded geometry vs historical matches](docs/r5-geometry.md) ·
 Reverse direction differs sharply at R2→R1. Includes an independent simulator
 and map-by-map checks of all four observed transitions.
