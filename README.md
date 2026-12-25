@@ -18,6 +18,10 @@ are unchanged. [Per-map scores, hit counts and limitations](docs/direction-field
 
 ## Offline research
 
+[50 generations across nine targets](docs/long50.md) ·
+270,000 evaluations. Historical overlap was flat; five fewer severe
+misses came with eight fewer excellent calls. No predictor changes.
+
 [Ring-specific search and repeatability](docs/ring-campaign.md) ·
 Two ten-generation searches agreed on five gains and four losses.
 World's Edge R3 gained 1.36 overlap points; overall overlap was flat.
