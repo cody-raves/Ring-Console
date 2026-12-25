@@ -18,6 +18,10 @@ are unchanged. [Per-map scores, hit counts and limitations](docs/direction-field
 
 ## Offline research
 
+[Generation versus selection audit](docs/path-audit.md) ·
+All 193 archive pools contained a three-ring center hit. Only 90 had
+one among the 50 highest-ranked paths.
+
 [One complete R3–R5 path](docs/opening-joint.md) ·
 All 193 archive paths nested. Overlap gained 0.36 points over independent
 hotspots but trailed frozen forecasts by 2.86 points.
