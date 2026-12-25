@@ -18,6 +18,10 @@ are unchanged. [Per-map scores, hit counts and limitations](docs/direction-field
 
 ## Offline research
 
+[Strongest hotspot vs average](docs/opening-hotspot.md) ·
+Peak selection gained 4.95 overlap points over averaging but trailed
+the frozen forecasts by 3.22 points on the archive.
+
 [Opening-only sequence heatmaps](docs/opening-paths.md) ·
 1.71 million proposed paths. R5 coverage reached 77.2% in 30.2% of
 the possible center area, without a clear gain over equal-area frozen forecasts.
