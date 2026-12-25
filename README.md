@@ -18,6 +18,10 @@ are unchanged. [Per-map scores, hit counts and limitations](docs/direction-field
 
 ## Offline research
 
+[Five selectors on the frozen top 50](docs/five-selection.md) ·
+None beat frozen forecasts overall across 193 matches. E-District's
+confidence selector gained 8.80 points on just 13 archive matches.
+
 [Unified whole-path selection](docs/unified50.md) ·
 Separate 50-generation searches retained a three-ring hit in 173 of 193
 archive shortlists at 50, but final overlap trailed frozen forecasts.
