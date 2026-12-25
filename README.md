@@ -18,6 +18,10 @@ are unchanged. [Per-map scores, hit counts and limitations](docs/direction-field
 
 ## Offline research
 
+[Direction and recombination](docs/heading50.md) ·
+The 50-generation heading search did not improve angular error overall.
+Combining heading and travel adjustments lost 2.12 overlap points.
+
 [Fixed-heading travel test](docs/distance50.md) ·
 Travel error fell 19.6% across 621 historical calls, but mean overlap
 lost 2.04 points. The frozen predictors remain unchanged.
