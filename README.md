@@ -18,6 +18,10 @@ are unchanged. [Per-map scores, hit counts and limitations](docs/direction-field
 
 ## Offline research
 
+[Five checks on selection and scoring](docs/factors.md) ·
+Removing distribution signals cost E-District 6.88 overlap points.
+Optimizing full-path hits directly did not improve pooled hit rate.
+
 [Four search campaigns across five seeds](docs/opt4.md) ·
 All 20 E-District comparisons beat frozen on the same 13 archive matches,
 none did on Storm Point, and no campaign averaged an overall improvement.
