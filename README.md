@@ -18,6 +18,10 @@ are unchanged. [Per-map scores, hit counts and limitations](docs/direction-field
 
 ## Offline research
 
+[Ring-specific search and repeatability](docs/ring-campaign.md) ·
+Two ten-generation searches agreed on five gains and four losses.
+World's Edge R3 gained 1.36 overlap points; overall overlap was flat.
+
 [Six parallel searches by map](docs/parallel-campaign.md) ·
 1,728 historical attempts. World's Edge gained 1.14 overlap points,
 Storm Point was flat, and E-District had only 15 comparison matches.
