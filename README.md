@@ -18,6 +18,7 @@ are unchanged. [Per-map scores, hit counts and limitations](docs/direction-field
 
 ## Offline research
 
+[R4 and R5 travel distance without predicting direction](docs/travel-distance.md) ·
 [Do edge pulls repeat with a turn?](docs/edge-chain.md) ·
 [Where accurate paths disappear during shortlisting](docs/shortlist-loss.md) ·
 [Precision sensitivity, reveal gains and shortlist limits](docs/precision.md) ·
