@@ -18,6 +18,10 @@ are unchanged. [Per-map scores, hit counts and limitations](docs/direction-field
 
 ## Offline research
 
+[Second-stage selection: 50 → 10 → 3 → 1](docs/second50.md) ·
+All 209 selected paths nested. Archive overlap reached 33.58%,
+below the frozen forecasts at 36.65%.
+
 [Six selection experiments, 50 generations](docs/selection50.md) ·
 R5 top-50 center coverage rose from 47.2% to 89.1%, but first-pick
 overlap did not reliably improve overall.
