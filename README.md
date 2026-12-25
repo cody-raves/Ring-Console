@@ -18,6 +18,7 @@ are unchanged. [Per-map scores, hit counts and limitations](docs/direction-field
 
 ## Offline research
 
+[Generator fingerprints and prediction ceilings](docs/fingerprint-audit.md) ·
 [Rolling triangle axes and chain selection](docs/triangle-axes.md) ·
 [Timmy-inspired geometry and frozen selection](docs/timmy-geometry.md) ·
 [Future ring feasibility and four terrain comparisons](docs/future-space.md) ·
