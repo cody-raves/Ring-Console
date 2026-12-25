@@ -18,6 +18,7 @@ are unchanged. [Per-map scores, hit counts and limitations](docs/direction-field
 
 ## Offline research
 
+[Six selection tests on unchanged shortlists](docs/shortsix.md) ·
 [Five geometry checks on frozen shortlists](docs/geometry49.md) ·
 [Reverse generator vs 8,192-sequence baseline](docs/reverse-sampler.md) ·
 [Hybrid reverse-generation challenger](docs/hybrid-reverse.md) ·
