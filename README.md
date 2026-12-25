@@ -18,6 +18,7 @@ are unchanged. [Per-map scores, hit counts and limitations](docs/direction-field
 
 ## Offline research
 
+[When to trust each selector: 28 decisive matches](docs/selector-trust.md) ·
 [Complete hits first, overlap second](docs/hit-first.md) ·
 [Six selection tests on unchanged shortlists](docs/shortsix.md) ·
 [Five geometry checks on frozen shortlists](docs/geometry49.md) ·
