@@ -18,6 +18,10 @@ are unchanged. [Per-map scores, hit counts and limitations](docs/direction-field
 
 ## Offline research
 
+[Six selection experiments, 50 generations](docs/selection50.md) ·
+R5 top-50 center coverage rose from 47.2% to 89.1%, but first-pick
+overlap did not reliably improve overall.
+
 [Generation versus selection audit](docs/path-audit.md) ·
 All 193 archive pools contained a three-ring center hit. Only 90 had
 one among the 50 highest-ranked paths.
