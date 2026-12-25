@@ -18,6 +18,10 @@ are unchanged. [Per-map scores, hit counts and limitations](docs/direction-field
 
 ## Offline research
 
+[Four independent pull detectors](docs/binary50.md) ·
+1,080,000 evaluations. Counter-pull and continuation beat historical
+frequencies, but no detector clearly beat the four-way model.
+
 [Predict pull type before direction](docs/pull50.md) ·
 The classifier identified 301 of 621 pulls. Switching headings by
 predicted type reduced overlap by 9.15 points. No deployment.
