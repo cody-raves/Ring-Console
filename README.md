@@ -18,6 +18,7 @@ are unchanged. [Per-map scores, hit counts and limitations](docs/direction-field
 
 ## Offline research
 
+[Available terrain directions at ring contact](docs/contact-directions.md) ·
 [Terrain at ring contact and frozen selection](docs/contact-terrain.md) ·
 [Weighting frozen sequences by movement probabilities](docs/motion-weight.md) ·
 [Opening vector and movement budget: counter-pulls vs corrections](docs/opening-budget.md) ·
