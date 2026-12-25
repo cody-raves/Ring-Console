@@ -18,6 +18,7 @@ are unchanged. [Per-map scores, hit counts and limitations](docs/direction-field
 
 ## Offline research
 
+[Opening vector and movement budget: counter-pulls vs corrections](docs/opening-budget.md) ·
 [R1–R2 corridor, sideways drift and reversals](docs/opening-corridor.md) ·
 [R1 seed triangle: early pull or fixed destination?](docs/seed-triangle.md) ·
 [Ending-zone entities across R1–R5 vs chance](docs/entity-paths.md) ·
