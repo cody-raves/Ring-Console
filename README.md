@@ -18,6 +18,10 @@ are unchanged. [Per-map scores, hit counts and limitations](docs/direction-field
 
 ## Offline research
 
+[Unified whole-path selection](docs/unified50.md) ·
+Separate 50-generation searches retained a three-ring hit in 173 of 193
+archive shortlists at 50, but final overlap trailed frozen forecasts.
+
 [Second-stage selection: 50 → 10 → 3 → 1](docs/second50.md) ·
 All 209 selected paths nested. Archive overlap reached 33.58%,
 below the frozen forecasts at 36.65%.
