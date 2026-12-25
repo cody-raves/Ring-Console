@@ -18,6 +18,10 @@ are unchanged. [Per-map scores, hit counts and limitations](docs/direction-field
 
 ## Offline research
 
+[Distribution signals and E-District transfer](docs/dist6.md) ·
+E-District settings improved Storm Point Public overlap but lost on ALGS.
+Whole-path support was the strongest distribution signal tested on E-District.
+
 [Five checks on selection and scoring](docs/factors.md) ·
 Removing distribution signals cost E-District 6.88 overlap points.
 Optimizing full-path hits directly did not improve pooled hit rate.
