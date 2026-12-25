@@ -18,6 +18,10 @@ are unchanged. [Per-map scores, hit counts and limitations](docs/direction-field
 
 ## Offline research
 
+[One complete R3–R5 path](docs/opening-joint.md) ·
+All 193 archive paths nested. Overlap gained 0.36 points over independent
+hotspots but trailed frozen forecasts by 2.86 points.
+
 [Strongest hotspot vs average](docs/opening-hotspot.md) ·
 Peak selection gained 4.95 overlap points over averaging but trailed
 the frozen forecasts by 3.22 points on the archive.
