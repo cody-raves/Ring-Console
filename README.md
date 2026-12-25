@@ -18,6 +18,7 @@ are unchanged. [Per-map scores, hit counts and limitations](docs/direction-field
 
 ## Offline research
 
+[Frozen roster specialization, selection and ceilings](docs/roster-selection.md) ·
 [Hybrid 2 vs 3 R5 selection audit](docs/hybrid-switch.md) ·
 [Four-signal pre-reveal confidence indicator](docs/confidence-four.md) ·
 [Can model agreement flag a stronger call before reveal?](docs/model-agreement.md) ·
