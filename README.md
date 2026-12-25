@@ -18,6 +18,10 @@ are unchanged. [Per-map scores, hit counts and limitations](docs/direction-field
 
 ## Offline research
 
+[Predict pull type before direction](docs/pull50.md) ·
+The classifier identified 301 of 621 pulls. Switching headings by
+predicted type reduced overlap by 9.15 points. No deployment.
+
 [Direction and recombination](docs/heading50.md) ·
 The 50-generation heading search did not improve angular error overall.
 Combining heading and travel adjustments lost 2.12 overlap points.
