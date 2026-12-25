@@ -18,6 +18,10 @@ are unchanged. [Per-map scores, hit counts and limitations](docs/direction-field
 
 ## Offline research
 
+[Ring priorities by map](docs/anchor6.md) ·
+R3 on World's Edge, R5 on Storm Point and equal weighting on E-District
+gained 2.90 points over equal selection but tied the frozen forecasts.
+
 [Simple versus combined selection](docs/simple6.md) ·
 Simple rules gained 2.02 points over combined on the archive but trailed
 frozen forecasts. E-District favored combined, especially at R4.
