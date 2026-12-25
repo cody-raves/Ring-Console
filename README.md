@@ -18,6 +18,10 @@ are unchanged. [Per-map scores, hit counts and limitations](docs/direction-field
 
 ## Offline research
 
+[Triangle-only search across nine targets](docs/triangle50.md) ·
+Selected pairs lost 2.50 overlap points. Standalone gap adjustments
+improved all three Storm Point targets in historical replay.
+
 [50 generations across nine targets](docs/long50.md) ·
 270,000 evaluations. Historical overlap was flat; five fewer severe
 misses came with eight fewer excellent calls. No predictor changes.
