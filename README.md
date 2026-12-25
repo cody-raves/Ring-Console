@@ -18,6 +18,10 @@ are unchanged. [Per-map scores, hit counts and limitations](docs/direction-field
 
 ## Offline research
 
+[Simple versus combined selection](docs/simple6.md) ·
+Simple rules gained 2.02 points over combined on the archive but trailed
+frozen forecasts. E-District favored combined, especially at R4.
+
 [Five selectors on the frozen top 50](docs/five-selection.md) ·
 None beat frozen forecasts overall across 193 matches. E-District's
 confidence selector gained 8.80 points on just 13 archive matches.
