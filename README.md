@@ -18,6 +18,10 @@ are unchanged. [Per-map scores, hit counts and limitations](docs/direction-field
 
 ## Offline research
 
+[Rapid selector tests and historical heatmaps](docs/selector-lab.md) ·
+The selected blend gained 0.61 overlap points on 660 replay calls.
+Same-stage heat helped R3 on all three maps but lost ground overall.
+
 [Mountain area: no rule vs 0–100% cutoffs](docs/mountain-area-sweep.md) ·
 Gradual clearance preference best explained overall historical headings.
 A 50% candidate filter changed four of 540 Pair v1 predictions.
