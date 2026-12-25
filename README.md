@@ -18,6 +18,10 @@ are unchanged. [Per-map scores, hit counts and limitations](docs/direction-field
 
 ## Offline research
 
+[R5Reloaded geometry vs historical matches](docs/r5-geometry.md) ·
+Reverse direction differs sharply at R2→R1. Includes an independent simulator
+and map-by-map checks of all four observed transitions.
+
 [Distribution signals and E-District transfer](docs/dist6.md) ·
 E-District settings improved Storm Point Public overlap but lost on ALGS.
 Whole-path support was the strongest distribution signal tested on E-District.
