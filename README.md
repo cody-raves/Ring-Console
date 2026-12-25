@@ -18,6 +18,10 @@ are unchanged. [Per-map scores, hit counts and limitations](docs/direction-field
 
 ## Offline research
 
+[Four search campaigns across five seeds](docs/opt4.md) ·
+All 20 E-District comparisons beat frozen on the same 13 archive matches,
+none did on Storm Point, and no campaign averaged an overall improvement.
+
 [Ring priorities by map](docs/anchor6.md) ·
 R3 on World's Edge, R5 on Storm Point and equal weighting on E-District
 gained 2.90 points over equal selection but tied the frozen forecasts.
