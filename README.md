@@ -18,6 +18,10 @@ are unchanged. [Per-map scores, hit counts and limitations](docs/direction-field
 
 ## Offline research
 
+[Reverse reranking of frozen candidates](docs/reverse-rerank.md) ·
+Archive overlap fell 5.58 points; the hand-capture gain was inconclusive.
+Keep the frozen pick.
+
 [Reverse-generation challenger](docs/reverse-challenger.md) ·
 22% lower reverse error versus the earlier simulator. Forward overlap
 beat the original on the archive but not the stronger frozen control.
