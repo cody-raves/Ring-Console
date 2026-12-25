@@ -18,6 +18,7 @@ are unchanged. [Per-map scores, hit counts and limitations](docs/direction-field
 
 ## Offline research
 
+[Could we recognize an exceptional match at R2?](docs/opening-flag.md) ·
 [Does better travel distance improve circle overlap?](docs/travel-overlap.md) ·
 [R4 and R5 travel distance without predicting direction](docs/travel-distance.md) ·
 [Do edge pulls repeat with a turn?](docs/edge-chain.md) ·
