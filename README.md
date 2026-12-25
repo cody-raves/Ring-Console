@@ -18,6 +18,10 @@ are unchanged. [Per-map scores, hit counts and limitations](docs/direction-field
 
 ## Offline research
 
+[Reverse reconstruction from measured centers](docs/reverse50.md) ·
+Six tracks, 50 generations per map and step. R4 and R3 improved;
+adding R5 to R4 and R3 did not reliably improve R2.
+
 [Reverse reranking of frozen candidates](docs/reverse-rerank.md) ·
 Archive overlap fell 5.58 points; the hand-capture gain was inconclusive.
 Keep the frozen pick.
