@@ -18,6 +18,7 @@ are unchanged. [Per-map scores, hit counts and limitations](docs/direction-field
 
 ## Offline research
 
+[Four-signal pre-reveal confidence indicator](docs/confidence-four.md) ·
 [Can model agreement flag a stronger call before reveal?](docs/model-agreement.md) ·
 [Could we recognize an exceptional match at R2?](docs/opening-flag.md) ·
 [Does better travel distance improve circle overlap?](docs/travel-overlap.md) ·
