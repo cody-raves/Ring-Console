@@ -18,6 +18,7 @@ are unchanged. [Per-map scores, hit counts and limitations](docs/direction-field
 
 ## Offline research
 
+[Selector forensics and six-family campaign](docs/selector.md) ·
 [Raven-inspired geometry and ending elimination](docs/raven.md) ·
 [Zero-tag SPL selection, reverse travel and Raven's gap](docs/spl-fixed.md) ·
 [SPL placement and edge-biased reverse travel](docs/spl-edge.md) ·
