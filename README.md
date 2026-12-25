@@ -18,6 +18,10 @@ are unchanged. [Per-map scores, hit counts and limitations](docs/direction-field
 
 ## Offline research
 
+[Six parallel searches by map](docs/parallel-campaign.md) ·
+1,728 historical attempts. World's Edge gained 1.14 overlap points,
+Storm Point was flat, and E-District had only 15 comparison matches.
+
 [Rapid selector tests and historical heatmaps](docs/selector-lab.md) ·
 The selected blend gained 0.61 overlap points on 660 replay calls.
 Same-stage heat helped R3 on all three maps but lost ground overall.
