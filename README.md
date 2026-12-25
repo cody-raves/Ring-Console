@@ -18,6 +18,7 @@ are unchanged. [Per-map scores, hit counts and limitations](docs/direction-field
 
 ## Offline research
 
+[Zero-tag SPL selection, reverse travel and Raven's gap](docs/spl-fixed.md) ·
 [SPL placement and edge-biased reverse travel](docs/spl-edge.md) ·
 [Generator fingerprints and prediction ceilings](docs/fingerprint-audit.md) ·
 [Rolling triangle axes and chain selection](docs/triangle-axes.md) ·
