@@ -18,6 +18,10 @@ are unchanged. [Per-map scores, hit counts and limitations](docs/direction-field
 
 ## Offline research
 
+[Opening-only sequence heatmaps](docs/opening-paths.md) ·
+1.71 million proposed paths. R5 coverage reached 77.2% in 30.2% of
+the possible center area, without a clear gain over equal-area frozen forecasts.
+
 [Reverse reconstruction from measured centers](docs/reverse50.md) ·
 Six tracks, 50 generations per map and step. R4 and R3 improved;
 adding R5 to R4 and R3 did not reliably improve R2.
