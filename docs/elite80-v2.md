@@ -50,3 +50,44 @@ The terrain mask for E-District is provisional.
 
 No first pick was replaced by a better shortlist member after the reveal.
 Live shadow trials, historical research and production defaults remain separate.
+
+## R5 only: distance, direction and open terrain
+
+**No improvement.** All 32 measured R5 targets had qualifying candidates,
+344 in total. The new specialist put none first. The original simple control
+put two first. Both had a winner in the diversity-spaced top five in 7/32
+cases. That is not a first-pick hit.
+
+| Map | Games (development + historical) | Winning candidates | Simple hits | Specialist hits | Mean IoU, simple → specialist |
+|---|---:|---:|---:|---:|---:|
+| World's Edge | 9 + 6 | 151 | 1/15 | 0/15 | 29.7% → 33.9% |
+| E-District | 7 + 4 | 156 | 0/11 | 0/11 | 30.0% → 23.4% |
+| Storm Point | 3 + 3 | 37 | 1/6 | 0/6 | 41.5% → 28.9% |
+| All | 19 + 13 | 344 | 2/32 | 0/32 | 32.0% → 29.3% |
+
+The model compared the distribution of each game's winners with that of all
+513 candidates. It combined relative heading, travel distance, the two together
+and terrain openness. Each map borrowed five games' worth of evidence from the
+others. The original whole-game splits were retained before filtering to R5.
+The development folds scored 0/19 (34.8% mean IoU); the separately sealed
+historical check scored 0/13 (21.4%). Only development examples trained the model.
+
+### Why the ranking failed
+
+Each game contributes equally to the following averages. Travel is measured
+as a fraction of the maximum distance the center could move while staying
+inside R4. Forward means a positive projection onto the R3-to-R4 movement.
+
+| Map | Mean winner travel | Forward share of winners | Mean ranker's travel |
+|---|---:|---:|---:|
+| World's Edge | 79.0% | 68.9% | 100.0% |
+| E-District | 67.9% | 45.5% | 98.9% |
+| Storm Point | 94.5% | 83.3% | 100.0% |
+
+The specialist chose a forward move of at least three quarters of the available
+distance every time. The winner pool was more varied, particularly on E-District.
+Terrain was weak at distinguishing alternatives: 92.2% of the pool and 96.8% of
+winners were at least 95% unmarked. Removing distance and its interaction
+produced 2/32 hits and 35.9% mean IoU, a diagnostic rather than a replacement
+chosen before scoring. With so few games, especially on Storm Point, none of
+these patterns establish a placement rule.
