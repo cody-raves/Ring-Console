@@ -91,3 +91,37 @@ winners were at least 95% unmarked. Removing distance and its interaction
 produced 2/32 hits and 35.9% mean IoU, a diagnostic rather than a replacement
 chosen before scoring. With so few games, especially on Storm Point, none of
 these patterns establish a placement rule.
+
+## R5 follow-up: do similar earlier pulls help?
+
+**The context model put an 80% winner first on 4/32 targets (12.5%).** It
+kept both simple-control hits and added one on World's Edge and one on
+E-District. Mean IoU rose from 32.0% to 34.3%. The model found a winner in
+the top five on 8/32 targets; only the four first picks count.
+
+| R5 procedure | Development /19 | Historical /13 | All /32 | Mean IoU |
+|---|---:|---:|---:|---:|
+| Simple control | 1 | 1 | 2 | 32.0% |
+| Context model | 2 | 2 | 4 | 34.3% |
+| Without extra same-map weight | 3 | 1 | 4 | 32.2% |
+| Without earlier-pull weighting | 4 | 1 | 5 | 34.8% |
+| Equal votes across games | 5 | 1 | 6 | 37.2% |
+
+The model rotated each training game's winning moves to match the current
+R3-to-R4 heading. Each game supplied one vote spread over its winning
+placements. Votes received more weight for similar recent pulls and double
+weight for the same map. The first pick was the candidate with the most
+nearby support. We replayed the same whole-game splits, sealing the policy
+before scoring the historical set. No evaluation game supplied its own vote.
+
+| Map | Context hits | Mean IoU | What changed |
+|---|---:|---:|---|
+| World's Edge | 2/15 | 35.4% | Both hits were long, nearly straight moves. The added hit came from changing direction, not distance. |
+| E-District | 1/11 | 29.8% | The added hit was a shorter reversal. Both weighting factors were needed to select it. |
+| Storm Point | 1/6 | 39.7% | Both methods hit on the same game with long, nearly straight moves. No added hit. |
+
+Equal votes did better overall but worse on the historical subset. The two
+weighting factors helped identify one reversal and also steered the model
+away from other winners. The three weighting comparisons are diagnostics, not new
+champions. These are repeat experiments on a small archive, not fresh blind
+scores. No live model or original call was changed.
