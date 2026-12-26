@@ -4,6 +4,82 @@ Can the selector learn why one candidate beat another and still find a good
 R5 when it has to predict every intermediate ring? This is an archive experiment.
 It does not change the live predictor or any prospective scores.
 
+**Result: keep v2 frozen.** With measured previous rings, v3 gained nine
+first-pick hits but lost 16 compared with gen128. Both methods missed every
+R5 when starting from R2 alone.
+
+## First-pick results
+
+| Inputs | Targets | v2 hits | v3 hits | v2 mean IoU | v3 mean IoU |
+|---|---:|---:|---:|---:|---:|
+| Measured, development | 93 | 17 | 15 | 47.66% | 44.87% |
+| Measured, historical check | 56 | 12 | 7 | 43.70% | 39.88% |
+| Measured, combined | 149 | 29 | 22 | 46.17% | 42.99% |
+| Opening only, combined | 149 | 23 | 20 | 33.20% | 31.40% |
+
+The paired change in measured hit rate was −4.7 percentage points (whole-match
+bootstrap 95% interval: −11.0 to +1.4). This is not evidence of an improvement.
+The reported v2 comparison is the simple gen128 selector, not the later
+[R5 context experiment](elite80-v2.md), which scored 4/32 with measured R4.
+
+| Round | Targets | Measured hits v2 / v3 | Opening-only hits v2 / v3 | Opening-only targets with a winner v2 / v3 |
+|---|---:|---:|---:|---:|
+| R3 | 65 | 23 / 17 | 23 / 17 | 65 / 65 |
+| R4 | 52 | 4 / 4 | 0 / 3 | 22 / 23 |
+| R5 | 32 | 2 / 1 | 0 / 0 | 2 / 3 |
+
+R3 is identical across input modes for a given selector. Only the 84 later
+targets test error accumulation. With measured parents, the grid contained
+an 80% winner on all 149 targets.
+
+## Where R5 went wrong
+
+**Opening only:** for v3, 13 of 32 actual R5s were out of reach after the R3
+pick. Another 16 were lost at R4. On the three remaining paths, the selector
+missed the winning candidates. The v2 breakdown was 13, 17 and two.
+
+This is a hindsight check on the fixed predicted R5 radius. Even without
+grid spacing, the R5 center can move no farther from its predicted ancestor
+than the difference in their radii. We measured the best possible overlap by
+moving toward the real center up to that limit. Adding more R5 candidates
+inside the same predicted R4 cannot recover the 29 infeasible v3 cases.
+
+**Measured R4:** the v3 first pick hit 1/32, with 28.99% mean IoU. Six targets
+had a winner in the spaced top five. Only the first pick counts.
+
+| Map | v3 R5 hits | Mean IoU | Turn alone fixes | Distance alone fixes | Both must change |
+|---|---:|---:|---:|---:|---:|
+| World's Edge | 0/15 | 23.79% | 12 | 0 | 3 |
+| E-District | 1/11 | 29.37% | 4 | 1 | 5 |
+| Storm Point | 0/6 | 41.30% | 6 | 0 | 0 |
+
+These are exact grid alternatives checked after scoring. A direction sweep
+offers more alternatives than a range sweep. The result does not establish
+that heading is easier to learn. On the one E-District hit (81.54% IoU),
+clearance, openness and connected terrain outweighed the runner-up's
+direction advantage. Both finalists had the same travel distance.
+
+## What the learning loop changed
+
+At 1, 4, 16, 64, 128 and 256 updates the fixed-step development scores were
+8, 12, 16, 17, 16 and 16 hits out of 93. The final historical check therefore
+used 64 updates. The stricter nested development score was 15/93, because
+each outer fold had to choose its own stopping point without its test games.
+
+| Measured-prefix diagnostic | Hits /149 | Historical hits /56 | R5 hits /32 |
+|---|---:|---:|---:|
+| Full v3 | 22 | 7 | 1 |
+| Remove location | 10 | 9 | 0 |
+| Remove direction | 30 | 10 | 2 |
+| Remove distance | 21 | 7 | 0 |
+| Remove interactions | 24 | 8 | 1 |
+
+Removing explicit heading terms helped in aggregate, but still trailed v2
+on the historical games. Location can also encode direction indirectly.
+These are diagnostics with fixed weights, not retrospectively selected winners.
+The next question is whether scoring an earlier choice for the later
+possibilities it preserves helps more than refining R5 alone.
+
 ## Comparison fixed before evaluation
 
 Use the [v2 gen128 control](elite80-v2.md) on the same 149 targets across 65
