@@ -125,3 +125,27 @@ weighting factors helped identify one reversal and also steered the model
 away from other winners. The three weighting comparisons are diagnostics, not new
 champions. These are repeat experiments on a small archive, not fresh blind
 scores. No live model or original call was changed.
+
+### What would have fixed the 28 misses?
+
+We kept the context model's first picks fixed and checked the grid after
+each reveal. For 16 misses the chosen travel distance was usable, but the
+heading was wrong. For two the heading was usable, but the distance was
+wrong. The other ten required changing both.
+
+| Map | Misses | Turn only | Change distance only | Change both |
+|---|---:|---:|---:|---:|
+| World's Edge | 13 | 9 | 0 | 4 |
+| E-District | 10 | 3 | 1 | 6 |
+| Storm Point | 5 | 4 | 1 | 0 |
+| Total | 28 | 16 | 2 | 10 |
+
+Among the 16 misses fixable by turning alone, the median smallest turn to
+a winning candidate at the chosen distance was **73.1°**. Thirteen required
+more than 45°. A small heading adjustment would not have fixed most of them.
+The next question is how to distinguish different directions before the
+reveal, especially when distance is also uncertain on E-District.
+
+These are hindsight counts on 64 headings and eight nonzero distances, not
+extra hits. A sweep over headings also offers more choices than a sweep over
+distances. The comparison does not establish which variable is easier to learn.
