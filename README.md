@@ -18,6 +18,7 @@ are unchanged. [Per-map scores, hit counts and limitations](docs/direction-field
 
 ## Offline research
 
+[Elite80 v2: learning to rank 80% winners](docs/elite80-v2.md) ·
 [Adaptive Distillation V1: candidate coverage, selection and fresh test protocol](docs/adaptive-distillation.md) ·
 [Frozen roster specialization, selection and ceilings](docs/roster-selection.md) ·
 [Hybrid 2 vs 3 R5 selection audit](docs/hybrid-switch.md) ·
