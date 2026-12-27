@@ -575,3 +575,40 @@ picks. A full replay reproduced the decision and report hashes.
 
 - Selection SHA-256: `e9b68fcb91a1968f2d6e648c45cafe0eb0823ad4dd46ec9b2f58badcd4f6f8ab`
 - Report SHA-256: `7b90c26356e37e83ee661b291401568e7de19a8ae13a94e0314d06e53538bd48`
+
+## V5 Rescue Conductor · two-hour protocol
+
+December 27, 2026. Can we detect a V5 miss **and** choose a replacement
+that actually reaches 80% IoU? V5 stays the default. No change to a live
+model, the separate two-adviser experiment, or any prospective trial.
+
+- Reuse only the pinned pre-pick offers and features from the three-way
+  comparison. The five whole-match rotations are fixed. Each R4 and R5
+  population learns from three folds, gets one veto fold and predicts
+  a fifth fold excluded from its own search and validation. Each of 142
+  tournament games is scored once per round. Prior results are known:
+  this is held-out historical evaluation, **not new blind evidence**.
+- Search for two hours at low priority. Evolve a V5 miss alarm and
+  conditional rules for Navigator and the round specialist. Start with
+  short rules, expand at minutes 40 and 80, mix survivors, mutate and
+  inject new rules. The alarm targets balanced separation of V5 misses
+  from hits, not simply calling everything a miss. A switch requires
+  both an alarm and an adviser rule; conflicts use a learned priority.
+  Keep each adviser’s native circle. Never use the actual next ring as
+  a signal, or an earlier prediction in place of a measured ring.
+- A nominee needs positive alarm skill, ≥4 real switches, ≥2 net rescues,
+  no loss in mean IoU and no net hit loss on either discovery half.
+  Rank by net hits, fewer sacrificed hits, mean gain, then simplicity.
+  Challenge nominees by removing conditions and by comparing against
+  a single-condition switch. Freeze before the veto. No retry or access
+  to another rotation’s rules. Retain V5 if no nominee qualifies.
+- A veto batch must show ≥2 switches, positive net rescues, no lower
+  mean overlap and no lost hits or mean relative to the simple switch.
+  Seal all final decisions before pooled scoring. Report alarm quality,
+  raw and guarded switches, rescues, lost hits, first-pick hits and
+  average IoU against V5. Include paired 95% intervals (4,096 whole-game
+  resamples of fixed predictions). Improvement requires more hits
+  **and** no lower average overlap per round. No automatic promotion.
+- Only verified aggregate milestones and the replayed result belong
+  here. Proposal counts include repeats. A higher discovery score is
+  not evidence of better predictions on the test folds.
