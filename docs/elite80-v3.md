@@ -229,6 +229,30 @@ diagnostics, not an accuracy claim. The grid offers 64 directions but only
 eight nonzero travel distances. A direction-only change cannot recover all
 the misses. No policy was trained or selected in this comparison.
 
+## Genesis pilot: let a failed first pick suggest the next test
+
+Use only the 40 development games (93 targets, 19 R5s). Keep the 25 historical
+games, live sessions and production models outside the experiment. Start from
+the frozen gen128 scores for 513 candidates per measured prefix. Each of five
+searches excludes a different block of whole games. Within the remaining
+games, the starting scores and winner-history features for each example
+also exclude its own inner block.
+
+Each cycle compares missed picks with the mean features of the 80% winners
+on the same training example. Try single features and products from 27
+ingredients, conditional on map, round or prior motion. Try both signs.
+Test simpler versions of the leading proposal by removing edits, factors
+or conditions. Up to four edits can accumulate. After five cycles without
+an improvement, restart from the best recipe and original control.
+
+An inner challenger must add hits across multiple blocks, survive dropping
+the most helpful game, and avoid reducing R5 hit count or overall mean IoU
+versus the control. Search scores are reused and can overfit. The pilot
+budget is 600 cycles per search, including the first 100. Freeze all five
+sets of first picks before comparing against the excluded games. The
+experiment tests the search procedure, not one deployable model. No
+automatic promotion or changes to blind records.
+
 ## Comparison fixed before evaluation
 
 Use the [v2 gen128 control](elite80-v2.md) on the same 149 targets across 65
