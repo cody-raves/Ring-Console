@@ -54,3 +54,19 @@ is development cross-validation on reused historical data, not a fresh
 blind test. No challenge, final, tournament or live games enter the study.
 No original model, other worker, production prediction or blind result
 changes. Only aggregate research notes are published.
+
+## Run log · December 27, UTC
+
+**08:00:47 — Search started.** The two-hour window ends at 10:00:47,
+followed by checks, evaluation and score replay. The [declared protocol](https://github.com/cody-raves/Ring-Console/commit/5cc2ab610e9f7f2666b0b42c8eb415fc0741a385)
+predates the launch. Local protocol SHA-256:
+`9f22e066b89aef49af6aa91c8e89666097bf01e03562e1dc507ddc2c7f2a72aa`.
+All 21 synthetic and framework tests passed, including forcing every
+bearing through the scorer against unanimous advice.
+
+**First complete sweep — training only.** Five learners tried 40,960
+rule proposals in total (not necessarily unique). V2 made 164 picks
+outside the advisers' headings. Of 39 such hits, 27 occurred where no
+adviser offered an 80% option. Training hits were 86/443 versus 61/443
+for the six-choice control; mean IoU was 42.59% versus 39.61%.
+These are the same examples used to select rules, not evaluation results.
