@@ -630,3 +630,30 @@ Checkpoint SHA-256: 72fd2aae944dae8f3334e26bb20f96dca79ea791ce11d70fef05b59084df
 54,685,920 proposals including repeats; 114,320,866 condition-removal checks; 10/10 populations with a nominee. No validation or held-out result yet.
 
 Checkpoint SHA-256: 1f128a3e0c8946407003a134130a627bdcd4d7db95c38f257463fd94740beef2.
+
+### V5 Rescue · verified two-hour comparison
+
+72,173,280 proposals including repeats; 182,730,083 condition-removal checks; 10/10 populations with a nominee.
+
+Historical held-out rotations, not fresh blind evidence. A hit means first-pick IoU ≥80%. The guarded choice uses V5 when a rule fails validation.
+
+| Round | Policy | Hits / games | Mean IoU | Gained / lost vs V5 | Hit rate Δ, pp [95%] | Mean IoU Δ, pp [95%] |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| R4 | V5 | 26 / 142 | 50.97% | — | — | — |
+| R4 | Without veto | 23 / 142 | 46.19% | 2 / 5 | -2.11 [-5.63, +1.41] | -4.78 [-7.28, -2.48] |
+| R4 | Guarded | 26 / 142 | 50.97% | 0 / 0 | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] |
+| R5 | V5 | 22 / 142 | 45.93% | — | — | — |
+| R5 | Without veto | 18 / 142 | 41.72% | 1 / 5 | -2.82 [-6.34, +0.00] | -4.21 [-7.11, -1.36] |
+| R5 | Guarded | 22 / 142 | 45.93% | 0 / 0 | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] |
+
+Paired intervals resample whole games with choices fixed, not refits. Rescuable misses are counted in hindsight only.
+
+**R4:** 0/5 rotations passed. 0 switches, 0 on V5 misses. Rescued 0 of 15 possible misses (Navigator 0, specialist 0). No switches: a fallback tie, not an improvement.
+
+**R5:** 0/5 rotations passed. 0 switches, 0 on V5 misses. Rescued 0 of 13 possible misses (Navigator 0, specialist 0). No switches: a fallback tie, not an improvement.
+
+R4 before veto: alarms on 59/116 V5 misses and 13/26 V5 hits. Balanced accuracy 50.43%.
+
+R5 before veto: alarms on 76/120 V5 misses and 8/22 V5 hits. Balanced accuracy 63.48%.
+
+Selections and scores reproduced. No promotion. Decision SHA-256: f835d5e90b34fac686b4303a9a8eabd0cdfee1d16a241bd0c932ae435bd62a89. Report SHA-256: 4aa6c47a9cc28381467b1a52bff7469a017e0903940cff8eafd9d87e545ffbea.
