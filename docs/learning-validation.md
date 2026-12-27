@@ -1,5 +1,7 @@
 # R5 learning and validation · development pilot
 
+Follow-up: [Conductor V2: all 64 headings versus the six-adviser selector](conductor-v2.md).
+
 December 27, 2026 · declared before the pilot. Does a rule that switches
 advisers help when the matches that suggested it cannot also approve it?
 The [running experiments](arbiter.md) and the [unified preview](unified-engine.md)
