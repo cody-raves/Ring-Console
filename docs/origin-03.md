@@ -1,5 +1,7 @@
 # Origin 03 · which comparable region wins?
 
+Follow-up: [local terrain vs whole-disk depth](origin-disk-depth.md) (maps only).
+
 Registered 27 December 2026 before scoring. [Origin 02](origin-02.md)
 eliminated some R4 headings without changing first picks. This time we
 test a region preference before testing exact circles.
