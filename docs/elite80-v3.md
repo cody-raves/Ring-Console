@@ -558,6 +558,19 @@ leaders use invented ingredients. Its last change was at batch 82; the
 fixed control last changed at 139. Neither arm needed a sampler rescue or
 worker restart. These are search results, not held-out accuracy.
 
+**One hour.** At 400 verified paired batches, each arm had tested
+1,152,000 proposals. Two of Forge's five leaders included invented terms.
+Its latest change was at batch 361, versus 340 for the fixed control.
+There were no sampling rescues or worker recoveries.
+
+**77 minutes.** At 510 verified batches each arm had tested 1,468,800
+proposals. At batch 502, Forge improved one discovery split from +12 to
++13 first-pick hits relative to gen128. The breakdown changed from
++4/+5/+3 to +5/+6/+2 for R3/R4/R5: one more hit overall but one fewer
+on R5. The fixed control had +14 on that split. Two of five Forge leaders
+still used invented terms; no rescues or worker recoveries. Neither arm
+has faced the held matches yet.
+
 ## Related experiment
 
 [Arbiter](arbiter.md) tests which of 11 existing forecasts to pick first.
