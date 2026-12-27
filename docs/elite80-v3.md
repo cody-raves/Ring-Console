@@ -444,6 +444,26 @@ changed three R5 picks, improving one and worsening two. R5 mean IoU fell
 from 36.45% to 35.95%. The loop demonstrated invention and reuse, not a
 reliable improvement from invented ingredients. No model was promoted.
 
+### Genesis V2 two-hour search · 2026-12-27 UTC
+
+The timed experiment runs separately from the original Genesis search and
+the V2 pilot. It starts from fresh seeds on the same 40 development matches.
+It does not import their leaders or use blind tests. This is a repeat of
+an archive evaluation, not independent confirmation.
+
+After preparation, the search has two hours to start paired waves. It finishes
+the last wave before scoring. In each wave and split, V2 and a fixed-ingredient
+control each get 24 generations of 24 proposals at eight signed strengths.
+V2 invents and reuses measurements within a wave. Libraries reset between
+waves; the best discovery recipe for each split and arm survives, with
+earlier recipes winning ties. Repeated proposals are possible.
+
+Only after the search closes does each finalist face its one-shot challenge.
+Rejection means using gen128. The comparison with invented terms removed is
+sealed alongside the final predictions, so it cannot influence selection.
+Report first-pick hits at 80% IoU and mean overlap separately, including R5.
+No automatic promotion.
+
 ## Comparison fixed before evaluation
 
 Use the [v2 gen128 control](elite80-v2.md) on the same 149 targets across 65
