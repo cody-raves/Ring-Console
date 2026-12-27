@@ -833,6 +833,35 @@ of another adviser, 54 changed direction, gaining eight hits and
 losing one. Both hit 23/198 wide turns, including 6/31 reversals.
 The last challenge and final check are due at 08:54 UTC.
 
+**Conductor · third archive challenge, 08:54 UTC — veto.** The nominee
+and fixed Compass V3 hit the same 6/35 first picks, including 1/16 wide
+turns and 0/3 reversals. Choosing another adviser 23 times changed only
+six headings, gaining and losing no hits. Mean IoU fell from 42.48% to
+40.88%. The rule failed both the two-net-hit and mean requirements.
+All three challenges vetoed their nominees.
+
+**Final 49 historical games · verified.** The last veto kept fixed V3
+for every game. The proposed selector was scored separately as declared.
+
+| Selector | First pick ≥80% IoU | Wide hits | Reversal subset | Mean IoU |
+| --- | ---: | ---: | ---: | ---: |
+| Fixed Compass V3 / fallback | 3/49 (6.12%) | 0/22 | 0/6 | 36.64% |
+| Conductor nominee | 3/49 (6.12%) | 0/22 | 0/6 | 38.80% |
+
+The nominee selected V3 28 times, Arbiter 12, V1 five, Genesis four,
+joint sector zero and straight continuation zero. All 12 Arbiter choices
+matched V3's heading, including all three hits. The nine real changes
+(V1 and Genesis) gained zero hits and lost zero. At least one adviser
+offered a winner in nine games; the full grid offered one in 33.
+
+The paired hit-rate difference was 0 percentage points (95% bootstrap
+interval 0 to 0 because the hit outcomes were identical on every game).
+Mean IoU improved by 2.16 points (−1.95 to +6.88), an inconclusive gain.
+The restarted run finished 69,648,384 proposals. Verification replayed all
+8,507 linked steps, including the locked picks and scores. These previously
+studied archive games were held out of this search, not fresh live blind
+tests. No model was promoted.
+
 ### Genesis V3 + Arbiter V2 · round-specific pilot · December 27, 2026 UTC
 
 The pilot learned R3, R4 and R5 separately. It compared 64 headings across
