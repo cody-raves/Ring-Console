@@ -311,6 +311,28 @@ discovery search's local best, 10 failed the stress checks. All five
 searches have provisional candidates. These counts measure search activity,
 not accuracy. Challenge and final scores are pending.
 
+### Genesis Forge · separate ingredient discovery
+
+Can a selector invent a useful measurement instead of reweighting the same
+27 inputs? Forge will sample the static terrain mask directly. It can choose a
+bearing, rotate a window, vary its width and radial extent, measure the share or
+arrangement of open samples, and contrast two regions. A candidate might have
+plenty of open ground overall but very little along its incoming trajectory.
+The search can test whether that distinction changes the first pick.
+
+The pilot uses the same 40 development games and five nested splits, independently
+of the timed run. Only measured earlier rings, candidate geometry and the
+pinned map are available to the measurement program. Discovery results can
+change the next measurement and which counterexample to try. They cannot
+change the pass criteria. Test spatial perturbations, simpler rivals, the
+opposite sign and dependence on any single block of matches. Compare to
+gen128; keep a separate control using only the existing ingredients.
+
+One sealed nomination per split, a single challenge with the same vetoes
+as the timed experiment, then sealed outer picks. Use gen128 on rejection.
+The held games are reused archive data, not new blind evidence. No live
+forecasts, saved weights or updates to the running search.
+
 ## Comparison fixed before evaluation
 
 Use the [v2 gen128 control](elite80-v2.md) on the same 149 targets across 65
