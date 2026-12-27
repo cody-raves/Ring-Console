@@ -332,6 +332,14 @@ hit rate was 37.7% for the leaders versus 18.4% for gen128; mean IoU was
 strength; one tied. These are selection results, not unseen-match estimates.
 The one-shot challenges and final scoring are still pending.
 
+**90-minute checkpoint (91 minutes):** 602 verified batches, 35,230,321
+recipe attempts. Stress checks rejected 4,961 of 32,532 local improvements.
+Six changes since the one-hour update brought the total to 95. The leaders
+held through the last 4,445,929 attempts. Their average discovery hit rate
+rose to 38.4% and mean IoU to 55.7%. All five gained 1–4 net R5 hits over
+gen128 at each tested strength. The discovery subsets overlap; the one-shot
+challenge and held-match scores remain pending.
+
 ### Genesis Forge · ingredient discovery pilot
 
 **Forge generated new measurements and tests, but did not improve selection.**
