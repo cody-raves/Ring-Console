@@ -253,6 +253,33 @@ sets of first picks before comparing against the excluded games. The
 experiment tests the search procedure, not one deployable model. No
 automatic promotion or changes to blind records.
 
+### Genesis pilot result: do not promote
+
+The five searches ran 3,000 cycles in total, comparing 113,123 recipes
+across folds (112,487 distinct recipe descriptions). They changed their
+preferred recipes 81 times. Restarting from cycle 50 reproduced the same
+cycle-100 checkpoint, including the record of rejected changes.
+
+| Measured inputs | gen128 hits | Genesis hits | gen128 mean IoU | Genesis mean IoU |
+|---|---:|---:|---:|---:|
+| R3 | 14/40 | 12/40 | 63.10% | 57.25% |
+| R4 | 2/34 | 3/34 | 35.77% | 33.13% |
+| R5 | 1/19 | 2/19 | 36.45% | 30.59% |
+| All | 17/93 | 17/93 | 47.66% | 42.98% |
+
+Each search found 9–16 extra first-pick hits on the examples it repeatedly
+used for feedback. On excluded games the five net changes were 0, −1, +1,
+0 and 0. Three hits were gained and three lost. Average overlap fell by
+4.68 points (paired whole-game bootstrap 95% interval: −8.32 to −1.23).
+These are reused archive games, not prospective results.
+
+This is evidence of overfitting to the feedback examples. Of the 81 recipe
+changes, 58 occurred in the first 100 cycles per search and just three in
+the final 200. A better next experiment is to challenge a frozen proposal
+on a separate group of training matches before accepting it, with a fixed
+limit on how often that group can be consulted. More cycles alone do not
+generate more independent matches.
+
 ## Comparison fixed before evaluation
 
 Use the [v2 gen128 control](elite80-v2.md) on the same 149 targets across 65
