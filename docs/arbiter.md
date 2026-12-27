@@ -435,6 +435,40 @@ sector-first alone, true stay/turn recall, balanced accuracy, sector
 opportunities, mean IoU and paired whole-game uncertainty. Count every
 match even if no angle can win. No retries, promotions or live changes.
 
+### R5 breakaway test · verified results · December 27, 2026 UTC
+
+**More real turns detected, one fewer winning call.** Of 443 development
+games, 345 moved outside the forward sector and 98 stayed in it. The new
+vote detected 219/345 turns (63.48%) versus 53/345 (15.36%) under the
+old joint selector. But it kept only 53/98 forward moves (54.08%) versus
+86/98 (87.76%). The average of these two recalls rose from 51.56% to
+58.78% (+7.22 percentage points, paired 95% interval +0.52 to +13.89).
+
+| Five-fold R5 results | Winning sector selected | Turn hits | Forward hits | First pick ≥80% | Mean IoU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Breakaway | 102 | 21 | 22 | 43/443 (9.71%) | 36.19% |
+| Joint sector-first | 107 | 11 | 33 | 44/443 (9.93%) | 36.46% |
+| Straight | 103 | 0 | 34 | 34/443 (7.67%) | 36.08% |
+| Genesis sector-first | 96 | 7 | 22 | 29/443 (6.55%) | 34.63% |
+
+A winning sector contains at least one heading at 80% IoU or better.
+The grid had a winner on 344 games. Among 219 correctly anticipated
+turns, the new selector picked the actual bearing sector 52 times,
+selected a sector with an 80% option 45 times and hit on 21 first picks.
+Detecting a turn alone rarely identified the destination.
+
+Compared with the joint selector, the new call gained 15 hits and lost
+16 (−0.23 percentage points, paired 95% interval −2.71 to +2.03). Mean
+IoU changed by −0.27 points (−2.17 to +1.63). Hits were 18 vs 13 on
+World's Edge, 15 vs 17 on Storm Point and 10 vs 14 on E-District.
+Against straight continuation the gain was +2.03 points (−0.68 to +4.74).
+
+Intervals use 4,096 paired whole-game draws with picks fixed, not
+retraining uncertainty. Full replay reproduced all five policies,
+gates, sectors, calls and report hashes. This is archive development
+evidence, not live validation. Keep the previous models frozen.
+[Predeclared protocol](https://github.com/cody-raves/Ring-Console/commit/bf06d81c7bc0a81dc8fd6520c72087f9ebeae829).
+
 ### Genesis V3 + Arbiter V2 · round-specific pilot · December 27, 2026 UTC
 
 The pilot learned R3, R4 and R5 separately. It compared 64 headings across
