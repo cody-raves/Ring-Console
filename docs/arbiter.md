@@ -629,6 +629,24 @@ The rule missed the net-hit, wide-turn and mean requirements and lost
 more than one hit on each of World’s Edge and E-District. The search
 retired it and equivalent development picks. Next challenge: 08:14 UTC.
 
+**V3 · 60-minute checkpoint, 07:54 UTC — replacement rule.** After
+8,740,864 proposals in the restarted run, the new rule hit two more
+reversals than the vetoed rule but five fewer first picks overall.
+These are development results on the same 443 games, not a new challenge
+or a live blind score.
+
+| Selector | First pick ≥80% IoU | Wide hits | Reversal subset | Mean IoU |
+| --- | ---: | ---: | ---: | ---: |
+| Frozen joint selector | 44/443 | 0/198 | 0/31 | 36.42% |
+| Fixed V1 adviser | 53/443 | 15/198 | 4/31 | 36.84% |
+| Same V3 ranking, six choices | 52/443 | 19/198 | 7/31 | 36.73% |
+| V3 all 64 | 69/443 (15.58%) | 21/198 | 8/31 | 37.93% |
+
+The full ranking gained 25 hits and lost eight versus restricting it to
+six. All 25 gains came from the 229 games with no winning shortlist
+option. Against fixed V1 it gained 29 and lost 13. The replacement has
+not yet faced its own held archive challenge.
+
 ### Conductor · R5 adviser selection · December 27, 2026 UTC
 
 **Before launch.** Can a selector learn when to switch advisers and beat
