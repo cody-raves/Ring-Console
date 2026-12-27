@@ -33,3 +33,17 @@ a separate descriptive check on the previously studied historical set:
   have to number at least as many as paths separated by >4 under
   rotation, translation and optional reflection. No population-rate
   inference. No training, model evaluation or claim of causality.
+
+### Additional diagnostic after seeing the rotation counts
+
+At four pixels, either rotation or reflection matched 11/73 WE and
+20/69 SP queries. Before interpreting these matches, scramble just
+the final step in the public reference paths within map. Transfer the
+last shift length and signed turn together, relative to the recipient's
+previous heading. Keep the first two steps, all query paths and eligible
+openings unchanged. One common permutation per draw, 1,999 draws with
+fixed seed; count queries with any match. Check 2, 4 and 8 px. Repeat
+within halves of previous travel length by rank as a sensitivity. This
+is a descriptive comparison, not a proof of randomness or an estimate
+of template frequency. Geographic and between-step dependence can be
+broken along with any templates.
