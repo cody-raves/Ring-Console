@@ -1,5 +1,7 @@
 # Origin 01 · what information changes the next bearing?
 
+Follow-up: [Origin 02 · elimination before selection](origin-02.md).
+
 Registered before scoring · 27 December 2026. Separate historical research.
 No production model, adviser, blind ledger, live or reserved evaluation data.
 Development: the pinned 443 Atlas public games. Transfer: the same unflagged

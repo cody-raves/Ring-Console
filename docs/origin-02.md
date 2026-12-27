@@ -126,3 +126,97 @@ to E-District and tournament, not each tournament map in isolation.
 change** for both the terrain control and full model on each transfer.
 The rule identifies low-value options that these rankings already avoid.
 This does not test the separate effect of training on a filtered menu.
+
+## Verified selection result
+
+**No confirmed tie-breaker.** The full ranker gained five R4 hits on
+E-District (ED; one-sided paired p=.2291) and lost one in tournament
+play. Mean overlap rose in both. These are probes, not a comparison
+with V5. The R3 and R5 contrasts warrant investigation but were not
+the primary tests.
+
+250 public discovery games, 60 distinct public veto games. Fitted once
+per target without ED or tournament matches. All evaluation masks and
+picks were read back before querying each target. The two menu versions
+gave identical first picks for the full and terrain fits throughout.
+"Uniform" is the expected number of hits picking one surviving direction
+uniformly; conversion counts full-model hits only against games retaining
+at least one possible winner.
+
+| Test | Reachable / all | Uniform | Terrain hits / mean IoU | Full hits / mean IoU | Full hit rate | Conversion |
+|---|---:|---:|---:|---:|---:|---:|
+| R3 ED | 117/133 | 10.41 | 31 / 54.47% | 47 / 66.89% | 35.34% | 40.17% |
+| R3 tournament | 124/142 | 9.14 | 33 / 56.43% | 43 / 60.54% | 30.28% | 34.68% |
+| R4 ED | 122/133 | 7.65 | 22 / 36.88% | 27 / 42.67% | 20.30% | 22.13% |
+| R4 tournament | 115/142 | 7.50 | 18 / 32.03% | 17 / 36.08% | 11.97% | 14.78% |
+| R5 ED | 97/133 | 5.38 | 3 / 24.17% | 11 / 35.52% | 8.27% | 11.34% |
+| R5 tournament | 109/142 | 5.72 | 4 / 25.49% | 13 / 36.42% | 9.15% | 11.93% |
+
+Full minus terrain; both differences in percentage points with
+fixed-fit 95% paired intervals. Same games used at each round.
+
+| Test | Changed | Gained / lost | Hit rate Δ | Mean IoU Δ |
+|---|---:|---:|---:|---:|
+| R3 ED | 105 | 24 / 8 | 12.03 [3.76, 20.30] | 12.42 [8.25, 16.70] |
+| R3 tournament | 109 | 24 / 14 | 7.04 [-1.41, 15.49] | 4.11 [-0.16, 8.40] |
+| R4 ED | 114 | 17 / 12 | 3.76 [-3.76, 11.28] | 5.78 [-0.77, 12.41] |
+| R4 tournament | 131 | 7 / 8 | -0.70 [-6.34, 4.93] | 4.05 [-1.54, 9.52] |
+| R5 ED | 129 | 10 / 2 | 6.02 [1.50, 11.28] | 11.35 [5.20, 17.34] |
+| R5 tournament | 133 | 13 / 4 | 6.34 [0.70, 11.97] | 10.93 [4.96, 16.88] |
+
+### Which information changed viable picks?
+
+Full minus a refit omitting each component, same surviving directions.
+No component passed. Neighborhood was the most consistent lead by net
+hits (+3 ED, +4 tournament), but mean fell on ED. Holm-adjusted ED
+p-values: position 1, motion 1, neighborhood .9714.
+
+| Test | Omitted | Changed | Gained / lost | Hit rate Δ | Mean IoU Δ |
+|---|---|---:|---:|---:|---:|
+| R4 ED | position | 60 | 8 / 7 | 0.75 [-4.51, 6.77] | -1.11 [-6.08, 3.82] |
+| R4 ED | motion | 28 | 4 / 3 | 0.75 [-3.01, 4.51] | 1.37 [-1.00, 3.89] |
+| R4 ED | neighborhood | 89 | 11 / 8 | 2.26 [-3.76, 8.27] | -1.04 [-4.89, 2.73] |
+| R4 tournament | position | 94 | 8 / 7 | 0.70 [-4.93, 6.34] | -0.30 [-5.03, 4.49] |
+| R4 tournament | motion | 57 | 2 / 5 | -2.11 [-5.63, 1.41] | -1.00 [-4.02, 1.93] |
+| R4 tournament | neighborhood | 77 | 7 / 3 | 2.82 [-1.41, 7.04] | 1.04 [-1.48, 3.66] |
+
+Pre-reveal arc groups. Entries show **games: terrain hits → full hits**.
+A dash means no games. A narrow high-clearance arc need not contain the
+winner, and these are not estimates of server eligibility.
+
+| Test | Narrow | Competing | Other |
+|---|---:|---:|---:|
+| R3 ED | 8: 5 → 6 | 53: 7 → 15 | 72: 19 → 26 |
+| R3 tournament | 38: 14 → 16 | 31: 4 → 4 | 73: 15 → 23 |
+| R4 ED | 17: 5 → 1 | 62: 11 → 12 | 54: 6 → 14 |
+| R4 tournament | 19: 5 → 6 | 33: 3 → 2 | 90: 10 → 9 |
+| R5 ED | — | 18: 0 → 1 | 115: 3 → 10 |
+| R5 tournament | — | 1: 0 → 0 | 141: 4 → 13 |
+
+### Exploratory miss audit, after scoring
+
+Keeping all first picks fixed, count the shortest circular distance to
+**any** surviving 80% option, not the actual center. Each step is 5.625°.
+
+| R4 test | No option | Hit | 1–4 steps short | 5–8 | >8 (>45°) |
+|---|---:|---:|---:|---:|---:|
+| ED | 11 | 27 | 25 | 17 | 53 |
+| Tournament | 27 | 17 | 17 | 16 | 65 |
+
+Among competing-arc games where a winner survived but the full pick
+missed, 21 of 45 ED and 5 of 20 tournament calls chose a different
+high-clearance arc from every winning one. Another 14 and 7 missed
+within a winning arc. In 7 and 7 no qualifying high-clearance arc
+contained a winner; in 3 and 1 the pick fell outside all such arcs
+despite a winning one. These outcome-dependent diagnostics were not
+used for fitting or grading a new selector. A testable follow-up is
+to rank broad regions on new games before refining the angle; a
+high-clearance-only hard gate would have discarded real opportunities.
+
+### SHA-256 receipts
+
+- Protocol: `bc4e2fc6c5db4208b8006075f0d3a53eb9ea990bc49a26909ff551f1caf7fbc1`
+- R3: `f00366e0516366769061ddd971337daecd90461c8cee878fc56c5f3083a2c276`
+- R4: `700c5f6dfee3aa7023e7a081fbccf460ba30731357a86d93dcd23fbb39cf5a32`
+- R5: `7ab2f3e53a3cc4e8b7f254fd7884ca2abec4231c27d602365be2489693dc2c98`
+- Verified report: `415cadf628bfbec9428890daba808607315558421da8b887d77639c021af4e71`
