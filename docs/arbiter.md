@@ -52,6 +52,25 @@ or falls back to the fixed method. The final report also shows the nominee
 even if vetoed, available winners, missed chances and paired uncertainty
 from resampling matches. No automatic promotion.
 
+### Two-hour result · December 27, 2026 UTC
+
+The 11-forecast run completed 33,300,480 search attempts. Verification
+checked 4,070 chained records. All three nominees failed the challenge rules:
+the net hits were +1, 0 and −1. The first two lost an R5 hit; the last
+also reduced mean IoU. The final policy therefore kept **continue-pull**.
+
+| Final split, 49 games | Accepted policy | Rejected nominee | Any of 11 |
+| --- | ---: | ---: | ---: |
+| R3 hits | 8 | 10 | 17 |
+| R4 hits | 2 | 3 | 7 |
+| R5 hits | 9 | 8 | 13 |
+| All first picks ≥80% | 19/147 (12.93%) | 21/147 (14.29%) | 37/147 (25.17%) |
+
+Mean IoU was 41.50% for the accepted policy and 45.35% for the nominee.
+The latter gained six hits and lost four; its paired 95% interval for
+the rate difference was −4.76 to +6.12 percentage points. This later
+result does not undo the veto. No live model changed.
+
 ## Matched 513-candidate pilot
 
 This separate archive experiment asks whether Arbiter can put an 80% IoU
@@ -340,6 +359,59 @@ single-stage joint ranking on the same games. Also compare straight
 continuation, the two individual searches, sector availability and
 agreement with the nearest true bearing. Count every game, including
 those with no winning angle. Seal both decisions before scoring.
+
+### R5 sector first · verified results · December 27, 2026 UTC
+
+**17/155 joint first picks hit 80% IoU (10.97%), versus 13/155 (8.39%)
+with one-stage ranking.** The difference is uncertain: 14 gains, 10
+losses, +2.58 percentage points, paired 95% interval −3.23 to +9.03
+from 4,096 whole-game draws with picks fixed. The 95% Wilson interval
+for the joint hit rate is 6.96%–16.86%. No model was promoted.
+
+The coarse step trained on 443 games, the fine step on 344 with a
+reachable winning angle. We sealed all sectors, then all exact picks,
+before scoring. Repeating training and evaluation reproduced the policy,
+sector, pick and report hashes. These historical games were held out of
+both direction experiments but overlap the separate timed trial above.
+Do not add the sample sizes or treat these as live blind scores.
+[Protocol before scoring](https://github.com/cody-raves/Ring-Console/commit/ff072bd6ebe0a5e7d0734d27461d148974e763e3).
+
+| Choice, 155 games | True bearing sector | Sector had an 80% option | First pick ≥80% | Mean IoU |
+| --- | ---: | ---: | ---: | ---: |
+| Joint sector first (primary) | 41 | 39 | 17 (10.97%) | 40.38% |
+| Genesis alone | 43 | 40 | 20 (12.90%) | 40.78% |
+| Arbiter alone | 33 | 37 | 15 (9.68%) | 39.06% |
+| Frozen one-stage joint | 40 | 38 | 13 (8.39%) | 38.78% |
+| Continue straight | 45 | 41 | 15 (9.68%) | 40.76% |
+
+The true bearing sector contains the nearest compass heading to the
+actual displacement. Depending on distance, several sectors or none can
+contain a winning option. For the controls, sector means the sector of the
+selected heading. The joint pick converted 17/39 winning sectors (43.59%).
+
+| Subset | Games | Any 80% option | Joint sector had one | Joint hits | One-stage hits | Straight hits |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Earlier | 106 | 83 | 28 | 11 | 9 | 9 |
+| Latest | 49 | 33 | 11 | 6 | 4 | 6 |
+| World's Edge | 65 | 49 | 14 | 8 | 5 | 6 |
+| Storm Point | 59 | 45 | 16 | 6 | 2 | 6 |
+| E-District | 31 | 22 | 9 | 3 | 6 | 3 |
+
+**Where the 138 misses came from:** 39 games had no winning heading
+on the fixed grid, 77 had one only outside the selected sector, and 22
+had one in the selected sector but the fine step missed it. Even aiming
+at the exact revealed bearing between grid points could reach just
+117/155 (75.48%) at this travel and radius. On the other 38, the actual
+center moved less than the fixed distance. This is a sample ceiling,
+not a prediction or a limit on other distance rules.
+
+**Post-score diagnosis:** the joint vote chose the forward sector 142
+times; the actual bearing fell there 45 times. When the two-stage and
+one-stage methods chose the same sector (92 games), the finer choice
+won 12 vs 7. When sectors differed (63 games), it won 5 vs 6. The
+observed gain came from angles within shared sectors, not better turns.
+Genesis alone had the most hits but chose forward 152 times. Its result
+is diagnostic, not a replacement for the predeclared joint pick.
 
 ### Genesis V3 + Arbiter V2 · round-specific pilot · December 27, 2026 UTC
 
