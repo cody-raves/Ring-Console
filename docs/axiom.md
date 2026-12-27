@@ -101,3 +101,54 @@ tests passed and an independent replay reproduced the linked receipts.
 
 - Final forecast seal: `28373006bd17692c24820efde90d223a987802696087976d4f68d8df4c41e164`
 - Report SHA-256: `bbbbb3e8a5c1eed67706a4f7602fe2032943a43e3498f5310f725374bdf3d3b5`
+
+## Axiom Twins · registered before outcome analysis
+
+Does an almost identical opening imply a similar ending? What separates
+the exceptions? A fresh analysis of the same historical development archive,
+not new blind data. [Prior neighbor work](fingerprint-audit.md) used another
+cohort and allowed repeated references. No predictor edits, protected
+cohorts, live matches, or R6. Only aggregate notes leave the workspace.
+
+1. Pair the 443 development games by R1 and R2 centers only. Same map,
+   shortest maximum of the two Euclidean gaps first, greedy, ties by
+   archive index, no game reused. Circles use the 1,355 px panel. From
+   opening-only counts: **33 pairs at ≤25 px** are the primary comparison;
+   2 at ≤10 and 8 at ≤15 are nested sensitivity checks. Use the next
+   73 pairs (>25 through 50 px) for discovery only. Report radius gaps.
+   Keep whole pairs together; never select by outcome.
+2. Primary endpoint: R5 disks with no positive intersection after aligning
+   their R2 centers. Report raw disjointness too. Separately count when
+   overlap falls below 60%: a common placement cannot score 80% IoU on
+   both then (Jaccard distance triangle inequality). This is sufficient,
+   not necessary. Check that after R2 translation and after aligning only
+   the last parent. Separate heading vs length contributions to squared
+   **step** disagreement, including at first incompatibility. Also compare
+   median absolute step heading and travel gaps. Smaller radii alone can
+   magnify differences. Show divergent vs other pairs and map subgroups.
+3. Can we flag a split at R2? Use only opening center/radius and motion
+   differences, distance to map center and the distribution of sampled
+   clear terrain along the 64 R3 headings at 87.5% travel. On the wider
+   pairs search simple high/low conditions and recursively refine with
+   one extra condition. Cutoffs from discovery quartiles. Rank by balanced
+   accuracy, penalize extra conditions, require both sides ≥15% and
+   positive advantage on both discovery halves, otherwise abstain. Freeze
+   before closest-pair outcomes. Compare to chance and a distance-only
+   alarm. Report sensitivity and specificity, map-stratified permutation
+   check, no retries. This predicts divergence, not which heading to take.
+4. Easier diagnostic: if handed both realized offset vectors without
+   their identities, which belongs to which parent? Compare correct vs
+   swapped summed scores: incoming alignment, inward alignment, clear
+   disk area (48 probes) and clear corridor (seven samples). Evaluate R3,
+   R4, R5 from R2 and R4/R5 from their measured parent. Use absolute
+   offsets translated onto each parent, common forecast radius per prefix.
+   Use identical offsets for both assignments and never score by realized
+   radius or direct distance to the revealed center. Half credit ties.
+   Chance 50%; paired bootstrap by opening pair. Report all signals;
+   secondary diagnostics, not predictions. On the aligned-disjoint R5
+   subset separately, compare opening vs refreshed signals. No fitting on
+   these pairs or reusing the revealed moves as model inputs.
+5. Lock pairs and opening inputs first. Read discovery outcomes then seal
+   the alarm and all primary decisions before querying primary R5 labels.
+   Reproduce the linked report. Development history has previously been
+   studied. A discovery here needs fresh prospective confirmation.
