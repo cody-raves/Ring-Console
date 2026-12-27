@@ -383,6 +383,41 @@ is to measure whether an ingredient changes the ordering of the leading
 candidates at all, before spending more cycles on it. No saved model or
 blind score changed.
 
+### Genesis V2 · recursive ingredient evolution
+
+This separate archive pilot asks whether inventing ingredients improves a
+recipe search with the same proposal budget. It uses the 40 development
+matches (93 targets), not live calls or historical check games. It does not
+use the ongoing two-hour run's leaders. The development archive has informed
+earlier experiments; this is exploratory, not a new blind test.
+
+Both searches get the same five splits, 24 generations per split and 24
+proposals per generation. Each proposal tries eight signed strengths. The
+control uses only the 27 existing ingredients. The other search can invent
+terrain measurements after the first generation. Four proposal slots go to
+invention, increasing to eight after two generations without a new leader.
+These slots replace ordinary proposals. Stress and removal tests are extra.
+
+For recurring misses, the search compares the selected center with the
+average center of the candidates that would have reached 80% IoU. Each
+missed target gets one vote. Those corrections guide the bearing and depth
+of new terrain measurements. The search also mutates earlier survivors and
+tries fresh measurements. Every third generation revisits R5 when at least
+two games still have R5 misses with a winning alternative.
+
+A new term must improve hits on the focused misses and over the recipe
+before the term was added. Tests include reversing its sign, varying
+strength, dropping a block of matches, removing terms and rotating new
+measurements. Each invented ingredient must contribute a net hit when
+compared with removing its terms. Only discovery survivors can enter later
+recipes. Each split keeps its own library and rejection history.
+
+Both searches nominate once per split, with the same challenge rules and
+gen128 fallback. Final picks include a reporting-only comparison that drops
+all terms using invented measurements without changing the remaining weights.
+Picks are sealed and reproduced before scoring. No held results go back into
+the search.
+
 ## Comparison fixed before evaluation
 
 Use the [v2 gen128 control](elite80-v2.md) on the same 149 targets across 65
