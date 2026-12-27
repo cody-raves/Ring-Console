@@ -541,6 +541,12 @@ versus zero for both control subsets. Six fewer hits elsewhere left
 nine extra overall. Mean IoU was 36.95% vs 36.42%. The first held
 archive challenge is scheduled for 06:57 UTC; no blind scores changed.
 
+**Restart · 06:54 UTC.** The reboot interrupted the first V1 run before
+its first archive challenge. A fresh two-hour run with the same verified
+protocol replaces that schedule. At 901,120 attempts it reproduced the
+launch result of 50/443. First challenge due 07:34 UTC; finish 08:54 UTC.
+The two attempts are not independent evidence.
+
 ### Compass V3 · all 64 headings · December 27, 2026 UTC
 
 **Before launch.** Can one R5 pick from the full circle recover winners
@@ -585,6 +591,24 @@ Opening the full list gained 28 hits and lost eight against the same
 ranking restricted to six. Of 229 games with an 80% option only outside
 the shortlist, V3 hit 26. This snapshot measures training performance;
 the independent archive challenges for this run are still pending.
+
+**V3 · interrupted run and restart.** At 06:47 UTC, before the reboot,
+641 steps verified at 5,242,880 attempts. The fresh two-hour run began
+at 06:54 UTC under the same protocol and reproduced these development
+results at 221,184 attempts. The fixed V1 adviser is unchanged.
+
+| Selector | First pick ≥80% IoU | Wide hits | Reversal subset | Mean IoU |
+| --- | ---: | ---: | ---: | ---: |
+| Frozen joint selector | 44/443 | 0/198 | 0/31 | 36.42% |
+| Fixed V1 adviser | 53/443 | 15/198 | 4/31 | 36.84% |
+| Same V3 ranking, six choices | 55/443 | 18/198 | 5/31 | 37.24% |
+| V3 all 64 | 74/443 (16.7%) | 23/198 | 6/31 | 38.27% |
+
+V3 gained 29 hits and lost eight against the fixed V1 adviser. Against
+its own six-choice ranking, it gained 27 and lost eight. Of those 27
+gains, 26 came from the 229 games where none of the six could win.
+First archive challenge due 07:34 UTC; finish 08:54 UTC. Do not pool
+the interrupted run or count these matches as live blind evidence.
 
 ### Conductor · R5 adviser selection · December 27, 2026 UTC
 
@@ -633,6 +657,15 @@ The nominee chose another adviser 114 times but changed the forecast
 only 64 times. Five gains and two losses came from V1 switches; four
 gains and no losses came from Genesis switches. That is seven extra hits
 in training. Results on games held out of this search are pending.
+
+**Conductor restart · 06:54 UTC.** A new two-hour run replaced the
+interrupted search. The protocol and both frozen adviser checkpoints
+verified. At 745,472 attempts, 47 heading changes gained eight hits
+and lost none versus V3: four gains from the joint selector, two from
+V1 and two from Genesis. First picks reached 80% IoU on 82/443 versus
+74/443, with mean IoU 39.31% versus 38.27%. Wide hits were 25/198
+versus 23/198, including 8/31 versus 6/31 reversals. Development only.
+First archive challenge due 07:34 UTC; finish 08:54 UTC.
 
 ### Genesis V3 + Arbiter V2 · round-specific pilot · December 27, 2026 UTC
 
