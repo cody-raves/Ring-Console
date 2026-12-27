@@ -112,6 +112,32 @@ small menu did contain a winner, the grid selector scored 42/128 versus
 A next test could use pre-reveal evidence to decide when to keep an expert
 forecast and when to search the grid. Nothing was promoted.
 
+### Switching between the two first picks · December 27, 2026 UTC
+
+The switch did **not** improve on always taking the grid forecast. It chose
+the 11-forecast pick 107 times and kept the grid pick 574 times. It gained
+six 80% hits and gave up eight: 85/681 (12.48%) versus 87/681 (12.78%).
+Mean IoU was 42.19% versus 42.18%. The paired whole-match 95% interval for
+the hit-rate difference was −1.32 to +0.73 percentage points. It beat the
+grid on one held group, tied on one, and lost on three. R3/R4/R5 hits were
+53/16/16 versus 54/16/17. No model was promoted.
+
+This exploratory follow-up reused the same discovery matches and sealed
+first picks. To train a switch for each held group, the two selectors
+made new predictions on each of the other four groups, always excluding
+both the evaluation group and the group being predicted. Ten paired fits
+covered all combinations. A single threshold on information available
+before reveal had to survive threshold changes and removal of a match or
+group in calibration. All five decision sets were locked before scoring.
+Replaying the decisions from the sealed calibration picks reproduced the
+report. No live data, timed challenges or final evaluation scores were used.
+
+Even with hindsight, choosing the better of those two first picks would
+reach only 119/681 (17.47%), including 23/227 on R5. On 562 targets both
+first choices missed despite an 80% option elsewhere on the grid. This
+sets a limit for switching between these two picks, not for a selector
+that ranks the full candidate set.
+
 ## Progress
 
 **Four minutes · discovery only.** After 114 verified batches (933,888
