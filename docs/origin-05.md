@@ -68,3 +68,25 @@ on [0,1]. For each cohort and step, compare the share with travel
 steps per cohort). Also report mean squared travel without clipping
 measurement overruns. This is an unconditioned model, not a test of a
 sampler followed by terrain, boundary rejection or other weighting.
+
+## First replay result and exploratory follow-up plan
+
+The prespecified 32-site mixed rule failed: 104 vs 97 ED, 103 vs 108
+tournament. At 64 sites it retained 129 vs 97 ED and 136 vs 109
+tournament. These are options, not first-choice hits. The 20% incoming
+cap failed in 269/275 games even with four pixels of slack. Simple
+uniform direction failed for both generation orders. Details below.
+
+After the main tests, before comparing these labels against marker disks:
+
+- On WE and SP tournament history only (no equivalent verified ED
+  layer), check whether **any** authored ending disk intersects R5.
+  A point that must lie in R5 and inside such a disk requires intersection.
+  Test exact XY and an additional four map pixels; report nearest-edge
+  gaps for misses. Also test containment of at least one marker center.
+  No inference to event modes, other builds, or a terminal point that
+  need not remain inside R5. Check R3 and R4 separately for context.
+- Against the same frozen menus, measure paired gains and losses at
+  64 choices, and how often all three rounds retain a winner within a
+  game. Each stage resets to the observed parent; this is **not** an
+  opening-only recursive path. Descriptive, no new selector.
