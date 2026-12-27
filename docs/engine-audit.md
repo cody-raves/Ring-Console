@@ -290,3 +290,38 @@ model, blind ledger or deployed app was changed by this registration.
 
 Registration SHA-256: `ec2e292b2317355f7768d7a56d50e565ae66f40b2212ae71662b40507f60b133`
 Receipt SHA-256: `50a64bf3f1c53f35739266616535498628ddccff9d37c5261fbe09a81669bc05`
+
+## R5 cuts and successive rings · declared before comparison
+
+Dec 27, 2026. Two questions: which R5 choices rescue misses, and how much
+accuracy is lost if we commit to later rings before seeing the next one?
+Use the same 142 tournament games as the lean R4 comparison. The original
+R5 result is known. This is a historical diagnostic, not a new blind test.
+
+1. **Opening HUD2:** given only R1 and R2, commit to R3, R4 and R5.
+   Each later forecast sees earlier predicted circles, never later evidence.
+2. **Updated HUD3:** given measured R1–R3, commit separately to R4 and R5.
+3. **Updated HUD4:** given measured R1–R4, commit separately to R5.
+
+At each horizon compare the original unified path, lean R4 with tracked
+R5, and a path using the single-screenshot rule throughout. The primary
+R5 contrast is the single-screenshot rule (Hybrid V5) versus the frozen
+six-adviser tracker (Conductor step 92), both from actual HUD4. This swaps
+the whole prediction rule, not just the heading. Test the earlier commits
+separately. Record invalid calls and compare on matched cases. Seal all
+calls at one horizon before reading any additional measured circles.
+Never replace an earlier prediction. Stop at R5.
+
+Report first-pick IoU ≥80%, mean IoU, rescues and losses, map splits,
+and 95% intervals on paired differences (4,096 whole-game resamples).
+Also count fully successful paths, not just individual hits. No credit
+for the best branch after reveal. Distinguish when a miss had a winning
+adviser, a winning direction only outside the six, or no winner on the
+fixed 64-heading grid at 87.5% travel.
+
+For full HUD4 only, also test each adviser alone, prohibit each final
+slot once while keeping its signals, and omit each of the five active
+selection terms once without refitting. Preserve tie order. Count actual
+changes in circles. These secondary checks are exploratory, not additive
+or corrected for multiple comparisons. No training, deployment, new live
+locks or changes to the existing R4 comparison.
