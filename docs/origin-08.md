@@ -1,5 +1,7 @@
 # Origin 08 · Rejection, ranking and fallback
 
+Follow-up: [Origin 09 · where did the R5 winners rank?](origin-09.md).
+
 **Failed primary test.** On E-District the full selector hit 8/133 vs
 12/133 for the 2D reference. Tournament play tied 11/142. Mean overlap
 fell on both. This tests an isolated research selector, not the production
