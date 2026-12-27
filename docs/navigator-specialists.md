@@ -95,3 +95,69 @@ R5: 399 checkpoints verified; 17,760,480 proposals including repeats.
 Training only (80.0 minutes): 219/1,329 first picks at ≥80% IoU vs 102 straight. Training appearances overlap; no held-out result yet.
 
 Wide turns in training: 64/594 hits.
+
+## Navigator specialists: verified results
+
+R4: 598 checkpoints verified; 26,350,560 proposals including repeats.
+
+### R4 specialist: 443 development matches
+
+Checks passed in 3/5 rotations; fallback is straight. Without focus: added lookahead disabled, no refit. Hits require first-pick IoU of at least 80%. All matches count, including the 43 with no winning heading.
+
+| Pick | Hits | Hit rate | Mean IoU |
+|---|---:|---:|---:|
+| Straight | 26 | 5.87% | 32.72% |
+| Specialist | 52 | 11.74% | 38.22% |
+| With fallback | 40 | 9.03% | 35.33% |
+| Without focus | 38 | 8.58% | 33.76% |
+
+| Paired change | Gained / lost | Net | Hit rate (pp) | Mean IoU (pp) |
+|---|---:|---:|---:|---:|
+| Specialist vs straight | 48 / 22 | +26 | +5.87 [+2.03, +9.48] | +5.50 [+2.65, +8.27] |
+| Fallback policy vs straight | 29 / 15 | +14 | +3.16 [+0.23, +6.09] | +2.62 [+0.42, +4.82] |
+| Specialist vs without focus | 19 / 5 | +14 | +3.16 [+1.13, +5.42] | +4.46 [+2.63, +6.33] |
+
+95% intervals use 4,096 paired whole-match resamples of fixed picks, not refits. Reversals are included in wide turns.
+
+| Hits | WE (164) | SP (146) | ED (133) | Forward (86) | Adjacent (138) | Wide (219) | Reverse (35) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Straight | 8 | 6 | 12 | 26 | 0 | 0 | 0 |
+| Specialist | 13 | 21 | 18 | 22 | 11 | 19 | 5 |
+| With fallback | 9 | 15 | 16 | 24 | 8 | 8 | 2 |
+| Without focus | 11 | 16 | 11 | 22 | 10 | 6 | 2 |
+
+On 443 moving rings, mean angular error was 66.87 degrees vs 74.62 straight. Specialist called 139 wide turns; 93 of 219 actual wide turns were called wide, 35 in the exact sector.
+
+Prediction lock: 8c33f00d3a0622ae3bf580dceb943a9553beb166773ac4b1adf379ceadae2119. Report: bb5afecfd83bd5ed2f78d4df67602f4c4205a53385e85e641ed677b750c7be1e.
+
+R5: 598 checkpoints verified; 26,508,480 proposals including repeats.
+
+### R5 specialist: 443 development matches
+
+Checks passed in 0/5 rotations; fallback is straight. Without focus: narrow branch forced, no refit. Hits require first-pick IoU of at least 80%. All matches count, including the 99 with no winning heading.
+
+| Pick | Hits | Hit rate | Mean IoU |
+|---|---:|---:|---:|
+| Straight | 34 | 7.67% | 36.08% |
+| Specialist | 24 | 5.42% | 33.27% |
+| With fallback | 34 | 7.67% | 36.08% |
+| Without focus | 29 | 6.55% | 34.93% |
+
+| Paired change | Gained / lost | Net | Hit rate (pp) | Mean IoU (pp) |
+|---|---:|---:|---:|---:|
+| Specialist vs straight | 15 / 25 | -10 | -2.26 [-4.97, +0.45] | -2.81 [-5.19, -0.44] |
+| Fallback policy vs straight | 0 / 0 | +0 | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] |
+| Specialist vs without focus | 0 / 5 | -5 | -1.13 [-2.26, -0.23] | -1.67 [-3.54, +0.13] |
+
+95% intervals use 4,096 paired whole-match resamples of fixed picks, not refits. Reversals are included in wide turns.
+
+| Hits | WE (164) | SP (146) | ED (133) | Forward (98) | Adjacent (147) | Wide (198) | Reverse (31) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Straight | 7 | 15 | 12 | 34 | 0 | 0 | 0 |
+| Specialist | 4 | 9 | 11 | 15 | 9 | 0 | 0 |
+| With fallback | 7 | 15 | 12 | 34 | 0 | 0 | 0 |
+| Without focus | 7 | 9 | 13 | 19 | 10 | 0 | 0 |
+
+On 443 moving rings, mean angular error was 74.04 degrees vs 70.99 straight. Specialist called 134 wide turns; 66 of 198 actual wide turns were called wide, 9 in the exact sector.
+
+Prediction lock: a98f13af92e2c2bd150b299e6fd770cf73f0071ad3471d7d4f0ad45d5bc26380. Report: 67760e996603d4c4b592f4cf20a9caf382a9c3add34167376fc807ea2629d4ba.
