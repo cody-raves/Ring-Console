@@ -82,3 +82,97 @@ Local implementation manifest SHA-256 (canonical filename-to-digest map):
 `ea73ff67d5db34deb57b311ddf3d8203336bea65b968929348623dc2f4e15a87`.
 The plan and this digest precede the first historical run. Only aggregate
 research notes are public.
+
+## Verified results · 142 historical transfer games
+
+**R4 distinguished the observed turn from its mirror, especially where
+the terrain differed. It did not reliably choose the right angle from 64.**
+All 142 games were scored at each round. No undefined bearings. All calls,
+fits and scores reproduced on read-only replay. No existing predictor or
+blind record changed. [Plan](https://github.com/cody-raves/Ring-Console/commit/fec3fb0311872d260b79281f8818df09f3533cec)
+and [implementation freeze](https://github.com/cody-raves/Ring-Console/commit/25808cb2bd1e53f73b642b0a509097da87fbfb05)
+preceded grading.
+
+### The five primary results
+
+Positive log gain means the tested model assigned greater probability to
+the observed bearing on a geometric-average basis. Values are nats per
+game, not percentage points. Intervals are nominal, not simultaneous.
+The final column compares the same fit using true versus corrupted inputs.
+
+| R4 contrast | Mean change [95%] | WE / SP | Raw p | Holm p | vs corruption |
+|---|---:|---:|---:|---:|---:|
+| Incoming move vs position only | −.003 [−.016, +.011] | −.001 / −.006 | .6659 | .6659 | +.001 |
+| Aim toward predicted R5 vs direct R4 | +.033 [−.014, +.082] | −.0005 / +.068 | .0914 | .2742 | — |
+| Add terrain vs movement | +.110 [+.009, +.209] | +.162 / +.054 | .0151 | .0604 | +1.368 |
+| Add earlier travel residual vs direct | +.002 [−.006, +.011] | +.003 / +.002 | .29625 | .5925 | +.009 |
+| Actual vs reflected, same full fit | +.948 [+.598, +1.335] | +.986 / +.909 | .00005 | .00025 | — |
+
+Only the last test passed. It rejects a **specific** equal-side random
+model under these conditions. It does not rule out a random choice among
+legal sites, demonstrate a particular game rule, establish an early
+destination, or identify a hidden variable. The terrain increment fell
+short of the registered cutoff. Rotating terrain is an intentionally
+severe control, not a forecast or a replacement for the no-terrain test.
+
+### Where the mirror contrast comes from
+
+For the same observed travel and turn magnitude, compare the actual
+landing to the alternative on the other side of the incoming axis.
+The ranking was sealed before seeing the turn; the two options were
+constructed **after** reveal. This cannot be used as a live two-choice
+hit rate. Similar = same center mask status and open disk fractions
+within five percentage points. A separate Cartesian reflection and angle
+calculation reproduced the contrasts. Subgroup counts are descriptive.
+
+| Round | Actual / mirror favored / tied | All: log gain | Similar terrain: n, gain | Other: n, gain |
+|---|---:|---:|---:|---:|
+| R3 | 99 / 41 / 2 | +1.081 | 57, +.084 | 85, +1.750 |
+| R4 | 88 / 53 / 1 | +.948 | 99, +.138 | 43, +2.814 |
+| R5 | 70 / 66 / 6 | +.062 | 129, −.010 | 13, +.782 |
+
+In the 43 dissimilar R4 pairs the score favored the actual turn 35–8.
+The actual center was open on the static mask in 42, the mirror in 32.
+In the other 99 pairs **both centers were open in all 99** and the score
+favored the actual turn 53–45 with one tie. On comparable R5 pairs the
+split was 61–62 with six ties. This highlights the unresolved choice among
+plausible directions. These subsets depend on the actual outcome and are
+not usable as a pre-reveal filter.
+
+### Actual first picks
+
+Each entry is **hits out of 142 / mean IoU across all 142**. These are
+simple diagnostic fits, not V5, and use the latest measured prefix rather
+than a recursive path. R3 and R5 are secondary. Reachability is the
+number with any ≥80% option among 64 fixed-distance directions, in hindsight.
+
+| Forecast | R3 | R4 | R5 |
+|---|---:|---:|---:|
+| Position only | 23 / 53.74% | 11 / 34.81% | 5 / 32.66% |
+| + incoming move | 21 / 54.68% | 9 / 35.35% | 6 / 32.09% |
+| + terrain (direct) | 32 / 60.68% | 15 / 37.62% | 6 / 32.82% |
+| Direct + earlier travel residual | — | 14 / 37.77% | 5 / 32.54% |
+| Aim toward predicted R5 instead of direct | 21 / 55.55% | 16 / 38.77% | — |
+| Any ≥80% option | 124 | 115 | 109 |
+
+| Contrast · ≥80% hits gained / lost | R3 | R4 | R5 |
+|---|---:|---:|---:|
+| Incoming vs position | 2 / 4 | 0 / 2 | 2 / 1 |
+| Terrain vs incoming | 21 / 10 | 11 / 5 | 0 / 0 |
+| Residual vs direct | — | 0 / 1 | 1 / 2 |
+| Destination vs direct | 7 / 18 | 5 / 4 | — |
+
+**Next discriminating test:** define the feasible directions before
+reveal, without using the actual angle or distance. On a new cohort,
+compare first-pick quality when only a narrow arc is open versus when
+several equally open arcs compete. Test whether additional information
+breaks ties within that second group. Do not promote a terrain rule
+on this report alone.
+
+### Receipts · SHA-256
+
+- Protocol: `6c0564322bc9119047477edf8a0d52af77bb76205fe07d3627c3b2d1871e98c4`
+- R3: `4bbd19627f94192f2fa33f7f0ceac0334fd981dc4b59dda06205049b71068d56`
+- R4: `dfe6e0585490713b2659d274c795def669737aabfd082cc694ccb6d9cbb84ccf`
+- R5: `a519820aa89aa0fb3b17ed713f6b0caf02786eff4a22d2055798d4a8b5537b84`
+- Verified report: `a3209e877bc59c561606f9a31ba457d68f1932bc6b2c3caef6ca166c9b71968c`
