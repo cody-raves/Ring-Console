@@ -1,5 +1,12 @@
 # Origin 05 · Preserving winners and testing reverse generation
 
+**Keep multiple distances for the next 64-option selector experiment.**
+At the same budget of 64, the mixed rule kept an R5 winner in 265/275
+historical games instead of 206/275. It also improved on each map in a
+separate 310-game development replay. **The primary 32-site test failed.**
+All menus include the same baseline first pick. No gain in first-choice
+accuracy is claimed. No predictor, live call or blind result changed.
+
 ## Protocol before replay
 
 Use [Origin 04](origin-04.md)'s two previously studied historical sets:
@@ -106,3 +113,80 @@ each menu. Primary follow-up: 64-site R5 mixed vs even at 87.5%;
 require positive paired gain on **each** map; also report 32, all-round
 availability, the fixed first pick, marker disk intersection, the 20%
 cap check and direction sensitivities. No revisions to the original test.
+
+## Verified results
+
+### Candidate retention is not selection
+
+Entries count games with one or more ≥80% IoU options. Each step starts
+from the measured preceding circles. The baseline first choice is the
+simple diagnostic from Origin 04, **not a score for the frozen engine**.
+Full grid: one center and eight distances × 64 headings, with no extra
+degrees of freedom for radius. Uniform grid mass is not uniform disk area.
+
+| Set and round | First pick | All 513 | Fixed 64 | Mixed 64 | Gained / lost |
+|---|---:|---:|---:|---:|---:|
+| ED R3 (133) | 34 | 133 | 117 | 132 | 15 / 0 |
+| ED R4 | 23 | 133 | 122 | 133 | 11 / 0 |
+| ED R5 | 12 | 133 | 97 | 129 | 34 / 2 |
+| Tournament R3 (142) | 41 | 142 | 124 | 141 | 17 / 0 |
+| Tournament R4 | 12 | 142 | 115 | 140 | 26 / 1 |
+| Tournament R5 | 11 | 142 | 109 | 136 | 31 / 4 |
+
+All three rounds available within the same game: 83 → 128 ED and
+87 → 133 tournament. **Not** a recursively predicted sequence. All 513
+sites always included a winner, so conditional retention here has the
+same denominator as the all-game rate. Nothing in that claim supplies
+the right index to a selector. At R5 the fixed first pick averaged
+34.65% / 35.64% IoU; the hindsight best of 513 averaged 94.46% / 94.38%.
+
+#### R5 budget checks
+
+Every cell is ED (133) / tournament (142). Random column is the expected
+**percentage** retained, drawing without replacement after the first pick.
+Ranked and even use one distance, split uses two, mixed and uniform use
+the geometric coverage rule. Once hypothetical targets are covered,
+remaining slots follow the declared index tie-break, not model confidence.
+
+| Budget | Ranked | Even | Split | Mixed | Uniform | Random % |
+|---|---:|---:|---:|---:|---:|---:|
+| 8 | 27 / 29 | 48 / 52 | 32 / 34 | 48 / 38 | 22 / 20 | 21.5 / 19.8 |
+| 16 | 42 / 51 | 86 / 86 | 62 / 69 | 76 / 74 | 44 / 37 | 33.5 / 31.5 |
+| 32 | 61 / 73 | 97 / 108 | 112 / 110 | 104 / 103 | 106 / 114 | 51.9 / 49.8 |
+| 64 | 97 / 109 | 97 / 109 | 124 / 133 | 129 / 136 | 126 / 136 | 74.6 / 72.8 |
+
+Primary mixed minus even at 32: ED +31/−24 games, +5.26 percentage
+points (95% paired interval −6.0 to +15.8, exact one-sided p=.209);
+tournament +28/−33, −3.52 points (−14.1 to +7.0). Best available mean
+IoU improved (82.5% → 84.8%, 82.9% → 84.2%) but does not rescue
+the failed retention criterion. The 64-site finding is secondary.
+
+#### Other public history, tested separately after the initial result
+
+Previously used development data, not a pristine validation set. Only
+prefixes were supplied to the menu builder. Source histories already
+existed in memory; all three menus were sealed before computing scores.
+
+| Set | R5 first | R5 even → mixed 32 | R5 even → mixed 64 | Gained / lost at 64 | All stages available, 64 |
+|---|---:|---:|---:|---:|---:|
+| WE (164) | 7 | 124 → 122 | 124 → 161 | 38 / 1 | 112 → 157 |
+| SP (146) | 13 | 122 → 109 | 123 → 143 | 22 / 2 | 93 → 137 |
+
+At 64, R3 WE 152 → 162 and SP 123 → 145; R4 WE 149 → 162
+and SP 129 → 141. All 513 again included an option in each game
+at every stage. This shows a repeated advantage in preserving options
+at 64, not a unique optimal distribution or evidence that more
+distances always help at a smaller budget.
+
+### Additional falsification fixed before tracing rays
+
+After the main result and the 310-game extension, test a stronger
+restriction on a planned ending: a single point inside R5 pulls R2→3
+and R3→4 **straight toward it without overshooting**, not necessarily
+at full speed. The forward ray from each destination along its preceding
+move must intersect the measured R5 disk. Test each and both, then
+repeat with radius expanded by four map pixels and each direction free
+to turn up to 15° in either direction. Exclude undefined rays. Even if
+both pass, they may hit different points, so this is a generous necessary
+condition only. Independently constructing rings around a destination
+does not require straight pulls. Use the existing two main cohorts only.
