@@ -534,6 +534,34 @@ only 71 retained one among the six choices. For reversals this was 14
 of 23. No challenge results yet.
 [Predeclared protocol](https://github.com/cody-raves/Ring-Console/commit/d27eae76d7bd4f7a02799d9e78c53f9bcae2b01e).
 
+### Compass V3 · all 64 headings · December 27, 2026 UTC
+
+**Before launch.** Can one R5 pick from the full circle recover winners
+the six-choice list missed? Keep the same R1–R4 inputs, radius and 87.5%
+travel. Score all 64 headings on every match. Frozen Genesis and Arbiter
+sector and angle preferences, and a fixed pre-challenge Compass V1
+snapshot, are signals, not filters. The joint selector has a default
+bonus that any heading can overcome. Test that reachability explicitly.
+V1 keeps running independently; V3 never follows its changing leader.
+
+On 443 development matches the full grid had an 80% IoU option in 344
+cases versus 115 on the shortlist. Count first hits on the other 229
+as rescues. Also count losses against V1. As a separate diagnostic,
+apply **the same V3 ranking** to just the original six choices. This
+isolates the effect of expanding the list for that ranking. Never take
+the better of the two picks after seeing the outcome.
+
+Run a new two-hour search with V1's discovery weights, perturbations
+and block checks. Use its same five challenge criteria against the
+frozen joint selector. Seal each batch before scoring: 36, 35 and 35
+matches at 40, 80 and 120 minutes. Retire failed rules without using
+challenge examples to fit. The last veto means fallback to the joint
+control. Score the 49 later games once and report the proposed pick even
+if vetoed. Compare first-hit counts, mean IoU, wide turns and reversals,
+including paired differences against the fixed V1 snapshot. This is
+previously studied archive data, not live blind evidence. No model
+promotion, tournament evaluation or change to existing predictors.
+
 ### Genesis V3 + Arbiter V2 · round-specific pilot · December 27, 2026 UTC
 
 The pilot learned R3, R4 and R5 separately. It compared 64 headings across
