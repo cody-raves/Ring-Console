@@ -610,6 +610,25 @@ gains, 26 came from the 229 games where none of the six could win.
 First archive challenge due 07:34 UTC; finish 08:54 UTC. Do not pool
 the interrupted run or count these matches as live blind evidence.
 
+**V3 · first archive challenge, 07:34 UTC — veto.** The development
+lead did not carry over to these 36 previously studied historical games
+held out of the search. No live blind results changed.
+
+| Selector | First pick ≥80% IoU | Wide hits | Reversal subset | Mean IoU |
+| --- | ---: | ---: | ---: | ---: |
+| Frozen joint selector | 6/36 | 0/11 | 0/2 | 47.81% |
+| Fixed V1 adviser | 4/36 | 0/11 | 0/2 | 38.64% |
+| Same V3 ranking, six choices | 4/36 | 0/11 | 0/2 | 38.15% |
+| V3 all 64 | 2/36 | 0/11 | 0/2 | 35.47% |
+
+The full grid offered a winner on 31 games versus seven for the six
+choices. V3 rescued just one of the 24 extra opportunities and lost
+three hits versus the restricted ranking (also one gain and three
+losses versus V1). Against the control it gained one and lost five.
+The rule missed the net-hit, wide-turn and mean requirements and lost
+more than one hit on each of World’s Edge and E-District. The search
+retired it and equivalent development picks. Next challenge: 08:14 UTC.
+
 ### Conductor · R5 adviser selection · December 27, 2026 UTC
 
 **Before launch.** Can a selector learn when to switch advisers and beat
