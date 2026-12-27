@@ -76,3 +76,16 @@ to exceptions. The risk when a filter actually fires may be higher.
   the full ranking, uniform surviving-choice expectation, and conditional
   conversion when a winner survives. Other rounds and subsets descriptive.
   Predictive differences cannot establish causation or server rules.
+
+## Implementation freeze
+
+Before scoring: 25 new synthetic tests plus 24 Origin 01 checks passed.
+These include sequential target queries, omitted-feature fits, circular
+arcs, veto fallback, tied rankings and exclusion risk. Masks use the
+unchanged historical obstruction layer; E-District has no verified
+invalid-zone layer. No production outputs, per-game records or fitted
+parameters are published.
+
+Origin 02 implementation manifest SHA-256:
+`ec1a7a5d9e77ebf711272018136c3988a1a0f7f9b7c3baa8726ebc04cb11674d`.
+Origin 01's implementation manifest still matches its published hash.
