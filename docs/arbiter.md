@@ -171,6 +171,37 @@ are hindsight opportunities, not predictions. A useful next test is to
 compare round-specific rankings across different headings with the same
 travel budget, retaining the simple default as a control.
 
+### Genesis V3 + Arbiter V2 · round-specific pilot · December 27, 2026 UTC
+
+The pilot learned R3, R4 and R5 separately. It compared 64 headings across
+eight distances before distance refinement, keeping the center and direct
+joint alternatives. Training rewarded moving an 80% winner up the ranking
+when first-pick hits tied, and varied the weight on proportional continuation.
+A nominee had to add hits without lowering mean IoU against the default
+and against every single-term removal on separate calibration games.
+
+Each rotation used three groups for training, one for calibration and one
+for evaluation. All rounds of a game stayed together. The 5,760 proposals
+used only the 227 previously studied discovery matches. Replaying the
+sealed rankings, gates and removal checks reproduced the results. These
+are one-step archive comparisons, not a fresh blind test or a timed run.
+
+| First choice | R3 hits | R4 hits | R5 hits | First ≥80% IoU | Mean IoU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Prior sealed 513 selector | 54 | 16 | 17 | 87/681 (12.78%) | 42.18% |
+| Proportional default | 47 | 13 | 14 | 74/681 (10.87%) | 40.36% |
+| Nominees before veto (diagnostic) | 52 | 23 | 10 | 85/681 (12.48%) | 42.18% |
+| Prototype after veto | 48 | 13 | 14 | 75/681 (11.01%) | 40.65% |
+
+Only one of 15 rules passed. Its future-room signal changed 35 held R3
+choices, gaining two hits and losing one versus the proportional default.
+All R4 and R5 rules fell back. Against the prior grid selector the prototype
+gained 37 hits but lost 49 (−1.76 percentage points; paired whole-match 95%
+interval −4.41 to +0.88). Top-five coverage fell from 182 to 120 targets.
+Training budgets and defaults differed; this does not isolate the effect
+of any one change. R4 before veto warrants a separate test, not retrospective
+selection. No promotion or changes to frozen models or blind scores.
+
 ## Progress
 
 **Four minutes · discovery only.** After 114 verified batches (933,888
