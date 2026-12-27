@@ -363,6 +363,39 @@ approved pick stayed the same, and eight changed. Two of those eight
 improved overlap and six lost overlap; none crossed the 80% threshold.
 The challenge, final picks and report were verified. No model was promoted.
 
+### Genesis 1 second generation · 2026-12-27 UTC
+
+Does changing search strategy after a plateau help more than continuing
+V1? Both arms start with the same five verified V1 discovery leaders, one
+per split. Neither reads the parent's challenge decisions or final picks
+during search. The original leaders also remain a frozen comparison.
+
+The two-hour paired search uses matching seeds and equal cycles, alternating
+inherited and fresh proposal pools. The standard arm keeps V1's search.
+After 15 minutes without a stronger stress-tested leader in a split, the
+adaptive arm switches that split's proposal method. It cycles through
+balancing evidence across games and blocks, recombining existing rules,
+prioritizing reachable late-ring misses, and the standard method. It keeps
+the incumbent on ties. Different numbers of duplicates and simplification
+checks can give different attempt totals.
+
+The first verified batch reproduced 19,938 attempts per arm with no leader
+changes. The final test compares both arms, the unchanged V1 leaders and
+gen128 on the same 93 archive targets. Challenge failures fall back to
+gen128. This is a repeated development comparison, not a fresh blind test.
+No live match or model update is part of the search.
+
+### Offline registration check · dim HUD borders
+
+Two visible panels failed the frozen brightness check before rim detection.
+A separate trial checks contrast and the narrow border's intensity profile
+without moving or rescaling the map. It registered all five inspected frames
+from one session, including the two rejected frames, with eight aligned
+landmarks each. The unchanged rim tests then passed on both rejected frames.
+Seven synthetic panel tests passed. These examples explain the failure;
+they do not estimate the false-acceptance rate. No retrospective calls or
+scores were added. The trial is not enabled for live use.
+
 ### Genesis Forge · ingredient discovery pilot
 
 **Forge generated new measurements and tests, but did not improve selection.**
