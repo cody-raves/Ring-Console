@@ -215,3 +215,33 @@ reproduced saved scores before substitutions. Four synthetic checks cover
 duplicate headings and ties, invalid scores, equal rates hiding different
 wins and preserving the full denominator. No retraining or blind records
 were needed.
+
+## Lean R4 · comparison declared before the tournament replay
+
+December 27, 2026. Change only the **full-history R4** choice to the same
+Hybrid V5 call that a single HUD3 screenshot produces. Continue measuring
+every round. R5 still uses measured R1–R4 and frozen Conductor step 92.
+The comparator is the **original unified tracker**, not the older app
+default. Require identical R3, R5, single and late-start behavior. No
+fitting, new distance choice, recursive substitution or automatic promotion.
+
+- **Historical transfer:** 142 clean tournament games outside the 443
+  used to propose the change (73 World’s Edge, 69 Storm Point). No
+  E-District tournament sample. Exclude flagged or mixed sources and
+  near-duplicate openings. Verify no pair lookup matches. Freeze both
+  R4 calls from R1–R3 before retrieving R4, then both R5 calls from
+  R1–R4 before retrieving R5. Use the original geometry exclusions on
+  both sides; count exclusions. These games have been studied elsewhere
+  in the project. They are not a fresh blind test.
+- **Fresh comparison:** register a separate rule on the existing receipt
+  stream before any eligible matchmaking. First 40 eligible full-prefix
+  R4 pairs in reveal receipt order, all supported maps, one per match.
+  Use the sealed single column vs unified at R4; both use the unified
+  column at R3 and R5. No retroactive locks, outcome-dependent stops,
+  missing-as-miss, or inclusion of late starts. Keep local operator
+  evidence separate from independently verified blind results.
+- **Primary:** first-pick IoU ≥80% for lean minus tracked R4. Count
+  rescues and losses. Report paired 95% intervals from 4,096 whole-game
+  resamples and mean IoU. Show map results separately. Require a positive
+  lower hit-rate difference bound and no loss of mean IoU for a follow-up;
+  the fresh comparison is a pilot, not authorization to switch models.
