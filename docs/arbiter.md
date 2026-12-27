@@ -579,6 +579,31 @@ wide hits included 6/31 reversals; the control hit neither subset.
 The last challenge and final check are due at 08:54 UTC. No live
 blind results changed.
 
+**V1 · third archive challenge, 08:54 UTC — veto.** Compass and the
+frozen joint selector each hit 3/35. Compass gained one wide hit
+(1/16 vs 0/16) but lost one elsewhere. Both missed all three reversals.
+Mean IoU fell from 34.68% to 32.02%. The rule needed two net gains
+and no mean decline. All three challenges rejected their nominees.
+
+**V1 · final 49 archive games, 08:54 UTC — keep the frozen control.**
+
+| Fixed 87.5% travel | First pick ≥80% IoU | Wide | Of which reversals | Mean IoU |
+| --- | ---: | ---: | ---: | ---: |
+| Compass V1 nominee | 5/49 (10.20%) | 0/22 | 0/6 | 34.64% |
+| Frozen joint selector / fallback | 6/49 (12.24%) | 0/22 | 0/6 | 38.51% |
+
+The nominee gained zero and lost one. Paired 95% intervals for nominee
+minus control were −6.12 to 0.00 percentage points for the hit rate
+and −10.95 to +3.03 points for mean IoU. The six choices contained
+a winner in only 8/49 games versus 33/49 for all 64 headings. On wide
+turns this was 2/22 versus 14/22, including 0/6 versus 4/6 on reversals.
+Availability is a hindsight diagnostic, not first-pick performance.
+
+The two-hour restart verified all 10,111 steps and 82,788,352 search
+attempts under the original protocol. Training ended at 54/443 versus
+44/443. These previously studied archive results are not fresh blind
+tests. No model was promoted.
+
 ### Compass V3 · all 64 headings · December 27, 2026 UTC
 
 **Before launch.** Can one R5 pick from the full circle recover winners
