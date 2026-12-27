@@ -168,6 +168,38 @@ R5 reachability, the best possible results among the paths as hindsight
 diagnostics, and the cost to earlier rings. This is an opening forecast
 only, not a change to measured-prefix or blind calls.
 
+### Result: the final ranking limits the benefit of more paths
+
+**Neither learned method picked an 80% R5 winner first.** With the R5
+selector fixed, even someone who knew which of the 64 paths to take after
+seeing the result could have hit only 2/32. That ceiling applies to these
+paths and this selector, not to the game. If we also let that person choose
+any of the 513 final circles per path, the number rises to 31/32.
+
+| Archive R5s | A winner anywhere on any path | A path with a winner ranked first | Rank-aware pick hit |
+|---|---:|---:|---:|
+| World's Edge | 14/15 | 1/15 | 0/15 |
+| E-District | 11/11 | 1/11 | 0/11 |
+| Storm Point | 6/6 | 0/6 | 0/6 |
+| All | 31/32 | 2/32 | 0/32 |
+
+The first two columns are hindsight checks, not predictions. Of 2,048 paths,
+206 contained a winner and only two ranked one first. Both were in the 13
+historical games. The 19 development games contained no first-place winner
+on any of their evaluation paths. Branches from one game are not extra games.
+
+| Opening-only method | Chosen path contained a winner | R5 first hits | R5 mean IoU | All first hits | All mean IoU |
+|---|---:|---:|---:|---:|---:|
+| Original future bonus | 5/32 | 0/32 | 6.35% | 20/149 | 32.19% |
+| Learned availability | 3/32 | 0/32 | 3.49% | 14/149 | 27.76% |
+| Learned rank-aware | 3/32 | 0/32 | 2.81% | 15/149 | 27.27% |
+
+The rank-aware choices scored 9/93 in held-out development folds and 6/56
+on historical checks. The three available R5 winners on selected paths ranked
+15th, 168th and 358th. Neither new method is promoted. The next useful test
+is to isolate the R5 first choice with measured R4 and compare it to simple
+movement controls. All results here are archive replays, not fresh blind tests.
+
 ## Comparison fixed before evaluation
 
 Use the [v2 gen128 control](elite80-v2.md) on the same 149 targets across 65
