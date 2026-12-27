@@ -75,3 +75,13 @@ Protocol SHA-256: `fb9c2da12abefeaa5aebe731d59f12152137f795f192862a1ae3e5969a203
 **14:04:48 — Training only.** Three checkpoints verified, 76 full
 sweeps, 72,960 direction proposals and 350,133 distance proposals.
 These counts include repeats. No held-out scores are available yet.
+
+**40.0 minutes · training only.**
+
+199 checkpoints verified; 7,633 full sweeps. Direction: 7,327,680 proposals. Distance: 35,149,916. Counts include repeats.
+
+R4: first picks at ≥80% IoU per 1,329 training appearances: control 78, direction 307, distance 78.
+
+R5: first picks at ≥80% IoU per 1,329 training appearances: control 102, direction 236, distance 115.
+
+Training folds overlap. The combined pick and validation results await the freeze.
