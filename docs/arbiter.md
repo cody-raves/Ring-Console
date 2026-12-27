@@ -547,6 +547,22 @@ protocol replaces that schedule. At 901,120 attempts it reproduced the
 launch result of 50/443. First challenge due 07:34 UTC; finish 08:54 UTC.
 The two attempts are not independent evidence.
 
+**V1 · first archive challenge, 07:34 UTC — veto.** On 36 previously
+studied games held out of training, Compass reached ≥80% IoU on 4/36
+first picks versus 6/36 for the joint control (zero gained, two lost).
+Mean IoU fell from 47.81% to 37.13%. Both hit 0/11 wide turns, including
+0/2 reversals. The full grid offered a winner on nine of those wide turns;
+the six choices offered one on just one, and on neither reversal.
+The rule failed the net-hit, wide-turn and mean requirements.
+
+**V1 · replacement rules, development only.** At 60 minutes the
+replacement hit 50/443, with 15/198 wide hits including 5/31 reversals,
+and 36.66% mean IoU. By 08:08 UTC (44,015,616 proposals), the leader
+hit 52/443 versus the control's 44/443; mean IoU was 37.35% versus
+36.42%. It added 14 wide hits (including six reversals) to the control's
+zero but lost six hits elsewhere. The second archive challenge is due
+at 08:14 UTC. These are not live blind results.
+
 ### Compass V3 · all 64 headings · December 27, 2026 UTC
 
 **Before launch.** Can one R5 pick from the full circle recover winners
