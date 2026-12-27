@@ -255,3 +255,46 @@ the linked output. No live or reserved tests, predictor changes or tuning.
 
 - Alarm decision seal: `eb2981df85a459fc08abaf7120b18502507514afafe48ab9aed62197dd3eb5b6`
 - Twins report SHA-256: `ede0fae7534ad5080a2fd4a8927b93d1558a1e7b925459b23e5ada3864ce71f8`
+
+## Axiom · turns into R4 · protocol
+
+December 27, 2026. Can anything visible by R3 warn us to turn? Separate
+a warning from choosing the correct circle. No updates to existing models,
+live predictions, blind ledgers, reserved cohorts or other experiments.
+
+- Measure the unsigned angle from R2→R3 to R3→R4: wide **>90°**, reversal
+  **≥135°**, a subset. Undefined angles excluded from event metrics only.
+  Also report both moves ≥25% travel as a sensitivity check only, never
+  a pre-pick filter. These are the R4 angle definitions, not Compass bins.
+- Use the pinned 443 development games. Discover on folds 0–3, freeze
+  one rule per event and family, veto once on fold 4. Confirm on the
+  separate 142 PL/Playoffs matches (73 WE, 69 SP). Seal all calls before
+  reading their R4 outcomes. Those matches were studied elsewhere but
+  are excluded from this search, veto and thresholds. No R5 inputs.
+- Motion/position: earlier and incoming pull (distance divided by available
+  travel), change, prior angle, outward alignment, location and path
+  efficiency. Terrain: forward blockage, difference from rear, best and
+  lateral clearance gain, corridor blockage, nested room. Use the frozen
+  obstruction masks, not presumed game internals. Search motion alone,
+  terrain alone and combined. Recursively try one or two tests on distinct
+  features at discovery quartiles, either polarity. Require ≥15% on each
+  side, above-chance balanced accuracy on both discovery halves (folds
+  0–1 and 2–3). Charge three percentage points for an extra term.
+- Independent veto requires balanced accuracy ≥55% and at least five on
+  each side. Otherwise no warning. Show proposed and guarded behavior.
+  Primary tests: combined guarded alarm for each event. Report flagged
+  and unflagged rates, misses, false alarms and within-map permutation
+  p-values (9,999 shuffles, one-sided, threshold .025 each). No retries.
+  Compare to fixed warnings: straight prior turn ≤30° with two ≥90% pulls
+  pointing outward (incoming within 45° of radial) on the outer half;
+  forward disk ≥25% blocked; or ≥15 points more blocked than behind.
+  Check terrain associations within map × outer half × outward strata.
+- Secondary: 64 headings at 87.5% travel and half R3 radius. Compare
+  straight, clearest disk (ties nearer straight), and a warning-based
+  picker for each family. Prioritize reversal over wide, otherwise continue
+  straight. On warning choose the clearest heading in the indicated band
+  (wide-only 90–135°, reversal ≥135°), ties nearest band middle. Report
+  first-pick IoU ≥80%, mean IoU and gains/losses on all 142. Compare
+  guarded combined to straight with 4,096 paired match resamples. An
+  improvement needs more hits and no loss of mean. Predictive associations
+  are not code-level triggers. No deployment or automatic promotion.
