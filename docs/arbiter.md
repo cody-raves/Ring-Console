@@ -268,6 +268,27 @@ blind evidence. Only R1–R3 were used to pick; the protocol and choices
 were sealed before scoring, and replay reproduced the report. No challenge
 or final cohort was scored, and no model was promoted.
 
+### Can we tell when to override the R4 pick?
+
+A separate selector switched 39 of 144 disagreements. It rescued three
+80% hits and gave up three versus the grid. All three policies finished
+at **25/216 (11.57%)**. Mean IoU was 39.34% for selective overrides,
+39.25% for the grid and 39.80% for the original combination. The paired
+95% interval for the hit-rate change versus the grid was −2.31 to +2.31
+percentage points (4,096 whole-match resamples with picks fixed).
+
+We reused the two sealed forecasts on these archive games. In each of five
+map-balanced groups, the selector learned from disagreements in the other
+four groups only. It compared the two choices using R1–R3 movement,
+separation, terrain and room for another ring. A switch required a positive
+estimated hit gain even after removing any one training disagreement.
+All decisions were sealed before pooled evaluation; replay matched.
+
+Even choosing the better of the two forecasts after reveal would reach
+only 39/216 (18.06%). Both missed on 177 games despite an 80% option
+elsewhere on the grid. These are reused development matches, not a fresh
+blind test. No changes to frozen models.
+
 ## Progress
 
 **Four minutes · discovery only.** After 114 verified batches (933,888
