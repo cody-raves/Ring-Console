@@ -579,6 +579,38 @@ ranking restricted to six. Of 229 games with an 80% option only outside
 the shortlist, V3 hit 26. This snapshot measures training performance;
 the independent archive challenges for this run are still pending.
 
+### Conductor · R5 adviser selection · December 27, 2026 UTC
+
+**Before launch.** Can a selector learn when to switch advisers and beat
+the best single adviser from development? One R5 forecast per measured
+R1–R4 prefix, fixed 87.5% travel. Choose an existing heading from Compass
+V3, Compass V1, Arbiter, Genesis, joint sector or straight continuation.
+No averaging or moving circles. Both Compass advisers are fixed before
+their first challenges. V3 retains its original internal V1 snapshot.
+
+Choose the fixed control on 443 development games by first picks reaching
+0.80 IoU, then mean IoU, then the order listed above. Compare rules using
+prior movement, map and terrain, adviser identity, score margins and
+directional agreement. Margins are not calibrated probabilities. Count
+changes of actual heading separately from changes of adviser name.
+Test ±25% rule strength, remove terms and check gains without the
+strongest development block.
+
+Two hours, with separate challenges of 36/35/35 games at 40/80/120
+minutes. Seal and read back picks before each reveal. Require two net
+extra hits, no loss of wide hits or mean IoU and no map losing more
+than one hit versus the fixed control. Retire failed rules and equivalent
+development picks. Challenge examples never enter training. The last
+veto means fallback to the fixed control. Score the last nominee and
+fallback policy on 49 later games once, including paired uncertainty,
+hits gained and lost, choices by adviser and how often any adviser
+offered a winner.
+
+The evaluation matches are held out of Conductor's search. These archives
+have been studied before, and the advisers share training data. This is
+not a fresh blind test. No automatic promotion or changes to the running
+Compass experiments, existing predictors or live records.
+
 ### Genesis V3 + Arbiter V2 · round-specific pilot · December 27, 2026 UTC
 
 The pilot learned R3, R4 and R5 separately. It compared 64 headings across
