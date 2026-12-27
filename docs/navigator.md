@@ -85,3 +85,13 @@ R4: first picks at ≥80% IoU per 1,329 training appearances: control 78, direct
 R5: first picks at ≥80% IoU per 1,329 training appearances: control 102, direction 236, distance 115.
 
 Training folds overlap. The combined pick and validation results await the freeze.
+
+**80.0 minutes · training only.**
+
+397 checkpoints verified; 15,073 full sweeps. Direction: 14,470,080 proposals. Distance: 65,978,846. Counts include repeats.
+
+R4: first picks at ≥80% IoU per 1,329 training appearances: control 78, direction 310, distance 84.
+
+R5: first picks at ≥80% IoU per 1,329 training appearances: control 102, direction 238, distance 118.
+
+Training folds overlap. The combined pick and validation results await the freeze.
