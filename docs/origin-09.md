@@ -35,3 +35,17 @@ is retrospective diagnosis, not a new validation set. Report E-District
    intervals with 19,999 whole-game resamples. Check the 2D and learned
    order against the preexisting coverage order at small budgets. Do
    not infer causation or a new selector from these contrasts.
+
+## Follow-up control after the first counts
+
+The reconstructed ranker placed a winner in the top eight in 45 ED
+and 53 tournament games, but only 6 and 8 at the top. Among its
+reachable first-pick misses the first candidate always used 87.5%
+travel. Before attributing the shortlist result to direction, hold
+the distance of **every** list position fixed. Randomize the identities
+of candidates within each game's travel levels without replacement.
+For prefixes 1, 5, 8, 16 and 32, compute the exact expected count under
+this control and compare it to wholly random ordering and the observed
+count. Also measure which games cannot be solved at all within that
+prefix without changing its mix of distances. Contrast the original
+2D and learned first choices on the same games. Descriptive only.
