@@ -413,6 +413,28 @@ observed gain came from angles within shared sectors, not better turns.
 Genesis alone had the most hits but chose forward 152 times. Its result
 is diagnostic, not a replacement for the predeclared joint pick.
 
+### R5 breakaway test · protocol · December 27, 2026 UTC
+
+Can a separate stay-or-turn decision correct the forward bias? Keep
+7/8 travel, the same radius, eight relative sectors and 64 headings.
+Use only the 443 development games, with the original five whole-game
+folds. This is development cross-validation, not fresh blind evidence.
+Exclude the 155 diagnostic games, 142 tournament games and live matches.
+
+For each fold, train five Genesis rules on the other folds to classify
+the nearest actual heading as forward or outside forward. Balance the
+classes in training only. Inputs are prior movement, location, map
+and clearance. A majority decides whether to leave. If leaving, rank
+the seven other sectors using Genesis and Arbiter trained on turns.
+Reuse the same fold's sector-first fine selector without changing it.
+Seal the gate, sector and single angle before pooled scoring.
+
+Primary: first pick at ≥80% IoU versus the joint sector-first selector
+retrained on the same folds. Also report straight continuation, Genesis
+sector-first alone, true stay/turn recall, balanced accuracy, sector
+opportunities, mean IoU and paired whole-game uncertainty. Count every
+match even if no angle can win. No retries, promotions or live changes.
+
 ### Genesis V3 + Arbiter V2 · round-specific pilot · December 27, 2026 UTC
 
 The pilot learned R3, R4 and R5 separately. It compared 64 headings across
