@@ -298,3 +298,84 @@ live predictions, blind ledgers, reserved cohorts or other experiments.
   guarded combined to straight with 4,096 paired match resamples. An
   improvement needs more hits and no loss of mean. Predictive associations
   are not code-level triggers. No deployment or automatic promotion.
+
+### Turns into R4 · verified transfer results
+
+**Neither primary warning met the registered threshold.** There were
+50 turns over 90° in 142 held-out tournament games, including 19 reversals.
+No undefined headings. The combined search chose single motion conditions
+for both events; adding terrain to the search did not change its winners.
+
+The first 357 development games by fold supplied discovery; 86 others
+supplied the veto. The 142 tournament games were excluded from both.
+All calls were sealed before grading. Each event saw 798 motion, 304
+terrain and 2,278 combined proposals, including repeats across families.
+
+| Proposed warning | Discovery balanced accuracy | Veto | Held-out | Within-map p |
+| --- | ---: | ---: | ---: | ---: |
+| Wide: incoming pull below 94.75% | 65.49% | 62.16% | 58.35% | .0934 |
+| Reversal: over 30.57° away from directly outward | 69.39% | 59.82% | 58.81% | .2043 |
+| Wide, terrain only: forward blockage ≥12.5% | 61.60% | 65.84% | 54.59% | .0926 |
+| Reversal, terrain only: forward blockage ≥ rear | 62.59% | 53.84% (veto) | 61.83% raw | .0523 raw |
+
+Pull is R2→R3 shift divided by the available shift. Outward is the
+direction from map center to R3. The thresholds above are rounded;
+the stored decisions use full precision. The terrain reversal alarm
+was disabled by the veto, with zero flags; its raw score is diagnostic.
+Balanced accuracy averages sensitivity and specificity. The primary
+within-map, one-sided p threshold was .025 per event. No retuning.
+
+| Primary warning | Event when flagged | Event when quiet | False alarms | Misses | WE / SP balanced accuracy |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Wide | 29/67 (43.3%) | 21/75 (28.0%) | 38 | 21 | 51.4% / 62.8% |
+| Reversal | 12/68 (17.6%) | 7/74 (9.5%) | 56 | 7 | 50.8% / 67.5% |
+
+Restricting the diagnostic to the 134 games with both pulls ≥25% gave
+58.1% / 59.8% balanced accuracy. There were just six reversals on Storm
+Point and 13 on World’s Edge. The apparent map difference is uncertain.
+
+#### What survived attempts to disprove the terrain explanation?
+
+| Fixed warning | Wide: flagged vs quiet | Reversal: flagged vs quiet |
+| --- | ---: | ---: |
+| Prior straight, two strong pulls, outward and outer | 7/44 vs 43/98 | 4/44 vs 15/98 |
+| Forward disk ≥25% blocked | 6/10 vs 44/132 | 2/10 vs 17/132 |
+| Forward ≥15 points more blocked than rear | 8/12 vs 42/130 | 4/12 vs 15/130 |
+
+The last contrast flagged six games on each map with four wide turns
+on each. Rates were 66.7% vs 32.3% for wide turns and 33.3% vs 11.5%
+for reversals. But it detected only 8/50 and 4/19 respectively. For
+wide turns the contrast's permutation p was .0214 within map and .0330
+within map × outer half × outward; for reversals .0540 and .0758.
+The forward-only ≥25% warning gave .1074 and .6265 after stratification.
+The learned ≥12.5% warning gave .1125 for wide turns after stratification.
+These are secondary checks across multiple comparisons. This sparse
+contrast deserves independent replication, not a new operating rule.
+The fixed strong/straight/outward combination went in the opposite
+direction to a high-risk warning.
+
+#### Did it pick better circles?
+
+| Policy on all 142 | Changed vs straight | Hits ≥80% IoU | Gained / lost | Mean IoU | Wide hits / 50 | Reversal hits / 19 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Straight at 87.5% travel | 0 | 6 | — | 33.36% | 0 | 0 |
+| Clearest disk, ties toward straight | 66 | 13 | 8 / 1 | 35.23% | 1 | 0 |
+| Motion or combined (raw and guarded) | 85 | 7 | 4 / 3 | 32.92% | 4 | 3 |
+| Terrain warnings, guarded | 37 | 8 | 3 / 1 | 33.62% | 3 | 0 |
+| Terrain warnings, ungated | 95 | 10 | 8 / 4 | 29.40% | 8 | 5 |
+
+Guarded combined minus straight: +0.70 hit-rate points (paired 95%
+interval −2.82 to +4.23), **−0.44 mean overlap points** (−5.85 to
++4.99). No pass. The simple open-disk control had the most hits, but
+12 of 13 were not wide turns. Its mean advantage over straight was
++1.87 points (−1.57 to +5.28). None of these comparisons is against
+V5. Intervals describe fixed predictions, not refitting uncertainty.
+
+The best next check is to freeze the front–rear contrast and test it
+on another independent cohort, separating **whether** the heading changes
+from **which side** wins. No new blind results or changes to predictors.
+All 40 synthetic Axiom tests passed, replay reproduced the report, and
+a second angle and overlap implementation cross-checked the counts.
+
+- Forecast seal: `02d929b940a08675927df1e312afcfc4e9f0651299c8ac3335c798722ca5b26f`
+- Report SHA-256: `99bb09419a0d8d88952c5d3e490b7a03f47382a4a839f083d2dd02013a612e85`
