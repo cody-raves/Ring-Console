@@ -92,4 +92,12 @@ offset within sector. Score exact region of actual bearing, proposed
 region containing any kept ≥80% IoU option, first-pick ≥80% IoU and
 mean IoU. Include unreachable games. Compare full versus terrain;
 report paired gains and losses, no model promotion or best-of credit.
+
+## Implementation freeze
+
+73 synthetic tests passed before archive scoring, including disjoint
+matching, input rotation, held-target gates and unmatched outcomes.
+Origin 02's manifest was checked unchanged. Local implementation manifest
+SHA-256: `300c50e2d76d1344539a106a962ba6f52441da095492c2d5844dd67c82de107d`.
+Only aggregate notes and checksums are published.
 Report this separately from conditional pair tests.
