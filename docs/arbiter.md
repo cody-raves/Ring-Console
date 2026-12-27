@@ -697,6 +697,22 @@ improvement was at wave 117; no further improvement through wave 2,384
 (19,529,728 attempts). No archive challenge has been decided yet.
 These are training results, not live blind scores.
 
+**Conductor · first archive challenge, 07:34 UTC — veto.** Conductor
+and fixed Compass V3 each hit ≥80% IoU on the same 2/36 first picks
+(5.6%). Mean IoU fell to 33.55% from V3’s 35.47%. The rule needed
+two net gains and no mean decline. Selecting a different adviser eight
+times changed only five headings (three joint, one V1, one Genesis),
+with zero hits gained or lost. The advisers offered at least one winner
+on 10 games. Genesis alone hit 8/36, but its one selection missed.
+These are previously studied historical games held out of the search,
+not fresh live tests.
+
+**Stage two · development only, 07:39 UTC.** The replacement reached
+84/443 versus V3’s 74/443, with mean IoU of 40.32% versus 38.27%.
+Across 57 heading changes it gained ten hits (five Genesis, three V1,
+two Arbiter) and lost none. This rule has not passed a challenge.
+Next archive check: 08:14 UTC. No predictor changed.
+
 ### Genesis V3 + Arbiter V2 · round-specific pilot · December 27, 2026 UTC
 
 The pilot learned R3, R4 and R5 separately. It compared 64 headings across
