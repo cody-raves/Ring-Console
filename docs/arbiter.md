@@ -518,6 +518,22 @@ These are historical games held out of Compass training, previously
 studied by this project. No tournament evaluation, live blind data,
 existing model edits or automatic promotion.
 
+**Launch · 06:17:03 UTC, scheduled finish 08:17 UTC.** The first verified
+376,832 search attempts on the development set produced the following
+snapshot. Attempts can revisit rules; they are not independent matches.
+
+| Discovery only | First pick ≥80% | Wide hits | Of which reversals | Mean IoU |
+| --- | ---: | ---: | ---: | ---: |
+| Frozen joint control | 44/443 | 0/198 | 0/31 | 36.42% |
+| Compass nominee | 50/443 | 13/198 | 5/31 | 36.68% |
+
+The 13 additional wide hits came with seven fewer hits elsewhere.
+The comparison here uses the single frozen selector, not the fold-specific
+controls above. Of 139 wide games with an 80% option on the full grid,
+only 71 retained one among the six choices. For reversals this was 14
+of 23. No challenge results yet.
+[Predeclared protocol](https://github.com/cody-raves/Ring-Console/commit/d27eae76d7bd4f7a02799d9e78c53f9bcae2b01e).
+
 ### Genesis V3 + Arbiter V2 · round-specific pilot · December 27, 2026 UTC
 
 The pilot learned R3, R4 and R5 separately. It compared 64 headings across
