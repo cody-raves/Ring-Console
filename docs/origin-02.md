@@ -89,3 +89,40 @@ parameters are published.
 Origin 02 implementation manifest SHA-256:
 `ec1a7a5d9e77ebf711272018136c3988a1a0f7f9b7c3baa8726ebc04cb11674d`.
 Origin 01's implementation manifest still matches its published hash.
+
+## Verified elimination result
+
+The [registration](https://github.com/cody-raves/Ring-Console/commit/1074fc7814ad9b72a7adac3d6296e116a35f7bdf)
+and [implementation freeze](https://github.com/cody-raves/Ring-Console/commit/32b689c15d282169dc8f725577a0464b7fdb564d)
+preceded scoring. All three batches and the report reproduced.
+
+**R4 only: reject a heading when fewer than 36 of the 48 points in its
+candidate disk are open.** This cutoff had also surfaced in Axiom. Here
+it was selected without E-District and tested on a fixed-distance menu.
+No buffering, center or path condition. At 36 exactly, keep it. R3 and
+R5 produced no eligible discovery nominee; all 64 directions remained.
+The raw nominee and guarded menu were identical in every round.
+
+| R4 stage | Games affected / total | Removed | Nearest lost | Lost all / reachable | Any winning headings removed¹ |
+|---|---:|---:|---:|---:|---:|
+| Discovery | 114/250 | 12.85% | 1 | 0/224 | 0.33% |
+| Veto | 21/60 | 8.05% | 0 | 0/54 | 0% |
+| E-District | 63/133 | 7.64% | 0 | 0/122 | 0% |
+| Tournament | 57/142 | 11.84% | 0 | 0/115 | 0% |
+| ↳ World's Edge | 24/73 | 7.08% | 0 | 0/59 | 0% |
+| ↳ Storm Point | 33/69 | 16.87% | 0 | 0/56 | 0% |
+
+¹ Fraction of winning headings removed, averaged over reachable games.
+Uniform same-count removal would lose 8.07% and 13.25% respectively
+on the two transfer groups, destroying all winners in an expected
+1.93 and 3.58 games. The observed 95% upper risk bounds for losing
+all winners were 2.43% and 2.57% per reachable game. Restricting to
+reachable games where removal actually fired, 0/60 and 0/49, those
+bounds widen to 4.87% and 5.93%. Zero observed losses is not proof
+of a universal exclusion rule. The transfer criteria apply separately
+to E-District and tournament, not each tournament map in isolation.
+
+**Switch the filter off with the same weights: zero first choices
+change** for both the terrain control and full model on each transfer.
+The rule identifies low-value options that these rankings already avoid.
+This does not test the separate effect of training on a filtered menu.
