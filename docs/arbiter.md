@@ -563,6 +563,22 @@ hit 52/443 versus the control's 44/443; mean IoU was 37.35% versus
 zero but lost six hits elsewhere. The second archive challenge is due
 at 08:14 UTC. These are not live blind results.
 
+**V1 · second archive challenge, 08:14 UTC — veto.** Compass hit one
+of 12 wide turns, a reversal (1/4), versus 0/12 and 0/4 for the frozen
+joint control. That gain cost two hits elsewhere. Overall, Compass
+reached ≥80% IoU on 1/35 first picks versus 2/35 for the control.
+Mean IoU was 40.42% versus 41.07%. The six choices offered a winner
+on five games versus 22 for all 64 headings. The rule failed the
+net-hit and mean requirements and lost more than one hit on World’s
+Edge. These previously studied games were held out of training.
+
+**V1 · third search, 08:31 UTC — development only.** At 58,843,136
+attempts since restart, the replacement hit 54/443 versus 44/443
+for the control, with mean IoU of 37.49% versus 36.42%. Its 16/198
+wide hits included 6/31 reversals; the control hit neither subset.
+The last challenge and final check are due at 08:54 UTC. No live
+blind results changed.
+
 ### Compass V3 · all 64 headings · December 27, 2026 UTC
 
 **Before launch.** Can one R5 pick from the full circle recover winners
