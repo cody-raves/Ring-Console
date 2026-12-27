@@ -323,3 +323,16 @@ replacement leader from batch 1,415 had 94 hits versus 76 fixed, and
 43.06% versus 40.48% mean IoU. It still led at 2,157 verified batches
 (17,670,144 attempts, about 74 minutes). These are discovery results on
 the same 681 training targets, not further challenge evidence.
+
+**80 minutes · second challenge veto.** After 2,397 verified batches
+(19,636,224 attempts, repeats possible), the same leader faced 35 new
+archive games. Only 15 of 105 targets had an 80% option. Both selectors
+hit 9/105; mean IoU was 40.04% for Arbiter versus 39.19% for fixed
+continue-pull. One extra R4 hit was offset by one fewer R5 hit (2 vs 3).
+There was no net gain, dropping the best match left a one-hit deficit,
+and R5 regressed. The rule was retired.
+
+**After the veto · training only.** At 2,824 verified batches (23,134,208
+attempts), the replacement from batch 2,633 picked 93 of 128 available
+winners across 681 targets, versus 76 fixed. Mean IoU was 43.11% versus
+40.48%. The third challenge and final comparison are still pending.
