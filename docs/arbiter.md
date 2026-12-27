@@ -469,6 +469,23 @@ gates, sectors, calls and report hashes. This is archive development
 evidence, not live validation. Keep the previous models frozen.
 [Predeclared protocol](https://github.com/cody-raves/Ring-Console/commit/bf06d81c7bc0a81dc8fd6520c72087f9ebeae829).
 
+**Post-score turn breakdown.** Using the same locked out-of-fold picks,
+split turns by the sector of the nearest actual bearing. Adjacent means
+one sector either side of forward; wide means the other five sectors,
+including reversals. No models were refit.
+
+| Actual move | Games | Grid had an 80% option | Sector-first hits | Breakaway hits |
+| --- | ---: | ---: | ---: | ---: |
+| Forward | 98 | 85 | 33 | 22 |
+| Adjacent | 147 | 120 | 9 | 19 |
+| Wide | 198 | 139 | 2 | 2 |
+
+All ten net turn hits came from adjacent sectors. The new method picked
+a wide sector only 45 times, despite 198 wide moves. On those 198 games
+it selected the exact bearing sector five times. The priority for a new
+test is separating small from wide turns without losing forward hits.
+This diagnosis reuses the same 443 games; it is not new validation.
+
 ### Genesis V3 + Arbiter V2 · round-specific pilot · December 27, 2026 UTC
 
 The pilot learned R3, R4 and R5 separately. It compared 64 headings across
