@@ -355,3 +355,124 @@ information. Do not change the existing predictors or run a timed search.
   refreshing has an information advantage. Use paired whole-game
   intervals. Neither development selection nor this reused tournament
   archive is blind evidence. No automatic promotion.
+
+### R5 cuts and successive rings · verified results
+
+**Recalculate when the real ring arrives.** On the same 140 complete
+games, the single-screenshot rule hit 97 of 420 next-ring forecasts
+versus 58 of 420 when it had to commit to the whole sequence at R2.
+The first call is identical. The difference comes from R4 and R5.
+
+One hit = first pick with intersection over union (IoU) ≥80% against
+the measured target. Mean IoU includes misses. Each fresh prediction
+uses the latest measured pair. The opening chain uses its own predicted
+pairs after R2. These are historical circles, not a new screenshot
+detector test or live blind evidence.
+
+| Hybrid V5, same 140 games | Fresh hits | R2 chain hits | Fresh mean IoU | Chain mean IoU |
+| --- | ---: | ---: | ---: | ---: |
+| R3 | 50 | 50 | 65.71% | 65.71% |
+| R4 | 25 | 7 | 50.74% | 31.04% |
+| R5 | 22 | 1 | 46.19% | 11.33% |
+| All 420 calls | 97 (23.10%) | 58 (13.81%) | 54.22% | 36.03% |
+
+Refreshing gained 22 R4 hits and lost four, gained 22 R5 hits and lost
+one. Six games hit all three fresh calls vs one complete opening chain.
+The two sets of forecasts themselves averaged 43.61% overlap at R4 and
+11.95% at R5. The fresh advantage was +18.19 points of mean IoU (paired
+95% interval +15.79 to +20.58) and +9.29 points of hit rate (+5.95 to
++12.62). Refreshing has more information; this contrast alone cannot say
+whether joint selection helps.
+
+Two of 142 openings stopped after R3 on Storm Point. The predicted R3
+radius failed the next input check. No repair or replacement. Including
+both openings, R3 was 50/142 (65.56% mean IoU). With a real R3, all
+142 games supported another forecast: committing to V5 R5 from R3 gave
+5 hits and 23.81% mean IoU, versus 22 and 45.93% with a real R4.
+
+| Policy, 140 complete games | Fresh vs opening hits / 420 | Fresh vs opening mean IoU | All three hits, fresh vs opening |
+| --- | ---: | ---: | ---: |
+| Original tracker | 58 vs 51 | 44.66% vs 32.25% | 0 vs 0 |
+| Lean R4, tracked R5 | 81 vs 58 | 48.85% vs 35.44% | 0 vs 0 |
+| Single screenshot throughout | 97 vs 58 | 54.22% vs 36.03% | 6 vs 1 |
+
+For the single-screenshot rule, fresh vs opening on Storm Point was
+56 vs 24 hits / 201 (56.27% vs 34.22% mean IoU); on World’s Edge it
+was 41 vs 34 / 219 (52.33% vs 37.68%). No E-District evaluation here.
+
+#### Relay: same information, different decision
+
+The 443-game development pass selected four same-map neighbors and
+zero extra weight on previous movement. This is a setting for this
+test, not a conclusion that movement never matters. In the separate
+142-game tournament replay, all three approaches saw R1 and R2 only.
+
+| Relay at R2 | R3 hits / mean IoU | R4 hits / mean IoU | R5 hits / mean IoU | Hits / 426 | Mean IoU | Nested / 142 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Choose a whole path | 37 / 60.40% | 6 / 27.28% | 0 / 7.21% | 43 | 31.63% | 142 |
+| Choose each separately | 33 / 60.84% | 7 / 28.82% | 1 / 7.57% | 41 | 32.41% | 66 |
+| Choose each within the previous pick | 33 / 60.84% | 6 / 26.07% | 1 / 6.28% | 40 | 31.06% | 142 |
+
+Joint minus independent: −0.77 points of mean IoU (95% interval
+−2.20 to +0.69) and +0.47 points of hit rate (−2.11 to +3.05).
+No approach hit all three rings in a game. Joint and independent
+forecasts overlapped by 86.15%, 81.78% and 53.76% on average at R3,
+R4 and R5. Joint selection guaranteed a nested path, but did not
+demonstrate better accuracy. It also trailed the lean opening chain
+on the 140 matched games (31.80% vs 35.44% mean IoU).
+
+#### R5: what the selector could and could not fix
+
+From measured R4, changing the whole rule to Hybrid V5 gained 20 hits
+and lost five. The advantage in hit rate was +10.56 points (95% interval
++4.23 to +17.34); in mean IoU it was +15.64 points (+10.62 to +20.54).
+
+| R5 | V5 vs tracked hits | Gained / lost | V5 vs tracked mean IoU |
+| --- | ---: | ---: | ---: |
+| Storm Point, 69 | 17 vs 4 | 16 / 3 | 48.74% vs 33.20% |
+| World’s Edge, 73 | 5 vs 3 | 4 / 2 | 43.27% vs 27.54% |
+| Combined, 142 | 22 vs 7 | 20 / 5 | 45.93% vs 30.29% |
+
+Of 142 tracker decisions, seven hit and nine passed over a winning
+adviser. In 93 more, a winning heading existed on the fixed 64-direction
+grid but none of the six offered it. In 33, no grid point reached 80%.
+Even perfect selection from those six would have yielded **16 hits**.
+V5 got 17 of its 22 hits when none of the six could win. This identifies
+a candidate limitation; it does not show that any selector could find
+all winning headings without the answer.
+
+Exploratory checks against the same seven-hit control. A blocked slot
+can still supply a signal. Two slots may point at the same circle.
+
+| Change | Changed calls | Hits | Gained / lost | Mean IoU |
+| --- | ---: | ---: | ---: | ---: |
+| Use only Arbiter | 46 | 8 | 2 / 1 | 32.91% |
+| Use only Genesis | 138 | 10 | 8 / 5 | 34.97% |
+| Use only Joint | 97 | 10 | 7 / 4 | 33.91% |
+| Use only straight | 109 | 9 | 6 / 4 | 35.07% |
+| Use only Compass V1 | 70 | 10 | 6 / 3 | 31.75% |
+| Use only Compass V3 | 14 | 7 | 1 / 1 | 30.38% |
+| Block Arbiter | 4 | 7 | 0 / 0 | 30.62% |
+| Block Genesis | 0 | 7 | 0 / 0 | 30.29% |
+| Block Joint | 5 | 7 | 0 / 0 | 30.43% |
+| Block straight | 0 | 7 | 0 / 0 | 30.29% |
+| Block Compass V1 | 11 | 7 | 1 / 1 | 30.84% |
+| Block Compass V3 | 32 | 5 | 1 / 3 | 29.63% |
+| Omit term: distinct alignment | 8 | 6 | 0 / 1 | 29.95% |
+| Omit term: joint / last turn cosine | 5 | 7 | 0 / 0 | 30.43% |
+| Omit term: local clearance | 1 | 7 | 0 / 0 | 30.72% |
+| Omit term: v3 / SP | 6 | 7 | 0 / 0 | 30.57% |
+| Omit term: v3 / last turn sine | 14 | 7 | 1 / 1 | 30.38% |
+
+Blocking Genesis or straight as final picks had no effect here. No
+single term removal increased hits. Neither finding justifies deleting
+their input signals. Test V5 as a standalone R5 challenger before
+investing further in ranking the same six choices. Keep the R2 path
+as a preview and refresh each decision from actual measurements.
+
+The sealed forecast batches reproduced the result. No predictor was
+promoted. The ongoing R4 pilot and all blind records are separate.
+
+- Final linked forecast batch SHA-256: `1365dd84225ee00e0e3124ad13af4cfb325a5b5c53ead63b8a019a6e6427bf07`
+- Relay forecasts SHA-256: `60113c5e50e2fb4460504b8b9598649fac2f80beb14dd6b57a5cc5020e000bb9`
+- Report SHA-256: `6a0cb07eb8871913ecfd2617790fd394e13ca9995b7106991b3cf2b7aec855fa`
