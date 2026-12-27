@@ -519,6 +519,12 @@ A lost worker can trigger a bounded retry of the unfinished wave with the
 same seeds after the committed history verifies. The deadline stays fixed.
 Integrity failures stop the run. The one-shot evaluation is never retried.
 
+**30-minute checkpoint.** At 177 verified paired batches, each arm had
+tested 509,760 proposals at eight strengths. Three of Forge's five current
+leaders use invented ingredients. Its last change was at batch 82; the
+fixed control last changed at 139. Neither arm needed a sampler rescue or
+worker restart. These are search results, not held-out accuracy.
+
 ## Comparison fixed before evaluation
 
 Use the [v2 gen128 control](elite80-v2.md) on the same 149 targets across 65
