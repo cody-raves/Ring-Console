@@ -325,3 +325,33 @@ selection terms once without refitting. Preserve tie order. Count actual
 changes in circles. These secondary checks are exploratory, not additive
 or corrected for multiple comparisons. No training, deployment, new live
 locks or changes to the existing R4 comparison.
+
+### Relay · same-information follow-up, specified before the replay
+
+A small, isolated succession specialist tests whether choosing one
+coherent path helps when independent calls get **exactly the same**
+information. Do not change the existing predictors or run a timed search.
+
+- Fit on 443 public development games only. Use the existing five
+  whole-game folds for training-side parameter choice. No tournament
+  outcomes for fitting. Rank same-map analogues by opening R2 position
+  and previous movement, normalized to available travel. Test 4, 8, 16,
+  32 neighbors with movement weights 0, 0.5 or 1 alongside location.
+  Choose one setting by pooled development mean IoU of both versions
+  together, breaking ties by smaller neighbor count then lower weight.
+- Translate each analogue's R3–R5 shifts into a nested path from the
+  observed R2, using fixed map radii. Exclude any invalid path. Use
+  equal weight across eligible neighbors. Score each candidate circle
+  by mean overlap against the corresponding ring of that same set.
+  **Joint:** one analogue maximizing the mean of all three scores.
+  **Independent:** maximize each score separately. No true future
+  information in either. Ties go to the earlier ranked analogue.
+  Count incompatible independent paths, do not silently repair them.
+  Also compare a greedy continuation restricted to nested choices.
+- Main contrast: joint minus independent mean three-round IoU on
+  matched tournament games. Separately report hits and overlap by
+  round, complete three-hit paths, nesting and agreement between
+  forecasts. Compare opening versus refreshed forecasts separately:
+  refreshing has an information advantage. Use paired whole-game
+  intervals. Neither development selection nor this reused tournament
+  archive is blind evidence. No automatic promotion.
