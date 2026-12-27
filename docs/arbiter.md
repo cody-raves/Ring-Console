@@ -200,6 +200,53 @@ This tests which alternatives survive, not whether we can select the right
 one. A selector limited to the 56 successful lists would still have no
 winner to pick on 171 games. No training, live data or model changes.
 
+### R5 distance and bearing · December 27, 2026 UTC
+
+**Knowing how far to move was not enough.** On the same 227 discovery
+games, 17 first picks hit 80% IoU. Of the 210 misses, 50 had a winner
+in the first pick's 72° sector at the chosen distance, 105 needed a
+different sector at that distance, and 55 had no winning heading there.
+These are hindsight checks across 64 directions, not first-pick scores.
+
+With the first choice fixed, ranked backups in the four other sectors
+put a winner on 56 lists. Choosing one heading uniformly in each of those
+sectors at the same distance gave **46.79 expected** successful lists.
+The paired difference was +4.06 percentage points (95% interval −0.55
+to +8.92). That leaves open how much ranking adds beyond spreading guesses.
+The expectation uses the winning fraction in each sector, not a random run.
+
+Moving the center **7/8 of the maximum nested distance** along the
+original bearing left a winner somewhere at that distance on 183 games
+versus 172 for the selector. Actual first hits stayed at 17/227; mean
+IoU rose from 33.49% to 34.36%. We chose this comparison after inspecting
+the development archive.
+
+**Separate test on 216 earlier games.** We sealed one R5 pick per method
+from R1–R4, then scored and verified a repeat replay. The control averaged
+the ranks from five frozen grid rules. The alternative changed only travel
+to 7/8 of the difference between R4 and predicted R5 radii.
+
+| Map | Games | Control hits | Fixed travel hits | Control mean IoU | Fixed travel mean IoU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| World's Edge | 65 | 1 | 5 | 35.96% | 39.06% |
+| Storm Point | 54 | 5 | 6 | 40.95% | 41.53% |
+| E-District | 97 | 9 | 9 | 34.12% | 35.31% |
+| Total | 216 | 15 | 20 | 36.38% | 37.99% |
+
+Of 111 changed choices, six gained a hit and one lost a hit. First-pick
+hit rate rose from 6.94% to 9.26% (+2.31 points, 95% interval 0.00 to
++4.63). Mean IoU rose 1.61 points (+1.06 to +2.13). Intervals use 4,096
+paired whole-game resamples with picks fixed. Four net hits came from
+World's Edge. At fixed travel, 161 games had a winning direction versus
+127 at the control distance. At the control distance, the selected sector
+and the sector continuing the last movement each contained a winner in
+57 games. That count says nothing about picking the exact bearing.
+
+The earlier games were disjoint from discovery but had served as
+historical references. This is an archive comparison, not fresh blind
+evidence. Keep 7/8 as a control for testing direction selection. No
+training, live changes, challenge data or promotion.
+
 ### Genesis V3 + Arbiter V2 · round-specific pilot · December 27, 2026 UTC
 
 The pilot learned R3, R4 and R5 separately. It compared 64 headings across
