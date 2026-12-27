@@ -57,3 +57,17 @@ forced, without refitting. These diagnostics cannot replace the first pick.
 Verify the stored predictions and scores by replay; never auto-promote.
 
 ## Run log (UTC)
+
+**15:29:00 — Both searches started independently.** Search ends around
+17:29:01, followed by checks, sealed scoring and replay. The original
+Navigator continued on its own clock. All 22 synthetic and integration
+tests passed. [Plan published before launch](https://github.com/cody-raves/Ring-Console/commit/74afe7618bbfb0cf45c47edf9cdb8ea0c3ee6673).
+
+Protocol SHA-256:
+
+- R4 space: `55b80802a35e6934086b099d525e42278e7c77bb698f338015625a9315b266f0`
+- R5 turns: `fe88d35986b76500a0834f968d8a12d6063f3752c5a7ab85a4b3a36de89f0c63`
+
+**15:29:13 — Training only.** Two checkpoints verified per specialist:
+43,680 proposals for R4 and 44,640 for R5, including repeats. No
+held-out results were used for training.
