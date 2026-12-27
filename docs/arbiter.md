@@ -284,3 +284,21 @@ available winners versus 76 for the fixed method. Across all 681 targets
 that is 13.95% versus 11.16% first-pick hits, with mean IoU of 42.88%
 versus 40.48%. The net gain was four R3, eleven R4 and four R5 hits.
 This is training performance. The first 36-match challenge is pending.
+
+**20 and 40 minutes · training.** At 562 and 1,109 verified batches
+(4,603,904 and 9,084,928 attempts; repeats possible), the batch-251
+leader still had 95 first-pick hits versus 76 for fixed continue-pull.
+Mean IoU was 42.88% versus 40.48%. Of 681 targets, 128 had an 80% option.
+
+**First challenge · veto.** On 36 separate historical matches, 26 of
+108 targets had an 80% option. The selector hit 21 versus 20 fixed,
+with 46.67% versus 46.62% mean IoU. It gained two R3 hits, tied R4 and
+lost one R5 hit. The gain disappeared when its best game was removed.
+Both the R5 loss and that dependence on one match failed the gate.
+The search retired this rule without training on the challenge.
+
+**60 minutes · training.** At 1,680 batches (13,762,560 attempts), the
+replacement leader from batch 1,415 had 94 hits versus 76 fixed, and
+43.06% versus 40.48% mean IoU. It still led at 2,157 verified batches
+(17,670,144 attempts, about 74 minutes). These are discovery results on
+the same 681 training targets, not further challenge evidence.
