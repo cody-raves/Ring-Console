@@ -272,6 +272,50 @@ heading can win in the denominator. Report mean IoU, available winners
 and paired whole-game intervals separately. One evaluation, no retuning
 on tournament results and no automatic promotion.
 
+### R5 direction only · verified results · December 27, 2026 UTC
+
+**The combined ranking did not beat either control.** The primary call
+hit 6/142 (4.23%; Wilson 95% interval 1.95%–8.91%) on the separate
+tournament archive. Each first pick was locked before scoring. Repeating
+the searches reproduced the model, pick and report hashes.
+
+| First pick at 7/8 travel | Hits ≥80% IoU | Hit rate | Mean IoU |
+| --- | ---: | ---: | ---: |
+| Genesis + Arbiter rank sum | 6/142 | 4.23% | 33.36% |
+| Genesis V3 | 8/142 | 5.63% | 34.72% |
+| Arbiter | 8/142 | 5.63% | 33.16% |
+| Prior grid bearing | 7/142 | 4.93% | 34.92% |
+| Continue the last direction | 9/142 | 6.34% | 35.07% |
+
+Against the prior grid the joint pick gained four hits and lost five
+(−0.70 percentage points, paired 95% interval −4.93 to +3.52). Against
+straight continuation it gained two and lost five (−2.11 points, −5.63
+to +1.41). Intervals use 4,096 whole-game draws with picks fixed.
+
+| Tournament map | Joint hits | Joint mean IoU | Any winning heading |
+| --- | ---: | ---: | ---: |
+| World's Edge | 4/73 | 33.71% | 57/73 |
+| Storm Point | 2/69 | 32.99% | 52/69 |
+
+**Distance ceiling:** 109/142 (76.76%) had an 80% option. Even aiming
+directly toward the revealed center at the locked distance and radius
+gave the same count. The other 33 were unreachable, not angular misses.
+On 103 games a heading could win but the joint ranking missed. Median
+absolute angular error was 67.0° versus 58.8° continuing straight.
+
+**Post-score diagnosis:** the two individual selectors hit on different
+games. Even choosing between them with hindsight could hit just 16/142.
+The rank sum missed 11 of those 16 but found one hit neither first choice
+made. Improving the heading candidates' ordering matters more than just
+choosing between the two first picks. No model was promoted.
+
+**Separate five-fold development check:** joint hits were 33/443
+(7.45%), with 35.57% mean IoU: World's Edge 9/164, Storm Point 12/146
+and E-District 12/133. Straight continuation hit 34/443. The five folds
+and one full development fit tried 2,304 Genesis and 49,152 Arbiter
+proposals in total. No reserved challenges, live data or blind scores
+were used. [Protocol before scoring](https://github.com/cody-raves/Ring-Console/commit/597e214fceb510a49f543cfbac632e12e08f83bd).
+
 ### Genesis V3 + Arbiter V2 · round-specific pilot · December 27, 2026 UTC
 
 The pilot learned R3, R4 and R5 separately. It compared 64 headings across
