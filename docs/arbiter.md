@@ -731,6 +731,16 @@ Across 57 heading changes it gained ten hits (five Genesis, three V1,
 two Arbiter) and lost none. This rule has not passed a challenge.
 Next archive check: 08:14 UTC. No predictor changed.
 
+**Conductor · 60-minute checkpoint, 07:54 UTC.** After 31,014,912
+proposals, the replacement had not improved since wave 2,829. Of 195
+training picks credited to an adviser other than fixed Compass V3,
+138 still pointed in V3's direction. Arbiter accounted for 134 choices
+but only 12 changes and two extra hits. All 22 Genesis choices changed
+direction and added five hits. V1 changed 23 of its 39 choices and
+added three hits. None of the 57 changes lost a hit. First picks at
+≥80% remained 84/443 versus 74/443; mean IoU remained 40.32% versus
+38.27%. This is a training plateau, not evidence of a held-out gain.
+
 ### Genesis V3 + Arbiter V2 · round-specific pilot · December 27, 2026 UTC
 
 The pilot learned R3, R4 and R5 separately. It compared 64 headings across
