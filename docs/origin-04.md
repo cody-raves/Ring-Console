@@ -48,3 +48,13 @@ the nearest marker in this union, regardless of 3D support. Compare with
 the same 90° rotation placebo and report by map. No threshold, no tuning,
 no change to the primary test. These are authored locations, not active
 loot or observations about players.
+
+### Support diagnostic, added after map controls but before replay
+
+The primary 3D measure separated 53/401 pairs (24 better at authored
+sites, 29 worse); 348 lacked sufficient support. This passes the 10%
+variation gate, but limits reach. Separately, test graph connectivity and
+single-point access without requiring an obstruction estimate. Keep XY
+and 128-point distance limits, fallback and candidate pairs unchanged.
+Include a 90° rotation control for each. These are exploratory, not
+replacements for the registered joint test.
