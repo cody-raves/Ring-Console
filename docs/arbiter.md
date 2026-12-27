@@ -60,3 +60,11 @@ targets versus 76 for the fixed continue-pull forecast. Mean IoU was
 42.10% versus 40.48%. The menu contained an 80% option on only 128 targets.
 The leader missed 34 available winners; on 553 targets no selector could
 reach 80% with these options. No challenge or final scores yet.
+
+**15 minutes · new discovery leader.** Batch 250 added one R4 hit and
+batch 251 improved mean overlap. At 391 verified batches (3,203,072
+attempts, including possible repeats), the leader picked 95 of 128
+available winners versus 76 for the fixed method. Across all 681 targets
+that is 13.95% versus 11.16% first-pick hits, with mean IoU of 42.88%
+versus 40.48%. The net gain was four R3, eleven R4 and four R5 hits.
+This is training performance. The first 36-match challenge is pending.
