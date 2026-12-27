@@ -385,6 +385,23 @@ gen128 on the same 93 archive targets. Challenge failures fall back to
 gen128. This is a repeated development comparison, not a fresh blind test.
 No live match or model update is part of the search.
 
+**90-minute checkpoint (verified through minute 93).** All five adaptive
+splits first switched at batch 50, just over 15 minutes in. Counts below
+are cumulative at the first complete paired batch after each milestone.
+
+| Minutes | Batches | Standard attempts | Adaptive attempts | Leader changes (standard / adaptive) | Switches |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 30 | 95 | 1,901,624 | 1,910,982 | 1 / 0 | 10 |
+| 60 | 200 | 4,009,861 | 3,926,400 | 1 / 1 | 15 |
+| 90 | 307 | 6,157,438 | 6,082,198 | 3 / 3 | 25 |
+
+Through 325 verified batches: 6,518,331 standard and 6,434,300 adaptive
+attempts, 28 switches and no retries. Standard last changed at batch 273,
+adaptive at 283. On one discovery split adaptive's transfer rule kept the
+same 14 net hits and improved mean IoU gain from 9.46 to 9.86 points versus
+the inherited leader's gain. The five splits overlap; these are search
+diagnostics, not held accuracy. No challenge or final evaluation yet.
+
 ### Offline registration check · dim HUD borders
 
 Two visible panels failed the frozen brightness check before rim detection.
