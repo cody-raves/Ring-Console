@@ -80,6 +80,25 @@ These are diagnostics with fixed weights, not retrospectively selected winners.
 The next question is whether scoring an earlier choice for the later
 possibilities it preserves helps more than refining R5 alone.
 
+## Follow-up: can a choice keep R5 in play?
+
+Keep the v3 ranking and all its fold-specific stopping points fixed. Add one
+bonus at R3 and R4 only. For each training candidate, check whether an R5
+circle of the forecast size could fit inside it and achieve at least 80% IoU
+with that training game's actual R5. This gives a possible/impossible label,
+not a promise that the later selector will find that circle. Only 19 development
+games reached R5. Each complete training game gets equal weight, with equal
+weight for the two classes within an informative round.
+
+The model learns from measured training prefixes. When forecasting, it sees
+only the current prefix, terrain and training-game memory. The bonus uses a
+fixed half-strength scaling relative to the spread of v3 scores, capped for
+nearly flat signals. It can change the predicted parents but never directly
+changes the final R5 ranking. All fold models and the final model are sealed
+before replay. The two primary checks are the number of opening-only paths
+that still offer an 80% R5 candidate and the number that actually pick one
+first. Earlier-round hits and mean IoU are reported to show the trade-off.
+
 ## Comparison fixed before evaluation
 
 Use the [v2 gen128 control](elite80-v2.md) on the same 149 targets across 65
