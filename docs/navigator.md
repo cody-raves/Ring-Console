@@ -95,3 +95,109 @@ R4: first picks at ≥80% IoU per 1,329 training appearances: control 78, direct
 R5: first picks at ≥80% IoU per 1,329 training appearances: control 102, direction 238, distance 118.
 
 Training folds overlap. The combined pick and validation results await the freeze.
+
+### Verified two-hour evaluation · development only
+
+595 checkpoints verified; 22,107 full sweeps. Direction: 21,222,720 proposals. Distance: 95,146,307. Counts include repeats.
+
+A hit means first-pick IoU of at least 0.80. Every match counts, even when the hindsight best misses. Travel MAE is the mean absolute distance error as a fraction of available travel; lower is better.
+
+Changes are first method minus second. Brackets show 95% percentile intervals from 4,096 paired match resamples of fixed predictions, not refits. Rates and mean IoU changes use percentage points (pp).
+
+The heading check compares straight ahead with raw direction on 64 headings. A turn leaves the forward sector. Wide turns span sectors 2 through 6 and include reversals (sector 4). Angular error uses the shorter arc.
+
+### R4 (443 matches)
+
+Rotations passing the gate: direction 3/5, distance 0/5, both 4/5.
+
+| First pick | Hits | Hit rate | Mean IoU | Travel MAE |
+|---|---:|---:|---:|---:|
+| Straight 7/8 | 26 | 5.87% | 32.72% | 0.1046 |
+| Direction | 47 | 10.61% | 36.09% | 0.1046 |
+| Distance | 27 | 6.09% | 32.47% | 0.0999 |
+| Both | 47 | 10.61% | 35.84% | 0.0999 |
+| Gated direction | 34 | 7.67% | 34.13% | 0.1046 |
+| Gated distance | 26 | 5.87% | 32.72% | 0.1046 |
+| Gated both | 38 | 8.58% | 34.80% | 0.1018 |
+| Hindsight best | 443 | 100.00% | 94.94% | - |
+
+| Paired change | Gained / lost | Net | Hit rate (pp) | Mean IoU (pp) | Travel MAE |
+|---|---:|---:|---:|---:|---:|
+| Direction vs Straight 7/8 | 46 / 25 | +21 | +4.740 [+0.903, +8.578] | +3.368 [+0.332, +6.484] | +0.000 [+0.000, +0.000] |
+| Distance vs Straight 7/8 | 2 / 1 | +1 | +0.226 [-0.451, +0.903] | -0.245 [-0.441, -0.048] | -0.005 [-0.011, +0.002] |
+| Both vs Straight 7/8 | 46 / 25 | +21 | +4.740 [+0.903, +8.578] | +3.125 [+0.050, +6.270] | -0.005 [-0.011, +0.002] |
+| Gated direction vs Straight 7/8 | 25 / 17 | +8 | +1.806 [-1.129, +4.740] | +1.417 [-1.026, +3.793] | +0.000 [+0.000, +0.000] |
+| Gated distance vs Straight 7/8 | 0 / 0 | +0 | +0.000 [+0.000, +0.000] | +0.000 [+0.000, +0.000] | +0.000 [+0.000, +0.000] |
+| Gated both vs Straight 7/8 | 32 / 20 | +12 | +2.709 [-0.451, +6.095] | +2.080 [-0.624, +4.814] | -0.003 [-0.009, +0.003] |
+| Both vs Direction | 2 / 2 | +0 | +0.000 [-0.903, +0.903] | -0.243 [-0.468, -0.001] | -0.005 [-0.011, +0.002] |
+| Both vs Distance | 45 / 25 | +20 | +4.515 [+0.677, +8.352] | +3.370 [+0.309, +6.495] | +0.000 [+0.000, +0.000] |
+| Gated both vs Gated direction | 9 / 5 | +4 | +0.903 [-0.677, +2.709] | +0.662 [-0.514, +1.868] | -0.003 [-0.009, +0.003] |
+| Gated both vs Gated distance | 32 / 20 | +12 | +2.709 [-0.451, +6.095] | +2.080 [-0.624, +4.814] | -0.003 [-0.009, +0.003] |
+
+| Hits by group | WE (n=164) | SP (n=146) | ED (n=133) | Wide (n=219) | Reversal (n=35) |
+|---|---:|---:|---:|---:|---:|
+| Straight 7/8 | 8 | 6 | 12 | 0 | 0 |
+| Direction | 15 | 17 | 15 | 18 | 2 |
+| Distance | 8 | 8 | 11 | 0 | 0 |
+| Both | 15 | 18 | 14 | 16 | 2 |
+| Gated direction | 11 | 11 | 12 | 7 | 1 |
+| Gated distance | 8 | 6 | 12 | 0 | 0 |
+| Gated both | 13 | 15 | 10 | 8 | 1 |
+| Hindsight best | 164 | 146 | 133 | 219 | 35 |
+
+Heading check: 443 moving, 357 with an actual turn. Excluded 0 stationary matches from this check only.
+
+| Heading | Predicted turns | Correct turns | False turns | Turn accuracy | Sector accuracy | Exact heading | Mean error |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Straight 7/8 | 0 | 0 | 0 | 19.41% | 19.41% | 3.16% | 74.62 deg |
+| Direction | 307 | 250 | 57 | 62.98% | 23.25% | 3.61% | 69.46 deg |
+
+### R5 (443 matches)
+
+Rotations passing the gate: direction 0/5, distance 0/5, both 0/5.
+
+| First pick | Hits | Hit rate | Mean IoU | Travel MAE |
+|---|---:|---:|---:|---:|
+| Straight 7/8 | 34 | 7.67% | 36.08% | 0.1380 |
+| Direction | 34 | 7.67% | 33.31% | 0.1380 |
+| Distance | 39 | 8.80% | 36.84% | 0.1323 |
+| Both | 38 | 8.58% | 34.08% | 0.1323 |
+| Gated direction | 34 | 7.67% | 36.08% | 0.1380 |
+| Gated distance | 34 | 7.67% | 36.08% | 0.1380 |
+| Gated both | 34 | 7.67% | 36.08% | 0.1380 |
+| Hindsight best | 443 | 100.00% | 94.46% | - |
+
+| Paired change | Gained / lost | Net | Hit rate (pp) | Mean IoU (pp) | Travel MAE |
+|---|---:|---:|---:|---:|---:|
+| Direction vs Straight 7/8 | 23 / 23 | +0 | +0.000 [-2.935, +2.935] | -2.770 [-4.938, -0.571] | +0.000 [+0.000, +0.000] |
+| Distance vs Straight 7/8 | 6 / 1 | +5 | +1.129 [+0.000, +2.483] | +0.757 [+0.513, +1.008] | -0.006 [-0.012, +0.001] |
+| Both vs Straight 7/8 | 27 / 23 | +4 | +0.903 [-2.032, +4.063] | -2.000 [-4.195, +0.231] | -0.006 [-0.012, +0.001] |
+| Gated direction vs Straight 7/8 | 0 / 0 | +0 | +0.000 [+0.000, +0.000] | +0.000 [+0.000, +0.000] | +0.000 [+0.000, +0.000] |
+| Gated distance vs Straight 7/8 | 0 / 0 | +0 | +0.000 [+0.000, +0.000] | +0.000 [+0.000, +0.000] | +0.000 [+0.000, +0.000] |
+| Gated both vs Straight 7/8 | 0 / 0 | +0 | +0.000 [+0.000, +0.000] | +0.000 [+0.000, +0.000] | +0.000 [+0.000, +0.000] |
+| Both vs Direction | 4 / 0 | +4 | +0.903 [+0.226, +1.806] | +0.770 [+0.555, +0.992] | -0.006 [-0.012, +0.001] |
+| Both vs Distance | 26 / 27 | -1 | -0.226 [-3.386, +2.935] | -2.757 [-4.984, -0.517] | +0.000 [+0.000, +0.000] |
+| Gated both vs Gated direction | 0 / 0 | +0 | +0.000 [+0.000, +0.000] | +0.000 [+0.000, +0.000] | +0.000 [+0.000, +0.000] |
+| Gated both vs Gated distance | 0 / 0 | +0 | +0.000 [+0.000, +0.000] | +0.000 [+0.000, +0.000] | +0.000 [+0.000, +0.000] |
+
+| Hits by group | WE (n=164) | SP (n=146) | ED (n=133) | Wide (n=198) | Reversal (n=31) |
+|---|---:|---:|---:|---:|---:|
+| Straight 7/8 | 7 | 15 | 12 | 0 | 0 |
+| Direction | 11 | 12 | 11 | 5 | 0 |
+| Distance | 10 | 16 | 13 | 0 | 0 |
+| Both | 12 | 13 | 13 | 6 | 0 |
+| Gated direction | 7 | 15 | 12 | 0 | 0 |
+| Gated distance | 7 | 15 | 12 | 0 | 0 |
+| Gated both | 7 | 15 | 12 | 0 | 0 |
+| Hindsight best | 164 | 146 | 133 | 198 | 31 |
+
+Heading check: 443 moving, 345 with an actual turn. Excluded 0 stationary matches from this check only.
+
+| Heading | Predicted turns | Correct turns | False turns | Turn accuracy | Sector accuracy | Exact heading | Mean error |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Straight 7/8 | 0 | 0 | 0 | 22.12% | 22.12% | 2.03% | 70.99 deg |
+| Direction | 214 | 162 | 52 | 46.95% | 18.74% | 1.81% | 75.64 deg |
+
+Prediction lock: f8935968458f3603d5576588779ed37de50cc76d20d14e4a2767c80699f3b906.
+
+Report: 7126598440b09d574a844a1923e085553a8e85107683b22580c0611ef6ee502d.
