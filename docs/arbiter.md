@@ -741,6 +741,36 @@ ranking gained 29 and lost eight.
 The extra reach added four net wide-turn hits but no net reversal hits
 versus the restricted ranking. The third archive challenge is pending.
 
+**V3 · third archive challenge, 08:54 UTC — passed.** The first two
+rules were vetoed. The third gained three first-pick hits and lost none
+against each comparator below. All three gains came from the 21 games
+where only the full grid offered an 80% winner. One was a wide turn.
+
+| First pick ≥80% IoU | Challenge 3 | Wide | Reversals | Mean IoU | Final | Wide | Reversals | Mean IoU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Frozen joint selector | 3/35 | 0/16 | 0/3 | 34.68% | 6/49 | 0/22 | 0/6 | 38.51% |
+| Fixed V1 adviser | 3/35 | 0/16 | 0/3 | 40.47% | 4/49 | 0/22 | 0/6 | 37.43% |
+| Same V3 ranking, six choices | 3/35 | 0/16 | 0/3 | 40.01% | 4/49 | 0/22 | 0/6 | 37.68% |
+| V3 all 64 | 6/35 | 1/16 | 0/3 | 42.33% | 3/49 | 0/22 | 0/6 | 36.89% |
+
+**Final archive check — the gains did not repeat.** The pass locked
+V3, not the fallback, for the final 49. The grid offered a winner in
+33 games versus eight on the shortlist. V3 went outside the six 29 times
+and hit once, on a game where the shortlist also had a winner. It rescued
+**0/25** extra opportunities versus 26/229 in development. Mean IoU on
+wide turns improved by 20.54 percentage points versus the joint control,
+but no wide pick reached 0.80. Reversals are a subset of wide turns.
+
+Paired 95% intervals for V3 minus the joint control were −12.24 to 0.00
+percentage points for hit rate and −11.56 to +7.94 for mean IoU.
+Against fixed V1 and the restricted ranking, V3 lost one hit and gained
+none (hit-rate interval −6.12 to 0.00 points for each). The fixed V1
+adviser is the pre-challenge snapshot, not V1's final nominee.
+
+The restart verified all 2,464 steps and 20,144,128 proposals. The
+development result stayed at 74/443. These previously studied games
+are not fresh blind tests. No promotion or change to live predictions.
+
 ### Conductor · R5 adviser selection · December 27, 2026 UTC
 
 **Before launch.** Can a selector learn when to switch advisers and beat
