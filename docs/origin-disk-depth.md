@@ -1,5 +1,7 @@
 # Origin follow-up · can a flat center hide a deep drop?
 
+Follow-up: [map controls at authored endings](origin-map-controls.md).
+
 **Yes, in static map samples. Whether it changes where rings land is
 untested.** This is a measurement check after [Origin 03](origin-03.md),
 not an accuracy result. No match outcomes, live data, blind tests, model
