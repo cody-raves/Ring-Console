@@ -323,6 +323,15 @@ attempts. Two new leaders broke the earlier plateau, bringing the total to
 of 12,491 local improvements. All five candidates remain provisional; no
 held-game results yet.
 
+**Near the one-hour mark (57 minutes):** 371 verified batches, 21,709,462
+recipe attempts. Stress checks rejected 3,087 of 20,136 local improvements.
+None of the 5,341,203 attempts since batch 280 displaced a leader. Across
+the five overlapping discovery subsets, the equally weighted first-pick
+hit rate was 37.7% for the leaders versus 18.4% for gen128; mean IoU was
+55.1% versus 46.7%. Four leaders gained 2–4 net R5 hits apiece at nominal
+strength; one tied. These are selection results, not unseen-match estimates.
+The one-shot challenges and final scoring are still pending.
+
 ### Genesis Forge · ingredient discovery pilot
 
 **Forge generated new measurements and tests, but did not improve selection.**
