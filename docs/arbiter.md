@@ -171,6 +171,35 @@ are hindsight opportunities, not predictions. A useful next test is to
 compare round-specific rankings across different headings with the same
 travel budget, retaining the simple default as a control.
 
+### R5 shortlist diversity · December 27, 2026 UTC
+
+The raw top five were often near-duplicates: in 174 of 227 games every
+alternative center was less than 0.35 predicted radii from the first pick.
+We replayed the sealed grid rankings on the same discovery games, kept the
+first pick fixed and selected four backups before checking outcomes.
+
+| Five choices | Games with at least one ≥80% IoU option | Gained / lost vs raw |
+| --- | ---: | ---: |
+| First five in rank order | 32/227 (14.1%) | — |
+| Greedy spacing of at least 0.35 predicted radii | 54/227 (23.8%) | 27 / 5 |
+| Even headings, same travel | 44/227 (19.4%) | 26 / 14 |
+| Ranked headings, same travel | 56/227 (24.7%) | 34 / 10 |
+| Ranked headings, any nonzero travel | 44/227 (19.4%) | 23 / 11 |
+
+Center five 72° sectors on the first bearing and its four equally spaced
+alternatives. Use the nearest grid heading to each alternative for even
+spacing, or the highest-ranked option in each other sector for ranked
+headings. No first choice was at the center. The same-travel ranked rule
+improved availability in all five folds versus raw. Its paired 95% interval
+was +5.29 to +16.30 points versus raw, but −5.29 to +7.32 versus simple
+spacing (4,096 whole-game draws, rankings held fixed). These exploratory
+comparisons reuse development games and are not adjusted for multiple tests.
+
+**First-pick accuracy did not change:** 17/227 hits, 33.49% mean IoU.
+This tests which alternatives survive, not whether we can select the right
+one. A selector limited to the 56 successful lists would still have no
+winner to pick on 171 games. No training, live data or model changes.
+
 ### Genesis V3 + Arbiter V2 · round-specific pilot · December 27, 2026 UTC
 
 The pilot learned R3, R4 and R5 separately. It compared 64 headings across
