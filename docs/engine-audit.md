@@ -624,3 +624,9 @@ Protocol SHA-256: 261b7c2e569426ed2a646054af92527a2efcc5d9e88dc672ca822931c05dbf
 31,218,720 proposals including repeats; 44,853,913 condition-removal checks; 10/10 populations with a nominee. No validation or held-out result yet.
 
 Checkpoint SHA-256: 72fd2aae944dae8f3334e26bb20f96dca79ea791ce11d70fef05b59084df54d9.
+
+### V5 Rescue · 80-minute discovery update
+
+54,685,920 proposals including repeats; 114,320,866 condition-removal checks; 10/10 populations with a nominee. No validation or held-out result yet.
+
+Checkpoint SHA-256: 1f128a3e0c8946407003a134130a627bdcd4d7db95c38f257463fd94740beef2.
