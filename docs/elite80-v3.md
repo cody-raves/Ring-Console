@@ -571,6 +571,13 @@ on R5. The fixed control had +14 on that split. Two of five Forge leaders
 still used invented terms; no rescues or worker recoveries. Neither arm
 has faced the held matches yet.
 
+**90-minute checkpoint (verified at 101 minutes).** At 676 paired batches,
+both Forge and the fixed control had tested 1,946,880 proposals apiece.
+Two of Forge's five leaders still used invented ingredients. Forge last
+changed at batch 502; the fixed control last changed at 636. Neither arm
+needed a sampling rescue, and no workers were recovered. These are search
+counts, not held-out results.
+
 ## Related experiment
 
 [Arbiter](arbiter.md) tests which of 11 existing forecasts to pick first.
