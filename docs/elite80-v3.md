@@ -418,6 +418,32 @@ all terms using invented measurements without changing the remaining weights.
 Picks are sealed and reproduced before scoring. No held results go back into
 the search.
 
+**Pilot result: one additional R5 hit; no direct gain from the invented
+measurement.** All four seals verified. Each search arm tried 2,880 recipe
+proposals at eight strengths (23,040 evaluations), plus 2,192 extra checks
+for the combined loop and 974 for the fixed-input control.
+
+| Archive selector | Challenges passed | Picks changed vs gen128 | R3 / 40 | R4 / 34 | R5 / 19 | Total / 93 | Mean IoU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| gen128 | — | — | 14 | 2 | 1 | 17 | 47.66% |
+| Fixed-input search | 0/5 | 0 | 14 | 2 | 1 | 17 | 47.66% |
+| Genesis V2 | 1/5 | 10 | 14 | 2 | 2 | 18 | 48.10% |
+
+Across the five separate searches, Forge proposed 756 measurements: 348
+guided by misses, 84 mutations and 324 fresh draws. The libraries retained
+76 entries (70 distinct definitions). Later proposals used retained entries
+694 times, counting each proposal once. Three of the five nominees used
+invented measurements. Only one passed its challenge. The other four splits
+used gen128, as did every split of the fixed-input control.
+
+The passing recipe reused a measurement of open ground relative to the
+previous heading. Removing its term cost three R4 hits in discovery but
+**changed none of the 17 held picks**, including four R5 picks. The remaining
+terms alone produced the same extra hit. Compared with gen128, the recipe
+changed three R5 picks, improving one and worsening two. R5 mean IoU fell
+from 36.45% to 35.95%. The loop demonstrated invention and reuse, not a
+reliable improvement from invented ingredients. No model was promoted.
+
 ## Comparison fixed before evaluation
 
 Use the [v2 gen128 control](elite80-v2.md) on the same 149 targets across 65
