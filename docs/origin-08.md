@@ -53,3 +53,36 @@ and more hits than the rotated control on **both** transfers. Report
 paired whole-game 95% bootstrap intervals (19,999 draws). Component
 contrasts are exploratory. No promotion. Even a pass needs prospective
 confirmation. Publish aggregates only.
+
+## Freeze and implementation checks
+
+[Registered plan](https://github.com/cody-raves/Ring-Console/commit/0d260fd6709e20addeeb6e83b031948a540e3e8b).
+92 Origin tests passed, including five new synthetic checks. Prior
+implementation hashes and terrain mask digest matched. New/pinned
+implementation manifest SHA-256 before replay:
+`03d1275e2b06997886fcf6e7b896fb84dc9a3f6fc0cae7e65c90e5ade7d34ea0`.
+
+Center both the indicator and candidate features within match. Divide
+by development RMS (floor 1e-8); minimize mean squared error plus .01
+times squared coefficient norm. Unsupported if nearest XY exceeds 256.
+Geometry uses the existing static files, not collision traces. Access
+uses global XYZ neighbors as in Origin 04, not a simulation of the
+dynamic query. Only the ranking part changes in the no-height ablation.
+Check all 64 scores per game using two circle intersection formulas.
+
+## Parallel offline check
+
+On the pinned [Origin 07](origin-07.md) client, compare five ring-state
+wrappers with five terrain wrappers. Two direct call targets overlapped:
+handling script values and errors. Within two direct steps, all 16
+shared targets were also reachable from unrelated control wrappers.
+The custom-match exclusion name also appears in action/error reporting;
+that is not a standard placement test. No direct connection between
+the suitability name, height, nearest points or obstruction emerged.
+
+As a second check, 50 routines referenced the identified single-precision
+full-turn constant. Only the two known disk generators matched the same
+nearby power-call pattern. A potential connection to a position probe
+turned out to be angle conversion, not demonstrated disk generation.
+These are bounded static checks; alternate arithmetic, indirect calls,
+other builds and server-only logic remain possible.
