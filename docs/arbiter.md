@@ -138,6 +138,39 @@ first choices missed despite an 80% option elsewhere on the grid. This
 sets a limit for switching between these two picks, not for a selector
 that ranks the full candidate set.
 
+### Which ingredients moved the first pick?
+
+Replaying all 681 archived grid decisions reproduced the sealed first
+picks exactly. The grid's internal default is a fixed rank in order of
+closeness to continuing the last movement, chosen on training games. It
+is not the nearest-point control or the 11-forecast selector.
+
+| Round (227 each) | Default hits | With learned terms | Changed picks | Median rank of first 80% option |
+| --- | ---: | ---: | ---: | ---: |
+| R3 | 42 | 54 | 75 | 6 |
+| R4 | 17 | 16 | 41 | 52 |
+| R5 | 17 | 17 | 5 | 72 |
+
+The learned terms added 11 hits overall (76 to 87), all of the net
+improvement coming from R3. Mean IoU rose from 40.38% to 42.18%.
+Removing one group of learned terms at a time without retraining left
+83 hits without future room, 85 without map position, 86 without terrain
+openness and 91 without extra movement terms. The movement-based default
+and tie order stayed in place. The apparent four-hit benefit of future
+room depended on one fold (+6 there, −2 elsewhere); it is not used on R5.
+Group effects overlap and cannot be added. These are exploratory diagnostics,
+not a new winner selected on evaluation results.
+
+**R5:** Only 32 of 227 rankings had an 80% option within the first five.
+Of 210 misses, 155 could have hit by turning at the chosen distance and
+six by changing distance at the chosen heading, including two fixable
+either way. Even restricting the turn search to eight random alternative
+headings without replacement gives about 57 expected opportunities versus
+six across all eight alternative distances (including the center). These
+are hindsight opportunities, not predictions. A useful next test is to
+compare round-specific rankings across different headings with the same
+travel budget, retaining the simple default as a control.
+
 ## Progress
 
 **Four minutes · discovery only.** After 114 verified batches (933,888
