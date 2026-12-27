@@ -65,3 +65,13 @@ final games, tournaments, live tests, model replacements or automatic
 promotion.
 
 ## Run log · UTC
+
+**14:04:23 — Search started.** The two-hour window ends at 16:04:23,
+followed by checks, scoring and verification. [The comparison plan](https://github.com/cody-raves/Ring-Console/commit/1b5851faea77808327eda17ff859c819ef9b98d4)
+was published before launch. All 27 synthetic tests passed, including
+rejection of altered predictions, prefix isolation and paired scoring.
+Protocol SHA-256: `fb9c2da12abefeaa5aebe731d59f12152137f795f192862a1ae3e5969a203a5c`.
+
+**14:04:48 — Training only.** Three checkpoints verified, 76 full
+sweeps, 72,960 direction proposals and 350,133 distance proposals.
+These counts include repeats. No held-out scores are available yet.
