@@ -486,6 +486,38 @@ it selected the exact bearing sector five times. The priority for a new
 test is separating small from wide turns without losing forward hits.
 This diagnosis reuses the same 443 games; it is not new validation.
 
+### Compass · R5 wide turns and reversals · December 27, 2026 UTC
+
+**Protocol before launch.** Can a specialist rescue wide turns without
+losing more hits elsewhere? Compass gets the measured R1–R4 prefix, never
+the actual turn type. Travel stays at **87.5% of the allowed center shift**
+with the same predicted radius and 64 headings. Relative to the last pull,
+sectors 2–6 of eight are wide; sector 4 (opposite) is the reversal subset.
+Stationary outcomes have no bearing but still count in the overall score.
+
+The first pick either keeps the frozen joint sector selector or takes its
+fine-angle choice in one of the five wide sectors. Compare with that same
+selector and straight continuation on every match. An 80% hit means one
+chosen circle reaches 0.80 IoU. Also report mean IoU and the difference
+between having an option on the grid and actually picking a winner.
+
+Two hours of separate search on 443 archive games. Weight first-pick hit
+changes 1 for ordinary moves, 3 for wide turns and 5 for reversals in
+discovery only. Stress candidates at normal strength and ±25%, remove
+terms and check whether the gain survives dropping the strongest block.
+
+At 40, 80 and 120 minutes seal picks before opening separate challenges
+of 36, 35 and 35 games. Relative to the frozen joint selector require
+**at least two extra hits overall**, more wide hits, no fewer reversal hits,
+no mean IoU drop and no map losing more than one hit. Retire vetoed rules
+and equivalent discovery picks. No challenge examples feed training.
+The last veto determines fallback to the control on the final 49 games.
+Report the nominee even if vetoed, with paired whole-match uncertainty.
+
+These are historical games held out of Compass training, previously
+studied by this project. No tournament evaluation, live blind data,
+existing model edits or automatic promotion.
+
 ### Genesis V3 + Arbiter V2 · round-specific pilot · December 27, 2026 UTC
 
 The pilot learned R3, R4 and R5 separately. It compared 64 headings across
