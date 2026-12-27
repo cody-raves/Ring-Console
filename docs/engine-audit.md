@@ -618,3 +618,9 @@ model, the separate two-adviser experiment, or any prospective trial.
 Start 2026-12-27T18:30:37.477488+00:00; scheduled search end 2026-12-27T20:30:37.477488+00:00. Ten separate populations. The saved menus, V5 controls, fold assignments and first training checkpoint verified. Historical comparisons only.
 
 Protocol SHA-256: 261b7c2e569426ed2a646054af92527a2efcc5d9e88dc672ca822931c05dbf4b.
+
+### V5 Rescue · 40-minute discovery update
+
+31,218,720 proposals including repeats; 44,853,913 condition-removal checks; 10/10 populations with a nominee. No validation or held-out result yet.
+
+Checkpoint SHA-256: 72fd2aae944dae8f3334e26bb20f96dca79ea791ce11d70fef05b59084df54d9.
