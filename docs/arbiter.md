@@ -75,6 +75,43 @@ their native radius rules, including a small R3 difference. Neither pilot
 arm borrows the timed run's leader. No challenge or final results, live
 captures or blind scores enter this pilot.
 
+### Held-out results · December 27, 2026 UTC
+
+Both selectors completed 10,240 proposal attempts across five folds. Rebuilding
+the menus and replaying the sealed choices reproduced the scores. These are
+out-of-fold archive estimates, **not** live blind results or scores from the
+two-hour Arbiter run.
+
+| First choice | Targets with an 80% option | First pick ≥80% | Hit rate | Mean IoU |
+| --- | ---: | ---: | ---: | ---: |
+| Arbiter, 11 forecasts | 128/681 | 68/681 | 9.99% | 40.55% |
+| Continue last movement, grid | 681/681 | 74/681 | 10.87% | 38.85% |
+| Arbiter, 513 circles | 681/681 | 87/681 | 12.78% | 42.18% |
+
+The 513-choice selector gained 51 hits and lost 32 relative to the 11-choice
+selector, a net **+19** (+2.79 percentage points). It had more hits in each
+fold. The paired 95% interval was +0.29 to +5.29 points. Against continuing
+the last movement it added 13 hits (+1.91 points), but that interval included
+zero (−0.73 to +4.55). Intervals resample whole matches 4,096 times with
+picks fixed; they do not account for retraining or overlapping training sets.
+
+| Breakdown | Targets | 11 hits | 513 hits |
+| --- | ---: | ---: | ---: |
+| R3 | 227 | 48 | 54 |
+| R4 | 227 | 10 | 16 |
+| R5 | 227 | 10 | 17 |
+| World's Edge | 297 | 24 | 39 |
+| Storm Point | 276 | 26 | 32 |
+| E-District | 108 | 18 | 16 |
+
+**Selection remains the constraint.** The median grid contained nine winners,
+yet the selector missed 594 targets. Looking back after scoring, it rescued
+45 of the 553 targets where none of the 11 forecasts could hit. Where the
+small menu did contain a winner, the grid selector scored 42/128 versus
+68/128 for the small selector. Availability is knowable only after reveal.
+A next test could use pre-reveal evidence to decide when to keep an expert
+forecast and when to search the grid. Nothing was promoted.
+
 ## Progress
 
 **Four minutes · discovery only.** After 114 verified batches (933,888
