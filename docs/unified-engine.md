@@ -1,5 +1,7 @@
 # Unified engine · local comparison protocol
 
+[Unified benchmark and prospective lock protocol](unified-benchmark.md)
+
 December 27, 2026 · experimental. The [public predictor](../README.md)
 and existing blind-test records stay unchanged. This is a local comparison
 of **one next-ring forecast per method**, not a replacement model or a
