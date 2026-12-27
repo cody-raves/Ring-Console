@@ -37,3 +37,14 @@ tie-breaker, not whether terrain is used in server code.
    relaxed change on each cohort. Other comparisons are descriptive.
    Seal calls before each historical round is revealed. Earlier rounds
    use only the 2D baseline to advance the archive, not for grading.
+
+### Parallel exploratory check, added before historical scoring
+
+On 240 of the same 401 map-only pairs the authored site was farther
+from the nearest door or weapon-location marker (pooled XY distance).
+This lead was selected after inspecting static map associations. On the
+same historical candidate pairs, separately choose greater distance to
+the nearest marker in this union, regardless of 3D support. Compare with
+the same 90° rotation placebo and report by map. No threshold, no tuning,
+no change to the primary test. These are authored locations, not active
+loot or observations about players.
