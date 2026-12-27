@@ -90,3 +90,19 @@ After the main tests, before comparing these labels against marker disks:
   64 choices, and how often all three rounds retain a winner within a
   game. Each stage resets to the observed parent; this is **not** an
   opening-only recursive path. Descriptive, no new selector.
+
+## R5 follow-up result and extension plan
+
+Even allowing four pixels, 14/73 WE and 46/69 SP tournament R5s
+missed all listed authored disks. The 64-site mixed menu gained 65
+games and lost six vs the fixed-distance shell across both main sets.
+
+**Additional replication before inspecting its outcomes for this test:**
+run the exact same fixed menus on the other 310 public histories
+(164 WE, 146 SP) of the pinned project archive. No new training.
+These are previously studied development games, separate from both main
+sets; they are not new blind data. Use only true earlier rings to form
+each menu. Primary follow-up: 64-site R5 mixed vs even at 87.5%;
+require positive paired gain on **each** map; also report 32, all-round
+availability, the fixed first pick, marker disk intersection, the 20%
+cap check and direction sensitivities. No revisions to the original test.
