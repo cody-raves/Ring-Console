@@ -611,6 +611,22 @@ have been studied before, and the advisers share training data. This is
 not a fresh blind test. No automatic promotion or changes to the running
 Compass experiments, existing predictors or live records.
 
+**Conductor launch · 06:35:03 UTC, scheduled finish 08:35 UTC.** The
+fixed control is Compass V3. The six advisers offered an 80% winner on
+108 of 443 development games; the full underlying grid had one on 344.
+Conductor can recover at most 34 additional hits beyond V3 on this set.
+[Predeclared protocol](https://github.com/cody-raves/Ring-Console/commit/4698950e9958a29f59ce83d7d42d861e183f5517).
+
+| Development at 114,688 search attempts | First pick ≥80% | Wide hits | Reversal subset | Mean IoU |
+| --- | ---: | ---: | ---: | ---: |
+| Frozen Compass V3 | 74/443 | 23/198 | 6/31 | 38.27% |
+| Conductor nominee | 81/443 | 24/198 | 8/31 | 39.60% |
+
+The nominee chose another adviser 114 times but changed the forecast
+only 64 times. Five gains and two losses came from V1 switches; four
+gains and no losses came from Genesis switches. That is seven extra hits
+in training. Results on games held out of this search are pending.
+
 ### Genesis V3 + Arbiter V2 · round-specific pilot · December 27, 2026 UTC
 
 The pilot learned R3, R4 and R5 separately. It compared 64 headings across
