@@ -1,5 +1,7 @@
 # Origin 05 · Preserving winners and testing reverse generation
 
+Follow-up: [client connections and repeatable endings](origin-06.md).
+
 **Keep multiple distances for the next 64-option selector experiment.**
 At the same budget of 64, the mixed rule kept an R5 winner in 265/275
 historical games instead of 206/275. It also improved on each map in a
