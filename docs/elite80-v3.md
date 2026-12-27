@@ -280,6 +280,37 @@ on a separate group of training matches before accepting it, with a fixed
 limit on how often that group can be consulted. More cycles alone do not
 generate more independent matches.
 
+### Genesis two-hour challenge · 2026-12-27 UTC
+
+Started at 00:41 UTC, with two hours of search time. This is a measured-prefix
+archive experiment on 40 development matches (93 targets). The 25 historical
+check matches and prospective tests are excluded. The comparison is against
+the frozen gen128 first pick on the same 513 candidates per target.
+
+Five searches run in parallel. Each holds out whole matches for final scoring
+and reserves a second group of 6–7 matches for a single challenge. Discovery
+uses cross-fitted scores and winner examples rebuilt without either group.
+The searches alternate fresh starts with descendants of their strongest
+surviving recipes. An attempt is a recipe evaluation within one search batch;
+different batches can repeat a recipe.
+
+**Rejection rules fixed before the run:** try opposite signs and simpler
+recipes, then vary the strengths of the edits together by ±25%. At each
+strength, the net gain in first picks reaching 80% IoU must remain positive
+when any one discovery block is left out of the tally. No round can lose net
+hits, and mean IoU must not fall. Rank survivors by worst retained hit gain,
+then worst overall gain, worst mean improvement and simplicity.
+
+Each search gets one finalist and no retries on its challenge games. Require
+a net hit gain, no round losing hits, no mean IoU loss and no net hit loss
+when any single game is omitted. Otherwise use gen128. Seal all final picks
+before scoring the excluded matches. No automatic promotion.
+
+**First checkpoint:** 58,759 attempts. Of 77 changes that improved a
+discovery search's local best, 10 failed the stress checks. All five
+searches have provisional candidates. These counts measure search activity,
+not accuracy. Challenge and final scores are pending.
+
 ## Comparison fixed before evaluation
 
 Use the [v2 gen128 control](elite80-v2.md) on the same 149 targets across 65
