@@ -51,3 +51,11 @@ aggregate notes after verification; no inputs, individual picks or weights.
 ## Launch after verified baseline
 
 The three adviser replays and [frozen Conductor](navigator-conductor.md) replay passed. Ten independent populations, 28 signals each. Setup SHA-256: 1915c23d9dae4697e826d38d6d3d00f80cc97bef64487366c7af3945ef99f630. Protocol: fdfffb59dbc752949af8a9003e80c89ae584b8668d75bdfff240501669276160.
+
+## 40-minute checkpoint · discovery only
+
+81,800,640 proposals including repeats; 78,640,980 rejected during discovery; 6,818,281 ingredient deletion comparisons.
+
+No veto or evaluation results used. Nominations are provisional.
+
+Checkpoint SHA-256: dbeb5a2d3fa17f0c221799c96a2e7981d921580db45044b63ad863cc3580b574.
