@@ -59,3 +59,11 @@ The three adviser replays and [frozen Conductor](navigator-conductor.md) replay 
 No veto or evaluation results used. Nominations are provisional.
 
 Checkpoint SHA-256: dbeb5a2d3fa17f0c221799c96a2e7981d921580db45044b63ad863cc3580b574.
+
+## 80-minute checkpoint · discovery only
+
+160,292,160 proposals including repeats; 153,129,343 rejected during discovery; 22,234,820 ingredient deletion comparisons.
+
+No veto or evaluation results used. Nominations are provisional.
+
+Checkpoint SHA-256: 5c595cd130f97276807f1343a726527968b2be0f95713f328be0d7944132bb6e.
