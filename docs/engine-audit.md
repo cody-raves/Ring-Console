@@ -476,3 +476,44 @@ promoted. The ongoing R4 pilot and all blind records are separate.
 - Final linked forecast batch SHA-256: `1365dd84225ee00e0e3124ad13af4cfb325a5b5c53ead63b8a019a6e6427bf07`
 - Relay forecasts SHA-256: `60113c5e50e2fb4460504b8b9598649fac2f80beb14dd6b57a5cc5020e000bb9`
 - Report SHA-256: `6a0cb07eb8871913ecfd2617790fd394e13ca9995b7106991b3cf2b7aec855fa`
+
+## Can Evolutionary Conductor beat the simplified calls? · protocol
+
+Dec 27, 2026. Independent, bounded follow-up to the running two-adviser
+experiment. No changes to that worker, the frozen models, the 40-pair R4
+pilot or the blind ledger. No new live predictions or automatic promotion.
+
+**Use the tournament archive, not the 443 games for fitting this selector.**
+V5 uses public development paths, including 227 development games in the
+local tables. Use the same 142 separate PL/Playoffs games above (73 World’s
+Edge, 69 Storm Point). V5 aggregates are known. This is historical
+cross-validation, not a pristine test set. Do not tune after scoring.
+
+- Predict R4 and R5 independently from measured prefixes ending at R3
+  and R4 respectively. Three choices: the exact single-screenshot Hybrid
+  V5 circle, Navigator direction, or the round specialist. For each of
+  the latter two, vote across the five frozen development rotations;
+  take the most frequent heading, breaking ties by the earliest voter.
+  Keep Navigator at 87.5% travel and V5 at its native center and radius.
+  Verify the adviser replays and V5 against prior seals.
+- Assign whole games deterministically to five folds within map by a
+  seeded hash, same folds for both rounds. Each rotation uses three
+  folds for discovery (two batches), one for an independent veto, one
+  for scoring. Every game contributes once per round to the score.
+- Start with V5. Evolve two exceptions per round and rotation: when
+  to use Navigator and when to use the specialist. Keep the original
+  28 context signals; add pre-call differences in direction, travel,
+  agreement and terrain relative to V5. Use the existing search and
+  rejection checks, including testing simpler rules. For each exception,
+  128 waves of 96 proposals each at limits of two, three and four terms.
+  Prioritize the stronger discovery rank if both fire, then Navigator.
+- Freeze both exceptions before the veto. On the veto fold require the
+  combined policy to switch at least twice, add hits without losing mean
+  IoU over V5, and match or beat a discovery-only one-condition alternative
+  on both measures. Otherwise keep V5 throughout that rotation. No retry.
+  Report the unrestricted nominee separately.
+- Seal decisions before pooled grading. Primary question per round:
+  more first picks at ≥80% IoU than V5 **without lower mean IoU**?
+  Count actual switches, hits gained/lost, map splits, hits available
+  among the three in hindsight and 95% paired intervals from 4,096
+  whole-game resamples of fixed picks. No best-of-three credit.
