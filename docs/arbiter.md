@@ -534,6 +534,13 @@ only 71 retained one among the six choices. For reversals this was 14
 of 23. No challenge results yet.
 [Predeclared protocol](https://github.com/cody-raves/Ring-Console/commit/d27eae76d7bd4f7a02799d9e78c53f9bcae2b01e).
 
+**V1 · 20-minute development check.** After 20,471,808 search attempts,
+the nominee hit 53/443 first picks at ≥80% IoU versus 44/443 for the
+frozen control. It hit 15/198 wide turns, including 5/31 reversals,
+versus zero for both control subsets. Six fewer hits elsewhere left
+nine extra overall. Mean IoU was 36.95% vs 36.42%. The first held
+archive challenge is scheduled for 06:57 UTC; no blind scores changed.
+
 ### Compass V3 · all 64 headings · December 27, 2026 UTC
 
 **Before launch.** Can one R5 pick from the full circle recover winners
