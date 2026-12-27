@@ -245,3 +245,48 @@ fitting, new distance choice, recursive substitution or automatic promotion.
   resamples and mean IoU. Show map results separately. Require a positive
   lower hit-rate difference bound and no loss of mean IoU for a follow-up;
   the fresh comparison is a pilot, not authorization to switch models.
+
+### Lean R4 · verified historical transfer results
+
+[Plan recorded before scoring](https://github.com/cody-raves/Ring-Console/commit/be7d68b996b4f86abba10d6371c19909105a7c00).
+No games excluded from the 142 eligible tournament matches. No R2–R4
+lookup matches at the audit tolerance. These are **not new blind matches**.
+They are separate from the 443 development games and have been examined
+in other studies. Controls are the frozen unified tracker throughout.
+
+| R4 | Tracked hits | Lean hits | Rescued / lost | Mean IoU tracked → lean |
+| --- | ---: | ---: | ---: | ---: |
+| World’s Edge | 0/73 | 6/73 | 6 / 0 | 36.08% → 43.92% |
+| Storm Point | 2/69 | 20/69 | 20 / 2 | 39.82% → 58.42% |
+| Combined | 2/142 (1.41%) | 26/142 (18.31%) | 26 / 2 | 37.90% → 50.97% |
+
+All 142 R4 calls changed. First-pick hit rate rose by **16.90 percentage
+points** (paired 95% interval +10.56 to +23.24). Mean IoU rose by 13.07
+points (+8.12 to +17.79). The benefit was larger on Storm Point.
+This supports the simpler R4 comparison, not a claim of 80% coverage.
+
+**R5 parity:** zero changes in 142 calls, 7/142 hits and 30.29% mean IoU
+for both. The tracker used the actual measured R4 for R5, never its
+earlier R4 guess. No speed or R5 improvement claimed.
+
+The R4 lock was read back before any R4 targets were queried, then the
+R5 lock before R5 targets. The saved report reproduced from both locks.
+33 synthetic and regression tests passed, including full screenshot
+sequences for the three supported maps, exclusions and score direction.
+
+- R4 batch SHA-256: `50a4d3c75310de7e7950839c530f382a885e2a1033eb3986e0b9ba443d5b6322`
+- R5 batch SHA-256: `388ddd42fbeb70bdbaf3ccc2bd6b1c4cb07f4cc7f546f6912faea5453715f1f8`
+- Transfer report SHA-256: `46a16b467afcfdca11d136255a376a0f7fca06489ea0d1ece2a7e35b23625fbb`
+
+### Fresh R4 pilot · registered, 0/40 at registration
+
+Only matches whose pre-connection cutoff is strictly after
+**2026-12-27 17:19:55.605204 UTC** can enter. Both calls are already
+part of the same frozen [trial](unified-benchmark.md) receipt. A separate
+read-only scorecard takes the first 40 eligible R4 pairs and reports
+aggregate results only after 40. The source console still shows its own
+results. Local receipts are not independent timestamps. No trial,
+model, blind ledger or deployed app was changed by this registration.
+
+Registration SHA-256: `ec2e292b2317355f7768d7a56d50e565ae66f40b2212ae71662b40507f60b133`
+Receipt SHA-256: `50a64bf3f1c53f35739266616535498628ddccff9d37c5261fbe09a81669bc05`
