@@ -190,3 +190,133 @@ to turn up to 15° in either direction. Exclude undefined rays. Even if
 both pass, they may hit different points, so this is a generous necessary
 condition only. Independently constructing rings around a destination
 does not require straight pulls. Use the existing two main cohorts only.
+
+### Backward generation: what failed?
+
+**A straight pull to a point inside R5 cannot explain most observed
+prefixes.** The R2→3 extension met the actual R5 disk in 44/133 ED
+and 49/142 tournament games. R3→4 passed in 131/133 and 142/142:
+that test is weak because the R4 center is often already in R5. Both
+passed in only 93/275 games. Even allowing ±15° and an extra four pixels
+of radius, both passed in 65/133 and 76/142 (141/275). No undefined rays.
+Projection onto a half-line and an angular calculation agreed. This
+rejects a universal simple rule, not curved paths or other planning.
+
+**Uniform draws also fail, in both directions.** Entries below are mean
+outward cosine minus its conditional null, ED / tournament. Positive
+means more outward than the feasible-angle control. These are not
+probabilities. Each grid rotates the observed vector, so it includes the
+observed orientation and conditions on its phase modulo half a degree.
+
+| Forward step | Forward residual | Reverse residual | Adjacent-shift cosine minus shuffle |
+|---|---:|---:|---:|
+| R2 → R3 | +.415 / +.414 | −.554 / −.496 | +.415 / +.382 |
+| R3 → R4 | +.359 / +.176 | −.485 / −.252 | +.202 / +.214 |
+| R4 → R5 | +.166 / +.133 | −.213 / −.174 | +.228 / +.240 |
+
+All six adjusted p-values ≤.0076 ED and ≤.0257 tournament. Requiring
+entire disks in bounds gave the same signs (adjusted p ≤.0246 across
+both sets); so did clear centers (p ≤.032). Clear-center denominators
+ED/tournament: 108/116, 120/135, 130/141. On the additional public
+games both maps retained the signs across all three checks. Adjacent
+shifts are more aligned than a within-map shuffle (unadjusted p ≤.0007
+on the two main sets), but the shuffle does not match local geography.
+
+These are alternative descriptions of **the same paths**. A radial bias
+can arise from endpoint preferences, boundaries beyond the masks or
+other constraints. Neither direction's larger residual identifies the
+order of computation. A joint distribution can be factored both ways.
+
+## Offline client and map evidence
+
+Static reading only, build 26772072. No game execution, process memory,
+server queries, code or binary redistribution. The executable was
+checked against the earlier local digest. Absence of an observed direct
+reference does not rule out dynamic calls, other versions or server code.
+
+- Two native generic circle samplers use a square-root radius transform
+  and a separate full-turn draw, consistent with uniform **area** given
+  independent uniform draws. An exported utility uses the equivalent
+  geometry. No link from standard ring generation to those native
+  helpers was established. Another generic script samples alternatives
+  for spacing and can fall back to the most separated one. It is not
+  evidence of a particular number of attempts for rings.
+- The two time-based radius lookups share interpolation behavior, not
+  center selection. The 64-entry field arrays are consistent with
+  realm-indexed state: a training script passes a realm, and the normal
+  client uses a field index separately from the stage. There is no basis
+  for interpreting 64 here as our heading count or a stored future chain.
+- The 0.2 entry accompanies the 2,000 radius in five ordinary presets
+  but 4,000 in two short-mode presets. Treating it as a hard cap on travel
+  **into R5** fails: 132/133 ED and 141/142 tournament exceed the cap;
+  130 and 139 still do after a four-pixel allowance. All pass the radius
+  ratio sensitivity. An additional 160/164 WE and 141/146 SP exceed it
+  with slack. This is consistent with the earlier [indexing discussion](r5-geometry.md);
+  no new assignment of the setting to an outgoing step is proven.
+
+Uniform disk draws predict 23.44% of shifts at or beyond 87.5% of
+available travel. Observed counts and mean squared travel:
+
+| Round | ED (133) | Tournament (142) | Mean square ED / tournament |
+|---|---:|---:|---:|
+| R3 | 87 | 94 | .751 / .775 |
+| R4 | 84 | 80 | .787 / .728 |
+| R5 | 55 | 72 | .666 / .703 |
+
+All adjusted p < .00001. Counts over nominal full travel from measurement
+or registration differences: ED 18/10/6; tournament 20/15/13 by round.
+The exact tests describe the idealized model, not measurement-corrected
+probabilities. This rules against using a raw unweighted uniform draw
+as a complete explanation. It does not exclude it as a proposal step.
+
+### Are the endings literally authored chains?
+
+An explicit control exists: some Arenas records link stage information
+and ending choices. Across 15 verified map exports, none of 674 ordinary
+survival ending records (including variants) contained links or a stage
+list. Among 435 authored disks on five base maps, only six decreasing
+radius pairs nest, all on Olympus, and **no three-disk chain** nests even
+allowing 250 world units per step. This only rules out using the raw
+disks literally. Assigning ordinary stage radii to distinct marker
+centers permits some triples, though none on Storm Point. Permitting
+the outer and inner centers to shift within a quarter of their marker
+radii permits triples on all five maps at 87.5% travel. This last check
+is a post-hoc sensitivity, not a claim about the algorithm.
+
+**Necessary-condition check:** number of games in which at least one
+authored ending disk intersects the measured circle; no alignment fitting.
+Use the same unscaled map registrations as Origin 04, convert the raw
+marker radii to map pixels, and compare XY separation to the sum of radii.
+
+| Set | R3 | R4 | R5 | R5 with 4 px slack | Marker center inside R5 |
+|---|---:|---:|---:|---:|---:|
+| Tournament WE (73) | 73 | 67 | 54 | 59 | 29 |
+| Tournament SP (69) | 55 | 31 | 19 | 23 | 5 |
+| Other public WE (164) | 164 | 155 | 118 | 121 | 70 |
+| Other public SP (146) | 112 | 69 | 40 | 43 | 9 |
+
+For the tournament misses remaining after slack, median nearest disk
+edge gaps were 37.6 px WE and 70.5 px SP (unadjusted separations).
+Do not require an ending in these exported regions: that condition is
+incompatible with many historical games. Map revisions, mode and
+unobserved procedural locations remain alternatives.
+
+## Decision and reproducibility
+
+Keep the 64-site mixed list as an **offline challenger**. Next compare
+one locked pick from each list with the same selector, separating gains
+from rescued options from losses where both lists contained a winner.
+Do not hard-filter on marker proximity, straight pulls or the 0.2 field.
+For mechanism research, distinguish an initial sample followed by
+rejection from scoring a group of alternatives; the helper alone cannot
+answer that question.
+
+Each digest below reproduced on a separate run. Two independent circle
+overlap implementations agreed on every ≥80% decision. Local receipts
+are not live prediction locks. Only aggregate documentation is published.
+
+- Protocol: `996b6a55ef6d90002d501fe559a9231b64d36e579167fb5f50eccabf20623f9b`
+- R5 menus: `48a1d2fa7ce16c7ae6b0338498930d04e1fe094638393f85b83c646d3d8c6aae`
+- Main report: `e012684a1263b17826238d0dad50b95f6e8e66bd7141d28ccb0dadf4135f6666`
+- Endpoint and availability check: `cff2800f17c2953f0ab099a5a5538cdc287a994096a9b47742c0d2683529dfda`
+- Public replication: `5b1ea45ca843b12098fda7a0f0191a8ccf7873d273082e653ca8e321f8be94a3`
