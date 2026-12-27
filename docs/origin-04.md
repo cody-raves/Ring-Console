@@ -58,3 +58,24 @@ single-point access without requiring an obstruction estimate. Keep XY
 and 128-point distance limits, fallback and candidate pairs unchanged.
 Include a 90° rotation control for each. These are exploratory, not
 replacements for the registered joint test.
+
+### Exploratory diagnostic after the primary replay
+
+The combined rule gained one hit and lost one. The full 64-direction
+menu contained an 80% IoU option in 206/275 historical games, but the
+two-site menu in just 36. Before examining the rest of the menu:
+
+- Trace the loss of available winners through 2D openness, similar
+  openness, angular separation and truncation to the two sites.
+- Measure all 64 sites. At the heading closest to the observed R5
+  direction, compare the score to all other headings ≥90° away with
+  comparable 2D openness (same thresholds as above). Report the mean
+  within-game percentile with half credit for ties; one vote per game.
+  As a check compare also to the reflection across the incoming direction
+  (nearest grid heading, ≥90° separation and same openness gates).
+  This uses the measured direction for diagnosis, **not** prediction.
+- Without any adjustment or pruning, separately report first-pick results
+  for choosing the highest score among available directions, with 2D
+  ordering to break ties and fallback when no site has support. Report
+  availability. Test the same signals against a 90° rotation. No tuning
+  or promotion based on these reused matches.
