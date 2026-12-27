@@ -663,6 +663,26 @@ six. All 25 gains came from the 229 games with no winning shortlist
 option. Against fixed V1 it gained 29 and lost 13. The replacement has
 not yet faced its own held archive challenge.
 
+**V3 · second archive challenge, 08:14 UTC — veto.** After 11,706,368
+proposals since the restart, the rule recovered 39 of 229 extra
+opportunities in development (66/443 hits overall). It recovered **none
+of 17** in the next 35 previously studied archive games held out of
+this search. The full grid offered 22 winners versus five on the shortlist.
+
+| Selector | First pick ≥80% IoU | Wide hits | Reversal subset | Mean IoU |
+| --- | ---: | ---: | ---: | ---: |
+| Frozen joint selector | 2/35 | 0/12 | 0/4 | 41.07% |
+| Fixed V1 adviser | 1/35 | 1/12 | 1/4 | 40.42% |
+| Same V3 ranking, six choices | 1/35 | 1/12 | 1/4 | 30.80% |
+| V3 all 64 | 1/35 | 1/12 | 1/4 | 30.39% |
+
+All three Compass variants hit the same reversal. V3 went outside the
+six on 23 games without a hit. Against the joint control it gained one
+hit and lost two. It missed the two-net-hit requirement, regressed on
+mean IoU and lost more than one hit on World’s Edge. That rule was
+retired. The third search is running; the last challenge and final
+check are due at 08:54 UTC. No live blind scores or models changed.
+
 ### Conductor · R5 adviser selection · December 27, 2026 UTC
 
 **Before launch.** Can a selector learn when to switch advisers and beat
