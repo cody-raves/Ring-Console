@@ -316,6 +316,31 @@ and one full development fit tried 2,304 Genesis and 49,152 Arbiter
 proposals in total. No reserved challenges, live data or blind scores
 were used. [Protocol before scoring](https://github.com/cody-raves/Ring-Console/commit/597e214fceb510a49f543cfbac632e12e08f83bd).
 
+### R5 sector first · protocol · December 27, 2026 UTC
+
+Lock travel at 7/8 of the available shift and radius at half of R4.
+Partition the 64 headings into eight consecutive 45° sectors of eight,
+relative to the closest heading to R3→R4 (forward offsets −4 through +3).
+Genesis and Arbiter independently learn to select a sector containing an
+80% option, then rank the eight angles inside it. For training the fine
+step, use one best sector per development game with a reachable winner.
+At test time both decisions use R1–R4 and the map only. Combine ranks at
+each step; ties favor continuation, then compass order. The fine step
+cannot change sectors. No fallback, retries or model promotion.
+
+Train on the same 443 public development games. After the separate timed
+run finishes, evaluate on the other 155 eligible public games: 106 earlier
+and 49 latest, separately identifiable. These are held out from both
+direction experiments, not project-untouched or fresh live games. Do not
+use the timed run's predictions, feedback or results to fit or select.
+Exclude the 142 previously tested tournament games and all live matches.
+
+Primary: one joint first pick at ≥80% IoU per game versus the frozen
+single-stage joint ranking on the same games. Also compare straight
+continuation, the two individual searches, sector availability and
+agreement with the nearest true bearing. Count every game, including
+those with no winning angle. Seal both decisions before scoring.
+
 ### Genesis V3 + Arbiter V2 · round-specific pilot · December 27, 2026 UTC
 
 The pilot learned R3, R4 and R5 separately. It compared 64 headings across
