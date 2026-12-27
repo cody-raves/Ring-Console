@@ -1,5 +1,7 @@
 # Origin 02 · elimination before selection
 
+Follow-up: [Origin 03 · comparing similarly open regions](origin-03.md).
+
 Registered December 27, 2026 before fitting or scoring. [Origin 01](origin.md)
 ranked a real turn against its reflection after reveal. Here, every menu,
 group and pick must be defined from the visible prefix before grading.

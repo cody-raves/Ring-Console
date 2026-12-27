@@ -92,6 +92,7 @@ offset within sector. Score exact region of actual bearing, proposed
 region containing any kept ≥80% IoU option, first-pick ≥80% IoU and
 mean IoU. Include unreachable games. Compare full versus terrain;
 report paired gains and losses, no model promotion or best-of credit.
+Report this separately from conditional pair tests.
 
 ## Implementation freeze
 
@@ -100,4 +101,83 @@ matching, input rotation, held-target gates and unmatched outcomes.
 Origin 02's manifest was checked unchanged. Local implementation manifest
 SHA-256: `300c50e2d76d1344539a106a962ba6f52441da095492c2d5844dd67c82de107d`.
 Only aggregate notes and checksums are published.
-Report this separately from conditional pair tests.
+
+## Verified results
+
+[Plan](https://github.com/cody-raves/Ring-Console/commit/bb29cb321d0bb6e0bf93461c99f9f7945bda5965)
+and [implementation freeze](https://github.com/cody-raves/Ring-Console/commit/5bc0c664fad512ed2b1ae16d26fee1f09f72d681)
+preceded grading. All fits, locks and results reproduced. No promotion.
+
+**No individual explanation passed all R4 checks.** Continuation came
+closest (ED Holm p=.0406). With boundaries shifted 22.5° it scored
+54/109 on tournament games, failing the positive-direction check. This
+shift also changes which matches qualify. Inward had the opposite sign
+on ED; we did not reverse it after seeing results. Future room tied
+frequently and did not beat the terrain fit on ED (Holm p=.608).
+Support had only seven and five decisive comparisons. Inward and support
+both had adjusted p=1. Where inward and continuation disagreed,
+continuation won 41/60 ED and 43/72 tournament comparisons.
+
+### Matched R4 comparisons only
+
+236/310 development games contributed one R4 pair (234 with shifted
+boundaries). Pairing was possible in 117/133 ED and 134/142 tournament
+games. The observed direction fell in a pair on **75 and 108** games;
+58 and 34 were unmatched. No undefined bearings. The matched sectors
+differed on average by 1.30 and 0.98 percentage points of disk clearance,
+and 0.57 and 0.23 points of path clearance. Comparable is not identical.
+
+Wins/losses/ties for the stated clue; half-credit rate. Strict and shifted
+are sensitivity checks. Last column: mean paired log gain in nats for a
+single-clue fit over terrain / over the same fit with a rotated signal.
+A fit can learn a negative weight. Positive gain does not imply that the
+stated direction won.
+
+| Cohort and clue | Main | Rate | Strict | Shifted | Fit gains |
+|---|---:|---:|---:|---:|---:|
+| ED continuation | 48/27/0 | 64.0% | 39/16/0 | 53/27/0 | 0.0337 / 0.0473 |
+| ED future | 21/15/39 | 54.0% | 11/9/35 | 26/19/35 | -0.0123 / 0.1048 |
+| ED inward | 26/49/0 | 34.7% | 15/40/0 | 23/57/0 | 0.0568 / 0.0711 |
+| ED support | 3/4/68 | 49.3% | 1/1/53 | 9/4/67 | 0.0001 / 0.0013 |
+| tournament continuation | 63/45/0 | 58.3% | 57/36/0 | 54/55/0 | 0.0077 / 0.0109 |
+| tournament future | 20/8/80 | 55.6% | 14/5/74 | 13/12/84 | 0.0145 / 0.3187 |
+| tournament inward | 49/59/0 | 45.4% | 40/53/0 | 55/54/0 | 0.0023 / 0.0223 |
+| tournament support | 3/2/103 | 50.5% | 0/1/92 | 3/3/103 | -0.0001 / -0.0010 |
+
+The **combined model check passed**: ED paired log gain +.0539 nats
+(95% interval +.0016 to +.1031, p=.0151), tournament +.0201
+(−.0178 to +.0573, p=.1485; the replication gate required positive sign
+only). Combined chose 48/75 and 66/108 correctly, versus terrain's
+33 wins with 11 ties and 35 wins with 47 ties. These are conditional
+comparisons, not eight-way or first-pick accuracy. The tournament
+uncertainty includes no improvement.
+
+### Whole-game outcomes
+
+Terrain-only → combined. Region = sector containing measured bearing.
+Option = chosen sector contains a kept ≥80% IoU heading. Hit = the one
+locked circle reaches that threshold. No oracle sector or angle supplied.
+
+| Round and cohort | Region | Option | Hits | Gained/lost | Mean IoU |
+|---|---:|---:|---:|---:|---:|
+| R3 ED (133) | 36 → 57 | 45 → 71 | 22 → 43 | 23/2 | 51.4% → 62.3% |
+| R3 tournament (142) | 44 → 65 | 52 → 76 | 26 → 40 | 20/6 | 50.4% → 60.9% |
+| R4 ED (133) | 7 → 14 | 7 → 17 | 0 → 7 | 7/0 | 23.2% → 28.6% |
+| R4 tournament (142) | 17 → 21 | 19 → 23 | 5 → 8 | 4/1 | 26.2% → 30.2% |
+| R5 ED (133) | 20 → 18 | 15 → 16 | 8 → 4 | 3/7 | 30.1% → 30.7% |
+| R5 tournament (142) | 19 → 27 | 10 → 23 | 2 → 8 | 7/1 | 25.0% → 32.5% |
+
+The R4 all-game selector located the actual sector in just 14/133 and
+21/142. It also fell below Origin 02's historical first-pick counts
+(27 and 17); the methods and training samples differ. Do not use the
+paired advantage to justify replacing a predictor. A boundary-independent
+test of continuation on new data would address the largest unresolved
+sensitivity. This study cannot identify the server's placement logic.
+
+### SHA-256 receipts
+
+- Protocol: `e4494ffbe3b0b6a11ca9ebb798f1551228c9bd09df7512844ee40115144baae5`
+- R3: `36195cbd7afc1544a3c657d1dfa1f33a1812967f90158ce64596decc66207a10`
+- R4: `4a47bec7001b0cd04816f074677c93e48d5f59dca03abd3960edfdc902a9e7f8`
+- R5: `e81f0114a00482376475b98304d6775b976f9572edf70f256fe559d7e6457e76`
+- Report: `d495af0b9d4d5bccb7779244f0d9170da8ab96cb9a89b3ab48d89498c125aa31`
