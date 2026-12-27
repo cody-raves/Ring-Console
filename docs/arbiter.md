@@ -247,6 +247,31 @@ historical references. This is an archive comparison, not fresh blind
 evidence. Keep 7/8 as a control for testing direction selection. No
 training, live changes, challenge data or promotion.
 
+### R5 direction only · protocol · December 27, 2026 UTC
+
+Before tournament scoring: hold the R5 radius at half the measured R4
+radius. Move the center exactly 7/8 of the available distance at one of
+64 compass headings. No center option or distance correction. Use only
+the map and R1–R4 to predict. Genesis V3 evolves directional rules and
+Arbiter independently searches context-dependent heading rankings.
+**Primary pick:** lowest sum of the two ranks, with ties favoring
+continuation of the last move, then compass index. Each model separately
+and straight continuation are diagnostics. The main comparison keeps the
+prior five-rule grid bearing at 7/8 travel. No best-of-two credit.
+
+Fit on 443 public archive games (216 earlier references and 227 discovery).
+Report five-fold development checks separately. Freeze all tournament
+picks before scoring any of the 142 eligible Pro League and Playoffs
+matches (73 World's Edge, 69 Storm Point). Exclude mixed aliases, flagged
+captures and near-duplicate openings. No E-District tournament sample.
+These historical matches are unseen by the new selectors but were studied
+elsewhere in the project. No timed challenge, final or live blind scores.
+
+Count one first pick with ≥80% IoU per game, including games where no
+heading can win in the denominator. Report mean IoU, available winners
+and paired whole-game intervals separately. One evaluation, no retuning
+on tournament results and no automatic promotion.
+
 ### Genesis V3 + Arbiter V2 · round-specific pilot · December 27, 2026 UTC
 
 The pilot learned R3, R4 and R5 separately. It compared 64 headings across
