@@ -83,3 +83,15 @@ R5: 200 checkpoints verified; 8,889,120 proposals including repeats.
 Training only (40.0 minutes): 213/1,329 first picks at ≥80% IoU vs 102 straight. Training appearances overlap; no held-out result yet.
 
 Wide turns in training: 60/594 hits.
+
+## Navigator specialists: 80-minute checkpoint
+
+R4: 399 checkpoints verified; 17,591,520 proposals including repeats.
+
+Training only (80.0 minutes): 316/1,329 first picks at ≥80% IoU vs 78 straight. Training appearances overlap; no held-out result yet.
+
+R5: 399 checkpoints verified; 17,760,480 proposals including repeats.
+
+Training only (80.0 minutes): 219/1,329 first picks at ≥80% IoU vs 102 straight. Training appearances overlap; no held-out result yet.
+
+Wide turns in training: 64/594 hits.
