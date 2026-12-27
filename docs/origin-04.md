@@ -1,5 +1,7 @@
 # Origin 04 · Does local 3D terrain break a directional tie?
 
+Next: [Origin 05 · preserving winners and testing reverse generation](origin-05.md).
+
 **No improvement in the registered test.** The joint rule changed 13
 of 275 calls, with one new ≥80% hit and one lost. This is a diagnostic
 against a simple 2D baseline, **not** the deployed model's accuracy.
