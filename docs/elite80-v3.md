@@ -317,6 +317,12 @@ still have provisional candidates. The cumulative leader-change count
 stayed at 85 between batches 121 and 174. These numbers describe discovery
 only; challenge and outer accuracy are pending.
 
+**Half-hour update (34 minutes):** 232 verified batches and 13,556,744
+attempts. Two new leaders broke the earlier plateau, bringing the total to
+87 leader changes across the five searches. Stress checks rejected 1,868
+of 12,491 local improvements. All five candidates remain provisional; no
+held-game results yet.
+
 ### Genesis Forge · ingredient discovery pilot
 
 **Forge generated new measurements and tests, but did not improve selection.**
