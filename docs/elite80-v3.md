@@ -340,6 +340,29 @@ rose to 38.4% and mean IoU to 55.7%. All five gained 1–4 net R5 hits over
 gen128 at each tested strength. The discovery subsets overlap; the one-shot
 challenge and held-match scores remain pending.
 
+**Final result: keep gen128.** The two-hour run completed 790 verified
+batches and 46,293,857 recipe attempts, including repeats. The search
+changed leaders 98 times. Stress checks rejected 6,469 of 42,392 local
+improvements. The leaders reached 39.0% first-pick hits on overlapping
+discovery subsets. That gain did not carry over to held-out matches.
+
+Two of five finalists passed the one-shot challenge. The other three
+reverted to gen128 for 54 of 93 targets. Of the remaining 39 picks,
+32 changed. One crossed 80% IoU upward and three dropped below it.
+The sealed results cover 40 archive matches, not a new live blind test.
+
+| Held-out targets | gen128 hits | Genesis hits | gen128 mean IoU | Genesis mean IoU |
+| --- | ---: | ---: | ---: | ---: |
+| All | 17/93 (18.3%) | 15/93 (16.1%) | 47.7% | 46.3% |
+| R3 | 14/40 | 12/40 | 63.1% | 61.6% |
+| R4 | 2/34 | 2/34 | 35.8% | 34.8% |
+| R5 | 1/19 | 1/19 | 36.5% | 34.5% |
+
+Fallback alone does not explain the R5 tie. Ten picks fell back, one
+approved pick stayed the same, and eight changed. Two of those eight
+improved overlap and six lost overlap; none crossed the 80% threshold.
+The challenge, final picks and report were verified. No model was promoted.
+
 ### Genesis Forge · ingredient discovery pilot
 
 **Forge generated new measurements and tests, but did not improve selection.**
