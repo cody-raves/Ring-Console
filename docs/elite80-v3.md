@@ -99,6 +99,45 @@ before replay. The two primary checks are the number of opening-only paths
 that still offer an 80% R5 candidate and the number that actually pick one
 first. Earlier-round hits and mean IoU are reported to show the trade-off.
 
+### Results: more options survived, but the first pick still missed
+
+| Opening-only R5 check | v3 | With future bonus |
+|---|---:|---:|
+| Geometrically possible after R3 | 19/32 | 19/32 |
+| Winning R5 available after R4 | 3/32 | 5/32 |
+| Development games with a winning option | 3/19 | 4/19 |
+| Historical games with a winning option | 0/13 | 1/13 |
+| First pick at 80%+ IoU | 0/32 | 0/32 |
+| Mean R5 IoU | 4.96% | 6.35% |
+
+All three previously reachable R5s remained reachable. The two extra options
+were on Storm Point (development) and World's Edge (historical). This is
+a small descriptive gain, not evidence of reliable improvement. The paired
+95% whole-game bootstrap interval for the R5 mean IoU change was about
+−0.04 to +3.32 percentage points.
+
+We replayed the five reachable paths and sorted the 513 R5 candidates by
+their original scores. The first 80% winner ranked **44th, 152nd, 177th,
+185th and 375th**. None made the spaced top five either. Four misses
+required changing both heading and travel distance. Turning alone would
+have fixed the other one. These checks used the reveals after the picks,
+not as inputs to the ranking.
+
+| Opening-only performance | v3 hits | Bonus hits | v3 mean IoU | Bonus mean IoU |
+|---|---:|---:|---:|---:|
+| R3 | 17/65 | 17/65 | 56.10% | 57.01% |
+| R4 | 3/52 | 3/52 | 16.81% | 17.06% |
+| R5 | 0/32 | 0/32 | 4.96% | 6.35% |
+| Development | 14/93 | 13/93 | 34.14% | 33.92% |
+| Historical check | 6/56 | 7/56 | 26.86% | 29.32% |
+| Combined | 20/149 | 20/149 | 31.40% | 32.19% |
+
+With measured prefixes the bonus reduced first-pick hits from 22 to 20
+out of 149. All measured R5 picks remained identical as required. We are
+not promoting this variant. The next test should distinguish choices that
+merely leave a winning option from choices that a later selector can rank
+highly, using predicted parents from other training folds.
+
 ## Comparison fixed before evaluation
 
 Use the [v2 gen128 control](elite80-v2.md) on the same 149 targets across 65
