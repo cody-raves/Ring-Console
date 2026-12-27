@@ -1,5 +1,7 @@
 # Origin map controls · are ending markers different?
 
+Next: [3D connectivity, access and obstruction vs placement](origin-04.md).
+
 **Do not add a blanket exclusion, shallowness rule or 2D obstruction
 tie-breaker.** These are exploratory static-map comparisons, not predictions.
 They used no match records, reserved labels or live data. No models changed.
