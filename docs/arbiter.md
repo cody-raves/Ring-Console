@@ -699,6 +699,23 @@ mean IoU and lost more than one hit on World’s Edge. That rule was
 retired. The third search is running; the last challenge and final
 check are due at 08:54 UTC. No live blind scores or models changed.
 
+**V3 · third search, 08:38 UTC — development only.** After 16,089,088
+proposals since restart, the leader had not improved in 520 waves.
+Allowing all headings gained 27 hits and lost nine versus the same
+ranking restricted to six. Of those gains, 26 came from the 229 games
+where no shortlisted direction could win. Against fixed V1 the full
+ranking gained 29 and lost eight.
+
+| Selector | First pick ≥80% IoU | Wide hits | Reversal subset | Mean IoU |
+| --- | ---: | ---: | ---: | ---: |
+| Frozen joint selector | 44/443 | 0/198 | 0/31 | 36.42% |
+| Fixed V1 adviser | 53/443 | 15/198 | 4/31 | 36.84% |
+| Same V3 ranking, six choices | 56/443 | 19/198 | 6/31 | 37.08% |
+| V3 all 64 | 74/443 | 23/198 | 6/31 | 38.23% |
+
+The extra reach added four net wide-turn hits but no net reversal hits
+versus the restricted ranking. The third archive challenge is pending.
+
 ### Conductor · R5 adviser selection · December 27, 2026 UTC
 
 **Before launch.** Can a selector learn when to switch advisers and beat
