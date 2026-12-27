@@ -202,6 +202,41 @@ Training budgets and defaults differed; this does not isolate the effect
 of any one change. R4 before veto warrants a separate test, not retrospective
 selection. No promotion or changes to frozen models or blind scores.
 
+### Why the rejected R4 rules looked promising
+
+Replaying the five frozen nominees **before** the veto found 23 first-pick
+hits in 227 held R4 targets versus 16 for the previous grid selector.
+They gained 19 hits and lost 12. The net difference by held group was
+−3, +3, +7, +2 and −2. By map it was +5 on Storm Point, +2 on E-District
+and zero on World's Edge. The paired 95% interval for the hit-rate change
+was −1.76 to +7.93 percentage points (4,096 whole-match draws, fixed picks).
+
+What happened when one signal family was removed without refitting?
+Each row compares the full nominee with its own reduced version, **not**
+with the previous grid. Positive differences favor keeping the family.
+
+| Family removed | Picks changed | Hits without family | Net hits from keeping it | Mean IoU change from keeping it |
+| --- | ---: | ---: | ---: | ---: |
+| Room for a later ring | 98 | 12 | +11 | +5.54 pp |
+| Terrain | 122 | 13 | +10 | +1.78 pp |
+| Travel distance | 88 | 15 | +8 | +3.50 pp |
+| Joint movement | 74 | 19 | +4 | +0.43 pp |
+| Location | 42 | 19 | +4 | +3.10 pp |
+| Direction | 42 | 23 | 0 | −0.12 pp |
+
+The room signal samples possible smaller rings against the obstruction
+mask; it never reads a future reveal. Several families encode related
+information, so effects overlap and cannot be summed. The standalone
+direction result does not rule out heading information in other signals.
+
+Four rules failed to add calibration hits against proportional continuation.
+The fifth gained seven there but lost two on its held group against that
+same baseline. All five failed at least one individual removal check.
+The actual fallback scored 13/227. This is a post-hoc diagnosis on reused
+archive data, not grounds to override the veto. A useful next comparison
+would hold the fallback fixed and test room, terrain and travel together
+on different matches.
+
 ## Progress
 
 **Four minutes · discovery only.** After 114 verified batches (933,888
