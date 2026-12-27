@@ -52,6 +52,29 @@ or falls back to the fixed method. The final report also shows the nominee
 even if vetoed, available winners, missed chances and paired uncertainty
 from resampling matches. No automatic promotion.
 
+## Matched 513-candidate pilot
+
+This separate archive experiment asks whether Arbiter can put an 80% IoU
+winner first when it can choose from the full Genesis grid. The grid has
+one center and 64 directions at each of eight distances. Neither selector
+can shift its pick after seeing the outcome.
+
+Five groups of 48, 46, 45, 44 and 44 matches partition the 227 discovery
+games by map and season split. For each group, both selectors start fresh
+on the other four groups with the same search budget: up to 2,048 proposals
+each. Each held match contributes one next-ring pick for R3, R4 and R5.
+All groups' first choices and runner-up explanations are sealed before
+pooled scoring. A third control takes the grid point closest to continuing
+the last movement within the allowed distance.
+
+This compares two complete selectors, not candidate count alone. The
+11-choice selector can use method identity and agreement. Grid choices
+use geometry, movement, terrain and room for the next ring, with a default
+based on the best fixed continuation rank in training. The menus retain
+their native radius rules, including a small R3 difference. Neither pilot
+arm borrows the timed run's leader. No challenge or final results, live
+captures or blind scores enter this pilot.
+
 ## Progress
 
 **Four minutes · discovery only.** After 114 verified batches (933,888
