@@ -667,6 +667,17 @@ V1 and two from Genesis. First picks reached 80% IoU on 82/443 versus
 versus 23/198, including 8/31 versus 6/31 reversals. Development only.
 First archive challenge due 07:34 UTC; finish 08:54 UTC.
 
+**Conductor · development plateau, 07:28 UTC.** Across 443 games,
+Conductor chose a different adviser 100 times but changed the actual
+heading only 63 times. Those changes added nine first picks at ≥80% IoU
+and lost none versus frozen V3: five gains from the joint selector,
+two from Compass V1 and two from Genesis. That is 83/443 (18.7%) versus
+74/443 (16.7%), with mean IoU of 39.46% versus 38.27%. The extra hit
+since the restart report came from the joint selector. The last
+improvement was at wave 117; no further improvement through wave 2,384
+(19,529,728 attempts). No archive challenge has been decided yet.
+These are training results, not live blind scores.
+
 ### Genesis V3 + Arbiter V2 · round-specific pilot · December 27, 2026 UTC
 
 The pilot learned R3, R4 and R5 separately. It compared 64 headings across
