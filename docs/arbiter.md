@@ -577,4 +577,18 @@ and R5 regressed. The rule was retired.
 **After the veto · training only.** At 2,824 verified batches (23,134,208
 attempts), the replacement from batch 2,633 picked 93 of 128 available
 winners across 681 targets, versus 76 fixed. Mean IoU was 43.11% versus
-40.48%. The third challenge and final comparison are still pending.
+40.48%. It remained the training leader through batch 4,065 (33,300,480
+attempts, possible repeats).
+
+**120 minutes · third challenge veto.** On 35 different archive matches,
+23/105 targets had an 80% option. The selector hit 11 versus 12 fixed,
+with 42.09% versus 42.20% mean IoU. It gained one R5 hit but lost two
+R4 hits. Both total hits and mean overlap fell, and dropping the best
+match left a two-hit deficit. The fixed forecast was retained.
+
+**Final audit · 49 later matches.** No option reached 80% on 110 of
+147 targets. On R5, the rejected proposal hit 8/49 at 44.88% mean IoU
+versus 9/49 at 43.57% after fallback; 13/49 had a winning option.
+Across all rounds the proposal's mean gain was 3.84 points (paired 95%
+interval −0.07 to +7.44). Both that interval and the hit-rate interval
+include zero. See the [final comparison](#two-hour-result--december-27-2026-utc).
