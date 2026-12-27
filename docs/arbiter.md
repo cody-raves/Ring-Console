@@ -793,6 +793,29 @@ added three hits. None of the 57 changes lost a hit. First picks at
 ≥80% remained 84/443 versus 74/443; mean IoU remained 40.32% versus
 38.27%. This is a training plateau, not evidence of a held-out gain.
 
+**Conductor · second archive challenge, 08:14 UTC — veto.** The rule
+changed adviser 17 times but changed the actual heading only eight
+times. Those eight switches gave up all three of fixed Compass V3’s
+hits and gained none. Three Genesis switches cost two hits, four V1
+switches cost one, and one Arbiter switch changed neither count.
+
+| Selector | First pick ≥80% IoU | Wide hits | Reversal subset | Mean IoU |
+| --- | ---: | ---: | ---: | ---: |
+| Fixed Compass V3 | 3/35 | 2/12 | 2/4 | 39.67% |
+| Conductor | 0/35 | 0/12 | 0/4 | 37.80% |
+
+At least one adviser offered a winner in six games. The rule failed
+the net-hit, mean and wide-turn requirements and lost more than one
+hit on World’s Edge. These are previously studied historical matches
+held out of the search, not live blind scores.
+
+**Third search · development only, 08:32 UTC.** After 50,855,936
+proposals since restart, the replacement hit 81/443 versus 74/443
+for fixed V3, with mean IoU of 39.72% versus 38.27%. Of 231 choices
+of another adviser, 54 changed direction, gaining eight hits and
+losing one. Both hit 23/198 wide turns, including 6/31 reversals.
+The last challenge and final check are due at 08:54 UTC.
+
 ### Genesis V3 + Arbiter V2 · round-specific pilot · December 27, 2026 UTC
 
 The pilot learned R3, R4 and R5 separately. It compared 64 headings across
