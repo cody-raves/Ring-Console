@@ -311,27 +311,62 @@ discovery search's local best, 10 failed the stress checks. All five
 searches have provisional candidates. These counts measure search activity,
 not accuracy. Challenge and final scores are pending.
 
-### Genesis Forge · separate ingredient discovery
+**24-minute checkpoint:** 174 verified batches, 10,169,299 recipe attempts.
+Of 9,391 local improvements, 1,376 failed stress checks. All five searches
+still have provisional candidates. The cumulative leader-change count
+stayed at 85 between batches 121 and 174. These numbers describe discovery
+only; challenge and outer accuracy are pending.
 
-Can a selector invent a useful measurement instead of reweighting the same
-27 inputs? Forge will sample the static terrain mask directly. It can choose a
-bearing, rotate a window, vary its width and radial extent, measure the share or
-arrangement of open samples, and contrast two regions. A candidate might have
-plenty of open ground overall but very little along its incoming trajectory.
-The search can test whether that distinction changes the first pick.
+### Genesis Forge · ingredient discovery pilot
 
-The pilot uses the same 40 development games and five nested splits, independently
-of the timed run. Only measured earlier rings, candidate geometry and the
-pinned map are available to the measurement program. Discovery results can
-change the next measurement and which counterexample to try. They cannot
-change the pass criteria. Test spatial perturbations, simpler rivals, the
-opposite sign and dependence on any single block of matches. Compare to
-gen128; keep a separate control using only the existing ingredients.
+**Forge generated new measurements and tests, but did not improve selection.**
+It reached 80% IoU on 15 of 93 first picks versus 17 for gen128. This is a
+measured-prefix replay on 40 development games, not a new blind test. It
+ran separately from the two-hour search.
 
-One sealed nomination per split, a single challenge with the same vetoes
-as the timed experiment, then sealed outer picks. Use gen128 on rejection.
-The held games are reused archive data, not new blind evidence. No live
-forecasts, saved weights or updates to the running search.
+A measurement reads the static terrain mask inside each candidate circle.
+It chooses a bearing relative to movement, an earlier heading or the map
+center, then a window over 24 spokes and six sampling depths. It can count
+open samples, completely open rays or transitions between blocked and open
+ground. It can also subtract one window's reading from another. Open sample
+share is not an estimate of land area.
+
+**How rejection informed the next test.** Each of five searches proposed
+16 measurements per generation for eight generations. A proposal had to
+improve first-pick hits over gen128 even without any one discovery block,
+without losing hits in any round or lowering mean IoU. Forge tested the
+opposite sign, ±25% strength, ±15° rotations and a change of radial extent
+chosen from the rotation results. It also tried simpler versions where
+possible. If a simpler measurement matched or beat the original, the simpler
+one could enter the next generation for its own tests.
+
+Of 640 proposals across the five searches, 219 passed the initial checks
+and 45 survived the additional tests. Of 87 targeted follow-ups to rejected
+ideas, 15 survived. In one case the search replaced a count of terrain
+transitions with the share of open samples while retaining a corridor
+measurement. This simpler contrast passed its challenge. The experiment
+does not establish that adaptive follow-ups outperform fresh proposals.
+
+**Evaluation.** Each split reserved whole games for a one-shot challenge
+and a separate outer evaluation. A control tested each of the 27 existing
+inputs individually with the same strength choices. Both arms sealed all
+challenge picks before challenge scoring, used the two-hour run's vetoes
+and fell back to gen128 on rejection or no nominee. Outer picks were sealed
+before final scoring. Neither held group supplied feedback to its search.
+The control was not matched for search budget or spatial tests.
+
+| Selector | Challenge passes / nominees | Changed picks | R3 / 40 | R4 / 34 | R5 / 19 | Total / 93 | Mean IoU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| gen128 | — | — | 14 | 2 | 1 | 17 | 47.66% |
+| Existing-input control | 2 / 3 | 13 | 14 | 3 | 1 | 18 | 48.33% |
+| Forge | 3 / 4 | 10 | 12 | 2 | 1 | 15 | 47.35% |
+
+Nine of Forge's ten changed picks were R3, one was R4 and **none was R5**.
+Two R3 hits dropped below 80%, and no miss became a hit. The control gained
+one R4 hit. Neither result warrants promotion. A useful next check for R5
+is to measure whether an ingredient changes the ordering of the leading
+candidates at all, before spending more cycles on it. No saved model or
+blind score changed.
 
 ## Comparison fixed before evaluation
 
