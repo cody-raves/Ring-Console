@@ -138,6 +138,36 @@ not promoting this variant. The next test should distinguish choices that
 merely leave a winning option from choices that a later selector can rank
 highly, using predicted parents from other training folds.
 
+## Follow-up: learn which paths make winners recognizable
+
+This comparison starts from the same R2 opening and the frozen future-bonus
+selector. Keep the first choice plus spaced alternatives at R3 and again at
+R4, giving eight by eight paths. Each path uses its own predicted parents.
+The original path is always included. Score all 513 R5 candidates per path
+with the unchanged R5 selector. No reveal enters the path generator.
+
+Compare two learned signals on these identical paths:
+
+- **Available:** credit a path if any R5 candidate reaches 80% IoU.
+- **Rank-aware:** give zero without a winner, otherwise give
+  1 / log2(1 + rank) for the first winner in the raw ranking. A first-place
+  winner gets full credit. This is a training target, not an evaluation hit.
+
+Both models use the same features and regularization. Each path describes
+the previous locations, headings, distances, the final first pick and how
+strongly the final selector prefers it. Both pay the same penalty for
+departing from the earlier top picks. One path is selected before scoring;
+no credit for the best of 64.
+
+Only development matches with a measured R5 supply labels. To make each
+training example, exclude both its own match block and the outer evaluation
+block from the model generating its paths. The final training pass excludes
+each example's own block. Keep the historical games out of all training.
+Primary outcome: first-pick R5 hits across all 32 available R5s. Also report
+R5 reachability, the best possible results among the paths as hindsight
+diagnostics, and the cost to earlier rings. This is an opening forecast
+only, not a change to measured-prefix or blind calls.
+
 ## Comparison fixed before evaluation
 
 Use the [v2 gen128 control](elite80-v2.md) on the same 149 targets across 65
