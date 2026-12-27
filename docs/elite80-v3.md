@@ -200,6 +200,35 @@ on historical checks. The three available R5 winners on selected paths ranked
 is to isolate the R5 first choice with measured R4 and compare it to simple
 movement controls. All results here are archive replays, not fresh blind tests.
 
+## Measured R4: does a learned first pick beat simple movement?
+
+We used the same measured histories, 513 positions and predicted radius for
+every rule. The movement rules take the nearest grid point to the specified
+move. All learned first picks come from the existing sealed evaluations.
+
+| R5 first pick | Development hits /19 | Historical hits /13 | Total hits /32 | Mean IoU |
+|---|---:|---:|---:|---:|
+| Keep the R4 center | 0 | 0 | 0 | 35.08% |
+| Repeat the last move, capped to fit | 0 | 2 | 2 | 34.33% |
+| Repeat heading and fraction of available travel | 1 | 2 | 3 | 36.57% |
+| v2 gen128 | 1 | 1 | 2 | 32.01% |
+| v2 context | 2 | 2 | 4 | 34.25% |
+| v3 | 1 | 0 | 1 | 28.99% |
+
+Compared with repeating the proportional move, context added two hits and
+lost one. The paired 95% whole-game bootstrap interval for the change in hit
+rate spans −6.25 to +12.50 percentage points. Neither that comparison nor
+the 2–2 historical tie establishes an advantage. The six first picks combined
+contained a winner in just 6/32 games, even though all 32 full grids did.
+Picking between these six outputs cannot solve the remaining 26 cases.
+
+Holding the context model's travel distance fixed and allowing any heading
+after the reveal would cover 20/32, including its four hits. Holding heading
+fixed and allowing any distance would cover 6/32. These are hindsight
+diagnostics, not an accuracy claim. The grid offers 64 directions but only
+eight nonzero travel distances. A direction-only change cannot recover all
+the misses. No policy was trained or selected in this comparison.
+
 ## Comparison fixed before evaluation
 
 Use the [v2 gen128 control](elite80-v2.md) on the same 149 targets across 65
