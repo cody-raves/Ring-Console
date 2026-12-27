@@ -55,3 +55,23 @@ without retuning; retain misses even when no offered choice reaches 0.80.
 Best available is a hindsight diagnostic only. Report paired whole-game
 intervals for fixed picks, not uncertainty from retraining. Only aggregate
 notes and verification digests are public.
+
+## Run log · December 27 UTC
+
+**09:04:23 — Parallel search started.** Each study has its own two-hour
+clock, ending near 11:04:24 before checks and replay. Sixteen synthetic
+tests passed, including both end-to-end replays and rejection of altered
+predictions. The [protocol](https://github.com/cody-raves/Ring-Console/commit/a07b881316bc497915c20623b77093bf38f123f9)
+was published before launch. SHA-256 of the local protocol records:
+
+- Oracle: `711e5d2045ad6a626b14977de55283582f94dd17f74d7d074b197bdc8f187f88`
+- Velocity: `82d5a91721a8c4967c4e62b380e5c571029421afdc849b9806a4412974577be4`
+
+**09:05 — First verified training checkpoints.** Oracle had tested 5,600
+proposals including the matched shuffle. Its training first-pick rate was
+11.66%, compared with 8.73% on shuffled training outcomes. Velocity had
+scored 1,205,016 proposals; training travel error fell from 10.46 to 9.38
+percentage points of available movement on R4 and from 13.80 to 12.92 on R5.
+Counts include repeated evaluations, not unique rules. Each training rate
+uses 1,329 appearances of 443 games across overlapping training folds.
+These are search diagnostics, not estimates of performance on unseen games.
