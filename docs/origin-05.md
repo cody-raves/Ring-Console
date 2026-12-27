@@ -59,3 +59,12 @@ could cap **incoming** center travel at 20% of the R4–R5 radius gap.
 Count violations, including a four-map-pixel allowance and a sensitivity
 restricted to measured radius ratios within .05 of .5. Historical mode
 and version may differ. Do not infer a replacement formula by elimination.
+
+Additional file-led diagnostic before scoring: a generic circle sampler
+suggests testing uniform **area**, not just uniform direction. In the
+unconstrained uniform-area model squared fractional travel is uniform
+on [0,1]. For each cohort and step, compare the share with travel
+≥87.5% against 1 − .875² (two-sided exact binomial, Holm over the three
+steps per cohort). Also report mean squared travel without clipping
+measurement overruns. This is an unconditioned model, not a test of a
+sampler followed by terrain, boundary rejection or other weighting.
