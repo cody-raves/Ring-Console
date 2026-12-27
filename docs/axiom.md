@@ -40,3 +40,64 @@ geometry. A finite pass cannot prove an internal game rule.
   calls, paired 95% intervals from 4,096 fixed-pick match resamples.
   An improvement needs more hits without lower mean. This is not a V5
   comparison. No adjustment after evaluation, automatic promotion or R6.
+
+## Verified pilot · December 27
+
+**Filtering is not picking.** At least one 80% IoU option was available
+in every game in every round on the 513 grid. Filtering did not turn that
+hindsight result into first-pick accuracy. No live change or V5 comparison.
+
+The independent veto accepted 2/5 policies for R3, 2/5 for R4 and 0/5
+for R5. Each round has 443 historical out-of-fold evaluations on the
+same matches. The five training sets overlap. Discovery evaluated 8,590,
+8,965 and 5,409 clause proposals respectively, including repeats across
+stages. No match was counted multiple times in a round's evaluation.
+
+| Round / filter | Options removed | Observed centers rejected | Games losing all winners | Winning options removed | Random / distance-matched |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| R3 proposed | 29.33% | 10 | 0 | 3.20% | 29.33% / 14.15% |
+| R3 guarded | 11.40% | 6 | 0 | 1.75% | 11.40% / 6.17% |
+| R4 proposed | 27.42% | 10 | 4 | 5.04% | 27.42% / 18.70% |
+| R4 guarded | 6.49% | 2 | 0 | 3.44% | 6.49% / 8.09% |
+| R5 proposed | 1.58% | 3 | 1 | 1.13% | 1.58% / 2.24% |
+| R5 guarded | 0% | 0 | 0 | 0% | 0% / 0% |
+
+Winning fractions weight each game equally. Last column: expected fraction
+of winners removed by uniformly dropping equally many options per game
+or per distance band within game. Rejecting a measured center need not
+remove all nearby winners. Guarded R5 kept everything.
+
+| Round | Guarded picks changed | Hits before → after | Mean IoU before → after | Hit change (pp, 95%) | Mean change (pp, 95%) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| R3 | 0 | 89 → 89 | 55.28% → 55.28% | 0 [0, 0] | 0 [0, 0] |
+| R4 | 19 | 26 → 27 | 32.72% → 32.93% | +0.23 [0, 0.68] | +0.21 [0.03, 0.44] |
+| R5 | 0 | 34 → 34 | 36.08% → 36.08% | 0 [0, 0] | 0 [0, 0] |
+
+The extra R4 hit came from World’s Edge (8 → 9/164); Storm Point stayed
+at 6/146, E-District at 12/133. No first-pick hit was lost. Without the veto,
+46 R4 calls changed, also +1 hit and +0.49 points mean IoU. No ungated
+R3 or R5 first picks changed. Intervals exclude search and refitting
+uncertainty. One gain does not justify deployment.
+
+### Recurrent clauses · exploratory, not new tests
+
+- R4: every rotation proposed rejecting disks with fewer than 36 of 48
+  terrain probes clear. At the actual measured center with the forecast
+  radius, this clause alone had zero observed violations (164 WE, 146 SP,
+  133 ED). It would prune 10.41% of grid options overall (WE 6.66%,
+  SP 17.28%, ED 7.50%), affecting 235 games and leaving a winning option
+  in every game. This is one clause, not the full policy above. No claim
+  about the game’s code, exact playable area or a safe universal cutoff.
+- R3: all five proposed rejecting shifts below 62.5% of available travel
+  when the parent center is outside half a map radius. Two of 175 applicable
+  games contradicted that claim (one WE, one ED). Treat it as a tendency.
+- R5: no proposed filter cleared even the 5% pruning requirement on its
+  veto fold. The next question is how to **rank** the remaining directions.
+
+These clause summaries were inspected after the sealed evaluation; no
+reselection or retuning. The folds exclude each evaluated match from its
+own search, but the archive is not fresh blind evidence. Fifteen synthetic
+tests passed and an independent replay reproduced the linked receipts.
+
+- Final forecast seal: `28373006bd17692c24820efde90d223a987802696087976d4f68d8df4c41e164`
+- Report SHA-256: `bbbbb3e8a5c1eed67706a4f7602fe2032943a43e3498f5310f725374bdf3d3b5`
