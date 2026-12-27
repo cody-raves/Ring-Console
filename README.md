@@ -18,6 +18,8 @@ are unchanged. [Per-map scores, hit counts and limitations](docs/direction-field
 
 ## Offline research
 
+[R5 learning and validation: independent adviser, selector and rule checks](docs/learning-validation.md)
+
 [Unified engine: single screenshot and match tracking](docs/unified-engine.md)
 compares an experimental next-ring selector with the unchanged app and
 research baselines. Local prototype only; not part of the Pages predictor.
