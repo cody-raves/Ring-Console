@@ -480,6 +480,22 @@ not evidence that all possible recipes were tested. The incomplete wave
 is excluded. The run stopped before the one-shot challenge, so there is
 no held-match score, ingredient-removal result or promotion.
 
+### Genesis V2 recovery run · 2026-12-27 UTC
+
+This is a new two-hour archive search with fresh seeds. It does not inherit
+the stopped run's leaders, counts or time. The paired budgets, ranking,
+challenge, fallback and ingredient-removal comparison above are unchanged.
+
+After 96 unsuccessful draws for a slot, either arm can enumerate unused
+legal alternatives. The search logs each rescue and still tests the full
+budget. Replaying the failed discovery wave reproduced the original error.
+One rescue completed that search; the other nine searches matched their
+original proposal logs. This checks reliability, not prediction accuracy.
+
+A lost worker can trigger a bounded retry of the unfinished wave with the
+same seeds after the committed history verifies. The deadline stays fixed.
+Integrity failures stop the run. The one-shot evaluation is never retried.
+
 ## Comparison fixed before evaluation
 
 Use the [v2 gen128 control](elite80-v2.md) on the same 149 targets across 65
