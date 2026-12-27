@@ -578,6 +578,22 @@ changed at batch 502; the fixed control last changed at 636. Neither arm
 needed a sampling rescue, and no workers were recovered. These are search
 counts, not held-out results.
 
+**Completed and verified.** All 808 paired batches, winning traces, challenge
+decisions, final picks, report and removal comparison verified. Each arm
+tested 2,327,040 proposals; no sampling rescues or worker recoveries.
+Each arm passed one of five challenges and fell back to gen128 four times.
+
+| Held archive (40 games) | First picks at ≥80% IoU | Mean IoU | R5 first picks at ≥80% | R5 mean IoU |
+| --- | ---: | ---: | ---: | ---: |
+| gen128 | 17/93 | 47.66% | 1/19 | 36.45% |
+| V2 with Forge | 17/93 | 47.18% | 1/19 | 37.68% |
+| Fixed ingredients | 20/93 | 48.69% | 3/19 | 40.14% |
+
+Two Forge nominees used invented terms and one passed. The passing recipe
+changed 14 picks relative to gen128, but removing the invented terms changed
+**none of its 17 held picks**. The fixed control led on this sample; there is
+no demonstrated gain from invention here. Archive only, no promotion.
+
 ## Related experiment
 
 [Arbiter](arbiter.md) tests which of 11 existing forecasts to pick first.
