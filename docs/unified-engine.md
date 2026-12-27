@@ -30,6 +30,12 @@ mask. **Research reference** means Hybrid 2 for World’s Edge and Storm
 Point or Terrain V4 for E-District. Never select the better baseline
 after seeing a reveal.
 
+The tracker also computes the single-screenshot choice from the same
+freshly measured pair before the next screenshot arrives. Compare
+tracked, single and original on that same reveal. The first two should
+agree on R3 and on late starts. The informative comparison for the
+value of earlier history is R4 and R5 with a complete prefix.
+
 Check the unzoomed map, stationary HUD, match identity and absence of a
 scan before submitting. Require both measured rims, a stable panel and
 consistent landmarks and shared rim on consecutive frames. Score earlier
@@ -41,3 +47,25 @@ This preview is not a blind lock. A prospective trial would need a
 pre-match version freeze and independently timed, hash-verified calls
 before any reveal. Never combine it with existing blind scores, archived
 search results or recursive opening-only paths. No automatic promotion.
+
+## Local integration check · December 27
+
+Both modes are implemented in a separate local preview. The R5 route
+uses Conductor discovery step 92 from the 06:54 UTC restart, not a
+moving leaderboard. The public app and its default predictions have
+not been replaced.
+
+* Twelve synthetic full-map PNGs exercised HUD2–5 on all three maps.
+  All nine forecasts matched the native app in the **Original** column.
+  All three sequences stopped at HUD5 without predicting another round.
+* Eight preview tests and five adviser tests passed. Rejected inputs
+  included a duplicate, a skipped round, a shifted shared rim, displaced
+  landmarks and a green scan. Rejections preserved the pending call.
+* A browser test exercised single input, a tracked sequence, overlay
+  controls, the comparison table and reset.
+
+These checks measure software behavior only. The operator still verifies
+map, HUD, match identity, stationary timing and lack of scan exposure.
+The first frame checks label visibility, not identity. Later frames need
+at least five matching landmarks out of eight and a matching shared rim.
+No new blind or held-out performance claim follows from these tests.
