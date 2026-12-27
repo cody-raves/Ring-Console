@@ -1,5 +1,7 @@
 # Origin 06 · Client connections and repeatable endings
 
+Follow-up: [what the end-ring name and moving terrain actually connect to](origin-07.md).
+
 **A real terrain connection, but no demonstrated BR selector.**
 The local obstruction routine uses the same nearest-point search as
 the three position helpers. We found no direct bridge from the generic
