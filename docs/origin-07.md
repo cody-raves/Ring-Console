@@ -1,5 +1,7 @@
 # Origin 07 · What the end-ring name and moving terrain actually connect to
 
+Follow-up: [Origin 08 · rejection, ranking and fallback](origin-08.md).
+
 **The client can update nearby 3D terrain samples when an object moves.
 We did not find a call from the end-ring suitability check to these samples.**
 This is an offline follow-up to [Origin 06](origin-06.md) on the same
