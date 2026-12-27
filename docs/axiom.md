@@ -152,3 +152,106 @@ cohorts, live matches, or R6. Only aggregate notes leave the workspace.
    the alarm and all primary decisions before querying primary R5 labels.
    Reproduce the linked report. Development history has previously been
    studied. A discovery here needs fresh prospective confirmation.
+
+## Axiom Twins · verified historical results
+
+**The clearest split was in direction on the move into R4.** Out of 33
+close pairs, 19 ended with disjoint R5 disks even after aligning R2. All
+19 were already incompatible by R4. That observation is retrospective.
+The R2-only alarm did not reliably distinguish those 19 pairs in advance.
+
+### Where the paths separated
+
+The 33 primary pairs use 66 distinct games. Median R1 and R2 center
+gaps were 15.73 and 16.15 px, and the maximum opening radius discrepancy
+was 1.33 px rounded up. Median incoming heading disagreement at R2 was
+1.96°. The wider discovery set used 146 other games; 46/73 pairs ended
+disjoint after R2 alignment. The other 231 games were not paired. The
+source already excludes near-duplicate openings; these are similar,
+not identical, starts.
+
+| Round | Disjoint raw → R2 aligned | Incompatible raw → R2 aligned | Incompatible after aligning last parent | First incompatible after R2 alignment | Median aligned center gap | Median step heading / travel gap |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| R3 | 0 → 0 | 10 → 10 | 10 | 10 | 25.69 px | 20.45° / 1.50 pp |
+| R4 | 7 → 6 | 26 → 26 | 22 | 16 | 68.31 px | 35.47° / 6.78 pp |
+| R5 | 21 → 19 | 30 → 32 | 24 | 6 | 68.31 px | 57.76° / 14.85 pp |
+
+Incompatible here means IoU below 60%, sufficient to rule out one shared
+80% prediction in that coordinate frame. It does **not** limit models
+using the small differences to choose different moves. An independent
+circle-overlap implementation reproduced all six aligned counts.
+Median R2-aligned IoUs were 76.12%, 18.48% and 0%. The same median center
+gap at R4 and R5 illustrates how smaller radii compound the problem.
+
+| Aligned R5 outcome | Pairs | R2 heading gap | R3 heading gap | R4 heading gap | R5 heading gap | R4 travel gap |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Disjoint | 19 | 1.35° | 26.52° | 100.93° | 75.95° | 8.45 pp |
+| Still overlapping | 14 | 2.45° | 12.26° | 19.15° | 32.40° | 4.49 pp |
+
+Each entry is a median. Eight of the 19 first crossed the incompatibility
+threshold at R3, the other 11 at R4. On all 19 first-crossing steps the
+angular contribution exceeded the length contribution. Across the full 33,
+this held for 31 of the 32 first crossings; one pair never crossed. We split
+squared step difference into squared length difference and the remaining
+angular term. This describes the step, not a causal share of accumulated
+displacement. Even after resetting the two starting centers at R3, 16/19
+in the disjoint group had incompatible R4 steps, versus 6/14 in the other.
+
+Aligned R5 disjoint counts: World’s Edge 10/16, Storm Point 5/8, E-District
+4/9. At tighter maximum opening gaps of 10, 15 and 20 px, respectively
+1/2, 5/8 and 14/25 were disjoint. Nested subsets, not replications.
+
+### Did we see it coming?
+
+Axiom tested 3,300 one- or two-condition alarms on the wider pairs, using
+14 opening features and discovery quartiles. Conjunctions cost three
+balanced-accuracy points. Of 560 passing both discovery halves, the selected
+alarm flagged a split for R2 gaps below 40.24 px and travel fraction gaps
+below 0.83 pp. The first condition was automatic on the closer pairs.
+That shift in the range of inputs matters: even the distance-only control
+flagged every pair. No adjustment on the primary matches.
+
+| R2 alarm | Discovery balanced accuracy | Test balanced accuracy | Detected splits | False alarms | Within-map permutation p |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Distance only | 57.81% | 50.00% | 19/19 | 14/14 | 1.000 |
+| Selected alarm | 65.18% | 56.39% | 16/19 | 10/14 | 0.276 |
+
+Sensitivity 84.2%, specificity 28.6%. Balanced accuracy averages the two.
+The one-sided check shuffled outcomes 9,999 times within maps with the
+alarm fixed. No reliable opening-only warning emerged.
+
+### Given two known moves, can we assign them correctly?
+
+The following percentages give half credit to ties. The first figure is
+all 33 pairs, the second just the 19 disjoint endings. Chance is 50%.
+This is a post-reveal two-choice diagnostic, **not** first-pick accuracy
+or ring coverage. The later-parent rows also change the offset being
+assigned, so they are not a controlled estimate of forecast lift.
+
+| Anchor → target | Incoming direction | Inward direction | Clear disk | Clear corridor |
+| --- | ---: | ---: | ---: | ---: |
+| R2 → R3 | 51.5 / 47.4 | 69.7 / 68.4 | 63.6 / 63.2 | 53.0 / 57.9 |
+| R2 → R4 | 51.5 / 42.1 | 66.7 / 63.2 | 63.6 / 52.6 | 56.1 / 57.9 |
+| R2 → R5 | 42.4 / 36.8 | 54.5 / 57.9 | 57.6 / 63.2 | 56.1 / 55.3 |
+| R3 → R4 | 60.6 / 73.7 | 54.5 / 52.6 | 63.6 / 55.3 | 53.0 / 52.6 |
+| R4 → R5 | 57.6 / 68.4 | 48.5 / 52.6 | 50.0 / 44.7 | 48.5 / 47.4 |
+
+Inward alignment assigned 23/33 R3 pairs correctly (95% pair bootstrap
+54.5–84.8%). Incoming direction measured at R3 assigned 20/33 R4 pairs
+correctly (42.4–75.8%), including 14/19 disjoint endings (52.6–89.5%).
+For R4 → R5, disk and corridor tied in 23 and 32 of 33 cases respectively.
+The intervals use 4,096 fixed-pair resamples, not adjusted for multiple
+comparisons. The 19-pair split is outcome-defined and unavailable in advance.
+
+**Next test, not a promotion:** from measured R3, rank candidate turns
+using the change in direction into R3 alongside the local terrain. Compare
+to heading-only, terrain-only and the frozen reference. Require a first-pick
+gain on all eligible matches, not just hindsight-selected difficult cases.
+Neither a hidden variable nor inherent randomness has been established.
+
+The registered plan and all primary alarm decisions were sealed before
+scoring. Thirty synthetic Axiom tests passed. Read-only replay reproduced
+the linked output. No live or reserved tests, predictor changes or tuning.
+
+- Alarm decision seal: `eb2981df85a459fc08abaf7120b18502507514afafe48ab9aed62197dd3eb5b6`
+- Twins report SHA-256: `ede0fae7534ad5080a2fd4a8927b93d1558a1e7b925459b23e5ada3864ce71f8`
