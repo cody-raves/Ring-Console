@@ -558,6 +558,11 @@ leaders use invented ingredients. Its last change was at batch 82; the
 fixed control last changed at 139. Neither arm needed a sampler rescue or
 worker restart. These are search results, not held-out accuracy.
 
+## Related experiment
+
+[Arbiter](arbiter.md) tests which of 11 existing forecasts to pick first.
+It runs separately from Genesis and the live blind tests.
+
 ## Comparison fixed before evaluation
 
 Use the [v2 gen128 control](elite80-v2.md) on the same 149 targets across 65

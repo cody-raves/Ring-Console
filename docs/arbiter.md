@@ -1,0 +1,62 @@
+# Arbiter · choosing one forecast
+
+Can a selector beat the best fixed method from discovery on matches it
+has not used to learn? Arbiter chooses **one of 11 existing forecasts**.
+It cannot move a circle, average two picks or change the underlying models.
+A hit means the first choice has at least 80% intersection over union (IoU)
+with the revealed ring. Mean IoU is a separate measure.
+
+## Two-hour archive trial · December 27, 2026 UTC
+
+Search started at 03:27:21 UTC. The two hours exclude preparation. This run
+is separate from [Genesis](elite80-v3.md) and from live blind testing.
+The historical archive has been studied before. The final games are unseen
+by this selector, not fresh independent evidence for the whole project.
+
+| Use | Whole matches | Scored R3–R5 targets |
+| --- | ---: | ---: |
+| Earlier reference bank only | 216 | — |
+| Discovery and stress tests | 227 | 681 |
+| First challenge at 40 minutes | 36 | 108 |
+| Second challenge at 80 minutes | 35 | 105 |
+| Third challenge at 120 minutes | 35 | 105 |
+| Final later split, scored once | 49 | 147 |
+
+Each target starts from the measured preceding rings. This tests next-ring
+selection, not a recursive forecast from the opening. The menu includes
+simple motion controls, terrain rules, geometry, reference-based forecasts
+and a vision-based call. It is not the full Elite80 candidate grid.
+Some methods produce the same circle. Agreement counts each distinct
+circle once. A method switch need not change the geometry.
+
+## How a rule can lose
+
+Arbiter compares missed winners with its own choices and proposes new
+combinations of location, direction, travel, terrain, agreement and method
+preferences. Before R5 it can also test how much room remains for a smaller
+ring, a geometric proxy rather than a future reveal. It records the
+score difference between the winner and runner-up and each term's contribution.
+
+Discovery tests include removing terms, perturbing rule strength by 25%,
+and dropping a match or a block of matches. The default is the fixed
+forecast with the most discovery hits, breaking ties by mean IoU.
+
+At each challenge the selector seals all picks before scoring. To pass,
+it must add hits, retain a gain without its best match, preserve mean IoU
+and R5 hits, and cost no map more than one hit. A failed rule and rules
+making identical discovery choices are retired. The next search gets
+no outcomes from that challenge. Each challenge uses different matches.
+
+The third challenge determines whether the final policy uses the nominee
+or falls back to the fixed method. The final report also shows the nominee
+even if vetoed, available winners, missed chances and paired uncertainty
+from resampling matches. No automatic promotion.
+
+## Progress
+
+**Four minutes · discovery only.** After 114 verified batches (933,888
+rule attempts, repeats possible), the leader chose 94 winners in 681
+targets versus 76 for the fixed continue-pull forecast. Mean IoU was
+42.10% versus 40.48%. The menu contained an 80% option on only 128 targets.
+The leader missed 34 available winners; on 553 targets no selector could
+reach 80% with these options. No challenge or final scores yet.
