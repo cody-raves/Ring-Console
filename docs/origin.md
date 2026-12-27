@@ -72,3 +72,13 @@ the first pick reaches 80% intersection over union (IoU) and mean IoU.
   exclude other mechanisms. Report absolute log gains, interval and
   first-pick rescues/losses separately. No change to deployed models.
   Intervals condition on fixed fits, not repeated search or refitting.
+
+## Implementation freeze
+
+24 synthetic checks passed before archive scoring, including rejection of
+premature queries, altered receipts, wrong rounds, label leakage and
+invalid probabilities. Two implementations cross-check first-pick IoU.
+Local implementation manifest SHA-256 (canonical filename-to-digest map):
+`ea73ff67d5db34deb57b311ddf3d8203336bea65b968929348623dc2f4e15a87`.
+The plan and this digest precede the first historical run. Only aggregate
+research notes are public.
