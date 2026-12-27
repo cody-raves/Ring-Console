@@ -562,6 +562,23 @@ including paired differences against the fixed V1 snapshot. This is
 previously studied archive data, not live blind evidence. No model
 promotion, tournament evaluation or change to existing predictors.
 
+**V3 launch · 06:24:23 UTC, scheduled finish 08:24 UTC.** All 64 options
+were selectable on every prefix. Replaying the fixed V1 adviser reproduced
+its picks and six choices across 598 prefixes. V1 remains a separate run.
+[Predeclared protocol](https://github.com/cody-raves/Ring-Console/commit/8b73ea2deca84a584d70b44b243652fb0e71e7b9).
+
+| Development at 90,112 attempts | First pick ≥80% | Wide hits | Reversal subset | Mean IoU |
+| --- | ---: | ---: | ---: | ---: |
+| Frozen joint selector | 44/443 | 0/198 | 0/31 | 36.42% |
+| Fixed V1 adviser | 53/443 | 15/198 | 4/31 | 36.84% |
+| V3 ranking restricted to six | 54/443 | 17/198 | 4/31 | 37.19% |
+| V3 all 64 | 74/443 | 23/198 | 6/31 | 38.23% |
+
+Opening the full list gained 28 hits and lost eight against the same
+ranking restricted to six. Of 229 games with an 80% option only outside
+the shortlist, V3 hit 26. This snapshot measures training performance;
+the independent archive challenges for this run are still pending.
+
 ### Genesis V3 + Arbiter V2 · round-specific pilot · December 27, 2026 UTC
 
 The pilot learned R3, R4 and R5 separately. It compared 64 headings across
