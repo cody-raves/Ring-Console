@@ -517,3 +517,61 @@ cross-validation, not a pristine test set. Do not tune after scoring.
   Count actual switches, hits gained/lost, map splits, hits available
   among the three in hindsight and 95% paired intervals from 4,096
   whole-game resamples of fixed picks. No best-of-three credit.
+
+### Three-way Evolutionary Conductor · historical results
+
+**No improvement over always taking Hybrid V5.** The selectors learned
+exceptions on discovery games, but all five R4 and all five R5 combinations
+lost mean overlap on their own veto games. The guarded rule therefore kept
+V5 on all 142 held-out games in each round. That tie is a fallback, not a
+successful switch.
+
+The comparison used 737,280 rule proposals including repeats. Each choice
+used the original 28 signals plus 12 comparisons of the offered circles
+with V5. Discovery nominated 10/10 individual exceptions at R4 and 8/10
+at R5. Each combined pair faced a single veto, with no retries. The same
+games contribute to both rounds; they are not 284 independent matches.
+
+| First pick, 142 games per round | R4 hits | R4 mean IoU | R5 hits | R5 mean IoU |
+| --- | ---: | ---: | ---: | ---: |
+| V5 alone | 26 | 50.97% | 22 | 45.93% |
+| Navigator | 10 | 34.74% | 10 | 35.27% |
+| Round specialist | 12 | 34.60% | 11 | 33.64% |
+| Switch without veto | 22 | 45.61% | 20 | 43.34% |
+| Switch with veto | 26 | 50.97% | 22 | 45.93% |
+
+**Without the veto** (diagnostic only), R4 took V5 / Navigator / specialist
+84 / 34 / 24 times. It gained one hit and lost five. R5 chose them
+91 / 33 / 18 times and gained two hits but lost four. Across the 109
+changes, 97 changed neither the hit nor miss outcome, though the overlap
+could still change.
+
+| Unguarded minus V5 | Hit rate change, points [95%] | Mean IoU change, points [95%] |
+| --- | ---: | ---: |
+| R4 | −2.82 [−6.34, 0.00] | −5.35 [−8.24, −2.42] |
+| R5 | −1.41 [−4.93, +2.11] | −2.59 [−5.38, +0.01] |
+
+Guarded differences and intervals were exactly zero. Intervals resample
+fixed held-out picks by match, not the fitting process. A hit requires
+first-pick IoU ≥80%; the last column is **hindsight only**, not a score.
+
+| Map | Round | V5 and guarded: hits / mean IoU | Unguarded: hits / mean IoU | At least one winning option |
+| --- | --- | ---: | ---: | ---: |
+| Storm Point (69) | R4 | 20 / 58.42% | 18 / 54.34% | 26 |
+| World’s Edge (73) | R4 | 6 / 43.92% | 4 / 37.37% | 15 |
+| Storm Point (69) | R5 | 17 / 48.74% | 16 / 48.91% | 25 |
+| World’s Edge (73) | R5 | 5 / 43.27% | 4 / 38.07% | 10 |
+
+Among all three advisers, 41 games had an R4 hit available and 35
+had an R5 hit available. The alternatives could have rescued 15 R4
+and 13 R5 misses, but only V5 had a hit in 22 and 16 games respectively.
+This argues for protecting V5 and testing narrower exceptions on new
+evidence. It does not establish a reliable trigger for switching.
+No live change. No new test data were collected.
+
+Frozen adviser calls matched their original rotation checks and evaluation
+predictions. Both single-screenshot baselines matched all prior tournament
+picks. A full replay reproduced the decision and report hashes.
+
+- Selection SHA-256: `e9b68fcb91a1968f2d6e648c45cafe0eb0823ad4dd46ec9b2f58badcd4f6f8ab`
+- Report SHA-256: `7b90c26356e37e83ee661b291401568e7de19a8ae13a94e0314d06e53538bd48`
