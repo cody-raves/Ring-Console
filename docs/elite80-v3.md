@@ -464,6 +464,14 @@ sealed alongside the final predictions, so it cannot influence selection.
 Report first-pick hits at 80% IoU and mean overlap separately, including R5.
 No automatic promotion.
 
+**Stopped during discovery.** The run completed 51 verified paired waves
+in about 11 minutes. Each arm made 146,880 proposals (1,175,040 strength
+evaluations). In the next wave, a worker failed to draw an eligible new
+combination for one slot in 96 attempts. This is a local sampling limit,
+not evidence that all possible recipes were tested. The incomplete wave
+is excluded. The run stopped before the one-shot challenge, so there is
+no held-match score, ingredient-removal result or promotion.
+
 ## Comparison fixed before evaluation
 
 Use the [v2 gen128 control](elite80-v2.md) on the same 149 targets across 65
