@@ -237,6 +237,37 @@ archive data, not grounds to override the veto. A useful next comparison
 would hold the fallback fixed and test room, terrain and travel together
 on different matches.
 
+### R4 transfer check · future room, terrain and travel
+
+The three signals together **did not improve first-pick hits**. The same
+216 earlier games were scored once per method, with 513 options per game.
+Every game had an 80% option. Picks changed on 144 games, gaining 14 hits
+and losing 14. Average overlap rose 0.55 percentage points. Paired 95%
+intervals from 4,096 match resamples were −4.63 to +5.09 points for hit
+rate and −3.63 to +4.73 for mean IoU. Neither showed a reliable gain.
+
+| R4 archive | Games | Grid hits | Combined hits | Grid mean IoU | Combined mean IoU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| World's Edge | 65 | 4 | 6 | 34.71% | 34.45% |
+| Storm Point | 54 | 5 | 5 | 41.93% | 36.10% |
+| E-District | 97 | 16 | 14 | 40.79% | 45.45% |
+| Total | 216 | 25 | 25 | 39.25% | 39.80% |
+
+The control averaged the ranks of the five existing grid rules. The
+challenger could replace that pick only if at least three frozen R4 rules,
+restricted to the three signal families, preferred the same alternative
+and their total score favored it. No refitting. Removing room or terrain
+from the challenger changed 70 or 112 picks respectively without changing
+the total hits. Removing travel also removed its interactions, leaving
+only two rules able to vote. That forced the control on every game and
+cannot isolate the effect of distance.
+
+These matches were disjoint from the 227 pilot games but previously served
+as references for other research. This is backward transfer, not fresh
+blind evidence. Only R1–R3 were used to pick; the protocol and choices
+were sealed before scoring, and replay reproduced the report. No challenge
+or final cohort was scored, and no model was promoted.
+
 ## Progress
 
 **Four minutes · discovery only.** After 114 verified batches (933,888
