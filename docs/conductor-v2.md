@@ -70,3 +70,46 @@ outside the advisers' headings. Of 39 such hits, 27 occurred where no
 adviser offered an 80% option. Training hits were 86/443 versus 61/443
 for the six-choice control; mean IoU was 42.59% versus 39.61%.
 These are the same examples used to select rules, not evaluation results.
+
+## Verified results · December 27, 10:00 UTC
+
+**No validated gain.** None of five proposed rules passed the checks.
+The policy fell back to the six-adviser control in every rotation: zero
+heading changes and zero difference in either metric. Each match was
+excluded from its own training and checks. These are reused development
+matches, not fresh blind tests. No change to the app or frozen models.
+
+| R5 evaluation | First pick ≥80% IoU | Mean IoU | Wide hits | Of those, reversals |
+| --- | ---: | ---: | ---: | ---: |
+| Six advisers (control and validated policy) | 30/443 (6.77%) | 34.56% | 1/198 | 1/31 |
+| V2, all 64 headings before checks | 34/443 (7.67%) | 33.31% | 6/198 | 2/31 |
+| Same V2 ranking, adviser headings only | 31/443 (7.00%) | 34.86% | 1/198 | 1/31 |
+| Continue straight | 34/443 (7.67%) | 36.08% | 0/198 | 0/31 |
+
+The unrestricted rule changed 261 headings versus control, gaining 14
+hits and losing 10. Its hit-rate change was +0.90 percentage points
+(paired 95% interval −1.13 to +3.16); mean IoU changed by −1.25 points
+(−2.95 to +0.52). Against continuing straight it gained 20 and lost 20,
+with mean IoU down 2.77 points (−5.08 to −0.48). Intervals describe
+fixed predictions, not refitting.
+
+Of 254 picks outside the advisers' headings, 16 hit. **Eleven** hit
+where none of the six offered a winner. The full grid contained a winner
+in 344 matches versus 69 for the six; neither offered one in 99. Holding
+the ranking fixed, opening the grid gained 14 hits and lost 11 relative
+to the restricted ranking. More available winners did not reliably
+translate into better first choices.
+
+| Map | Matches | Control / validated hits | Unrestricted hits | Restricted hits | Straight hits |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| World’s Edge | 164 | 10 | 12 | 11 | 7 |
+| Storm Point | 146 | 12 | 15 | 11 | 15 |
+| E-District | 133 | 8 | 7 | 9 | 12 |
+
+**Training only:** 104 vs 61 hits after 54,558,720 proposals (not
+necessarily unique). The 43-hit training advantage shrank to four before
+checks on evaluation and zero under the declared policy.
+
+All 1,334 steps verified against the pinned protocol; the score replay matched.
+Prediction lock: `11c02eab22f6b09adb866a6eee369c35cd8608878fa6c73fa18df82c199f6174`.
+Report: `0698207cbac438e71c344f32b8ab025071122c76fb3e1003a930c3589299ac1e`.

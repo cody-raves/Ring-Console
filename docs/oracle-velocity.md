@@ -75,3 +75,67 @@ percentage points of available movement on R4 and from 13.80 to 12.92 on R5.
 Counts include repeated evaluations, not unique rules. Each training rate
 uses 1,329 appearances of 443 games across overlapping training folds.
 These are search diagnostics, not estimates of performance on unseen games.
+
+## Verified results · December 27, 11:04 UTC
+
+**Neither specialist improved the validated first-pick count.** Each row
+uses the same 443 previously studied matches, one evaluation per match.
+Cells show **hits at ≥80% IoU / mean IoU**. Raw means always using the
+proposed rule; validated means using it only in rotations that passed
+the checks. Baseline follows the previous heading at 87.5% travel.
+
+| Task | Passed | Baseline | Raw | Validated |
+| --- | ---: | ---: | ---: | ---: |
+| Oracle R5 | 0/5 | 34 / 36.08% | 27 / 32.56% | 34 / 36.08% |
+| Velocity R4 (primary) | 0/5 | 26 / 32.72% | 28 / 32.30% | 26 / 32.72% |
+| Velocity R5 (secondary) | 1/5 | 34 / 36.08% | 36 / 36.85% | 33 / 36.13% |
+
+Oracle and R4 Velocity fell back on every call (paired differences zero).
+Validated R5 Velocity gained zero hits and lost one, a −0.23 percentage
+point change (95% interval −0.68 to 0.00); mean IoU changed by +0.05
+points (−0.10 to +0.20). Intervals use paired whole-match resampling
+of fixed predictions. No new live blind tests or changes to any model.
+
+### Oracle: similar games versus straight continuation
+
+Raw Oracle gained 15 hits and lost 22 against continuation (−1.58 points,
+95% interval −4.29 to +1.13). It beat the single shuffled-outcome search
+(20 hits, 27.71% mean), but not the simple directional baseline. Removing
+motion or turn features separately reduced 27 raw hits to 22; removing
+location, terrain or room gave 26, 27 and 29 respectively. These are
+diagnostics, not a new selection rule.
+
+### Velocity: travel error versus ring overlap
+
+Mean absolute error in percentage points of available travel:
+
+| Target | Fixed 87.5% | Raw | Validated | Raw minus fixed, paired 95% interval |
+| --- | ---: | ---: | ---: | ---: |
+| R4 | 10.46 | 9.97 | 10.46 | −1.09 to +0.11 |
+| R5 | 13.80 | 13.53 | 13.75 | −0.96 to +0.45 |
+
+The training-median control matched fixed travel on both rounds. Raw R4
+gained two hits but mean IoU fell 0.42 points. Raw R5 gained five and
+lost three; mean IoU rose 0.77 points. Removing geometry or movement
+separately reduced raw hits to 23 or 25 on R4, and to 31 in both R5 tests.
+No deletion was substituted for the locked rule.
+
+**Where distance runs out of room.** Even picking the best of nine
+distances after seeing the answer, a straight heading could hit only
+37/443 on R4 and 55/443 on R5. By contrast, at 87.5% travel the 64
+headings offered an R5 hit in 344/443, including 139/198 wide turns.
+Straight plus hindsight distance hit only 1/198 wide turns. These are
+opportunity counts, not predictions. [Conductor V2](conductor-v2.md)
+tested how often a selector actually found a winning heading.
+
+### Verification
+
+Both two-hour searches and score replays verified against the pinned
+protocols. Proposal counts include repeats.
+
+- Oracle: 653,280 proposals including the matched shuffle, 543/543 steps verified.
+  Prediction lock: `9ec37e1aa913d9114dd4b29f78420f07d2c3ce4ca24d9787ca6a9657016524e2`.
+  Report: `47bf92005d321f1c32bf6ce252d9f4cecf52592055716f21e0e159f0f316d6bc`.
+- Velocity: 117,490,503 proposals across both rounds, 586/586 steps verified.
+  Prediction lock: `2fa9cc51bea27457261d5a55bca5141355fd05b9c26d88c8ade2b4ba22e608fe`.
+  Report: `b6a938f5c1e26328ecfde2495ec6a2fa95c1c7657dddcac7933de2e8694acfc3`.
