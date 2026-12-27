@@ -612,3 +612,9 @@ model, the separate two-adviser experiment, or any prospective trial.
 - Only verified aggregate milestones and the replayed result belong
   here. Proposal counts include repeats. A higher discovery score is
   not evidence of better predictions on the test folds.
+
+### V5 Rescue · launch
+
+Start 2026-12-27T18:30:37.477488+00:00; scheduled search end 2026-12-27T20:30:37.477488+00:00. Ten separate populations. The saved menus, V5 controls, fold assignments and first training checkpoint verified. Historical comparisons only.
+
+Protocol SHA-256: 261b7c2e569426ed2a646054af92527a2efcc5d9e88dc672ca822931c05dbf4b.
