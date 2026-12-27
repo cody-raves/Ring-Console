@@ -402,6 +402,26 @@ same 14 net hits and improved mean IoU gain from 9.46 to 9.86 points versus
 the inherited leader's gain. The five splits overlap; these are search
 diagnostics, not held accuracy. No challenge or final evaluation yet.
 
+**Two hours · completed and verified.** All 465 paired batches, challenge
+decisions and final reports verified. Standard tried 9,323,940 recipes
+and changed leaders three times. Adaptive tried 9,154,348, switched strategy
+34 times and changed leaders four times. No retries. Original V1 and both
+continuations each passed two of five one-shot challenges and fell back
+to gen128 on the other three.
+
+| Held archive (40 matches) | First pick ≥80% | Mean IoU | R5 ≥80% | R5 mean IoU | Picks changed vs gen128 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| gen128 | 17/93 | 47.66% | 1/19 | 36.45% | — |
+| Original V1 | 15/93 | 46.29% | 1/19 | 34.52% | 32 |
+| Standard continuation | 14/93 | 46.00% | 1/19 | 34.65% | 33 |
+| Adaptive continuation | 16/93 | 46.83% | 2/19 | 37.26% | 32 |
+
+Adaptive changed seven picks versus standard, gaining one R3 and one R5
+hit without losing any. Versus original V1 it changed four picks, three
+at R5, for one additional R5 hit. It still trailed gen128 overall by one
+hit and 0.83 percentage points of mean IoU. These are reused archive
+matches, not live blind tests. No model was promoted.
+
 ### Offline registration check · dim HUD borders
 
 Two visible panels failed the frozen brightness check before rim detection.
