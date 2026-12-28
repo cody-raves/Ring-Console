@@ -51,3 +51,37 @@ inspired the reverse geometry in our frozen baseline. See
 [Motion 01](genesis-motion-01.md) for the full overlap sources,
 map registration and archive pins, and [Origin 05](origin-05.md)
 for prior menu work. No external model code or weights imported.
+
+## Frozen selector before test intake
+
+All 900 challenge shortlists matched the prior Elimination order
+slot for slot. Development re-created all 900 original first picks.
+Seven synthetic tests passed. Three 8,192-proposal waves used
+24,576 attempts (not necessarily unique). The first wave produced
+the strongest rule; subsequent waves did not improve its stress rank.
+
+The best fixed slot on discovery was **third**. Arbiter starts from
+that preference. On Storm Point it rewards travel along the R2→R3
+heading. After a short R3→R4 pull (<50% of room) it downweights
+continuing that pull. After a tight pull (≥90%) it uses the original
+score and early shortlist position but discounts the original slot's
+identity. These are associations in a score, not game mechanics.
+A fixed slot is still a different location in each match.
+
+| Earlier panel, 900 each | Original | Fixed third | Continue | Movement mass | Arbiter |
+|---|---:|---:|---:|---:|---:|
+| Discovery | 56 | 66 | 65 | 59 | 88 |
+| Challenge | 38 | 48 | 68 | 70 | 58 |
+
+Continue ranks by proximity to repeating the last displacement,
+clipped to available travel. Mass ranks by the frozen map-relative
+movement probability covered by each disk before removing overlaps.
+Neither was used to swap the nominee after checking the challenge.
+
+The nominee passed the veto vs original: +20 hits (WE +8, SP +2,
+ED +10), +12 after removing the best block or game, +3.19 points
+mean IoU. It **trailed both simple motion controls** on challenge.
+The fallback policy therefore uses the nominee under the registered
+original-only gate. No evidence of superiority over controls claimed.
+
+Rule SHA-256: `93edec4a14fb91ab6893b1f90708f580923ab2e2e301f10de7c9a8537acb1606`.
