@@ -60,3 +60,31 @@ counting only failures: all four steps of each game enter risk estimation.
   combined vs terrain, and near-stays (≤2 px) vs an independent smooth
   floor-free upper bound on SP. Separately report incidence ≤0.02 px.
   No retry inference from recurrence alone; no post-test tuning.
+
+## Discovery rule lock
+
+The [registered test](https://github.com/cody-raves/Ring-Console/commit/5af7c14abadc2c9e5a26b22843fc987c9c511e3d)
+uses within-step observations, not an R5-only rollout. Six synthetic
+checks passed, including isolation from other centers, the frozen
+distance law, terrain rotation, probabilities and bootstrap.
+
+Let z = (d + aR − b)/w before clipping in Backchain 01. At z=1 the
+model first demands the entire travel budget. Define shoulder s =
+max(0,1−|z−1|/0.20). Start from Jeffreys-smoothed map/stage failure
+rates among possible failures. When the frozen minimum exceeds 2 px,
+add to log odds:
+
+    −1 − 2 × I(z > 1.2) + gap / 210 + 2 × s
+
+Otherwise predict zero. The search with real terrain retained this same
+rule. The 90° placebo chose a different four-term rule. The combined
+arm learned the same edits with ≤2 px shifts excluded from its rate fit
+and a 5/86 stay probability mixed in on SP R5→4 only. Total proposals
+across four 48-cycle runs: 4,958. Discovery-replay SHA-256:
+`bc876b4663fdae80c1e8d691df0c2e02425d61ce0a8742ba080686adc7bc9761`.
+
+Secondary descriptive breakdown on eligible steps: compare z in
+[0.8,1.2] vs outside, and specifically the bands [0.8,1), [1,1.2]
+and >1.2. Leave raw centers private. A concentration at the shoulder
+would point to a weakness in our model's transition, not prove a server
+threshold.
