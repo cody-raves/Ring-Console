@@ -123,3 +123,22 @@ All 16 synthetic checks passed. A second fit reproduced the digest.
 The test of first picks remains open.
 
 Fit and code SHA-256: `667c7b43ca31eecd8c2ebe4ff1100181879d37666faa4d999ec6354279140383`.
+
+## Historical intake
+
+All 925 WE and 875 SP previously eligible openings were reproduced
+and excluded. The original 46 and 38 exact registration controls
+passed. Minimum joint distance from those earlier eligible pools was
+8.16 px for WE and 6.10 px for SP, above the 6 px veto.
+
+| Map | Repeated groups | After overlap checks | Incomplete | Schedule | Conflicting | Kept once |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| WE | 155 | 139 | 10 | 5 | 7 | 117 |
+| SP | 127 | 116 | 15 | 0 | 15 | 86 |
+
+The 460 qualifying source rows represent **203 distinct five-ring
+paths**. No substitution. The 22 conflicts mean agreement cannot be
+assumed from R1–2 alone. Outcome agreement was a quality check, not
+an input feature. This screen may favor unusually repeatable paths.
+
+Intake SHA-256: `f41d5b8325dd82780e3c3775447cb09a23baa182293f40473bb72f942f0416ed`.
