@@ -85,3 +85,35 @@ no loss of mean IoU, more hits than both reopen and restricted
 search, and a positive hit difference vs keep on the ED stress
 panel. Bootstrap paired differences by game (10,000 draws). Other
 comparisons are descriptive. No automatic promotion.
+
+## Frozen before evaluation intake
+
+11 synthetic tests passed, including circular wrap, ties, shell order,
+the ±22.5° cutoff, angular mass against the earlier integral, prefix
+isolation and grouped metrics. The 594 original training picks and
+menus matched their seals. **Training only**, 198 games per round:
+
+| Round | Rules tried | Keep | Reopen | Restricted | Direct |
+|---|---:|---:|---:|---:|---:|
+| R3 | 2,182 | 34 | 40 | 47 | 50 |
+| R4 | 2,233 | 8 | 21 | 11 | 26 |
+| R5 | 2,147 | 9 | 14 | 18 | 26 |
+
+Each heading's features are differences from the original, divided
+by the largest absolute difference per feature and call (floor 1e−9).
+Rank descending by weighted sum. Incumbent direction first on ties,
+then alternate negative and positive increments of 5.625° by increasing
+distance. No labels or fitted thresholds from any test panel.
+
+- R3: −0.5 density − 2 follow + 2 peak + 4 radial.
+- R4: +1 motion + 1 radial − 1 reverse − 0.5 total.
+- R5: −0.25 density + 0.5 follow − 0.25 original + 4 reverse.
+
+Density and peak use log historical density and log hard score;
+reverse is the difference of the logs before normalization. Follow,
+radial, total and original are cosine agreements with the last
+movement, the direction away from the fitted map center, net
+movement since R1 and original pick. Motion is the Route forward
+kernel. Coefficients describe the search output, not causal rules.
+
+Fit and dependency SHA-256: `b98d2034474bdd507f0d94e7e54e9eb1c8db02f126a494ec6e3c6370811b971b`.
