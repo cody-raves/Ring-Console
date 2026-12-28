@@ -1,0 +1,63 @@
+# Genesis + Arbiter Tilt 02: locked replication
+
+Repeat [Tilt 01](genesis-arbiter-tilt-01.md) **without changing weights**
+on the remaining **425** historical World’s Edge openings only.
+The original [pre-score plan](https://github.com/cody-raves/Ring-Console/commit/25a8a33054ead2b056417f1cb92262819b0d1663)
+and its first-window results are fixed. The second test stands on its
+own. Do not pool windows to decide whether the gain replicated.
+
+## Protocol before reserve intake
+
+- Reproduce the first 500 of 925 in the original SHA-256 order
+  (`Tilt01:WE:<id>`) and verify the 460 admitted records. Take
+  positions 501–925 only. Apply the exact previous opening,
+  overlap, alias, registration, geometry and five-stage gates on the
+  same 4370/2367/1457/728/364 profile. No replacements. Keep R5
+  separate from measured R1–4. No quarantine, live or blind data.
+- Reuse all six orderings, the same 45 Genesis finalists per game,
+  both original ln(1.5) bonuses and the original scoring code. No
+  training, model changes, threshold search, retry or promotion.
+  Record the hash of the full prediction set before grading.
+- Primary: combined (shorter + uncommon within distance) vs frozen
+  independent Arbiter. Require more first picks with R5 disk IoU ≥80%,
+  exact two-sided paired McNemar p < .05, and no mean IoU decline
+  on this window. Other arms descriptive. Same Wilson and paired
+  whole-game bootstrap intervals (10,000 draws, seed 51345). Keep
+  no-winner games in the denominator. This tests new games in the
+  same historical archive, not transfer to current live play.
+
+## Credits and frozen inputs
+
+Test archive: [BoYanZh / Apex-Ring-Searcher](https://github.com/BoYanZh/Apex-Ring-Searcher/tree/dd02fb44a6306c9415e9cc3e78860b689b0161f6/src/lib/assets).
+Opening controls: [ichang22 S16](https://github.com/ichang22/Apex-Ring-Prediction/blob/626ba90717610f71eae26cbff8eb64f11cbc8631/apex_data/S16_circles.json);
+require at least ten unambiguous exact ID and opening matches.
+Direct 1355/16384 scale. Use same-profile controls only.
+
+[Placement / Rings](https://placement.gg/rings/) and its upstream
+providers Overstat, Apex Legends Status and ALGS supply the development archive.
+[akilatrades](https://github.com/akilatrades/apex-algs-model/blob/4eb0a5cbd3afdc43afc0940dcb4836a315882dd0/data/rings/ring_sequences.txt)
+pointed to it. [eastiro / Apex Ring Lab](https://github.com/eastiro/apex-ring-lab/tree/235150fd2a923b9b21ed74448441763165eebd88/data)
+provides calibration; [WintryWind7](https://github.com/WintryWind7/ApexRingLab/tree/7f7f2e1d14592db926782333e5f52debd11626d4)
+is an opening check. [Faxer07 / Ring-PredictV1-Apex](https://github.com/Faxer07/Ring-PredictV1-Apex/blob/0c7f083813258ce87521fae1dd1cbdb9c8be6cd7/README.md#L106-L186)
+inspired earlier reverse-geometry work. [Genesis Motion](genesis-motion-01.md#credit-and-sources)
+lists additional exclusion sources. See [Origin 05](origin-05.md)
+for prior menus. No third-party model code or weights imported.
+Only aggregate evidence and verification digests are published.
+
+Public evaluation source SHA-256: `8c181183c9295c2a4da71a0f61c59f7ed0a0f7f687e9c0ddd7f14b26e1872e3b`.
+
+Evidence SHA-256: `833e2a509aad8a0d1e3c2f025a27e72d7df0aa80b6bb24d3e613fcfa6e2a88de`.
+
+Frozen Diverse selector SHA-256: `12d543ad2ca40a399d1380372f72574a6fae76233be8e909e88c569b66d79a4b`.
+
+Switch receipt SHA-256: `60dd51edf71428a10b098bf7c67dc2a2d32d71954a5309a2fe9db7e71092d6f9`.
+
+Frozen independent Arbiter SHA-256: `4ea01b08003536808838b4b48547bccbe8b079a0cd5c4a304c66a51f62812c5d`.
+
+Original rule, code and settings: `13a51aefa43ff485f95bfdca5e2fd5dd7ce1ab30a8b4b82c327ce3bdffc00cf1`.
+
+Original intake: `b40b87d36a048929b0ae8e696bda6481e0dcae6bc88331e3da203c637b5faf1e`.
+
+Original prediction seal: `d587b8b373596a26e015065e4f591b5116305884d1aaf94c61d8c2680179eb28`.
+
+Original grade: `cb27a277d3b5b190ac57ca6abc226afd7abb5af6c74fa0c103dbbbaee32ed0f4`.
