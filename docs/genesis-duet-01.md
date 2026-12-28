@@ -105,3 +105,10 @@ before applying Arbiter; R5 not used to rank the candidates.
 
 - Intake SHA-256: `9df07f556959a239a525791beb17bf9cfa825f3971194b9003ae04c84a77dd78`
 - Paired calls SHA-256: `75eeda614156142b41e9e150ef145d598e8b4545467ba318bc5f81a6f752e7d9`
+
+## Arbiter choices before scoring
+
+At 2026-12-28T09:17:43.893146+00:00 Arbiter sealed 201 short and 355 long
+choices, each one of the two previously locked predictions.
+
+Selections SHA-256: `6e7e6b1e6dc7623ae34d0d5807f7b1c752eaccb1d68b55005c6c210fb2daf5b2`.
