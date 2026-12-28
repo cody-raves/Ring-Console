@@ -124,3 +124,65 @@ disagreements favor one method. This panel cannot establish
 superiority. The grading rule and all denominators stand.
 
 Prediction SHA-256: `77112edd1455fffad399f940d741d0d98d950d9402a1b9f094ab36af9bcac7fc`.
+
+## Results: timing did not add first-pick wins
+
+[Forecast seal](https://github.com/cody-raves/Ring-Console/commit/e4b0faf96f9af03e0a26592a59d82e308423bc21).
+The two arms hit on **the same 21 of 155** new historical paths.
+Neither hit on any of the three changed picks. There were no rescues
+or losses relative to always double. The timing rule did not meet
+the registered test; this is not a demonstration of equivalence.
+
+| Primary bank | First IoU ≥ .80 | Wilson 95% | Mean IoU | WE | SP |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Frozen Arbiter | 20/155 (12.90%) | 8.51%–19.09% | 40.77% | 4/70 | 16/85 |
+| Always double | 21/155 (13.55%) | 9.04%–19.82% | 42.97% | 5/70 | 16/85 |
+| Genesis timed | 21/155 (13.55%) | 9.04%–19.82% | 42.49% | 5/70 | 16/85 |
+
+Conditional minus always: 0.00 percentage points in hit rate
+(exact two-sided p = 1); −0.48 points in mean IoU (paired bootstrap
+95% interval −1.18 to 0.00). With no discordant hits, resampling
+observed pairs gives [0, 0] for the hit difference by construction.
+That interval cannot bound the differential on unseen data.
+
+### Why the methods agreed
+
+- Genesis identified a difference in travel: R5 pulled short on
+  35/70 (50.0%) above the map threshold versus 20/85 (23.5%)
+  otherwise. AUC .707; Brier .209 vs .223 for map rates alone.
+- On 70 bonus-on paths the two orders were identical by design
+  (4 hits). On 85 bonus-off paths both hit 17 times. Switching off
+  changed some ranks in all 85 but the top choice in just three
+  (two WE, one SP). The constant arm had 40.11% mean overlap on
+  those three vs 15.20% for the timed arm.
+- There was at least one 80% candidate in 155/155 full grids and
+  146/155 shortlists. Neither number is first-pick accuracy.
+
+### Separate checks, not pooled into the primary comparison
+
+| Panel | Timed | Always | Top choices changed | Rescues / losses | Mean IoU, both |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Placement component representatives | 4/42 | 4/42 | 0 | 0 / 0 | 36.56% |
+| Placement R3-exposed stress | 22/225 | 22/225 | 0 | 0 / 0 | 38.42% |
+
+Neither panel provided a disagreement for testing timing.
+
+### Exploratory follow-up, not part of the primary test
+
+Across the 134 timed misses, **70** full grids had a winning angle
+at the distance already chosen; the other 64 required a different
+distance on the grid. In 44 of those 70 cases at least one such
+angle was still in the 45 finalists; in 26 all such angles had
+been filtered out. For comparison, 68 of the constant arm's
+134 misses had a same-distance solution. This is hindsight
+availability only. A travel-only offset cannot change the relative
+ranking of any two candidates at exactly the same travel distance.
+These findings suggest checking angle retention and ordering within
+a distance separately, not changing the current predictor.
+
+Independent scalar and vector calculations agreed to within 1e-9
+on all 216,486 disk overlaps and exactly on hit labels. Intake,
+forecasts and grade reproduced their hashes. All three panels are
+now spent. No frozen weights changed and no live scores were added.
+
+Grade SHA-256: `e99a91660a2b854674188b90154c450a4c369add826ce3f72428d3ef561ca4a0`.
