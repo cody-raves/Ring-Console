@@ -100,3 +100,18 @@ every tested input. The 64-tree decomposition reconstructs all
 44 log-odds gaps. No case inputs are passed to transfer prediction.
 
 Protocol and diagnostic SHA-256: `f177960d54ba83c98225baafcfc80da5c46383e72ae491c51bd50b0f2333b7b6`.
+
+## Held-out sample
+
+All 400 selected matches passed the historical geometry gates.
+No replacements, duplicate keys or alias overlaps detected.
+The closest joint R1–R2 openings were 6.11 px from the 1,849
+training matches on this map, 7.06 px from the 800 previous
+transfer matches and 6.45 px within this test (exclusion ≤6 px).
+The roster was checked against 7,027 prior keys. The remaining
+248 openings stay reserved, with no later rings evaluated.
+
+Source: [Placement Storm Point](https://placement.gg/data/zones/mp_rr_tropic_island_mu2_landscape.json),
+SHA-256 `199a0a37af0903467f0cd9aa7461f3529d1e957a3b38376cbabd1b510ecf39d1`.
+
+Intake SHA-256: `254703ca1a67b023beb76d7d0f1c7a644b1e6aef660f31fab47c2032af8a6a69`.
