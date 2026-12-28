@@ -1,0 +1,57 @@
++# Genesis Fan 01 — keep four R5 headings per distance
+
+[Duet](genesis-duet-01.md) reduced 510 games with an available
+80% winner at these distances to 55 with one in the final pair.
+Can a wider shortlist turn more opportunities into **first** hits?
+
+## Registered before fitting
+
+- Freeze Duet's two Genesis angle rules, its two-choice Arbiter,
+  the [64 candidates](genesis-elimination-01.md), the 443-game
+  reference bank and all existing models. No blind-test files or
+  live calls. Use the map and R1–R4 only at prediction time.
+- Keep Duet's first angle at each of 62.5% and 87.5% of available
+  R4→R5 center travel. Continue down each frozen score order,
+  skipping angles less than four of 64 heading ticks (22.5°)
+  from an already retained angle **at that distance**. Stop at
+  four per distance. Stable ties in original mass order. No new
+  positions, no optimization on new outcomes.
+- Train a new Arbiter to pick one of eight on the **spent**
+  Stride (800) and Duet (556) games, separate from the 1,386
+  games used for the angle fits. Use prefix context, position,
+  movement, terrain, within-distance rank and distance. Start at
+  the strongest fixed slot on development games. Run three waves
+  of 64 × 128 proposals, with block and map stress, term removal
+  and ±25% weight checks. Fall back to that slot if none pass.
+  Train a matched two-choice control with the same data, features,
+  seeds and search budget. No second tries.
+- Freeze rules before taking the next 400 E-District games by
+  pinned archive hash rank (2094–2493). No unused Storm Point
+  or World's Edge games here. Same schedule, alias, opening,
+  estimate and geometry checks. No replacements. Historical
+  holdout only; not a live blind or future-season test.
+- Seal shortlists and control predictions, then seal Arbiter
+  choices before scoring. Count all accepted games. **Primary:**
+  Fan vs frozen Duet on first R5 IoU ≥80%. Require positive lift,
+  paired exact two-sided p < .05 and no mean IoU decline. Require
+  a win on the same criteria against the matched pair to credit
+  extra options, and against frozen movement mass and always
+  taking the long specialist to support replacement. No automatic
+  promotion. Report Wilson intervals and paired bootstrap intervals
+  (10,000 resamples of the test panel).
+- Separately report games with any hit at widths 1–4 per distance,
+  and wins gained or lost by using extra angles. Show the same
+  fitted eight-slot policy restricted to fewer options as a
+  diagnostic, not a way to pick a post-test winner.
+
+## Credits
+
+[Placement / Rings](https://placement.gg/rings/) and its upstream
+providers Overstat, Apex Legends Status and ALGS supply historical
+matches. [akilatrades](https://github.com/akilatrades/apex-algs-model/blob/4eb0a5cbd3afdc43afc0940dcb4836a315882dd0/data/rings/ring_sequences.txt)
+pointed to that archive. [eastiro / Apex Ring Lab](https://github.com/eastiro/apex-ring-lab/tree/235150fd2a923b9b21ed74448441763165eebd88/data)
+provides registration checks. [Faxer07 / Ring-PredictV1-Apex](https://github.com/Faxer07/Ring-PredictV1-Apex/blob/0c7f083813258ce87521fae1dd1cbdb9c8be6cd7/README.md#L106-L186)
+inspired the reverse geometry in our frozen baseline. See
+[Motion 01](genesis-motion-01.md) for the full overlap sources,
+map registration and archive pins, and [Origin 05](origin-05.md)
+for prior menu work. No external model code or weights imported.
