@@ -114,3 +114,65 @@ not alter Arbiter or any tilted ranking. A second run reproduced
 the exact prediction digest before grading.
 
 Prediction SHA-256: `d587b8b373596a26e015065e4f591b5116305884d1aaf94c61d8c2680179eb28`.
+
+## Results: first R5 picks in 460 historical World’s Edge matches
+
+**The combined bonus narrowly passed the prespecified test.** It
+picked 44 winners to frozen Arbiter's 35, rescuing 13 misses and
+losing four correct picks. The gain was 1.96 percentage points
+(95% paired interval +0.22 to +3.70), with mean IoU up 1.81 points.
+Only 17 matches changed hit status. The two-sided exact paired
+p-value is 0.04904. That is close to the .05 threshold and merits
+replication, not a change to the deployed selector.
+
+| Ordering | First hits | Wilson 95% | Mean IoU | Top 3 | Top 5 | Top 10 | Median rank | Travel | Support percentile |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Frozen independent Arbiter | 35 (7.61%) | 5.52%–10.40% | 37.30% | 80 | 111 | 186 | 13 | 72.80% | 66.9 |
+| Short only | 38 (8.26%) | 6.08%–11.14% | 38.85% | 81 | 113 | 189 | 12 | 67.20% | 66.9 |
+| Uncommon only | 40 (8.70%) | 6.45%–11.62% | 37.57% | 78 | 111 | 188 | 13 | 74.27% | 53.0 |
+| Both (primary) | 44 (9.57%) | 7.20%–12.60% | 39.11% | 79 | 112 | 189 | 12 | 68.18% | 55.4 |
+| Short + support across 513 | 42 (9.13%) | 6.83%–12.11% | 40.54% | 82 | 112 | 192 | 12 | 63.61% | 59.1 |
+| Evidence | 21 (4.57%) | 3.01%–6.88% | 34.62% | 68 | 98 | 164 | 14 | 78.91% | 79.7 |
+
+The 513 choices had a winner in 460/460 cases. Genesis retained
+at least one in **428/460 (93.04%)**, keeping 594 of 7,430 winning
+disks. Top-k counts games with a winner among k; median rank uses
+only those 428. Travel is the mean fraction of available movement
+chosen first. Support is the mean within-distance percentile of
+the chosen heading, even for the pooled control. A lower number
+means less historical support at that distance.
+
+### Paired changes vs frozen independent Arbiter
+
+| Ordering | Changed picks | Rescued | Lost | Hit rate Δ, pp [95%] | Mean IoU Δ, pp [95%] | Exact p |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Short only | 34 | 3 | 0 | +0.65 [0.00, +1.52] | +1.55 [+0.77, +2.39] | 0.25000 |
+| Uncommon only | 168 | 11 | 6 | +1.09 [-0.65, +2.83] | +0.27 [-0.82, +1.39] | 0.33231 |
+| Both (primary) | 163 | 13 | 4 | +1.96 [+0.22, +3.70] | +1.81 [+0.72, +2.98] | 0.04904 |
+| Short + support across 513 | 119 | 11 | 4 | +1.52 [0.00, +3.26] | +3.24 [+2.08, +4.47] | 0.11847 |
+| Evidence | 391 | 18 | 32 | -3.04 [-6.09, 0.00] | -2.68 [-4.93, -0.46] | 0.06491 |
+
+The combined treatment moved first picks from 72.80% to 68.18% of
+available travel and from the 66.9th to the 55.4th support percentile.
+It **reduced** the preference for common directions; this does not imply a rule to
+select extreme outliers. The pooled control had the
+highest mean overlap but fewer first hits than the combined arm.
+The short-only and uncommon-only arms are descriptive, not separate
+confirmations. The data do not establish that either change is
+necessary, that the two interact, or that the game prefers rare
+moves. Of 416 combined misses, 384 still had a winner in the 45.
+
+This historical cross-map result cannot estimate live blind accuracy.
+The 425 remaining openings can support a locked repeat, with unknown
+final count after quality checks. Do not tune this rule on them.
+
+### Verification
+
+[Registered plan](https://github.com/cody-raves/Ring-Console/commit/25a8a33054ead2b056417f1cb92262819b0d1663)
+and [pre-grade prediction seal](https://github.com/cody-raves/Ring-Console/commit/16ef38ac172067ce4097ab5c232c01f6e99c7d50).
+Separate scalar and vector geometry checks agreed within 1e−9 on
+235,980 candidate IoUs and agreed on every ≥80% label. The grading
+rerun matched the original digest. The Evidence, Genesis/Diverse and
+Arbiter/Finalists receipts verified unchanged. No blind scores added.
+
+Grade SHA-256: `cb27a277d3b5b190ac57ca6abc226afd7abb5af6c74fa0c103dbbbaee32ed0f4`.
