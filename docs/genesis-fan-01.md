@@ -78,3 +78,11 @@ This may reflect a preference for the end of the ranking rather
 than reliable angle discrimination. No change after inspecting it.
 
 Selectors SHA-256: `bd48bfcf7f36da109c284e4ee5e816b2d2c4b2a747228ed3df8eda0623ca8f6c`.
+
+## Test roster
+
+All 400 E-District games passed with no replacements. The
+opening-distance check passed within the new set and against
+earlier windows; no repeated keys or aliases. 992 remain unused.
+
+Intake SHA-256: `1628f635b60d717bc6d75002715c0ca9c489c5245164332d8e8043c003b13068`.
