@@ -64,3 +64,31 @@ R3, R4 and R5 calls use only the measured prefix of each game.
   availability anywhere in 513, on the fixed 64-heading distance shell,
   and among local fine choices. Controls and deletions are descriptive;
   no retuning, promotion or causal conclusions from this replay.
+
+## Training lock
+
+[Registered plan](https://github.com/cody-raves/Ring-Console/commit/837c5c9961252f48ebc6c55fe58d7699285e21f3).
+16 synthetic checks passed. Reproduced all 594 menu, prefix and
+incumbent choices. 198 games, three calls each, assigned to blocks by
+hashed match ID modulo five. After 64 cycles (2,094 distinct proposals),
+the four-edit leader scored 79/594 vs 51/594 original hits in training.
+Mean IoU 39.68% → 41.39%. **588 changes**: high risk of overfitting.
+
+Start with locally normalized log hard score, then add:
+
+- +4 × raw pressure (farther from fitted origin at the same parent radius)
+- +0.25 × alignment with incoming movement
+- −1 × alignment with displacement from R1 to current center
+- +2 × squared fraction of allowed turn (a negative weight on keeping close)
+
+Each contribution uses its contrast to the original heading divided by
+max(.05, maximum absolute local contrast). Alignment is cosine. Ties
+at 12 decimals favor keep then smallest turn, negative first. Pressure
+is computed for the **proposal**. A negative keep coefficient rewards
+moving toward the edge of the sector; this need not mean precise angle
+learning. Score the mirror, deletions, peak-only and mass-only controls
+as registered. Olympus uses deterministic Split 1 source order mod five
+for the internal Backchain check. No evaluation feedback.
+
+Rule, implementation and provenance receipt:
+`f3fed9a8ce3ac79b38d27e69f87f3350c3a540f408bba6bf6979b3f40386ff36`.
