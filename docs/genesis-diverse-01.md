@@ -130,3 +130,66 @@ The verifier passed on every list. A separate replay reproduced the
 entire predictions receipt before any scoring.
 
 Predictions SHA-256: `3ef99ba5adcb8491f4f04e8ebcf24bbeea72b5bea89d5ce02df211e3a9b6ff1b`.
+
+## Results: 248 held-out historical Storm Point matches
+
+**Genesis preserved more winners. Arbiter did not pick more
+winners first.** All 248 grids contained at least one 80% disk
+(2,603 of 127,224 candidates). The shortlist question and the
+one-prediction question have different answers.
+
+| Ranking / list | First hits | Wilson 95% | First mean IoU | Top 5 | Top 10 | Top 45 |
+|---|---:|---:|---:|---:|---:|---:|
+| Evidence / original | 25 (10.08%) | 6.92%–14.46% | 39.68% | 51 | 80 | 157 |
+| Evidence / diverse | 25 (10.08%) | 6.92%–14.46% | 39.68% | 86 | 129 | 240 |
+| Arbiter / original | 24 (9.68%) | 6.59%–14.00% | 35.87% | 66 | 91 | 157 |
+| Arbiter / diverse | 20 (8.06%) | 5.28%–12.13% | 35.37% | 87 | 134 | 240 |
+
+Top-k counts are games with at least one qualifying disk within
+k, not extra credited attempts. Evidence on the diverse list
+retains its original first pick by design. Every arm has 45
+candidates and every rate uses all 248 games.
+
+### Primary tests
+
+1. **Shortlist coverage passed.** Original 157/248 (63.31%,
+   Wilson 95% 57.15–69.06%) vs diverse 240/248 (96.77%,
+   93.76–98.36%). Gained 83, lost 0, a net **+33.47 points**
+   (paired bootstrap 95% +27.82 to +39.52, Holm p = 4.14e-25).
+   Eight games had no winner on either list. This compares the full selection
+   procedures; it does not isolate sector protection from spacing
+   or historical movement weights.
+2. **First choice did not pass.** Arbiter on the diverse list
+   changed 186 first choices vs frozen Evidence. It rescued 13
+   misses but lost 18 of the original 25 hits, net **−5 games**
+   (−2.02 points; paired 95% −6.45 to +2.42, Holm p = .4731).
+   Mean IoU fell by 4.31 points (paired 95% −8.40 to −0.14).
+   The hit-rate difference is inconclusive, not proof of harm.
+   Neither the hit improvement nor mean IoU requirement was met.
+
+### Where the extra choices went
+
+In the 157 games with winners on both lists, Evidence got 25
+first and diverse Arbiter got 16: seven retained hits, nine new
+hits, 18 losses. In the 83 games **only Genesis covered**, Arbiter
+converted **4** into first-choice wins. Those four could not
+offset the nine net losses in the shared games.
+
+Exploratory first-pick comparisons: Arbiter on the original list
+vs Evidence switched 228, gained 20 and lost 21 (−0.40 points,
+paired 95% −5.65 to +4.44). Arbiter on the diverse list vs the
+same selector on the original switched 182, gained eight and
+lost 12 (−1.61 points, −5.24 to +2.02).
+
+A useful follow-up would be to keep Evidence first unless an
+independent check predicts that an alternative is more likely to
+win. Evaluate rescues **and** lost incumbents on a fresh cohort;
+these 248 are now spent. No adoption, tuning or live blind score.
+The earlier 63-site guarantee is not claimed for 45, and there
+is no claim of real-time or other-map accuracy.
+
+Separate scalar and vector overlap calculations agreed within
+1e-9 on all 127,224 disks with identical threshold labels.
+A read-only replay reproduced both prediction and report hashes.
+
+Report SHA-256: `a9775f49e42830a90b96370b91aee029a673f22e9f77746c891a0e1743702453`.
