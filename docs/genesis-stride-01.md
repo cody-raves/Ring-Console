@@ -90,3 +90,10 @@ at 2026-12-28T09:10:32.751542+00:00 before running the direction scorer.
 
 - Intake SHA-256: `6f2179a4abbb036648917ec0c4996466c284561ad43cc9235349d424759695fc`
 - Distance SHA-256: `d024f908234333c1ec53e1c9e2e7e62f4cb37281a09f5c584fefb101ea433630`
+
+## Prediction seal before scoring R5 outcomes
+
+Travel replayed identically. Shortlists and rankings were
+sealed at 2026-12-28T09:11:04.539518+00:00, linked to the earlier travel record.
+
+Predictions SHA-256: `e053acd6e3c689051d96c04d1678ba5990970152fc124e1980134cadf56351f4`.
