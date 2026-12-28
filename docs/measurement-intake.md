@@ -160,3 +160,73 @@ It may share upstream data with Atlas, so test agreement, not independence.
   containment, IDs and near openings against eligible history and the two
   other intakes. Seal the outcomes separately from input prefixes; no
   prediction, scoring, training or pooling on LCQ.
+
+### Cross-source results
+
+All 142 openings matched one-to-one using only R1/R2, with no later
+rings used to resolve ambiguity. Worst joint gap 2.018 panel px. All
+142 had five complete circles. The two Atlas cases lacking an independent
+stroke pair remain flagged as such; this other check compares archived
+coordinates to a separate record and does not waive the stroke gates.
+
+| Group | Pairs | R5 center difference median / p95 | R5 radius difference median / p95 | Historical control reach | Gained / lost |
+|---|---:|---:|---:|---:|---:|
+| WE | 73 | .673 / 1.230 px | .356 / .968 px | 57 → 57 | 1 / 1 |
+| SP | 69 | .966 / 1.714 px | .008 / 1.315 px | 52 → 53 | 1 / 0 |
+| All | 142 | .853 / 1.600 px | .356 / .968 px | 109 → 110 | 2 / 1 |
+
+Median absolute R4 center difference .788 px, R5 maximum center
+difference 2.051 px. Absolute R4→R5 travel difference .363 px median,
+1.090 px p95. As a share of each source's measured radius gap that
+was 1.48 / 5.10 percentage points (median / p95). Three individual
+reachability flips for both perfect-angle and 64-way controls, net one
+extra reachable game. This is a sensitivity check, not changes to any
+actual prediction or a claim that either source is ground truth.
+Source disagreement matters near the boundary but does not explain
+the fixed-distance shortfall on these games.
+
+**Fresh historical comparison pool:** 155 November LCQ records complete.
+Five WE candidates were flagged (three near prior or non-LCQ openings,
+three near the other sources, one in both sets). Retained **150** in
+quarantine: 43 WE, 49 SP, 58 ED. First four stages stored separately
+from the fifth. No raw match IDs published. As an additional prefix-only
+check, none of the 92 WE/SP histories were within 6 panel px of a single
+local WE/SP lookup trajectory at every R2–R4 center. This does not
+screen ED, all models, reserved sets or prior human exposure. No LCQ
+predictions or analyses of R5 success. This is not live collection.
+
+Verified cross-source receipt:
+`488eb606e396a88f7a029f55dc9e9b247d9d625c07a20e8f4789fbea4ef9e208`.
+
+## Offline client follow-up
+
+- The active field passes a normalized radius to a floating-point UI
+  setter. Both immediate and queued writes preserve finite float32
+  values; a separate integer path truncates. A synthetic round trip
+  through the 65,536 scaling step kept all 32,001 test radii from
+  2,000 through 4,000 in 1/16 steps. The safe-zone preview uses a
+  separate objective-area layer and can track a floating-point entity
+  object scale, distinct from map zoom. Neither reader demonstrated
+  whole-unit rounding. This is not a test of upstream quantization,
+  shaders, the Atlas renderer or the live detector. The nominal
+  2560×1440 default unzoomed full-map width is 1354.67 px.
+- In the staged script utility that generates 32 trial positions, the
+  first requested point has **no previous selections** to space against.
+  The first shuffled point therefore passes. A 32-order synthetic control
+  returned 32 different first items, not a best-of-32 terrain ranking.
+  A prior point and an impossible spacing requirement forced fallback.
+  No ordinary BR caller was established.
+- A compiled entity rejection does occur before a nearby 3D sample
+  check in a special placement path. Visible script calls are from two
+  abilities, Riot Drill and Fuse Bunker Buster. A next-zone beacon in
+  that context is an object rejected for placement, not evidence of
+  a ring rule. No ordinary-BR caller or implementation of
+  `IsPositionGoodForAnEndRing` was recovered.
+
+**Decision:** retain the original labels and their uncertainty. For
+current live evidence, a separate prospective capture must compare the
+same ring as stationary HUD4 preview and HUD5 outer field after registering
+landmarks. For the next historical test, freeze one variable-travel
+selection rule and the matched controls before revealing LCQ outcomes,
+and first complete provenance, lookup and version checks. No selector
+promotion or additional tuning on the 585.
