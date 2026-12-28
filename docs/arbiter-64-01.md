@@ -85,3 +85,16 @@ The fallback policy therefore uses the nominee under the registered
 original-only gate. No evidence of superiority over controls claimed.
 
 Rule SHA-256: `93edec4a14fb91ab6893b1f90708f580923ab2e2e301f10de7c9a8537acb1606`.
+
+## Test predictions sealed before scoring
+
+All 879 selected historical games passed without replacements.
+No prior ID, alias or joint opening overlap within 6 px. Remaining
+in this pinned screen: WE 0, SP 956, ED 2,592. Replaying discovery
+and challenge reproduced the frozen rule digest.
+
+At 2026-12-28T08:56:42.887779+00:00, all 64 candidate IDs and each
+complete ordering were sealed for each visible prefix. SHA-256:
+
+- Intake: `93b8c81d89c723cd892ea8e3a0c58e11402415b996f3fa23c440a1b7ffa541c1`
+- Predictions: `7b2d396b4892f82cd74fffd4bf0babf8c8051a03a41b0e2eaf31696fb946a0d7`
