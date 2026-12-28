@@ -438,3 +438,33 @@ All sets here were previously used; none was a new confirmation.
 
 Development `e46a289b076af37e40e72fac1540776a3fbc3244c9bacee1f0e9979b19d25ea7`;
 transfer `db3a7fca737ff45ae6241fd01730aed7352010b6f9d4f1fad606792456728b88`.
+
+### How much is sample size, and how much is precision?
+
+Fixed late lookup, **same evaluation games**, 16 uniform training
+subsets per fold, map and archive. Match to the smaller training count
+(WE 478–518; SP 202–218 depending on fold). The 16 draws are not 16
+new tests. Measure first-pick hits at disk IoU ≥.80.
+
+| Map | Smaller profile, full | Larger profile, equal size | Larger profile, full | Larger profile with d <10 px, equal → full |
+|---|---:|---:|---:|---:|
+| WE | 4.26% | 13.00% | 15.01% | 31.9% → 38.2% |
+| SP | 10.04% | 11.16% | 28.07% | 24.9% → 71.9% |
+
+On SP the median nearest distance grows from 7.1 to 17.5 px after
+thinning. WE still shows a difference at matched size. Separately,
+weighting the original larger-profile rates by the smaller profile's
+658:279 WE:SP mix gives **18.90%**, not 23.81%. Source and schedule
+are confounded and the approved roster has no event or date partition.
+These are sensitivity checks, not a causal claim about either game mode.
+
+64 paired simulations on the larger profile perturb the visible R1–R4
+center coordinates uniformly and independently, keeping radii and true
+R5 fixed. At ±0.25 px on queries alone: 23.67%; ±1 px on queries:
+22.94%; ±1 px on references: 23.18%; ±1 px on both: **22.74%**,
+mean IoU 52.42%. Under the last perturbation 30.6% of candidate IDs
+change but only 7.0% of new forecasts overlap the original by less
+than .80 IoU. These do not simulate systematic calibration error.
+
+Size `3b8cac37ea82ec1b721f852a57b5fc3fb1f1612ffa9b9e0991062c343407b7a7`;
+jitter `846122decb43eab9e5551965a8af05413518d4939b0fcbf24a4d0870b171d5f1`.
