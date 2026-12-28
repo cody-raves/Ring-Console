@@ -60,3 +60,33 @@ of execution. No production, blind, reserved, or legacy intake data used.
   arcsin(2 / length), skip angular rejection at ≤2 px; ±2 px for
   distance). A surviving violation refutes a universal strict bound for
   these measurements, not every reverse mechanism. No retries or post-test tuning.
+
+## Before opening the grading stream
+
+[Registered protocol](https://github.com/cody-raves/Ring-Console/commit/6c38ba359c2d208a7dafe88f4de43785c5e22501).
+Of 189 records, one incomplete and two near prior openings excluded;
+**186** retained (46 EWC, 70 PLQ, 70 ENC; 36 WE, 86 SP, 64 ED).
+Source **eastiro / Apex Ring Lab**, release 235150f. Split intake SHA-256
+`f01f2f05e168ae680cd1dbea5ecbb16ad616b1279aa785ba3ed3cc42c93d3e78`.
+
+**Fitted equations** (credited geometric hypothesis: Faxer07; new Genesis
+estimates). Coordinates and distances in the 1,355 panel, y positive down.
+Start O=(677.5,677.5), a=1, b=440, w=340, p=1, k=.65, q=t=1, h=2.
+The two effective exponents are p×q and p×t; individual powers are
+not separately identifiable. Full pressure half-angle is 180° × (1−k).
+
+| Map | O (x,y) | a | b | w | p | k | q | t | h | Half-angle |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| WE | 688.5,732.5 | 1.09375 | 372 | 320 | 1.25 | .8375 | 1.375 | 1.78125 | 2.875 | 29.25° |
+| SP | 683,630.75 | 1.09375 | 440 | 175 | 1.09375 | .81875 | 1.3125 | 2.34375 | 3.40625 | 32.625° |
+| ED | 633.5,721.5 | 1.03125 | 372 | 235 | 2.28125 | .825 | .9375 | 1.375 | 2.71875 | 31.5° |
+
+6,918 distinct search proposals across the three per-map runs (2,271 /
+2,281 / 2,366); 357 discovery and 86 veto games. All three beat the
+starting equation in the internal check. All controls share the same
+development median radii and measured R5. Eight arms × 186 games ×
+1,024 trajectories. Every path starts at R5; no intermediate recentering.
+
+Training and path generation reproduced before grading. Call receipt at
+2026-12-28 07:08:08 UTC (code and inputs, parameters, path hashes):
+`fd85bd64ecc934fd482375719af612eb62dcb0e0baa66033293fffccb832cbe4`.
