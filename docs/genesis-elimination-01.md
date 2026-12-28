@@ -180,3 +180,5 @@ on all 461,700 candidate classifications. No raw records, IDs,
 weights or blind results included.
 
 Report SHA-256: `5aeb3456911f0c749940aaf9acf56f4a5b2686c7068bf18bbf7556bcb82e4afe`.
+
+Follow-up: [Arbiter 64 — selecting one R5 winner](arbiter-64-01.md).
