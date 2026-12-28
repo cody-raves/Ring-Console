@@ -492,3 +492,40 @@ smaller, and reduced mean IoU on both. Keep the late rule unchanged.
 
 Blocks `f414ae5cce545ad2edcd006966989eae883507860b5600df9841cfc09cf57270`;
 turns `84cec17cbb3cb4d529f2732732ccbf1c5806f1d69e526c905cf4a65a22b737c3`.
+
+### Same site or same shift?
+
+A nearby example can vote for the historical endpoint itself, the
+historical R4→5 vector applied at the new parent, or the midpoint.
+Combine **votes for each of the 513 disks** equally, then select one.
+Exploratory comparison of 13 transports, including independent along-
+and across-movement fractions. Original three neighbors unchanged.
+
+| Spent development | Site | Midpoint | Vector | Vote mix | Mean IoU mix | 45 retained |
+|---|---:|---:|---:|---:|---:|---:|
+| Larger | 620 | 653 | 563 | 697/2,742 (25.42%) | 53.45% | 2,702 |
+| Smaller | 71 | 56 | 75 | 80/937 (8.54%) | 42.62% | 920 |
+
+For larger openings, 128 gains and 84 losses vs midpoint, fold deltas
++15/+7/+11/+11 (WE +23, SP +21). At d ≥10 px, 146→178 hits out
+of 1,072. Independent reproduction of neighbors, first choices and
+scalar scoring. With 32 px local tiles withheld: 14.76%; plus an 8 px
+buffer: 8.32%. Never compare Placement with a prior trained on it.
+
+**Spent transfer check.** Keep the smaller-profile site model. Change
+the larger-profile lookup alone, with and without the d <10 px guard.
+
+| Prior group | Guarded midpoint → mix | Unrestricted midpoint → mix | Guarded mix mean IoU |
+|---|---:|---:|---:|
+| Short Pull | 36→36 | 36→36 | 50.21% |
+| Timing bank | 28→29 | 19→24 | 46.37% |
+| Timing peers | 8→8 | 10→9 | 45.49% |
+| Timing stress | 44→43 | 44→44 | 47.22% |
+
+No consistent transfer improvement in first picks. All guarded results
+below 20%. No new games or model promotions.
+
+Transport `a448ec313ebe62ef7f779854720cb969805177e2958fdec7708dc2a2bd785cbf`;
+independent `dc8cd5d374aa3210f4ee307e3b57e59cfd39b4cdd40933af4c1be9b7a568dd74`;
+replay calls `23744911fb289a2052adcf28699a28198007d3df08db6977720ba599d194df5c`;
+regrade `0bb1a0193548222b260d709256bda651857faa21dbd6e2deb4f112d8e5a24ded`.
