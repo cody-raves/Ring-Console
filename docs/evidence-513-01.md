@@ -84,3 +84,13 @@ eight-disk subsets, and frozen comparisons were sealed. The
 subsets are used for comparison only, never as classifier inputs.
 
 Control SHA-256: `35f0e7f81318d2e145359f04c752e5389a0e9e82a50e10f5ccaedcaa99316efc`.
+
+## First choices before scoring
+
+All 205,200 probability estimates, 400 first picks and both
+restricted comparisons were sealed at Monday, December 28, 2026 10:16:50 AM.
+All probabilities matched after independently shuffling the 513
+candidate rows per game and restoring their physical identities.
+The frozen candidate menus and controls replayed exactly.
+
+Selections SHA-256: `19b454c77b589ca77ad991929f0f2c55085b28802f71c0f1b0f6144bc745e2e4`.
