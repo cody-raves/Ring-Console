@@ -589,3 +589,62 @@ to predict Placement. 64 local tests passed.
 Nested `2a96e79b479e7758b9d088cb5612d346a613a146f0a0acde60183b95e862c22b`;
 replay calls `3d185b5bc05c0f88a45fefce206e176d051ce9a42343a8c9e7237ea987535581`;
 regrade `7d92c2c9b45361edbb20362f15684f10b13163a332512040922853a7bcd06e2e`.
+
+### What the smaller-profile scores hide
+
+Rebuilt all 937 site picks. The selector chose travel 0/12.5/87.5/100%
+in 81/483/226/147 cases: **no intermediate first picks**. Raw top
+three included a hit in 195 games. Require each new center to be
+more than twice the hit tolerance from previous nominees and the
+same three slots reach 322. Only 15/273 actual medium moves have a hit
+among those three, versus 223/545 long ones. Neither is first-place
+accuracy. Of 779 misses, 251 could be recovered by angle only and
+96 by distance only (15 overlap, no invented heading at a stay);
+447 need a joint change. All 937 have a winner on the full grid.
+
+- Train on one actual endpoint per game instead of counts of winning
+  disks. Predict 16 interior bands plus stay and edge, Fourier headings
+  with or without travel-specific coefficients, and sum predicted mass
+  inside each of 513 hit windows. Four radial × 16 angular models,
+  three ways to blend. Best unassisted 141; best with site or blended
+  prior 157, both below 158. Even the best blend hit just 3 medium
+  moves. No promotion.
+- Among 818 moves ≥25%, test 8, 12, 16, 24, 32, 36, 48 and 64
+  regularly spaced headings in six observed reference frames. No
+  raw p below .05 from 4,095 locally continuous, re-rounded controls.
+  Apparent 4- and 8-cycle distance effects under a piecewise uniform
+  control did not survive the follow-up smooth density control.
+  This does not rule out weaker or irregular structure.
+
+Peaks `900e07e1897d77f10b48fcd77bde6d599f30960c0cd137b7868e78388e1c4ef2`;
+endpoint `2cac5d0f21f80b6016caccefea17a730869c87dad099710377e4605a3e1930e5`;
+angle grid `dcf63fedde30928a65ec9eefb7d27fbf9e15425c8d0f05af29c724e0127b895e`;
+sensitivity `7e9a6732df49c16240c20b2ea737d558f1bd3915504640acba1ab2c688036f72`.
+
+### Protecting short first choices
+
+Three spatially distinct nominees as above. Pairwise logit on inner
+out-of-fold nominations, fixed penalty 100, each discordant game given
+unit total mass, site score difference as offset. Compare adviser fields
+and placement geometry at each candidate. Allow a ≥75% move to override
+the original first if it outscores it. No observed R5 is available when
+applying this rule. Controls: adviser fields alone and a log(1.5) margin.
+
+| 937 historical search games | Changed | Rescued | Lost | Hits | Mean IoU |
+|---|---:|---:|---:|---:|---:|
+| Site | 0 | 0 | 0 | 158 | 50.58% |
+| Geometry, unrestricted first | 166 | 17 | 18 | 157 | 49.23% |
+| Geometry, also require first ≥75% | 51 | 13 | 5 | 166 | 50.80% |
+
+The protection was motivated by the unrestricted losses, so this is
+post hoc. +4 hits per map, fold deltas +1/+2/+5/0, 921/937 retained;
+SP mean IoU declined by 0.12 percentage point. **No promotion.**
+Under the same protection, regrading Short Pull changed 21 first
+choices with one rescue and three losses (36→34/203, mean IoU
+50.21%→49.75%). Timing bank: three changes with no hit effect (28).
+Timing peers and stress: larger-profile guarded equal six unchanged
+by design (9 and 49). All groups previously scored; no fresh test.
+
+Pairwise `304b7233ae09eb8171a3706014dd93596317a97467c7c290c935a2f013c5a282`;
+replay calls `496824857d65ad26f04cd6f929e5afdfa5e18c11841b59ee87fbfcf3245b3a8c`;
+regrade `85a3e136ac2dfa3507285bdfde65ac675e54d3f27e221392a6be0857a55514cb`.
