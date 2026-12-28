@@ -289,3 +289,5 @@ are unchanged. New diagnostic report SHA-256:
 `f83f84e2e36b50392c79a3f7b089028c7587aaccea5242c424cbd8eb0a2e1cdf`.
 Geometry check digest:
 `2a5993ef60ccb245e3c1e2ae413c442106a8b76c425076fe3c5fa4610c831dcb`.
+
+Next: [R5 measurement and fresh-data checkpoint](measurement-intake.md).
