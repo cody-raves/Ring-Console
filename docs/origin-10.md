@@ -1,5 +1,7 @@
 # Origin 10 · When should a specialist override the R5 pick?
 
+Follow-up: [Origin 11 · preserving R5 winners in two slots](origin-11.md).
+
 **Research only.** The specialist got 17 first-pick hits against 14 for
 the original ranker, but always taking the proposed alternative got 23.
 The override rule did not pass the registered test. No model was replaced.
