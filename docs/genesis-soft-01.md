@@ -144,3 +144,5 @@ This small secondary overlap gain was absent in the primary group.
 
 Reproduced grade SHA-256:
 `e6dd210e1e73f63b8f5a6a9b22499e2613ce6231a1fea92f858ec1b94ddd8706`.
+
+Follow-up: [Genesis Angle 01 — angle-only first picks](genesis-angle-01.md).

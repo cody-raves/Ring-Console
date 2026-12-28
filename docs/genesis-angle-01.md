@@ -1,0 +1,66 @@
+# Genesis Angle 01 — precision without changing travel
+
+**Credit:** [Faxer07 / Ring-PredictV1-Apex](https://github.com/Faxer07/Ring-PredictV1-Apex/blob/0c7f083813258ce87521fae1dd1cbdb9c8be6cd7/README.md#L106-L186)
+for the reverse-geometry hypothesis behind our independently fitted
+[Backchain](genesis-backchain-01.md) and [Soft](genesis-soft-01.md)
+scorer. [eastiro / Apex Ring Lab](https://github.com/eastiro/apex-ring-lab/tree/235150fd2a923b9b21ed74448441763165eebd88/data)
+for registered tournament records; [qiiiiii4869 / apex-ringlab](https://github.com/qiiiiii4869/apex-ringlab/blob/8b4113014efd28fe7dea9ff840704472daf73640/data/DATASET.md)
+for the separate World's Edge R1–3 release, both via Apex Legends Status.
+[Other overlap sources](measurement-intake.md). No external predictor code,
+constants, cached calls or fitted rules imported.
+
+## Protocol before fitting
+
+The [earlier local test](origin-15.md) could move by 45° and used a
+single travel distance. Here, start with the sealed **hard** 513-choice
+forecast from Soft 01. Keep its child radius and chosen travel *per call*.
+Permit no change or ±1 through ±16 increments of 1.40625°, a ±22.5°
+neighborhood. Leave a stay stationary. Use every eligible game, never
+filter by whether the true answer lies nearby. Independent one-step
+R3, R4 and R5 calls use only the measured prefix of each game.
+
+- Hold the 443 development bank and map equations fixed. Learn a new
+  angle rule only on the 48 + 150 previously scored Soft games. Verify
+  the old base picks. Genesis searches 64 cycles (seed 2814) over
+  sparse signed mixtures of local reverse agreement, historical density,
+  pressure, motion and the mass of nearby possible 80% outcomes.
+  No map-specific edits. Prefer 80% first picks, then mean IoU and
+  simplicity. Require training gains spanning games and positive in at
+  least two of five deterministic game blocks, without mean regression.
+  Challenge by deleting terms. Keep the hard pick if no rule passes.
+- Compute hit mass by treating the hard field as piecewise-constant
+  density on the 513 polar cells. Weight by area, integrating angular
+  arcs with IoU ≥ .80 against each proposed disk at the nominal radius.
+  This is a score, not a calibrated probability. Controls: local mass
+  alone, finer-grid hard peak, mirror of the selected correction, and
+  deleting each retained term without refitting. Ties favor keep, then
+  small changes. No changes to shipped or previously fitted models.
+- Primary: previously unused PUBLIC WE rows from qiiiiii4869, **R3 only**.
+  Registration requires ≥10 distinct ALGS matches by ID and same-map
+  R1–2 centers within joint 6 panel px under direct 1355/16384 scaling.
+  ALGS is excluded from scoring. Require 4825/2367/1457 schedule and
+  nesting within integer rounding (1+√2 source units). Reject overlapping
+  IDs and near openings against peers, development, Atlas tournaments,
+  eastiro and the two auxiliary public sources. Use no final label.
+  No known event date/build or guarantee of ranked provenance.
+- Separately test first-time Olympus transfer: Split 1 only supplies
+  historical density and a separate research-only Backchain reference
+  fitted by the original 80-cycle algorithm (seed 2815). Split 2 only
+  for scoring. No Olympus fit for the angle rule. Require verified
+  projection, exact 22000/13000/8000/4000/2000 schedule, nesting within
+  4 px, unique IDs and exclude both sides of near opening pairs within
+  or across splits. Use .615 then .5 then .5 nominal child ratios.
+- Report the 186 Backchain and 262 Short games separately as historical
+  transfer on the supported maps. These are unseen to the selector, not
+  project-fresh. Do not pool groups. No live, reserved or blind data.
+  Public research informing the hypothesis studied the wider tournament
+  archive; these are not pristine prospective tests.
+- Lock trained rule and code before evaluation, and ordered picks before
+  scoring. Primary is paired first-pick ≥80% disk IoU; exact two-sided
+  sign randomization by game (α=.05) with positive gain and no mean IoU
+  loss. Require positive Olympus change too for replicated success.
+  Report whole-game paired 95% bootstrap intervals (10,000, seed 2814),
+  absolute angular error for directional cases, and after scoring only:
+  availability anywhere in 513, on the fixed 64-heading distance shell,
+  and among local fine choices. Controls and deletions are descriptive;
+  no retuning, promotion or causal conclusions from this replay.
