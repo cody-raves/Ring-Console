@@ -52,3 +52,11 @@ overall propensity to stay. A side probability forecasts an angular
 region; it is not the probability of an 80% hit. Every choice is recorded
 with the complete 64-heading ranking. The ungated arm removes the side
 confidence and gain checks, not the option of keeping the original.
+
+**Startup correction before any fit or transfer outcome query.** The
+first launch stopped at surface construction: a module alias was not
+in scope. The first receipt directory remained empty. Corrected the
+surface reference, selected a fresh write-once output directory, and
+reran through map verification before stopping at the protocol boundary.
+No policy, threshold, split or scoring change. Superseding implementation:
+`0e21fe4b42ec704490bd28c880f2c3c7b32ca516e196a87c4abbb3592beac13a`.
