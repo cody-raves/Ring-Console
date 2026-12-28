@@ -88,3 +88,13 @@ Secondary descriptive breakdown on eligible steps: compare z in
 and >1.2. Leave raw centers private. A concentration at the shoulder
 would point to a weakness in our model's transition, not prove a server
 threshold.
+
+## Event probability lock
+
+[Rules frozen before test access](https://github.com/cody-raves/Ring-Console/commit/76789a0828e07203f6bf8f872e1776cfb6398289).
+264 raw, one incomplete SP game and one ED opening near another event
+removed. Retained **262 games / 1,048 moves**. ED: 83 Split 2 league +
+20 playoffs, 79 Split 1 league. SP: 80 Split 1 league. The screened
+roster, frozen floors and five probability vectors were sealed before
+calculating transfer shortfalls or scoring:
+`b9e1305547039dc3d425e7690e345dd2ffe1be25a7a4f43367875a9ea1f4ff76`.
