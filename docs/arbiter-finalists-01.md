@@ -122,3 +122,89 @@ score and ordering unchanged after matching the disk IDs.
 A second run reproduced the prediction receipt exactly.
 
 Prediction SHA-256: `04d6674d9f09b5f2fbb4ca0b32b90fff585e090b019992bd0e844faaa36274b0`.
+
+## Results: 339 held-out Storm Point matches
+
+**Five more first-pick hits than Evidence, not a confirmed improvement.**
+The independent ranker made 19 rescues and lost 14 Evidence hits.
+The difference was +1.47 percentage points (paired 95% interval
+−1.77 to +4.72; exact two-sided McNemar p = .487). Mean first-pick
+IoU increased 2.28 points (+0.32 to +4.29). The prespecified first-hit
+test failed; keep the existing models frozen.
+
+| Ordering of Genesis 45 | First hit | Wilson 95% | Mean first IoU | Top 3 | Top 5 | Top 10 | Median first hit rank |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Evidence | 47 (13.86%) | 10.59%–17.95% | 45.34% | 98 | 132 | 194 | 7 |
+| Previous Arbiter | 33 (9.73%) | 7.02%–13.36% | 37.59% | 74 | 111 | 166 | 9 |
+| Independent Arbiter | 52 (15.34%) | 11.89%–19.56% | 47.62% | 105 | 155 | 193 | 6 |
+
+Top-k counts games containing at least one ≥80% IoU disk in the
+first k, not k guesses counted as one. Median rank uses only the
+315 covered games. The full 513 contained a winner in 339/339;
+the 45 kept one or more in 315/339 (92.92%), retaining 451 of 5,126
+winning disks. Of 287 first-pick misses, 24 lacked a qualifying
+finalist; in the other **263** one was present but ranked lower.
+The independent ranker hit 52/315 (16.51%) when a hit was possible.
+
+The independent ordering changed 194 Evidence first choices:
+19 gains, 14 losses, two hits by both and 159 misses by both.
+Compared with previous Arbiter it changed 243: 30 gains, 11 losses,
+zero shared hits and 202 shared misses among changes. This secondary
+comparison yielded +5.60 hit points (+2.06 to +9.44; p = .0043)
+and +10.04 mean IoU points (+6.74 to +13.34). Intervals on changes
+are unadjusted paired 95% whole-game bootstrap intervals.
+
+### Which first picks changed the result?
+
+| Earlier first-pick outcomes | Matches | Independent first hits |
+| --- | ---: | ---: |
+| Both hit | 24 | 22 |
+| Evidence alone hit | 23 | 11 |
+| Previous Arbiter alone hit | 9 | 0 |
+| Both missed but the 45 contained a winner | 259 | 19 |
+| No winner in the 45 | 24 | 0 |
+
+All 19 rescues over Evidence came from matches where **both** earlier
+first choices missed. In 192 games the new first choice differed from
+both others; 21 of those hit. This is not an override rule: the table
+requires knowing outcomes. It cannot be used to select a model live.
+
+### Winners compared with the older models' highest-ranked misses
+
+Each percentage is the share of within-match comparisons where
+the winner had a **larger** attribute than a high-ranked miss (half
+credit for ties). Equal weight per game with both; the final column
+is the mean held-out winner minus miss in original feature units.
+These are not first-pick success rates.
+
+| Attribute | Development (1,412) | Same schedule subset (417) | Held out (315) | Mean gap |
+| --- | ---: | ---: | ---: | ---: |
+| Historical movement support | 37.04% | 41.41% | 39.87% | -0.0107 |
+| Fraction of available travel | 38.89% | 36.83% | 36.55% | -0.1429 |
+| Absolute difference from last travel fraction | 54.93% | 52.54% | 54.02% | 0.0522 |
+| Alignment with last pull | 48.56% | 52.44% | 51.89% | -0.0319 |
+| Absolute sideways heading | 51.73% | 48.20% | 49.64% | 0.0028 |
+| Heading toward map center | 53.77% | 40.65% | 43.44% | -0.0068 |
+| Local open area | 50.65% | 47.74% | 46.62% | -0.0235 |
+| Distance from continuing the last move | 48.51% | 41.90% | 43.68% | -0.0414 |
+
+Two patterns repeated. Winners traveled **14.29 percentage points
+less** of the available distance on average than the high-ranked
+misses in this test. They also had **lower historical movement
+support**. Alignment with the last pull and sideways heading were
+near even; the direction of the map-center comparison changed
+between pooled development and test. These comparisons describe
+the misses selected by the two rankers, not a universal preference
+for short pulls or a causal rule for the game. No feature attribution
+or follow-up tuning on this panel.
+
+### Verification and scope
+
+Two IoU implementations agreed within 1e−9 and gave identical hit
+labels on all 173,907 candidates. Full grading reproduced the receipt.
+The prediction seal is in [6e16f65](https://github.com/cody-raves/Ring-Console/commit/6e16f65aeb10f4d3c28685cf2f1e927744b48f48).
+This is a historical replication on an older Storm Point schedule,
+not a live blind score or evidence of transfer to other maps.
+Any new test needs a separate unused cohort.
+
+Grade SHA-256: `45ec18560ac87b3e49cd521aa77f8c9eced6ec328a3f4cc17cc89726ed1461f5`.
