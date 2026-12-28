@@ -73,3 +73,24 @@ inspired the reverse geometry in our frozen baseline. See
 [Motion 01](genesis-motion-01.md) for the full overlap sources,
 map registration and archive pins, and [Origin 05](origin-05.md)
 for prior menu work. No external model code or weights imported.
+
+## Frozen before new intake
+
+The old selector, movement ordering and shortlist replayed exactly.
+Seven synthetic checks passed. Over 64 cycles Genesis tested 2,472
+proposals and retained four terms, with term-removal challenges.
+When the two conditions hold it keeps the mass ordering. Else:
+
+- E-District: favor higher estimated unobstructed area inside the
+  candidate and discount priority from the original shortlist.
+- Storm Point: discount the mass favorite and reward bearings
+  consistent with repeating the last signed turn.
+- No World's Edge-specific adjustment survived. No fresh WE test.
+
+These are ranking preferences, not claims about the game's code.
+The 879-game discovery score went from 66 to 81 (22 gained,
+7 lost). Without the joint flag it was 73. These are training
+numbers only. The protected flag applies to the center of R4,
+not a measurement of terrain or distance from a playable boundary.
+
+Rule SHA-256: `ed1317fce3ee7150737b1eefeefa412593c79083aaff97ef7432e6ef88e08a37`.
