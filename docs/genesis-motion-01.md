@@ -71,3 +71,30 @@ among alternatives. Keep previous models and blind records frozen.
   before calling the combined change supported. Other comparisons
   descriptive. Track rescued vs lost hits, rank, and opportunities
   missing at the original distance separately. No automatic promotion.
+
+## Additional transfer panel registered before fitting
+
+The primary S16 test and gates above stay unchanged. To check whether
+the same frozen selection transfers, also record one separate test
+on [Placement's Rings archive](https://placement.gg/rings/). Credit
+Placement and its upstream data providers (Overstat, Apex Legends
+Status and ALGS); [akilatrades / apex-algs-model](https://github.com/akilatrades/apex-algs-model/blob/4eb0a5cbd3afdc43afc0940dcb4836a315882dd0/data/rings/ring_sequences.txt)
+pointed to this data source. Use only aggregate results. No inference
+that all records are independently collected or the same game mode.
+
+- Freeze [WE](https://placement.gg/data/zones/mp_rr_desertlands_mu5.json),
+  [SP](https://placement.gg/data/zones/mp_rr_tropic_island_mu2_landscape.json)
+  and [ED](https://placement.gg/data/zones/mp_rr_district_mu1.json).
+  Apply [eastiro's existing map calibration](https://github.com/eastiro/apex-ring-lab/blob/235150fd2a923b9b21ed74448441763165eebd88/data/rings6.json)
+  to raw centers and radii. Require ≥10 one-to-one opening pairs within
+  1 panel px per map and median ≤1 px among unique pairs within 6 px.
+- Require raw radius profile 26500/13000/8000/4000/2000 for WE and
+  ED, 31000/15000/8000/4000/2000 for SP. Exclude estimates, prior IDs
+  where available and same-map joint R1–2 neighbors within 6 px to
+  prior sources or peers, both sides. Take up to 300 per map by
+  lowest SHA-256 of `GenesisMotion01:<map>:<mid>` before inspecting
+  the later centers. Require finite in-panel centers, positive radii,
+  nesting within 4 px. No replacement. Do not score remaining rows.
+- This secondary comparison is descriptive. No selector, threshold or
+  approval changes based on either test. The 671 previous R5 records
+  are comparison panels only; no overlap of any of them with new fit data.
