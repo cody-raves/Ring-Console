@@ -90,3 +90,48 @@ blend. The original frozen movement prior remains an input.
 
 Search finish SHA-256:
 `17d92e2ed5f7552b859ac283ee8a6e4d68f9ccf53cb07a60a10cf02a4acf1857`.
+
+### What actually changed on the 937 discovery games
+
+| Measured final travel / available room | Games | Always-double | Step 19 | Rescued / lost |
+|---|---:|---:|---:|---:|
+| Exactly zero as recorded | 50 | 18 | 32 | 15 / 1 |
+| Above zero, below 25% | 69 | 19 | 35 | 19 / 3 |
+| 25% to below 75% | 273 | 2 | 2 | 1 / 1 |
+| 75% or more | 545 | 64 | 72 | 42 / 34 |
+
+Actual movement is an after-the-fact breakdown, **not an input**.
+Excluding all 50 exact stays (which may include recording artifacts)
+still leaves 109 vs 85 hits on 887 games. The 273 medium pulls are
+particularly hard: Step 19 called a medium distance only six times in
+that subset. A higher mean overlap alone does not solve first place.
+
+The intact angle rule reproduced 141. Removing its inward-related terms
+gave 129; removing its extra coordinate and radial-position terms gave
+128. Removing its movement-prior feature gave 142. The last difference
+is too small to support claims of a better model. Removal groups overlap
+and distance inputs stay unchanged.
+
+**45 slots, unchanged first pick.** Original slate 870/937. Forcing
+Step 19 first and adding 44 sites by uncovered map-prior mass gave
+892. Optimizing a staggered geometric layout with single-site swaps
+gave 919 (disk area), **924 (balanced)** and 912 (rim-heavy). Balanced
+kept 649/658 WE and 275/279 SP while still scoring 141 first. Forcing
+the original first instead, balanced kept 923/937 with 103 first. All
+layouts use existing grid IDs. With equal radii, a center separation
+≤0.1747555534 R5 radii corresponds to IoU ≥.8; the geometric check
+reproduced all grid hit labels. No claim of guaranteed coverage.
+
+**Simple control:** when R3→4 has at most two raw units of slack,
+call full travel; otherwise call 12.5%. Aiming away from panel center
+scored 49/180 on the tight subset vs 40 for continuing the last heading.
+Using outward on all other games, totals were 126 vs 117. With both
+R3 and R4 centers perturbed independently by uniform ±1 panel px per
+axis, rebuilding the R5 menu at the perturbed R4, these averaged
+114.45 vs 109.06 (64 draws, seed 20261228, fixed radii). This is a
+sensitivity test, not live screenshot validation or a server rule.
+
+Development-only SHA-256: feature removals
+`4f8682e3b3c81e845da795489b1f5736a37fafa9db9c277d7eb58550ac286016`;
+packing `d610032e47572d8b398e27cc23003887f277655a85523bb2f54ba8b71ed4a9ea`;
+stress `0ff8c3d5b9557dc4bb83d040f8cf61ac8f193b857645dda70d2cc9e89e53061f`.
