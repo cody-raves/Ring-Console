@@ -95,3 +95,13 @@ rule passed its discovery stress checks against default long.
 Neither training panel counts as independent evidence.
 
 Selector SHA-256: `545563bb0a6d20648ba852a4e096516441485e0a6c6d36d1fd7fa7cf7b2fd52a`.
+
+## Holdout intake and pair seal
+
+All 556 games passed (156 SP, 400 ED), no replacements.
+1,392 ED records remain outside these tests. Arbiter's training
+digest reproduced. Both specialist angles and control calls sealed
+before applying Arbiter; R5 not used to rank the candidates.
+
+- Intake SHA-256: `9df07f556959a239a525791beb17bf9cfa825f3971194b9003ae04c84a77dd78`
+- Paired calls SHA-256: `75eeda614156142b41e9e150ef145d598e8b4545467ba318bc5f81a6f752e7d9`
