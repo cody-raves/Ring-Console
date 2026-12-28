@@ -103,3 +103,21 @@ prefixes. Only prefixes are used to generate choices.
 [Storm Point archive](https://placement.gg/data/zones/mp_rr_tropic_island_mu2_landscape.json) SHA-256: `199a0a37af0903467f0cd9aa7461f3529d1e957a3b38376cbabd1b510ecf39d1`.
 
 Intake SHA-256: `ef4d92a798dc4f3ee4fc37eb58f3f3da59099f661c76a2a8a4dd5eb8dabaa70d`.
+
+## Verification amendment before grading
+
+Reversing all columns gave **bit-identical features, every rank
+and every first pick** but not bit-identical floating-point dot
+products. The initial exact-score assertion stopped before writing
+a picks receipt or grading anything. Maximum absolute discrepancies
+were 2.23e-16 or less (plain) and 4.45e-16 or less (diverse);
+smallest adjacent score gaps exceeded 1.3e-6 on both lists.
+
+The separate verifier keeps the original forward scores, exact
+feature and ranking equality and additionally checks the model
+against an explicit elementwise sum in both column orders. Require
+absolute score error below 1e-12 and identical complete rankings
+for every comparison. No selector code, parameter, roster, choice
+or grading change.
+
+Verifier SHA-256: `becaef294b71d4add82445304e26e1c7e42ea4aeef4c4dc15d7c241543c6afac`.
