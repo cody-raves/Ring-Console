@@ -141,3 +141,22 @@ geometrically nested, not necessarily valid under unknown terrain rules.
 These are the original archived measurements on all 585 histories,
 not scores on the 140 rechecked subset or either new intake.
 Verified report `5ce1c16baa1ed2d13850a4e5a2ff01f5bbf12da73d85a8e2744d47fb8281ab07`.
+
+## Additional source check — protocol
+
+[Apex Ring Lab, 2026 match records](https://github.com/eastiro/apex-ring-lab/tree/235150fd2a923b9b21ed74448441763165eebd88/data)
+lists per-stage end positions and radii in game and registered grid units.
+It may share upstream data with Atlas, so test agreement, not independence.
+
+- Use only Y6 Split 2 Pro League / Playoffs WE and SP for comparison
+  against the 142 eligible tournament paths. Pair within map and event
+  by unique R1–R2 center matches within joint 6 px (1,355 panel, direct
+  16,384 scaling, no fitting). No later information for pairing. Seal
+  pairs before comparing R4/R5. Report unmatched, incomplete and discordant
+  records, displacement as a fraction of radius difference, change in
+  fixed-control reach and size of discrepancies. No label corrections.
+- Keep the November 2026 last-chance qualifier (LCQ) event separate as
+  potential fresh historical data. Screen stage completeness, schedule,
+  containment, IDs and near openings against eligible history and the two
+  other intakes. Seal the outcomes separately from input prefixes; no
+  prediction, scoring, training or pooling on LCQ.
