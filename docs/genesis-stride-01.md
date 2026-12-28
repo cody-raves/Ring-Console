@@ -56,3 +56,27 @@ inspired the reverse geometry in our frozen baseline. See
 [Motion 01](genesis-motion-01.md) for the full overlap sources,
 map registration and archive pins, and [Origin 05](origin-05.md)
 for prior menu work. No external model code or weights imported.
+
+## Frozen distance rules before intake
+
+Seven synthetic tests passed. Replaying both prior movement rankings
+reproduced all slots and the two control hit totals. The first-hit
+search tested 3,487 proposals. Its best rule shortens from 87.5%
+to **62.5%** when outside the protected region and:
+
+`−(c−b) + 0.5(b−a) + outward + straight > 1`
+
+Here a, b, c are the first three movements divided by available
+travel and capped at 1. Outward is the cosine of R3→R4 relative to
+the outward map-center axis at R4. Straight is 1 when the two most
+recent movements form a turn under 60°, else 0. No shorter shell
+term survived. The separate radial feasibility search tested 2,840
+proposals and found no passing switch; it defaults to 87.5%.
+
+**Training only:** shortening in 255/1,386 games produced 126 first
+hits vs 120 (+11, −5). Of the switched games 75 needed less than
+87.5% for a hit to be possible. The chosen distance recovered
+geometric feasibility in 53 games but lost it in 129. That cost
+is a reason to inspect both outcomes in the new test.
+
+Rule SHA-256: `a5585c87908443bffa3eab86883580d8dc36e812e2d8545a4b07ade39386320a`.
