@@ -105,3 +105,79 @@ at 2026-12-28T09:03:51.314078+00:00 from R1–R4. SHA-256:
 
 - Intake: `aacadef6c276a6b721a5600810f24a64dbfe5b1762a83a2afce22de3d17b5318`
 - Predictions: `e7507a2395ad329adb3dc02a1196db22fc22ddc53d2fd1c14844ecdf27a522e5`
+
+## Results · 800 held-out historical games
+
+**The reliability pattern replicated. The proposed replacement rule
+did not beat movement mass convincingly.** All 800 shortlists still
+had a qualifying disk. First choice means a single disk with ≥80%
+intersection over union, not the existence of such a disk.
+
+### 1. When was movement mass more reliable?
+
+| Map | Both conditions | Other games | Difference |
+|---|---:|---:|---:|
+| Storm Point | 39/189 (20.63%) | 15/211 (7.11%) | +13.53 pp |
+| E-District | 10/111 (9.01%) | 15/289 (5.19%) | +3.82 pp |
+| Combined | 49/300 (16.33%) | 30/500 (6.00%) | +10.33 pp |
+
+Both means R3→R4 used at least 90% of available movement and the
+R4 center was more than 60% of a panel half-width from center.
+The preregistered map-conditional exact p = .000085 (double the
+smaller inclusive tail); rates rose on both maps. The contrast
+was strongest on Storm Point. E-District alone is inconclusive
+(p = .240). This predicts relative reliability, not a guaranteed
+hit or evidence of an internal game rule. Even with both conditions
+the pick missed 251 of 300.
+
+Other descriptive comparisons: long vs not 60/458 vs 19/342;
+outer vs not 50/362 vs 29/438; less than 60° prior turn vs not
+57/416 vs 22/384. The four disjoint cells were both 49/300,
+long alone 11/158, outer alone 1/62 and neither 18/280.
+
+### 2. Did changing the first pick work?
+
+| Selector | SP / 400 | ED / 400 | Hits / 800 | Rate | Mean IoU |
+|---|---:|---:|---:|---:|---:|
+| Frozen movement mass | 54 | 25 | 79 | 9.88% | 36.55% |
+| Genesis with both-condition protection | 58 | 24 | 82 | 10.25% | 35.55% |
+| Same adjustments everywhere | 42 | 22 | 64 | 8.00% | 34.79% |
+| Change bearing only, with protection | 58 | 24 | 82 | 10.25% | 35.54% |
+| Continue | 55 | 22 | 77 | 9.63% | 36.67% |
+| Arbiter 64 | 37 | 25 | 62 | 7.75% | 34.19% |
+| Original | 26 | 17 | 43 | 5.38% | 32.98% |
+
+Genesis changed 490 picks, gaining 18 and losing 15.
+Net +0.375 percentage points (paired 95% interval −1.00 to +1.75,
+p = .728). One fewer hit on ED and lower mean IoU also failed
+the registered conditions. The 81 vs 66 training advantage did
+not carry over. Removing protection hurt the observed result,
+but that comparison is exploratory. The angle-only control made
+the same first choice as Genesis in 799 of 800 cases.
+
+### After scoring: distance vs bearing
+
+The frozen movement pick again chose 87.5% travel every time.
+Of 721 misses, 534 had a winner at that distance within the
+shortlist, six more on the full grid and one more with continuous
+headings. The other 180 needed shorter travel even with perfect aim.
+
+As an exploratory check, ask whether *any* heading at that travel
+could achieve 80% under the nominal radius. Using the actual R5
+only after scoring, that was possible in **278/300 (92.7%)** with
+both conditions vs **342/500 (68.4%)** otherwise. Among those
+distance-feasible games the chosen bearing hit 49/278 vs 30/342.
+On SP this conditional comparison was 39/174 vs 15/150; on ED
+it was 10/104 vs 15/192. This decomposition uses hindsight and
+does not isolate causation. It motivates a fresh test of whether
+to shorten travel separately from how to choose the heading.
+
+**Decision:** keep the existing models. Retain the flag as a
+research signal, not a reason to deploy this override. No live,
+reserved or blind results entered the study. Replaying the fitted
+rule, predictions and grade reproduced their digests. A scalar
+cross-check agreed on all 51,200 shortlist classifications.
+Intervals treat games as independent and predictions as fixed;
+archive correlations can make uncertainty larger.
+
+Report SHA-256: `25d43cff9306a8dc2df90528c9c5f8d5584ca86f8cf2edd24632f17214829def`.
