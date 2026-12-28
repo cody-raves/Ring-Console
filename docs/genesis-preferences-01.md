@@ -125,3 +125,73 @@ the classifier, a four-game permutation check passed and an
 independent rerun reproduced the full selection digest.
 
 Selections SHA-256: `756269b47b96bacb7fe49223607943e25dc8aacfacb956186f6cc69d65a29166`.
+
+## Results: 400 previously ungraded Storm Point games
+
+**Evidence picked 42/400 winners first** (10.50%; Wilson 95%
+interval 7.86–13.89%). All 400 grids contained a winner: 3,946
+of 205,200 candidates met the threshold. Uniform random choice
+would yield 7.69 hits in expectation. A qualifying disk somewhere
+in the grid does not imply that its identity was predictable.
+
+| Input neutralized | First hits | Mean IoU | Median first winning rank | Top 45 covered | Pick changed | Hits gained / lost | Hit change, points [95% interval] | Raw p |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Frozen Evidence (control) | 42 (10.50%) | 38.68% | 26 | 244 | — | — | — | — |
+| Inward heading | 41 (10.25%) | 38.55% | 28 | 240 | 60 | 2 / 3 | -0.25 [-1.25, 0.75] | 1.000 |
+| Distance from center | 42 (10.50%) | 38.68% | 27 | 242 | 53 | 3 / 3 | 0.00 [-1.25, 1.25] | 1.000 |
+| Historical movement mass | 37 (9.25%) | 38.86% | 29 | 225 | 248 | 18 / 23 | -1.25 [-4.5, 1.75] | 0.533 |
+| Local open area | 38 (9.50%) | 37.29% | 29 | 234 | 127 | 8 / 12 | -1.00 [-3.25, 1.25] | 0.503 |
+| Continuation gap | 45 (11.25%) | 39.52% | 26.5 | 252 | 99 | 5 / 2 | 0.75 [-0.5, 2] | 0.453 |
+| Last-pull alignment | 45 (11.25%) | 39.30% | 22 | 264 | 123 | 9 / 6 | 0.75 [-1, 2.75] | 0.607 |
+
+Each row after the control changes **one input only**. Neither
+of the two three-hit gains is reliable: every paired interval
+includes zero and all six Holm-adjusted p-values are 1.000.
+This does not prove equivalence. The inward-heading change
+that improved the example's rank cost one net hit here.
+No change passed the adoption criterion. All models stay frozen.
+
+Evidence covered 42, 71, 110, 219, 244, 244 and 267 games in
+its first 1, 5, 10, 32, 44, 45 and 64 choices, respectively.
+The first winner ranked 45th or worse in 156 games (39%); none
+was exactly 45th. Of 358 first-pick misses, 202 had a winner
+elsewhere in the top 45. A perfect reranker confined to those
+45 could reach at most 244/400 (61%) on this sample. The other
+156 misses require bringing candidates in from outside the list.
+
+An independent scalar overlap calculation agreed with vector
+grading within 1e-9 and on every threshold decision. Regrading
+reproduced the report SHA-256: `4635917b0c095718c27332ab76c8b59fb6a62f4f1b6f69212f1de522978ef63f`.
+
+## Which preferences still distinguish winners?
+
+These percentages compare a random qualifying candidate with
+a random miss **in the same game**, averaging games equally
+and splitting ties. They are not first-pick hit rates. Only
+244 games had both kinds in Evidence's top 45. The first and
+last columns of numbers are the registered comparisons. The
+middle column is a **post-grading exploratory check** on those
+same 244 games, to hold the match mix constant.
+
+| Preference of the example's first pick | All 513, 400 games | All 513, same 244 | Top 45, same 244 |
+|---|---:|---:|---:|
+| Heading less toward map center | 60.18% | 67.30% | 52.13% |
+| Farther from map center | 63.78% | 73.67% | 53.66% |
+| More historical movement support | 74.42% | 86.46% | 49.26% |
+| More local open area | 46.83% | 45.15% | 49.51% |
+| Smaller gap from continuing last move | 56.75% | 73.55% | 45.29% |
+| More aligned with last pull | 61.95% | 76.65% | 45.34% |
+
+Historical movement support separated winners from misses
+across the grid but did little to break ties among the leading
+choices. On the same 244 games, its 49.26% within the shortlist
+had an exploratory 95% interval of 46.02–52.45% (10,000 paired
+game resamples, seed 5145, unadjusted). The top 45 were selected
+using these inputs already; this comparison does not show that
+reversing a preference would improve predictions.
+
+Next test to consider: measure how many games retain a winner
+when the shortlist preserves distinct directions, then test
+first choice **separately** on the retained options. Neither
+this follow-up nor any model change was run on the 248 reserved
+games. No live blind tests were added or rescored.
