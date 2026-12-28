@@ -163,3 +163,20 @@ against [WintryWind7](https://github.com/WintryWind7/ApexRingLab/tree/7f7f2e1d14
 those near matches are excluded from scoring.
 
 Corrected intake code SHA-256: `8ffac6c2d11c70f79439fdc8b78c85f69a8a668bc250bf9f2a718fd165708971`.
+
+## Historical transfer intake
+
+1,448 of the 1,720 profile-matched games passed all opening
+and identity filters. All 800 selected games passed geometry,
+with no replacements. **648** remain unselected, subject to
+later geometry checks. Minimum joint R1–R2 separation: 6.20 px
+against 1,849 reproduced SP training openings and 6.86 px
+within the 800. Earlier Evidence test batches were E-District.
+
+The SP map-wide registration found 139 one-to-one ID pairs within
+1 panel px. The supplemental older-profile check found 208 unique
+near pairs to WintryWind7 (median 0.83 px, maximum 5.88 px).
+These are geometry checks without shared IDs, not proof of
+identical map builds or separate independent game sources.
+
+Intake SHA-256: `56d00e34432808e2aa1da8fb9930bb5cab35482038bed4a84ee6f5bd171e198b`.
