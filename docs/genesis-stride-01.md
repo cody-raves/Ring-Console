@@ -97,3 +97,69 @@ Travel replayed identically. Shortlists and rankings were
 sealed at 2026-12-28T09:11:04.539518+00:00, linked to the earlier travel record.
 
 Predictions SHA-256: `e053acd6e3c689051d96c04d1678ba5990970152fc124e1980134cadf56351f4`.
+
+## Results — 800 new historical games
+
+**Do not adopt the switch.** At least one 80% IoU disk existed
+in every shortlist. Stride picked one first in **61/800 (7.625%)**
+vs **65/800 (8.125%)** for frozen movement mass. One first hit
+gained and five lost; paired difference −0.50 percentage points
+(95% bootstrap −1.125 to 0.000; exact two-sided p = .219).
+Only six pairs differed in hit status. This fails the replacement
+criteria; it does not prove all distance-first strategies fail.
+
+| First pick | Storm Point /400 | E-District /400 | Total /800 | Mean IoU |
+|---|---:|---:|---:|---:|
+| Genesis Stride | 40 | 21 | 61 | 36.23% |
+| Movement mass | 43 | 22 | 65 | 35.80% |
+| Feasibility learner (no switch) | 43 | 22 | 65 | 35.80% |
+| Stride without protection | 10 | 17 | 27 | 32.36% |
+| Previous Genesis Mass | 43 | 24 | 67 | 35.54% |
+| Continue | 41 | 22 | 63 | 36.20% |
+| Original | 31 | 13 | 44 | 32.66% |
+
+Only Stride vs movement mass was primary. Higher mean overlap
+did not imply more first picks above threshold. No fresh WE test.
+
+### Where the 149 switches went wrong
+
+Travel units are fractions of R4 radius minus R5 radius. At the
+nominal half-radius step, the best possible center error for any
+heading is the absolute difference in normalized travel. A hit at
+87.5% therefore requires actual travel ≥70.0244% (and ≤104.9756%).
+These checks use actual R5 **after** sealing.
+
+- 194 games needed a shorter move. The rule flagged 42 and missed
+  152. Short travel was needed in 42/149 switched games (28.2%)
+  vs 152/651 unswitched (23.3%, descriptive Fisher p = .244).
+- Of the switched games, 8/44 needed shortening on Storm Point
+  and 34/105 on E-District. First hits fell by three and one
+  respectively vs mass.
+
+| Among switches: could any angle hit? | Games | Winner at 62.5% in shortlist | Stride first hits | Mass first hits |
+|---|---:|---:|---:|---:|
+| Only 62.5% of the two distances | 35 | 35 | 1 | 0 |
+| Neither distance | 7 | 0 | 0 | 0 |
+| Only 87.5% of the two distances | 89 | 0 | 0 | 5 |
+| Both distances | 18 | 15 | 0 | 0 |
+| Total | 149 | 50 | 1 | 5 |
+
+The switch restored the possibility of an 80% hit in 35 games
+but removed it in 89. In all 35 restored cases, a winning shorter
+disk was on the actual list. The frozen bearing rule selected it
+once. Across all switches it found one of the 50 available
+shorter wins. Hindsight identifies a bearing problem **as well as**
+a travel problem; those 50 were not predictions.
+
+**Research implication:** preserve the long option while comparing
+the best short and long alternatives. Test any switch against both
+retaining the long pick and a bearing rule specific to shorter moves,
+on other games. Do not tune and reconfirm on this panel.
+
+Rule, travel choices, full rankings and grade reproduced identical
+hashes. A second scalar implementation agreed on all 51,200
+shortlist classifications. Historical games can be correlated;
+intervals assume independent games with fixed predictions. Only
+aggregate research published, no existing models or blind tests changed.
+
+Report SHA-256: `188fec0bfa275847c197d32b1f39f2f1ece6b0846e0794a4866f620847e41622`.
