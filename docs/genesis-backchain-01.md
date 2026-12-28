@@ -158,3 +158,5 @@ containment and rejection of intermediate inputs. Original Inverse and
 are now used historical evidence. No blind calls, live accuracy measures
 or production changes. Next question: on separate data, can a model of
 shorter-than-expected moves explain failures without degrading R5→4?
+
+Follow-up: [Genesis Short 01 — testing short movements](genesis-short-01.md).
