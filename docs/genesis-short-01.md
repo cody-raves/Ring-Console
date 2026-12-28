@@ -157,3 +157,5 @@ whether a forward first pick reaches 80% coverage. These groups are now
 used. Independent recalculation matched the frozen minima and scores;
 verified score SHA-256:
 `b91966febdda66903b39b6c5c48cbba6917671421ac2fec74d437427db9d7aee`.
+
+Follow-up: [Genesis Soft 01 — forward first picks](genesis-soft-01.md).
