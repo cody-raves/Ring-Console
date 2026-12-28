@@ -1,0 +1,56 @@
+# Arbiter Merit 01 — can rank-free selection improve the first R5 pick?
+
+[Fan](genesis-fan-01.md) kept eight options but chose rank four
+on 121 of its 123 departures from rank one. This is a test of the
+selector. Genesis still supplies exactly the same eight disks.
+
+## Registered before training
+
+- Freeze the two Genesis angle rules, Fan, Duet, the existing
+  [64-candidate menu](genesis-elimination-01.md), reference bank,
+  terrain and model checkpoints. Only map and R1–R4 as match
+  inputs. Four spaced headings at 62.5% and four at 87.5% of
+  available center travel. No new candidates, live calls or blind
+  files. No edits to prior results.
+- Give each disk its continuous movement mass as a starting score
+  and apply one shared rule using distance, geometry, movement,
+  terrain and prefix context. Exclude the four-angle rank, original
+  shortlist priority, slot identity, fixed-slot bonus and Genesis
+  scores. Canonicalize by physical disk (travel then absolute
+  heading) for deterministic ties. Check invariance to permutations
+  of both shortlists and the 64-candidate input. Record exact ties.
+- Reuse Fan's 1,356 selector-development games (Stride and Duet)
+  and seeds. Do not add Fan's 400 test games. Use three 64 × 128
+  waves of Arbiter search, up to five terms, block and map checks,
+  term removal and ±25% weight stress. If no challenger passes,
+  keep the highest movement mass of eight. Train one matched
+  comparator with **only** within-distance rank added back; same
+  base, tie rule, search budget, seeds and games.
+- Freeze both selectors before intake. Next 400 E-District games
+  in the pinned hash order, ranks 2494–2893. Same identity, alias,
+  opening, schedule, estimate and geometry exclusions. No replacements.
+  Leave 592 records unused. No unused Storm Point or World's Edge
+  games available here. Historical holdout only.
+- Publish shortlist and control seal, then first-choice seal before
+  grading. Primary: first-pick R5 IoU ≥80% on all accepted games,
+  Merit vs frozen Fan. Require positive lift, paired two-sided
+  exact p < .05 and no mean IoU decline. Require the same against
+  the matched comparator to attribute gains to removing numerical
+  rank, and against Duet and frozen movement mass to support
+  replacement. Report Wilson intervals and paired 10,000-resample
+  bootstrap lift intervals. No automatic promotion or retries.
+- After sealing, report the eight-disk ceiling, rank and distance
+  breakdowns, rescue and loss counts, and behavior after reversals
+  away from the edge. These are diagnostics, not selection inputs.
+
+## Credits
+
+[Placement / Rings](https://placement.gg/rings/) and its upstream
+providers Overstat, Apex Legends Status and ALGS supply historical
+matches. [akilatrades](https://github.com/akilatrades/apex-algs-model/blob/4eb0a5cbd3afdc43afc0940dcb4836a315882dd0/data/rings/ring_sequences.txt)
+pointed to that archive. [eastiro / Apex Ring Lab](https://github.com/eastiro/apex-ring-lab/tree/235150fd2a923b9b21ed74448441763165eebd88/data)
+provides registration checks. [Faxer07 / Ring-PredictV1-Apex](https://github.com/Faxer07/Ring-PredictV1-Apex/blob/0c7f083813258ce87521fae1dd1cbdb9c8be6cd7/README.md#L106-L186)
+inspired the reverse geometry in our frozen baseline. See
+[Motion 01](genesis-motion-01.md) for the full overlap sources,
+map registration and archive pins, and [Origin 05](origin-05.md)
+for prior menu work. No external model code or weights imported.
