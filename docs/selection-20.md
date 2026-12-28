@@ -1051,3 +1051,50 @@ among 12 arms, not a locked test. Does the advantage require local travel
 information, or just favoring generally common lengths? Test this before
 considering a replay. No model change or fresh grade. 103 tests passed.
 Receipt `baf63bd7c73382c53d2ac322f695ceeee84d349eea1419b19b13b1a6f783a15a`.
+
+### What did length actually add?
+
+Development only; the original 513 IDs are unchanged. Applying one
+multiplier per distance leaves the best heading **within** that distance
+unchanged. All original six and length calls reproduced. Eight repeated
+splits of the same larger-profile games, 2,742 per split:
+
+| Length vote applied to six | Mean first hits | Mean IoU |
+|---|---:|---:|
+| None | 710.375 | 53.75% |
+| Map-wide | 716.375 | 52.99% |
+| Similar distance from panel center, same map, 45 px Gaussian | 728.125 | 53.49% |
+| Same as above, also exclude R4s within 80 px | 728.625 | 53.46% |
+| 12 nearest R4 only | 728.875 | 53.87% |
+| 12 nearest R3–4 | 729.000 | 53.85% |
+
+32 within-map length permutations per split (six unchanged) average
+712.816 hits. The extra length vote is not just favoring common lengths
+for a map. The local vote does not have a clear **hit count** advantage
+over a distant radial match; their mean IoUs move in opposite directions.
+These are descriptive comparisons, not independent confirmation.
+Receipt `c29f4dcd87a3e4ad714ddf33abbc4fa9c75b9ef93ed0f58bf8e1880549d433d4`.
+
+The 100% → 87.5% change accounts for 10.5 of the 18.625 extra hits
+per repeat (13.25 rescues, 2.75 lost). Among these switches, six gets
+24.125 hits, shortening **without changing the original angle** gets
+34.0, changing both gets 34.625. Across all changes, shortening improved
+mean overlap and lengthening hurt it on each split. This is a diagnosis
+using historical outcomes, not a reason to fix all distances at 87.5%.
+Receipt `98bb18157d7189a1045bfb223c64fcd38f133ff717157dcdfbe5df652b1f9c18`.
+
+### Shortening replay · calls only
+
+Reforecast all 422 games from the three already scored
+[Timing groups](genesis-timing-01.md#sources-credits-and-exclusions).
+In the **243** supported larger cases (d <10), test the conditional
+100% → 87.5% brake keeping the original heading. Compare with the full
+length adjustment, any shortening, conditional re-aim, unconditional
+cap, and map / annulus / distant controls. All arms use the unchanged
+reference on the other 179. No pooling, replenishment or fresh claim.
+Forecast digest `bb0abe43c279ac9aa319b97b5db1ea54a3983e8f26f1b815a5b14fbbfa694c71`.
+
+Fresh-source screen: [VeryApex](https://training.vkapex.com/) describes
+323 historical R1–5 sequences across four maps, not a documented
+independent match roster with game IDs, projection, timestamps and
+measurement quality. No outcomes opened or enrolled from that catalog.
