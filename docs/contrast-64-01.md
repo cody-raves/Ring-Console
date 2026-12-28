@@ -142,3 +142,24 @@ travel and smaller travel mismatch persist? Does left versus right
 (cross) stay close to 50%?
 
 Model and training receipt SHA-256: `5242e2f44f1e0d60db877187561c8c43c1fa023ce47484e14c1f6a1437e01c0e`.
+
+## Intake correction before roster selection or prediction
+
+An extra assertion in the initial intake incorrectly required
+eastiro-projected Placement radii to equal the rounded **other
+archive** schedule (4894, 2407, 1284) within 1.5 grid units.
+It stopped at the schedule check before any new game reached
+R3–R5 quality screening. No roster, predictions or results
+were produced. No model or prediction code was changed.
+
+A separate intake checks the exact [eastiro calibration](https://github.com/eastiro/apex-ring-lab/blob/235150fd2a923b9b21ed74448441763165eebd88/data/rings6.json)
+used by Motion and Evidence: 0.16006101 grid units per engine
+unit. Applied to the registered raw profile, the first three
+radii are 4881.860805, 2400.91515 and 1280.48808 **before** panel
+scaling. No new projection or tolerance fit. The roster rules,
+exclusions, original map registration and nesting checks stand.
+Also report an opening-only check of the alternate profile
+against [WintryWind7](https://github.com/WintryWind7/ApexRingLab/tree/7f7f2e1d14592db926782333e5f52debd11626d4);
+those near matches are excluded from scoring.
+
+Corrected intake code SHA-256: `8ffac6c2d11c70f79439fdc8b78c85f69a8a668bc250bf9f2a718fd165708971`.
