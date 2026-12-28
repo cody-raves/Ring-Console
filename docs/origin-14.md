@@ -48,3 +48,21 @@ No live, reserved, challenge, final, or later-round data. No tuning.
 All conclusions are associations under this sampling design. A real
 direction paired with rotations is a diagnostic, not a live choice set.
 No compiled-client findings will be imported into the experiment.
+
+## Implementation seal before fitting
+
+Plan: `07b71a27931bf154516472f9bda3f3d0eb94ecd4`. Implementation manifest:
+`fd4aeec3188a70ddee4fde66fccffc853fa2e9e26d2fedd4354e6ebcad5f4685`.
+140 Origin tests passed. The prior receipt chain, prefixes and disjoint
+inventory checked out. Reader requests R5 on the original 275 for
+membership only before fitting on the 246; for the separate 310 it reads
+only R1–R4 until the historical calls have been sealed and read back.
+
+Motion uses cosines (including twice the last turn-relative angle for
+axial preference). Terrain uses seven path and 48 disk probes, nearest
+blocked/unsupported distance clipped at one radius, log(1 + nine-neighbor
+height range / 256) and log(1 + XY sample count within 512 world units).
+Real and rotated alternatives use identical feature code. Zero motion
+carries zero alignment. Matched ties use 12 decimals. Uniform relabel
+test uses 19,999 draws with seed 140027 and plus-one correction. Confidence
+intervals condition on the fitted rule, not refitting or map revisions.
