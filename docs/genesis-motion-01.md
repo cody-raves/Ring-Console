@@ -162,3 +162,97 @@ All 1,671 R5 rankings sealed before scoring. Each ranking is a
 permutation of the original 513 proposals. The previous 671
 incumbents, prefixes and full Direct heading orders matched their
 frozen receipts. All calls are retrospective, not blind ledger entries.
+
+## Results — do not promote the map-specific selector
+
+On S16 the new selector lost 10 of the original 12 hits and
+recovered 7 different ones. **9/100 vs 12/100**, −3 points (paired
+95% interval −11 to +5, two-sided p = .629). Mean IoU fell from
+45.99% to 42.38%. Neither map improved. The registered test failed.
+
+On the separate Placement panel it recovered 47 hits but lost 55,
+**48/900 (5.33%) vs 56/900 (6.22%)**, −0.89 points (−3.11 to +1.22;
+p = .488). Mean IoU rose from 33.21% to 36.29% (+3.08 points,
+interval +0.79 to +5.39). Better average overlap did **not** mean
+more first picks above the target. The hit differences are uncertain.
+
+### First picks at or above 80% disk IoU
+
+| Panel | Games | Original | Direct | Joint | Restricted | Fixed | Static | Pooled | Ablated |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| **S16** | 100 | 12 | 10 | 9 | 11 | 14 | 10 | 11 | 5 |
+| S16 WE | 54 | 5 | 2 | 4 | 3 | 4 | 3 | 3 | 1 |
+| S16 SP | 46 | 7 | 8 | 5 | 8 | 10 | 7 | 8 | 4 |
+| **Placement** | 900 | 56 | 64 | 48 | 68 | 65 | 56 | 70 | 27 |
+| Placement WE | 300 | 21 | 23 | 13 | 17 | 20 | 14 | 20 | 8 |
+| Placement SP | 300 | 22 | 25 | 28 | 37 | 28 | 22 | 31 | 5 |
+| Placement ED | 300 | 13 | 16 | 7 | 14 | 17 | 20 | 19 | 14 |
+
+Direct is the frozen heading ranker. Joint selects both movement and
+distance per map. Restricted uses the exact same scores as Joint but
+must keep the original distance. Fixed is trained separately under
+that restriction. Static can change distance without past movement.
+Pooled fits one common weighting of map-relative features. Ablated
+deletes movement terms from Joint without refitting (empty → original).
+
+**Distance freedom hurt this ranking.** On Placement, Joint gained 16
+and lost 36 vs Restricted (−2.22 points, paired interval −3.78 to
+−0.67; descriptive). Compared with the original, shorter moves
+(443 games) gained 12 and lost 36, longer moves (302) gained and
+lost 13 each, and unchanged travel (155) gained 22 and lost 6.
+Those subsets are defined by the learned decision, not randomized
+interventions. Only one of 56 original hits survived Joint. It
+changed the original disk in 899/900 calls.
+
+The pooled rule had the highest Placement count (70), but its
+advantage vs original was uncertain (+1.56 points, exploratory
+paired interval −0.89 to +4.00, p = .243) and it trailed on S16.
+Dropping motion terms without retraining reduced Joint to 27 on
+Placement, but the retrained static control got 56. Term dependence
+does not establish that motion improves selection.
+
+### Where winning candidates were lost
+
+All S16 and Placement menus had a winner. A distance is counted as
+viable only when at least one of its sampled bearings won (stay has
+just one candidate). These are **post-score diagnostics**, never
+used as predictors. Top k counts include rank one.
+
+| Panel | Games | Viable at original travel | Viable at Joint travel | Joint first | Top 5 | Top 64 |
+|---|---:|---:|---:|---:|---:|---:|
+| S16 | 100 | 63 | 28 | 9 | 10 | 37 |
+| Placement | 900 | 600 | 345 | 48 | 74 | 328 |
+| Placement WE | 300 | 196 | 106 | 13 | 19 | 73 |
+| Placement SP | 300 | 221 | 73 | 28 | 31 | 112 |
+| Placement ED | 300 | 183 | 166 | 7 | 24 | 143 |
+
+On Placement, switches removed a viable distance in 332 games and
+created one in 77. **555** selected distances had no winning heading;
+**297** had one but the chosen angle missed; **48** hit. The first
+winner's median rank was 125 of 513. Of 300 calls with no winner at
+the original distance, Joint actually rescued 14. The S16 breakdown
+was 72 / 19 / 9; 5 of 37 distance-blocked calls were rescued.
+This is a decomposition of the selected disk, not evidence that
+the game or the model chooses distance before angle.
+
+### Reused R5 tests, reported separately
+
+| Panel | Games | Original | Direct | Joint | Restricted | Fixed | Static | Pooled | Ablated |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| circles@1 | 179 | 18 | 24 | 12 | 16 | 17 | 20 | 18 | 6 |
+| Backchain | 186 | 6 | 16 | 16 | 16 | 9 | 14 | 12 | 9 |
+| Short | 262 | 14 | 19 | 14 | 12 | 13 | 14 | 22 | 10 |
+| Olympus 2 (pooled) | 44 | 3 | 6 | 6 | 6 | 7 | 2 | 6 | 3 |
+
+**Decision:** preserve the original. A useful follow-up would require
+evidence before changing travel, rather than always accepting the
+global maximum. First test whether a distance can retain a winning
+heading on different games; compare any override with always keeping
+the original distance and changing only the bearing. Do not tune on
+the 1,000 new calls. No patch or mode invariance is established.
+
+Training, rankings and grade reproduced identical hashes. The scalar
+overlap cross-check matched within 1e−9. No original model, blind
+score, raw data or weights published or altered.
+
+Report SHA-256: `93e9bc425f11c2fbebda95a446506723113466eefccdc666cdea889d78e2c4dd`.
