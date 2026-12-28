@@ -117,3 +117,34 @@ movement since R1 and original pick. Motion is the Route forward
 kernel. Coefficients describe the search output, not causal rules.
 
 Fit and dependency SHA-256: `b98d2034474bdd507f0d94e7e54e9eb1c8db02f126a494ec6e3c6370811b971b`.
+
+## Test intake and forecast seal
+
+- circles@1: 91 of 92 WE and 88 of 89 SP. One near prior opening
+  per map excluded, no remaining quality exclusions. S16 registration:
+  72 WE / 55 SP shared IDs, 62 / 51 unique within the paired inventory,
+  57 / 46 exact XY pairs, maximum ID-matched opening gaps 0.530 /
+  0.370 panel px. The controls and evaluation records are separate.
+  This is evidence for a common coordinate convention, not event identity
+  across eras or evidence of unchanged map geometry.
+- E-District: no exact match IDs available and no exact joint opening
+  matches. Artwork correlation .99512; 2,426 of 2,446 mutual features
+  within 2 px, minimum 413 in each quadrant. From 911 records exclude
+  81 near openings and 11 more off-schedule, leaving 819 R3 stress
+  records. No build equivalence assumed, no re-registration fit.
+- Older Route reports kept separate. All controls evaluated on the
+  same prefixes. The previous strategy can choose a fine angle between
+  headings, so its hit count is not constrained by the 64-grid ceiling.
+
+Source fingerprints (SHA-256):
+
+- circles@1: `0d74b7e4bd05102845c4685d052a4617a04b095930852584c13680ed19d42a98`
+- S16: `5c5ffdb5df07856d17c950c5a571963c59acf26c967552e751aa68b36f5c675b`
+- PUBLIC: `47cdb18511b845959a06f9464fa15858c75d8c9e16e23a5217562ee03c9266ad`
+- Intake chain: `fbd8c8519b6c9263ce9c82092d9e003f814160b0fb835dd4b8b8b5a32ff21569`
+- Forecast chain: `6fc99aedae4d3f15387266483d9c4f558c1578f3a5a4c31d715ca9efa104ee51`
+
+Sealed 4,480 ordered forecasts (3,138 R3, 671 R4 and 671 R5). Each
+round's predictions and controls were committed locally before advancing
+to the next prefix. This public digest precedes scoring. Historical
+replay only, no live blind calls.
