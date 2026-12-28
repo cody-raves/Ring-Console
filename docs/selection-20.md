@@ -936,3 +936,118 @@ The split stability gain over unguarded six does not justify replacing
 always-double where the library is sparse. Keep the reference unchanged.
 No pooled or fresh rate. Replay receipt
 `369e49cd8093947f7529569b5cb0bf5d053242a78deedfaeedae06ee4a0a4fad`.
+
+### Do earlier turns help after controlling for R4?
+
+Spent discovery only. Same archive credits and reverse-geometry motivation
+as above. No fresh validation. In the smaller profile, fit a two-vector
+ridge in the R4 outward frame. Averaged over eight new partitions of
+the same 937 games, directional cosines on 887 moving R5s are .348 for
+R4 geography, .359 adding all three observed travel lengths, and .351
+also including angles. Corresponding squared vector errors on all games
+are .733, .741, .760. On long WE outcomes the length benefit was consistent,
+but the true R5 length **cannot** be used to select a rule before reveal.
+
+Tilt WE's existing log scores toward the extra directional signal from
+lengths. Keep SP unchanged. Site rule first hits: 142.75 → 143.375 when
+keeping the chosen distance and 143.5 for joint changes. The fixed-shell
+choice changes 131.25 picks on average, rescues 2.375 and loses 1.75; mean
+IoU 50.050% → 50.043%. Training-length shuffles within geographic strata
+give 143.195 for fixed shell. No change to selection.
+
+- Vector study `b0981fd615d22944b8cd4a7276c91e061941c062d6ef2ad9743dc2181705f329`.
+- Selection study `37b3743e000511e411ad6f3a6de05f8c5be7b252f363a03db50b35cc50601ea0`.
+
+Profiles also differ after balancing observed histories. Total variation
+in five travel bands (stop, short under .25, medium under .75, long under
+.995, contact) before → after cross-fitted overlap weighting on R4
+geography plus prior motion: WE 11.64 → 10.39 points, SP 31.24 → 28.74.
+SP residual imbalance remains; source and schedule are confounded.
+Opposite-fold same-tile comparisons across four grid offsets still give
+5.6–7.5 points more stops or short pulls on smaller WE and 7.1–11.1 on
+smaller SP. Descriptive, not causal.
+Receipt `bc014db8442f9979efcb1da0a0083cb2a4392a957bc599dd46b4402c774e3da3`.
+
+On the larger SP profile, 563 R3→R4 moves cover ≥99.5% of the legal
+distance. Estimate an outward origin from other games' early moves and
+build a signed R5 travel/angle distribution from training games, keeping
+or reflecting the prior side. The signed distribution gives 163.625
+hits versus 98.75 mirrored and 143.25 ignoring side, across eight
+repartitions on average. But the six-adviser vote already gets 292;
+a signed blend gets 272.25 and a relative side correction gets 285.375
+(6.375 rescues, 13 losses). The side matters, but adding it this way
+loses information. No change.
+Receipt `cc0e1bd3f8381b3baf59c22bca0742bc3954e78c904fac63293aea5d8f706d8d`.
+
+### Are there repeat endings?
+
+Count unique pairs within one panel pixel before rounding. Descriptive
+diagnosis only. Compare with 1,999 local perturbations preserving the
+archive's coordinate lattice (4 px disk), and a separate control keeping
+R4 and R5 travel fixed while varying bearing by up to 16 px displacement.
+
+| Profile | Observed | Disk mean [central 95% of draws] | Turn mean | Observed with R4 ≥16 px apart |
+|---|---:|---:|---:|---:|
+| Larger WE | 37 | 13.83 [7–22] | 6.34 | 12 |
+| Larger SP | 153 | 51.75 [38–66] | 27.14 | 31 |
+
+Smaller WE has 2 versus 1.95 disk mean; smaller SP 1 versus .85.
+No exact repeats in any slice. Rounding first would create 21 apparent
+exact pairs on larger WE and 83 on larger SP. Larger-profile endings
+cluster even under the R4-separation restriction. These perturbations
+can smooth away terrain effects as well as popular sites; this is **not**
+a demonstration of fixed templates or a known game algorithm.
+Receipt `3bf403b54af5af1ce41d405708c51ddefcaef91df7974fc827574134a77e967f`.
+
+### How much does six rely on very close R4 examples?
+
+For each held game remove reference games within an R4 radius, reselect
+all five analog votes, and compare with removing the same count uniformly
+within the same map for that query. The sixth expert (geographic pressure)
+still uses all **training** games. The held R5 never determines removal.
+Identical baseline IDs and distances verified against the earlier six
+forecasts before scoring. Each row averages eight repartitions of 2,742
+larger-profile development games, **not** eight independent samples.
+
+| Excluded R4 radius | Queries affected (mean) | Six hits | Matched random-removal hits | Mean IoU after exclusion |
+|---|---:|---:|---:|---:|
+| None | 0 | 710.375 | — | 53.75% |
+| 1 px | 133.625 | 703.125 | 710.500 | 53.53% |
+| 4 px | 1,034.250 | 623.625 | 710.125 | 51.61% |
+| 8 px | 1,931.750 | 455.000 | 709.250 | 46.99% |
+| 16 px | 2,551.500 | 268.250 | 706.875 | 37.50% |
+
+A one-pixel embargo costs little; a broader neighborhood matters a lot.
+In a separate **after-scoring** diagnostic, a held R5 within 1 px of
+another training R5 accounts for just 127 of 710.375 hits on average.
+The other 583.375 hits do not require such a near-repeat. Do not use
+future R5 proximity to filter a forecast. No models changed.
+Receipt `44f1be3ce9e5cbb58b7418c971ec0b92daee39f6646467d15e4f5973d63ca36c`.
+
+### Separate sideways, outward and total movement
+
+**Development lead only.** For each of the 513 candidates, take the
+usual six-expert vote and multiply by the square root of 0.005 plus a
+smooth agreement vote among the 12 nearest R3–4 analogs. Compare
+components in each match's own R4 outward frame. The promising
+variant uses the absolute difference in travel **lengths**, not
+the radial component or a fixed distance. No query R5 enters the vote.
+
+| Six multiplied by | Original hits | Mean over 8 repartitions | Improved partitions |
+|---|---:|---:|---:|
+| No adjustment | 708 | 710.375 | — |
+| Sideways | 713 | 692.750 | 0 |
+| Outward | 707 | 696.125 | 1 |
+| Mirrored sideways | 623 | 617.750 | 0 |
+| Travel length | 717 | 729.000 | 8 |
+| Both components | 712 | 685.625 | 1 |
+
+Travel length improves 25.91% → 26.59% of 2,742, averaging 54.5
+rescues and 35.875 losses. WE +11, SP +7.625. Mean IoU 53.75% →
+53.85%; 45-choice retention 2,700.5 → 2,706.5. Near (d <10 px)
+contributes +8.75; distant +9.875. These compare against unguarded
+six, **not** against always-double or the routed challenger. Discovery
+among 12 arms, not a locked test. Does the advantage require local travel
+information, or just favoring generally common lengths? Test this before
+considering a replay. No model change or fresh grade. 103 tests passed.
+Receipt `baf63bd7c73382c53d2ac322f695ceeee84d349eea1419b19b13b1a6f783a15a`.
