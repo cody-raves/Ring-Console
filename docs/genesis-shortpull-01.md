@@ -142,3 +142,12 @@ assumed from R1–2 alone. Outcome agreement was a quality check, not
 an input feature. This screen may favor unusually repeatable paths.
 
 Intake SHA-256: `f41d5b8325dd82780e3c3775447cb09a23baa182293f40473bb72f942f0416ed`.
+
+## Predictions before grading
+
+Sealed 2026-12-28 20:42:43.048208 UTC. All 203 short-pull forecasts,
+map references and four permutations of the same 45 finalists per
+path reproduced on rerun, including the conditional order check
+with columns reversed. No held-out outcomes used in prediction.
+
+Prediction SHA-256: `258c2883d26efd0acf459b0179e4caac7b2a1b90a8b79010ee6cfcdbebd7643f`.
