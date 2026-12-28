@@ -95,3 +95,11 @@ sealed along with the prior controls. Independently checked the
 at each distance on every game.
 
 Shortlists SHA-256: `a89ae72777426fe18267cf4618b938eadc19a018e7dad7bdc31838e1d8d1c4da`.
+
+## First choices before scoring
+
+At 2026-12-28T09:35:13.679345+00:00 Fan, the matched pair and restricted
+choices were sealed. Fan changed 123 picks relative to its
+own first-pair-only ranking. Shortlists reproduced exactly.
+
+Selections SHA-256: `267fb93f3a94ee05b282a0a71963c6f774d94345f317db0c2da9a2023823c65f`.
