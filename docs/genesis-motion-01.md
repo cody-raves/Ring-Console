@@ -256,3 +256,5 @@ overlap cross-check matched within 1e−9. No original model, blind
 score, raw data or weights published or altered.
 
 Report SHA-256: `93e9bc425f11c2fbebda95a446506723113466eefccdc666cdea889d78e2c4dd`.
+
+Follow-up: [Genesis Elimination 01 — preserving R5 winners](genesis-elimination-01.md).
