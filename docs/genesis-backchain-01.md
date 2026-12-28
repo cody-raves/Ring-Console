@@ -90,3 +90,71 @@ development median radii and measured R5. Eight arms × 186 games ×
 Training and path generation reproduced before grading. Call receipt at
 2026-12-28 07:08:08 UTC (code and inputs, parameters, path hashes):
 `fd85bd64ecc934fd482375719af612eb62dcb0e0baa66033293fffccb832cbe4`.
+
+## Outcome — useful joint reconstruction, not a universal rule
+
+The [pre-score lock](https://github.com/cody-raves/Ring-Console/commit/b198b4113f4fd44978d41f50e5250fdcf5dfa7a8)
+was reproduced. All 186 games count. The primary energy score measures
+the joint distribution of the four reconstructed centers: mean 8D
+distance from a simulated path to truth, minus half the mean distance
+between independent simulation pairs (first vs second halves).
+Lower is better. Secondary error is distance from the mean simulated
+center at each stage, averaged equally across stages and games.
+
+| Games | n | Historical energy | Genesis energy | Paired Δ [95%] | Center error, historical → Genesis |
+|---|---:|---:|---:|---:|---:|
+| All | 186 | 101.21 | 75.20 | −26.00 [−30.02, −21.91] | 63.36 → 47.23 |
+| EWC | 46 | 97.50 | 75.32 | −22.18 [−29.61, −14.79] | 60.79 → 47.14 |
+| PLQ | 70 | 97.80 | 72.86 | −24.93 [−31.65, −18.30] | 62.00 → 46.08 |
+| ENC | 70 | 107.06 | 77.47 | −29.59 [−36.49, −22.85] | 66.42 → 48.43 |
+| World's Edge | 36 | 116.76 | 90.16 | −26.60 [−37.38, −16.71] | 70.83 → 56.37 |
+| Storm Point | 86 | 91.16 | 67.51 | −23.66 [−28.91, −18.18] | 58.79 → 42.17 |
+| E-District | 64 | 105.96 | 77.14 | −28.82 [−36.02, −21.71] | 65.30 → 48.88 |
+
+The registered comparison passed: 25.7% lower joint energy, 25.5% lower
+center error (Δ −16.14 px, paired interval −18.89 to −13.38). This is
+against the empirical resampler on these games, **not** a comparison
+to the earlier terrain challenger on different matches. Intervals are
+conditional on this fitted model and sample, not uncertainty about a new
+event or a different search. No event-specific tuning.
+
+| Earlier center | Historical error | Genesis error | Error reduction | Mean fitted half-angle | Angle / distance / either violations after slack |
+|---|---:|---:|---:|---:|---:|
+| R4 | 21.60 | 20.00 | 7.4% | 139.1° | 4 / 5 / 9 |
+| R3 | 53.20 | 44.62 | 16.1% | 116.0° | 5 / 6 / 10 |
+| R2 | 75.99 | 52.46 | 31.0% | 86.6° | 8 / 13 / 17 |
+| R1 | 102.66 | 71.82 | 30.0% | 42.0° | 8 / 14 / 19 |
+
+**Why the distinction matters:** the ~30° value is the narrowest permitted
+half-angle at *full* pressure. It is not a general directional tolerance.
+The learned rule allows much wider turns for R5→4, where the gain was
+smallest. Measured adjacent rings enter these limit checks only, never
+the free rollout.
+
+## Attempts to break the explanation
+
+- Exact comparisons: 30 angle failures and 322 distance failures (337
+  distinct steps). Separately recomputed with scalar geometry: 231 below
+  the predicted distance floor and 91 over the containment limit. Small
+  measurement differences matter especially at tangency.
+- With 2 px slack, 25 angular and 38 distance failures remain; all 38
+  are **shorter** than the predicted floor. 55/744 steps fail either
+  test in 51/186 games. WE 11/144, SP 9/344, ED 35/256. No failures
+  were discarded or corrected.
+- Holding other terms fixed, energy worsened from 75.20 to 83.31 with
+  the map midpoint, 90.28 without distance pressure, 187.45 without
+  radius dependence and 206.18 without angle narrowing. Start: 107.51;
+  uniform heading with historical lengths: 208.27. These are deletions
+  without refitting, not independent causal contributions.
+- The bounds were trained to approximate a distribution, not enclose
+  every observation. This contradicts treating **these fitted equations**
+  as strict rules, not Faxer07's separate parameterization. We did not
+  test terrain retries or infer that the server decides R5 first.
+
+Six synthetic tests passed, including explicit four-step replay,
+containment and rejection of intermediate inputs. Original Inverse and
+17 Origin receipt chains checked. Reproducible grading SHA-256:
+`26d76af3ae97bca1407d6bdaaa3cd2baa16e5b57236f9a97503be2ecc1c581c9`. The three event sets
+are now used historical evidence. No blind calls, live accuracy measures
+or production changes. Next question: on separate data, can a model of
+shorter-than-expected moves explain failures without degrading R5→4?
