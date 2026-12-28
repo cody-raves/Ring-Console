@@ -61,3 +61,15 @@ Original intake: `b40b87d36a048929b0ae8e696bda6481e0dcae6bc88331e3da203c637b5faf
 Original prediction seal: `d587b8b373596a26e015065e4f591b5116305884d1aaf94c61d8c2680179eb28`.
 
 Original grade: `cb27a277d3b5b190ac57ca6abc226afd7abb5af6c74fa0c103dbbbaee32ed0f4`.
+
+## Replication freeze
+
+The original rule digest reproduced. Rechecked the previous intake,
+prediction and grade digests, replayed the prior opening receipts,
+and reran all nine original synthetic checks successfully. This
+replication invokes Tilt 01's prediction function directly and
+checks the grading function for exact source equality. The new
+receipt identifies the separate window and output files, not new
+weights. No fitting or parameter selection.
+
+Replication SHA-256: `57cf620c376955edd8b0cbbc1a93fc247528d7ab08f0583a73b275a2228f7342`.
