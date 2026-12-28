@@ -54,3 +54,25 @@ inspired the reverse geometry in our frozen baseline. See
 [Motion 01](genesis-motion-01.md) for the full overlap sources,
 map registration and archive pins, and [Origin 05](origin-05.md)
 for prior menu work. No external model code or weights imported.
+
+## Freeze before intake
+
+Seven synthetic selector tests passed, including exact ties,
+priority perturbation and selecting any of the eight candidates.
+Both 24,576-proposal searches reproduced exactly. The frozen Fan
+training report matched on the same development games. Remapping
+the 64 inputs and shuffling both lists preserved all eight Merit
+scores in each of 1,356 games, with no ties at the top.
+
+Development only: Merit 124 first hits, Fan 123, matched ranked
+selector 119, highest mass among the eight 105. Neither the old
+Fan holdout nor any new holdout games entered these fits.
+
+Merit favored open centers on E-District, repeating the turn on
+Storm Point, alignment after a tight pull, and proximity to the
+64-candidate pool after a reversal. It also used a negative
+follow-by-turn adjustment at the map edge. The matched selector
+used rank on E-District and after reversals, with opposite signs.
+These are learned associations, not rules of the game.
+
+Selectors SHA-256: `7637d773b4cc7a8323cb484221358800525df3c7c78511deeebffd37b827f8b5`.
