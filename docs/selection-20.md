@@ -709,3 +709,57 @@ No change to the historical controls.
 Arc update `1ea4a3a6dd9ccd3bf7f0fc807e049f235649139ead8bf33f340cf5af47404e8e`;
 side `ec8935c6db46cf9d7356d182112ee4613fb9882cc6b4a5bf7d73c87f40430ed6`;
 cohorts `729cbcdd16b58eed80c4c51131484870cfd1127a6152ef4213048cbced2f07e2`.
+
+### Are popular endings just more reachable?
+
+In each training split, compare R5 endpoint density against opportunities
+from the same games’ R4 disks. Test R4 centers, uniform disk area, the
+training games’ observed travel lengths with randomized direction
+(integrated over 128 bearings), and a reverse-cone distribution fitted
+with each reference game's own fold removed. Also test flipping the
+cone, halving the correction, and a shrunk single-bandwidth comparison.
+No query outcome is used to estimate opportunity. Keep the same
+513 proposals and compare three weights (.25, .5, 1) for each field.
+
+At the original .5 weight: unadjusted site 158/937, R4 center correction
+156, uniform 153, distance-only 150, cross-fitted cone 155 (19 rescues,
+22 losses; mean IoU .5045 vs .5058), flipped 151, half correction 149,
+shrunk 153. The best adjusted total at any of the three weights was
+157. This does not prove a game preference for popular locations;
+it rules out a benefit from these adjustments on this development split.
+
+The first projection requested unused widths and stopped before any fold
+output. The two-width rerun matched all original control picks. Receipt
+`f8594359c942544bf0bec705bff2bd6fceffdd7c7aaf83f66ab0543acde0db33`.
+
+### Prefix-only replay and validation planning
+
+A single offline reference now reconstructs the predictor from R1–4
+and map, using keys for overlap and identity checks only. Compare
+predictions against sealed, previously scored calls; no regrading.
+Smaller: site (203 Short Pull, 20 Timing). Larger: six normalized
+votes at d <10 px (243), otherwise frozen always-double (159).
+All **625 challenger IDs and 625 baseline IDs** matched. Reversing
+the rows and using every 31st row alone reproduced the corresponding
+disks and 45-ID menus. No live integration or change to the models.
+
+**Synthetic planning only.** For independent, identically distributed
+matches with the hypothetical rates below, compute the probability
+of getting ≥20% and a positive two-sided exact McNemar p < .05
+together. Condition on disagreement count, then sum over rescued
+and shared wins. The two events are not independent.
+
+| True rates, new vs old | Rescued / lost | 500 games | 1,000 | 1,500 |
+|---|---|---:|---:|---:|
+| 20% vs 14% | 13% / 7% | 49.4% | 51.2% | 51.0% |
+| 21% vs 15% | 13% / 7% | 66.5% | 79.0% | 83.7% |
+| 22% vs 16% | 13% / 7% | 77.0% | 93.6% | 97.2% |
+| 22% vs 18% | 12% / 8% | 46.3% | 77.2% | 91.3% |
+
+These are **not success forecasts**. The mean-IoU gate can only lower
+the pass rate; dependence within events can change it. No roster has
+been enrolled. Fix one independent event list and window ahead of
+time; no optional top-ups or repeated grades.
+
+Replay `d7316853b29a0e6be289625a2d9ceef7826add915971c61363e0fbc852710948`;
+planning `07e15bcb73e5891fb232d45e971f60dd01cbfd5387d4cb2735dcb2859de486a1`.
