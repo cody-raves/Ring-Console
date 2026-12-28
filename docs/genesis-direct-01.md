@@ -148,3 +148,101 @@ Sealed 4,480 ordered forecasts (3,138 R3, 671 R4 and 671 R5). Each
 round's predictions and controls were committed locally before advancing
 to the next prefix. This public digest precedes scoring. Historical
 replay only, no live blind calls.
+
+## Results — direct ranking did not beat the original
+
+**65/537 (12.10%) vs 70/537 (13.04%)** on the first-time five-ring
+panel. Across 179 games, Direct rescued 34 calls but lost 39.
+Change −0.93 percentage points (paired 95% interval −4.10 to +2.05,
+two-sided p = .646). Mean IoU fell from 47.66% to 44.95%
+(−2.70 points, interval −4.64 to −0.75). It did beat the former
+three-choice Route strategy (47 hits) and its forward-only reopen
+control (44). The registered success criteria failed. No promotion.
+
+Only the columns Keep through Direct count **first** picks. Keep
+is the frozen original; Route is the learned three-way switch;
+Reopen is the earlier fixed 64-direction motion scorer; Mass uses
+only the integrated overlap score. ±22.5° uses the same learned
+scorer as Direct but restricts the final choice to nine headings.
+Columns ≤k count calls with at least one winner among Direct's top
+k headings, **not** success on the first pick. All calls have an
+80% option somewhere in the larger 513-choice menu after reveal.
+
+| Panel | Calls | Keep | Route | Reopen | Mass | ±22.5° | Direct | ≤3 | ≤5 | ≤8 | ≤16 | ≤32 | ≤64 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| **Older R3–5** | 537 | 70 | 47 | 44 | 68 | 68 | 65 | 96 | 121 | 177 | 234 | 310 | 384 |
+| R3 | 179 | 32 | 28 | 29 | 30 | 32 | 34 | 51 | 62 | 93 | 121 | 147 | 167 |
+| R4 | 179 | 20 | 11 | 6 | 21 | 15 | 7 | 13 | 22 | 31 | 48 | 77 | 110 |
+| R5 | 179 | 18 | 8 | 9 | 17 | 21 | 24 | 32 | 37 | 53 | 65 | 86 | 107 |
+| E-District R3 | 819 | 170 | 135 | 120 | 166 | 158 | 155 | 220 | 263 | 341 | 474 | 603 | 724 |
+
+Direct vs the same restricted scorer: 18 gains, 21 losses (−0.56
+points, interval −2.61 to +1.49). More directions did not by itself
+solve selection. On E-District, 155/819 (18.93%) vs 170/819 (20.76%)
+for keep: 49 gains and 64 losses, −1.83 points (−4.40 to +0.73).
+Mean IoU there was 57.69% vs 58.61%. Anonymous stress only.
+
+### Where the result changed
+
+Exploratory breakdown after scoring. No subgroup was used for tuning.
+
+| 80% first picks, keep → Direct | R3 | R4 | R5 |
+|---|---:|---:|---:|
+| World's Edge, 91 games | 13 → 18 | 7 → 3 | 3 → 12 |
+| Storm Point, 88 games | 19 → 16 | 13 → 4 | 15 → 12 |
+
+- **R3:** 12 gains, 10 losses. The learned winner left the original
+  sector in only 23/179. Mean IoU 58.39% → 58.62%.
+- **R4:** 6 gains, 19 losses. It left the sector in 144/179.
+  On those calls the original won 16, the restricted scorer won 13
+  and the unrestricted scorer won 5. Mean IoU across R4 fell from
+  42.72% to 30.57%. The drop occurred on both maps.
+- **R5:** 16 gains, 10 losses. Mean IoU 41.87% → 45.68%.
+  First hits rose 10.06% → 13.41%, but the paired change
+  (+3.35 points; interval −2.23 to +8.94) is uncertain. Direct
+  chose outside the sector 138 times. Of the six net additional
+  hits vs keep, three were also obtained by restricting the same
+  scorer. Only WE improved. **72** calls had no winner on that
+  distance's 64-heading grid; **83** had one but ranked it below
+  first; **24** hit. This is a discrete grid limit, not proof
+  that no continuous angle could work.
+
+R5 single-term removals without refitting: removing follow (alignment
+with the immediately preceding displacement) cut hits from 24 to
+11, removing reverse to 17, density to 21 and original to 21.
+This supports testing movement alignment separately, not treating it
+as a verified game rule. It does not license tuning to this archive.
+
+### Reused comparison panels, not fresh validation
+
+| Panel | Calls | Keep | Route | Reopen | Mass | ±22.5° | Direct | ≤3 | ≤5 | ≤8 | ≤16 | ≤32 | ≤64 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Tournament R3 | 284 | 48 | 42 | 51 | 48 | 47 | 43 | 67 | 90 | 117 | 176 | 218 | 251 |
+| PUBLIC R3 | 1364 | 258 | 255 | 261 | 262 | 270 | 267 | 378 | 476 | 629 | 857 | 1007 | 1174 |
+| Backchain R3 | 186 | 41 | 35 | 32 | 40 | 42 | 43 | 63 | 76 | 90 | 120 | 144 | 171 |
+| Backchain R4 | 186 | 5 | 28 | 28 | 5 | 24 | 24 | 37 | 46 | 65 | 82 | 111 | 136 |
+| Backchain R5 | 186 | 6 | 14 | 15 | 4 | 12 | 16 | 21 | 30 | 39 | 69 | 93 | 129 |
+| Short R3 | 262 | 54 | 57 | 51 | 53 | 58 | 54 | 71 | 84 | 117 | 152 | 185 | 218 |
+| Short R4 | 262 | 18 | 19 | 22 | 18 | 20 | 23 | 36 | 55 | 77 | 108 | 160 | 205 |
+| Short R5 | 262 | 14 | 20 | 20 | 15 | 13 | 19 | 23 | 33 | 49 | 77 | 128 | 179 |
+| Olympus 2 R3 | 44 | 11 | 12 | 15 | 11 | 14 | 14 | 17 | 19 | 28 | 33 | 36 | 38 |
+| Olympus 2 R4 | 44 | 3 | 4 | 4 | 3 | 3 | 4 | 6 | 10 | 11 | 19 | 25 | 33 |
+| Olympus 2 R5 | 44 | 3 | 1 | 1 | 3 | 2 | 6 | 8 | 8 | 11 | 14 | 24 | 32 |
+
+Prior keep, reopen and Route controls reproduced their aggregate
+hits and mean overlaps. R5 increased vs keep in each of these
+three previously investigated late-round panels, but their R4
+results did not predict what happened on the new historical panel.
+Build, mode, map and source differences cannot be separated here.
+
+**Decision:** retain the original. If testing further, isolate R5
+movement alignment by map and compare it with the same scorer
+allowed to choose distance as well. Validate on different games.
+Do not carry the R4 wide-turn policy into the engine.
+
+Full fit, ordered forecasts and report regenerated with identical
+hashes. Independent scalar overlaps agreed within 1e−9. The
+[AdrianoLF copy](https://github.com/AdrianoLF/ApexLegendsRings/tree/ae0c9fe0ae6c9f9bcbbfcdd22240b4d8fd8bdb27/files)
+was verified byte-identical to circles@1, not a second test.
+
+Report SHA-256: `f7ce17940db61ebea43225b736c05400749fd1badf5817c33c54b4d7a9453ceb`.
