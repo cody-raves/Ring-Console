@@ -65,3 +65,22 @@ rejection, duplicate screening and whole-game resampling. The code,
 unchanged Genesis parameters and development bank provenance are pinned
 before primary intake and first picks. Configuration SHA-256:
 `937b592bd2ae80d61585a653a8311d3dbef995bef9964afc254a1269b02621c1`.
+
+## Picks sealed before grading
+
+[Configuration lock](https://github.com/cody-raves/Ring-Console/commit/d582b5a5089a95f3bc203f07ec0119643b7ef8e1).
+201 candidates; 152 unique opening exclusions (142 clean and 7 flagged
+Atlas comparisons, 2 development and 3 auxiliary matches with overlap).
+One further incomplete SP record. **48 retained**: 22 WE and 26 SP.
+Separate LCQ: 43 WE, 49 SP, 58 ED. No overlap by ID with Backchain
+or Short. No secondary results enter the primary decision.
+
+Each round's full first-pick batch was hashed and read back before
+advancing to the next prefix. The soft rule changed 4/1/4 primary
+calls at R3/4/5, respectively, and 12/20/8 on LCQ. At most 9 of
+144 primary outcomes could change (6.25 percentage points either way).
+No outcome-dependent revisions.
+
+Intake SHA-256: `06aff761b6858032ef0e3e878df9ec14d93714b775ce7983a0cb1109c4d0bbe7`.
+Linked R3–5 calls and prefix chain:
+`252d9b0a2e61a36ab547c160ec74383c8779ef1496a2236bbf8aebedb077d296`.
