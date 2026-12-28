@@ -45,3 +45,17 @@ research, not a live blind score. No shipped predictor changes.
   fraction within 11.25° and how often the sector contains any 80% call.
   19,999 whole-game bootstrap draws; intervals conditional on this fit.
   No automatic promotion. Parallel offline code work cannot tune this run.
+
+## Before fitting
+
+Plan commit `7586fedca9c31cf6d3730671629ed2da43c01a11`. Implementation
+manifest SHA-256 `f79518456b895db4e48f3fa86cc0ee22098aefd672c1f877d5d35281a27b5aac`.
+149 tests passed, including withheld-fold invariance, angular wrap, ties,
+rotation, sector containment and separate all-game scoring.
+
+Folds cycle within each map in pinned order. Terrain flank probes are
+half a forecast radius from each candidate. Height differences use the
+median of nine nearby samples with the previous 256-unit support test
+at both ends; missing differences enter as zero. All models see the
+same candidates, travel and radius. The three one-block corrections
+retain the fixed full Origin 14 offset; they are not standalone models.
