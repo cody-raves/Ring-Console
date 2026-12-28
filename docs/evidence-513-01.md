@@ -88,9 +88,89 @@ Control SHA-256: `35f0e7f81318d2e145359f04c752e5389a0e9e82a50e10f5ccaedcaa99316e
 ## First choices before scoring
 
 All 205,200 probability estimates, 400 first picks and both
-restricted comparisons were sealed at Monday, December 28, 2026 10:16:50 AM.
+restricted comparisons were sealed at 2026-12-28T18:16:50.040456+00:00.
 All probabilities matched after independently shuffling the 513
 candidate rows per game and restoring their physical identities.
 The frozen candidate menus and controls replayed exactly.
 
 Selections SHA-256: `19b454c77b589ca77ad991929f0f2c55085b28802f71c0f1b0f6144bc745e2e4`.
+
+## Held-out results — 400 E-District games
+
+**Evidence 513 selected 28 winners first vs 15 for frozen Fan.**
+It gained 26 hits and lost 13 on the same games. Mean overlap
+also rose. The primary exact test (p = .0533) did not meet the
+registered .05 threshold. The comparison with movement mass
+also fell short. Promising on this batch, not a replacement.
+
+| First choice | Hits /400 | Hit rate | Wilson 95% | Mean IoU |
+|---|---:|---:|---:|---:|
+| Evidence 513 | 28 | 7.00% | 4.89%–9.93% | 35.48% |
+| Frozen Fan (8) | 15 | 3.75% | 2.29%–6.09% | 31.82% |
+| Same scores restricted to 8 | 26 | 6.50% | 4.47%–9.35% | 33.32% |
+| Same scores restricted to 64 | 30 | 7.50% | 5.30%–10.50% | 34.65% |
+| Frozen movement mass (64) | 19 | 4.75% | 3.06%–7.30% | 33.07% |
+| Frozen Duet | 14 | 3.50% | 2.10%–5.79% | 33.84% |
+| Frozen Merit | 20 | 5.00% | 3.26%–7.60% | 33.84% |
+| Frozen Arbiter 64 | 13 | 3.25% | 1.91%–5.48% | 31.66% |
+| Original pick | 12 | 3.00% | 1.72%–5.17% | 27.56% |
+
+Paired comparisons are unrestricted Evidence minus each control.
+Lift and percentile bootstrap intervals are percentage points.
+Exact two-sided p-values use discordant games, without multiple
+comparison adjustment. The bootstrap interval for Fan excludes
+zero narrowly; the preregistered decision uses the exact test.
+
+| Control | Gained | Lost | Lift | 95% interval | p |
+|---|---:|---:|---:|---:|---:|
+| Frozen Fan (8) | 26 | 13 | 3.25 | 0.25 to 6.25 | 0.0533 |
+| Frozen movement mass (64) | 20 | 11 | 2.25 | -0.50 to 5.00 | 0.1496 |
+| Frozen Duet | 26 | 12 | 3.50 | 0.50 to 6.50 | 0.0336 |
+| Frozen Merit | 18 | 10 | 2.00 | -0.50 to 4.50 | 0.1849 |
+| Same scores restricted to 64 | 3 | 5 | -0.50 | -2.00 to 0.75 | 0.7266 |
+| Same scores restricted to 8 | 14 | 12 | 0.50 | -2.00 to 3.00 | 0.8450 |
+
+### What did scoring all candidates change?
+
+- Fan's eight contained at least one winning disk in 106 games.
+  On those exact menus the classifier picked 26 winners vs 15
+  for Fan. This descriptive gain of 11 came with no extra options.
+- All 400 games had a winner in both the 64 and 513 sets. Restricting
+  these scores to 64 gave 30 hits. Full selection went outside
+  those 64 in 233 games (13 hits), but gained only three hits
+  while losing five compared to the restricted choice.
+- The unrestricted pick fell outside the eight in 312 games
+  (18 hits). Relative to restricting identical scores to eight,
+  14 games improved and 12 got worse. Neither comparison establishes
+  a benefit from widening the menu. The classifier also had more
+  training games than Fan, so this does not isolate model architecture.
+
+### Ranking, calibration and ties
+
+The first winning disk's median rank was 41.5. The top 1, 5, 10,
+32 and 64 by classifier score contained a winner in 28, 60, 95,
+182 and 244 games respectively. These are not additional first
+picks. The 64 highest scores are not the geometrically distributed
+64 comparison candidates.
+
+The mean predicted chance on the top disk was 6.36% vs 7.00%
+observed. This is one aggregate check, not proof of calibration.
+Across 205,200 disks, 4,625 qualified (2.25%), equivalent to
+9.02 expected first hits for uniform random choice over 400 games.
+Candidate Brier score was 0.021770 (lower is better). Games, not
+candidate rows, are the units for inference.
+
+Top scores tied on 178/400 unrestricted choices. Post-score
+sensitivity check: only 11 games had both a winner and a miss
+among tied leaders. Uniformly breaking ties would average 27.5
+hits instead of the recorded 28. The 64 and eight restrictions
+had 115 and four tied maxima, respectively. No calls were changed.
+
+Model, control, probability and report digests reproduced.
+Independent scalar IoU agreed to within 1e-9 on every candidate
+with identical threshold labels. No promotion or post-test fit.
+These 400 games are now spent. This is one historical map, not
+a blind live or future-season result. A future replication should
+keep the classifier fixed and declare its primary menu in advance.
+
+Report SHA-256: `aab325dae500b3511f782473c0c21f7f2a7093e56c1738d5ef3e1237f2736bb0`.
