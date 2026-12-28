@@ -46,3 +46,14 @@ selections and checksums before reading the historical R5 outcomes.
   R5 disk, ignoring its own radius. No assumption that markers are active,
   exhaustive, version-matched to historical play, or mutually compatible.
   No corresponding matched layer assumed on E-District.
+
+## Before replay
+
+Protocol `eead469b84f5e33cfeb774753e468badbd287c08`. Implementation manifest
+SHA-256: `165edafd821019804950440e2d3c29539c198d8a4f4d1515fd84bcbe3df9bc32`.
+130 Origin tests passed, including nearest-pixel checks against direct
+distances, nested gates, ties, fallback, boundary and rotation checks.
+The two exported map layers matched the independently parsed source
+records: 293 distinct XY exclusions and 93 ending origins on World's
+Edge, 286 and 28 on Storm Point. No historical outcomes used in this
+map check.
