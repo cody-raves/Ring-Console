@@ -113,3 +113,14 @@ failures, replacements or scoring at intake. Prefixes and R5
 outcomes are stored separately.
 
 Intake SHA-256: `4a4f55c1e46339a9df1aaf3f1013d1124e7f518cf769d0cea6ce84af19bc6129`.
+
+## Forecast seal before scoring
+
+2026-12-28 20:54:44.289117 UTC. The intake and all rankings replayed.
+Conditional vs always changes the top choice in **3/155** primary
+records (70 on, 85 off). Neither other panel changes a top choice.
+The minimum possible two-sided exact p is .25 even if all three
+disagreements favor one method. This panel cannot establish
+superiority. The grading rule and all denominators stand.
+
+Prediction SHA-256: `77112edd1455fffad399f940d741d0d98d950d9402a1b9f094ab36af9bcac7fc`.
