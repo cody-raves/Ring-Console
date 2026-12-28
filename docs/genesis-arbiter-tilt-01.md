@@ -104,3 +104,13 @@ any peer or reference and 25.33 against Placement. The R5 labels
 were stored separately after geometry checks.
 
 Intake SHA-256: `b40b87d36a048929b0ae8e696bda6481e0dcae6bc88331e3da203c637b5faf1e`.
+
+## Prediction seal
+
+Sealed at 2026-12-28 20:26:52.748624 UTC. Six rankings on the
+same 20,700 finalists (460 games × 45). Evidence's top 513-grid
+choice was present in every one. Reversing candidate order did
+not alter Arbiter or any tilted ranking. A second run reproduced
+the exact prediction digest before grading.
+
+Prediction SHA-256: `d587b8b373596a26e015065e4f591b5116305884d1aaf94c61d8c2680179eb28`.
