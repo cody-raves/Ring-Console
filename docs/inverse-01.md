@@ -3,6 +3,13 @@
 Research only. [Previous measurement and intake checks](measurement-intake.md).
 No changes to deployed predictors, frozen checkpoints, or live blind scores.
 
+**Research credit (added after scoring):** [Faxer07, Ring-PredictV1-Apex](https://github.com/Faxer07/Ring-PredictV1-Apex/blob/0c7f083813258ce87521fae1dd1cbdb9c8be6cd7/README.md#L160-L186)
+inspired combining ending frequency with backward reconstruction. See
+[the original prediction code](https://github.com/Faxer07/Ring-PredictV1-Apex/blob/0c7f083813258ce87521fae1dd1cbdb9c8be6cd7/rings.js#L110-L160).
+Inverse 01 independently estimated a single reverse step from development
+examples; it did not import Faxer07's code, fit or prediction tables.
+LCQ match records: [eastiro, Apex Ring Lab](https://github.com/eastiro/apex-ring-lab/tree/235150fd2a923b9b21ed74448441763165eebd88/data).
+
 ## Test plan before evaluation
 
 - Predict one R5 from observed R1–4, per game. The same 513 options for every
