@@ -76,3 +76,21 @@ Public evaluation source SHA-256: `8c181183c9295c2a4da71a0f61c59f7ed0a0f7f687e9c
 Evidence SHA-256: `833e2a509aad8a0d1e3c2f025a27e72d7df0aa80b6bb24d3e613fcfa6e2a88de`.
 
 Frozen Diverse selector SHA-256: `12d543ad2ca40a399d1380372f72574a6fae76233be8e909e88c569b66d79a4b`.
+
+## Frozen gate
+
+The two advisers disagreed in 758 of 1,048 development games.
+Only 118 cases supplied a decisive training label: 57 opportunities
+to rescue a miss and 61 hits at risk. The other 640 disagreements
+and 290 agreements don't distinguish the two policies on first hits.
+Block = SHA-256 of `SwitchBlock:<development key>` modulo five.
+All fits use only their own decisive rows for scaling.
+
+Reproduced the 800 original Evidence choices and 248 frozen
+diverse lists and challenger picks. Checked feature order reversal
+and the original adviser's independent sum verifier. Nine synthetic
+tests passed, including vote thresholds, label neutrality, arithmetic,
+membership, source profile and aggregate scoring. A second training
+run reproduced the gate from the prior grade-linked receipts.
+
+Gate and protocol SHA-256: `c236fae48c49122f4f65a6fa74c6a93203298e3eabb667083d65815d088efc92`.
