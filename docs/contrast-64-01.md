@@ -82,3 +82,63 @@ separate test. The new intake replays the prior 1,849 Storm Point
 openings and checks registration across the map, not a new fit to
 the alternate profile. The historical map and mode mix can differ
 from both the training archive and current matches.
+
+## Training findings and freeze
+
+There were 10,597 winners among 360,640 options. All 5,635
+games had at least one. The saved 64-tree numeric selector
+reproduced every training score exactly. No trained selector
+parameters are being published.
+
+Here and below each game counts once, including when it has
+several hits. “Higher for winner” compares one random winning
+disk to one random miss in the same game, ties split equally.
+50% means no ordering advantage. These percentages **are not
+first-pick hit rates**. Intervals are descriptive, not adjusted
+for scanning features. Correlated features are not separate votes.
+
+### Pooled training games
+
+| Attribute | Winners | Misses | Higher for winner | 95% interval |
+|---|---:|---:|---:|---:|
+| movement mass | 0.0395 | 0.0295 | 64.4% | 63.6%–65.1% |
+| forward displacement | 0.200 | -0.003 | 61.4% | 60.6%–62.2% |
+| travel | 0.770 | 0.676 | 61.1% | 60.5%–61.6% |
+| travel mismatch | 0.175 | 0.259 | 39.9% | 39.4%–40.5% |
+| follow | 0.236 | -0.001 | 59.4% | 58.7%–60.2% |
+| radial | 357.839 | 354.136 | 57.3% | 56.5%–58.1% |
+| inward displacement | -0.130 | -0.001 | 42.9% | 42.1%–43.7% |
+| cross | 0.008 | -0.001 | 50.3% | 49.6%–51.0% |
+| unblocked center | 0.999 | 0.991 | 50.4% | 50.3%–50.4% |
+| open area | 0.988 | 0.985 | 49.7% | 49.3%–50.2% |
+
+### Storm Point training reference (1,849 games)
+
+| Attribute | Winners | Misses | Higher for winner | 95% interval |
+|---|---:|---:|---:|---:|
+| movement mass | 0.0444 | 0.0293 | 68.8% | 67.6%–70.1% |
+| forward displacement | 0.269 | -0.002 | 65.2% | 63.8%–66.6% |
+| travel | 0.795 | 0.676 | 64.4% | 63.5%–65.4% |
+| travel mismatch | 0.169 | 0.272 | 37.6% | 36.6%–38.5% |
+| follow | 0.313 | 0.000 | 62.8% | 61.5%–64.0% |
+| radial | 382.687 | 376.150 | 63.6% | 62.3%–65.0% |
+| inward displacement | -0.244 | 0.000 | 36.6% | 35.2%–37.9% |
+| cross | -0.004 | 0.000 | 49.8% | 48.6%–51.1% |
+| unblocked center | 0.999 | 0.995 | 50.2% | 50.1%–50.3% |
+| open area | 0.985 | 0.987 | 47.9% | 47.2%–48.6% |
+
+Movement mass estimates how much of the historical movement
+distribution a disk covers, in the last pull's coordinate frame.
+Travel is the fraction of available movement used. Mismatch is
+the absolute difference from the prior travel fraction. Forward
+and inward measure displacement along the last pull and toward
+map center respectively; follow and cross are signed heading
+components. Radial is map-center distance in panel pixels.
+Open area and unblocked center use the static obstruction proxy.
+
+Compare these same ten attributes on the new schedule. In particular,
+do the historical preference for higher movement mass, greater forward
+travel and smaller travel mismatch persist? Does left versus right
+(cross) stay close to 50%?
+
+Model and training receipt SHA-256: `5242e2f44f1e0d60db877187561c8c43c1fa023ce47484e14c1f6a1437e01c0e`.
