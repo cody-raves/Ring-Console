@@ -763,3 +763,49 @@ time; no optional top-ups or repeated grades.
 
 Replay `d7316853b29a0e6be289625a2d9ceef7826add915971c61363e0fbc852710948`;
 planning `07e15bcb73e5891fb232d45e971f60dd01cbfd5387d4cb2735dcb2859de486a1`.
+
+### How much depended on our first partition?
+
+Re-fit the blend and location correction in **eight new four-fold
+partitions of the same 937 historical games**. Match the original test
+sizes (234/201/255/247) with proportional cohort counts. PCG64 seeds
+2026122901 through 2026122908; no picking a favorite partition. Reproduce
+the original 103/146/158 first; omit that split from all averages.
+
+| Method | Mean first hits | Range | Mean IoU | Hits averaging log scores first |
+|---|---:|---:|---:|---:|
+| Frozen always-double | 103 | 103 | 43.53% | 103 |
+| Blend | 142 | 138–148 | 49.47% | 143 |
+| Blend + site | 142.75 | 134–152 | 50.05% | 146 |
+
+Site minus blend: +11, +5, −12, −2, 0, +10, +3, −9. **The original
++12 advantage did not survive.** With score averaging the site arm
+retained 923/937 in 45, rescued 81 and lost 38 vs always-double,
+and averaged 50.69% overlap. These are repeated estimates, not 7,496
+independent matches. No validation or model promotion.
+
+### Is R3 informative at nearly equal R4 separation?
+
+Diagnostic on larger-opening development games. In other folds on the
+same map, select two references within 10 px of the query R4, one
+<15 px and the other ≥30 px from its R3. Minimize the difference in R4
+distances (maximum 2 px). For each, move the known reference endpoint
+halfway by the R4 difference, choose the nearest of 513 candidates,
+and compare their hits. For a stricter view require both reference
+R4s within 5 px of each other and redo matching.
+
+| Matched subset | R3 near | R3 far | Mean R4 distances (px) |
+|---|---:|---:|---:|
+| SP, 280 | 54 | 35 | 6.63 / 6.64 |
+| SP, stricter 150 | 21 | 21 | 5.54 / 5.53 |
+| WE, 58 | 10 | 6 | 6.83 / 6.96 |
+| WE, stricter 30 | 3 | 1 | 6.00 / 6.15 |
+
+SP median direction error improved (41.1°→30.7° in 275 comparable
+cases, 45.9°→28.5° in the stricter 148), but finer agreement did
+not consistently translate into hits. Subsets change, references
+repeat. Only three smaller-profile games passed the looser matching
+rule. No universal claim about R3 and no new override.
+
+Stability `07de2cb51cdf924c6a91c24736222936777084cb863812695018e3b4db01f131`;
+matched `d94646c76714fd6583cabe5ba52046a47dd795fea4e2d81920a1da7a7731e488`.
