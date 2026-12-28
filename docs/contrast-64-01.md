@@ -190,3 +190,61 @@ set matched the original shortlist implementation and the new
 scores were unchanged when the candidates were shuffled.
 
 Selections SHA-256: `8adc537d3d80c72c0ee658c0865327043865272f72000b925d7367889d51e689`.
+
+## Results — 800 held-out Storm Point games
+
+**Arbiter picked 95 winners first vs 89 for Evidence on 64.**
+It changed the pick 634 times, gained 47 hits and lost 41.
+Net lift was **+0.75 percentage points** (paired bootstrap 95%
+interval −1.50 to +3.00, exact two-sided McNemar p = .5943).
+Mean IoU gained 0.41 points. The primary threshold was not met.
+No promotion. This is an older-schedule historical comparison,
+not a live blind score or a current-season accuracy estimate.
+
+| First choice | Hits /800 | Rate | Wilson 95% | Mean IoU | Median first winner rank | Top 5 | Top 10 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Arbiter Contrast 64 | 95 | 11.88% | 9.81%–14.30% | 40.38% | 9 | 291 | 433 |
+| Frozen Evidence on 64 | 89 | 11.13% | 9.13%–13.49% | 39.97% | 10 | 281 | 420 |
+| Frozen Evidence on 513 | 88 | 11.00% | 9.02%–13.36% | 40.44% | — | — | — |
+| Frozen movement mass on 64 | 83 | 10.38% | 8.45%–12.68% | 39.27% | 10 | 245 | 404 |
+
+Both menus contained a winner in all 800 games. Of 51,200
+shortlisted disks, 1,468 qualified. Uniform choice would average
+22.94 first hits. Top-k counts are games with any hit among
+those k, not additional picks. Only the 64-disk arms have
+rank diagnostics here. Tied leaders: 16 games for Arbiter vs
+318 for Evidence on 64. Uniform top-tie breaking would average
+95 and 84.75 hits respectively. Recorded picks are unchanged.
+The movement control orders the frozen 443-game movement-mass
+feature alone, not a refitted model.
+
+### Did the training patterns repeat?
+
+| Attribute | Winners | Misses | Higher for winner | 95% interval |
+|---|---:|---:|---:|---:|
+| movement mass | 0.0456 | 0.0293 | 70.6% | 68.8%–72.3% |
+| forward displacement | 0.307 | -0.003 | 67.4% | 65.2%–69.5% |
+| travel | 0.806 | 0.675 | 65.8% | 64.4%–67.1% |
+| travel mismatch | 0.169 | 0.272 | 37.8% | 36.3%–39.2% |
+| follow | 0.364 | -0.001 | 64.7% | 62.8%–66.6% |
+| radial | 379.728 | 373.205 | 63.5% | 61.4%–65.6% |
+| inward displacement | -0.244 | 0.000 | 36.7% | 34.6%–38.8% |
+| cross | -0.029 | 0.000 | 48.9% | 47.0%–50.8% |
+| unblocked center | 1.000 | 0.996 | 50.2% | 50.1%–50.3% |
+| open area | 0.988 | 0.988 | 48.2% | 47.1%–49.2% |
+
+They did for **ordinary winner-vs-miss pairs**. Higher historical
+movement mass favored the winner 70.6% of the time, up from
+68.8% in SP training. Winners tended to travel farther and
+carry more of the last pull forward. Smaller travel mismatch
+favored the winner 62.2% of the time. Signed left/right did
+not show a clear overall preference. Static open area was
+almost saturated for both groups. This says little about
+which of several similarly plausible options will win.
+
+Replaying the selector from its saved numeric trees reproduced the
+selection hash. Scalar and vector IoU agreed within 1e−9 on
+410,400 disks, with identical threshold labels. Scoring reproduced
+the report digest. All earlier model and test records remain frozen.
+
+Report SHA-256: `9347f8db5353f11003f124615f6480b036751fa2530391a20b4eeb263f8851c7`.
