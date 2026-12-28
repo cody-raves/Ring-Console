@@ -83,3 +83,13 @@ Bank SHA-256: `7330ee3fa553b5d4c38c27b4c05c40fa4e07b4f379375419e36ff6c3042c8f89`
 Genesis fit SHA-256: `667c7b43ca31eecd8c2ebe4ff1100181879d37666faa4d999ec6354279140383`.
 
 Arbiter SHA-256: `4ea01b08003536808838b4b48547bccbe8b079a0cd5c4a304c66a51f62812c5d`.
+
+## Implementation freeze
+
+All 16 synthetic tests passed. The original fitted model receipt and
+map thresholds reproduced without fitting. Recovered 4,190 previous
+WE/SP Placement keys for the full opening check. For clarity, every
+component member must pass all non-peer **opening** checks. Only the
+fixed representative then advances to the later geometry checks.
+
+Code, input versions and settings SHA-256: `a610ec0eec242d0c3dad7de805f6f5a02f54e1c296138d242e3bcefb26f67de7`.
