@@ -80,3 +80,13 @@ geometric feasibility in 53 games but lost it in 129. That cost
 is a reason to inspect both outcomes in the new test.
 
 Rule SHA-256: `a5585c87908443bffa3eab86883580d8dc36e812e2d8545a4b07ade39386320a`.
+
+## Distance seal before bearing selection
+
+All 800 selected games passed, no replacements, 1,948 eligible
+games held back. The fitted rules replayed identically. Using
+prefixes only, Genesis shortened in 149/800. Travel locked
+at 2026-12-28T09:10:32.751542+00:00 before running the direction scorer.
+
+- Intake SHA-256: `6f2179a4abbb036648917ec0c4996466c284561ad43cc9235349d424759695fc`
+- Distance SHA-256: `d024f908234333c1ec53e1c9e2e7e62f4cb37281a09f5c584fefb101ea433630`
