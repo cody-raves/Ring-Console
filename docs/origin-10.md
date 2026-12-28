@@ -46,3 +46,21 @@ more hits than 2D, the original retry result and always switching in
 both. Report descriptive controls, changes on switches and paired
 whole-match 95% bootstrap intervals (19,999 draws). No retuning after
 the transfer. Publish aggregate findings only.
+
+## Implementation freeze
+
+[Registered plan](https://github.com/cody-raves/Ring-Console/commit/deca833851e0c817a52474bc318059c16efd1031).
+111 Origin tests passed, including an omitted-label perturbation, single
+vs batch prediction, missing height, ties and paired scoring. Implementation
+manifest SHA-256 before the transfer:
+`b36b1f0abe76375ebdded2695abab29b71960beb9f96e2fbeaf0ddefb574c260`.
+
+The proposer uses 25 features and the gate 20. Both use standardized
+ridge regression (scale floor .05, clipping at four standard deviations,
+mean squared loss plus squared-weight penalty .15 and .75 respectively).
+The proposer centers inputs and target within each game. Its target is
+the ≥80% indicator plus 0.1 × IoU. The gate predicts the difference in
+this utility, not a calibrated probability. Compare scores at 12 decimals.
+No hyperparameter selection or tuning using the transfer results.
+Origin 08 and 09 have separate read-only receipt chains. The new R5
+receipt is checked by the archive reader before any historical R5 reveal.
