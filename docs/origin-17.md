@@ -51,3 +51,16 @@ tests, reserved challenges, final labels or R6. Aggregate publication only.
   the fit. All 310 games count, even if no 80% heading exists.
   Other contrasts and probability scores are diagnostic. No automatic
   promotion, even if the primary comparison passes.
+
+## Implementation seal
+
+Plan `94dc50218c64099d127cf841beb3682854f01448`. Before fitting,
+171 tests passed, including a tiny exhaustive random-switch control,
+boundary and tie handling, and accounting for neutral disagreements.
+The negative control replaces all held R5-derived training tensors,
+bearings and overlap labels with missing values one outer fold at a
+time, with no cache shared with the check. All proposals, scores,
+designs and side probabilities on that fold must reproduce exactly.
+
+Implementation manifest SHA-256:
+`d331b465b79f1fc17e590f7feb313e43d8ef28bebddbf6c30a701ec559cc7ac7`.
