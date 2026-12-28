@@ -385,3 +385,32 @@ profiles, a hybrid (analog for larger profiles, site otherwise), and
 a guard reverting the larger-profile arm to always-double when d ≥10.
 Reforecast receipt:
 `23c1ddfb1040def88f9301d7c0b9f79cfa049da8899c4f088176f1b5ca947178`.
+
+### Historical fallback results · promising but not verified
+
+[Reforecast receipt](https://github.com/cody-raves/Ring-Console/commit/0e5921c5614f415df79c072d1fd14bf6d62b95ab).
+Use site for smaller openings; for larger ones, use three nearby
+R3–R4 pairs only when the nearest weighted distance is <10 px,
+otherwise retain the frozen always-double call. Only the first
+choice is inherited; the 45-site layout is always balanced packing.
+No game is skipped. Hybrid omits the distance guard.
+
+| Spent group | Always-double | Hybrid | Guarded | Rescued/lost | Mean IoU baseline → guarded | Guarded menu |
+|---|---:|---:|---:|---:|---:|---:|
+| Short Pull | 27 | 36 | 36/203 (17.73%) | 17/8 | 43.87% → 50.21% | 201 |
+| Timing bank | 21 | 19 | 28/155 (18.06%) | 8/1 | 42.97% → 45.45% | 151 |
+| Timing peers | 4 | 10 | 8/42 (19.05%) | 6/2 | 36.56% → 43.75% | 42 |
+| Timing stress | 22 | 44 | 44/225 (19.56%) | 32/10 | 38.42% → 47.18% | 218 |
+
+The guard helped the mixed bank, cost two hits on the peers, and
+tied elsewhere. In the bank, site scored 3 vs 1 on 20 smaller
+openings, near analogs scored 10 vs 5 on 39 larger ones, and
+96 reverted to always-double, retaining 15 hits. Matching the
+wrong opening size for every analog gave only 6/7/1/6 hits,
+respectively. As the rule was inspired by the same panels' previous
+losses and an exploratory distance diagnostic, **all four results are
+development**, not confirmatory. Below 20% in every group. No pooling,
+no significance claim, no production or blind changes.
+
+Regrade `e6b79b587446288946155e5eaea92d1da784823d45479d67f381d32331854727`;
+guard details `d4482a68fd69dd8851903e47156570e5af3623ceed545d122202788250dc888f`.
