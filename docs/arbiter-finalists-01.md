@@ -112,3 +112,13 @@ geometry was screened at intake; outcomes stored separately.
 Only R1–R4 feeds prediction.
 
 Intake SHA-256: `4f577ab3fe1203c0cd6da101b97ba2bf73778d20144b00db0aa2dc9356d8f9fb`.
+
+## Predictions sealed before grading
+
+At 2026-12-28 20:08:46.064780 UTC, sealed three full orderings
+across 339 games, each with the identical 45 Genesis finalists
+(15,255 disks total). Reversing the list left every independent
+score and ordering unchanged after matching the disk IDs.
+A second run reproduced the prediction receipt exactly.
+
+Prediction SHA-256: `04d6674d9f09b5f2fbb4ca0b32b90fff585e090b019992bd0e844faaa36274b0`.
