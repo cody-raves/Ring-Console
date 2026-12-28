@@ -117,3 +117,8 @@ units**, not hit probability. Reversal pools both sides as before.
 Also show the unguarded maximum, realized offsets, and paired results
 against 14 and 16. Require synthetic checks that any offset can win.
 This is a follow-up on a known panel, not a new confirmation sample.
+
+16B plan `cdeb2169d6b4d0af6958ee108cf0d986ee75237e`; before replay,
+manifest `cd7405aa67d3543ca8a5f168759f1c41f54d8c8b2e5779310f2e70e7e05153e4`.
+All 162 synthetic checks passed, including witnesses for all 64 offsets
+under both choice rules. This checks possibility, not predictive skill.
