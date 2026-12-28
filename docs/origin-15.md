@@ -1,0 +1,47 @@
+# Origin 15 · Fine angle inside a forecast sector
+
+## Protocol registered before the new fit
+
+[Origin 14](origin-14.md) separated broad directions better than nearby
+ones. Can a local correction recover a more precise R5 call? Historical
+research, not a live blind score. No shipped predictor changes.
+
+- Use the same 246 four-pass games for fitting. The other 310 historical
+  public WE/SP games are disjoint from the fit, **not** a new archive:
+  results from earlier experiments on them are known. No reserved, live,
+  challenge or final games. No new independent non-reserved set identified.
+- Use the original 64 absolute headings, 87.5% travel, predicted R5 radius
+  half measured R4. The frozen full Origin 14 forecast defines the center
+  of a ±45° sector (17 headings including center, circular wrap). Compare
+  with its original motion-only arm and frozen 2D rule. Do not supply the
+  measured travel, true angle or whether it is in-sector to the predictor.
+- For training sectors only, use five deterministic map-stratified folds
+  of the 246 to reconstruct out-of-fold Origin 14 forecasts, so no game's
+  R5 labels inform its own proposed sector. Fit one conditional softmax
+  correction on the games inside those sectors (nearest target heading,
+  split exact ties). Use full Origin 14 logits as fixed offsets. Fit
+  correction blocks alone, together and omitting each in turn. Center
+  within each set; RMS scale (floor .05); L2 penalty .10 times half
+  squared norm on mean loss. No tuning. For transfer use the original
+  sealed Origin 14 fit, not the fold replicas.
+- Turn block: signed heading history (continuation, reversal, repeated
+  or unwound turn, previous and cumulative bearings). Terrain block:
+  local support and relief, lateral and forward differences in clearance
+  and height. Interaction block: candidate offset within sector crossed
+  with recent turn, travel and orientation to map center. Use only the
+  prefix and static terrain. Break local score ties at 12 decimals by
+  smallest adjustment and then original index.
+- Seal and read back the rule and all forecasts before fetching the
+  separate 310 outcomes. Verify prior choices and two IoU formulas.
+  Primary precision test: reduce mean absolute circular error vs full
+  Origin 14 on **all games**, paired one-sided bootstrap p ≤ .05 pooled
+  and positive on both maps. Separately require a paired exact one-sided
+  gain in ≥80% IoU first hits at .05 vs full Origin 14, more hits and
+  nondecreasing mean IoU on both maps for practical success.
+- Diagnose the cases with the measured bearing in the proposed sector
+  separately, never for deciding whether to forecast. Compare conditional
+  log loss on that subset against each omission (one-sided paired test,
+  Holm across three, .05 and positive on both maps). Show hits, error,
+  fraction within 11.25° and how often the sector contains any 80% call.
+  19,999 whole-game bootstrap draws; intervals conditional on this fit.
+  No automatic promotion. Parallel offline code work cannot tune this run.

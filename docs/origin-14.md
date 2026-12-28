@@ -201,3 +201,5 @@ SHA-256 digests of local artifacts:
 Next discriminator: on a new non-reserved cohort, compare motion alone
 with the frozen 2D baseline and test whether any additional signal
 separates nearby headings before expanding the model again.
+
+Follow-up: [Origin 15 — fine angle inside a forecast sector](origin-15.md)
