@@ -529,3 +529,63 @@ Transport `a448ec313ebe62ef7f779854720cb969805177e2958fdec7708dc2a2bd785cbf`;
 independent `dc8cd5d374aa3210f4ee307e3b57e59cfd39b4cdd40933af4c1be9b7a568dd74`;
 replay calls `23744911fb289a2052adcf28699a28198007d3df08db6977720ba599d194df5c`;
 regrade `0bb1a0193548222b260d709256bda651857faa21dbd6e2deb4f112d8e5a24ded`.
+
+### Can R3 compensate for missing R4 support?
+
+Same four folds. Keep every test game and remove training R4 centers
+less than 8 or 16 px from it. Compare 6 retrieval metrics × 2 neighbor
+counts × 4 vote rules. The table holds transport fixed at the three-way
+vote on the larger opening profile (2,742 previously used games).
+
+| R4 veto | Late pair, 3 | R3 only, 3 | R4 only, 3 | R4 only, 12 |
+|---|---:|---:|---:|---:|
+| None | 697 | 493 | 679 | 673 |
+| 8 px | 439 | 303 | 456 | 409 |
+| 16 px | 262 | 181 | 286 | 287 |
+
+No support for upweighting R3 to extrapolate. The smaller-profile
+lookup peaked at only 93/937 even without a veto. On those games,
+the current site and a centered guess together have 158 + 90 − 59 =
+**189 possible** first hits even with perfect hindsight, vs 188 needed
+for 20%. Simply recognizing exact stays caps out at 173. No tested
+stay-only override improved the site model. Do not pursue this branch.
+
+Families `d2b1cfd41644313c458815239d60ab2363408683c1e3cf582a414406bff7d493`;
+stays `e1657a9058d7f102770eec3a0ae6be927df17351e5a488ceee8bfafe8dabf0eb`;
+ceiling `e0490ef22072920e851235db000ba914be681ee0fe82f9c6bf3322fbee3c82b9`.
+
+### Learn to weight six advisers, or use equal weights?
+
+Advisers: site, halfway, displacement, late 12-neighbor mixture,
+parent-only 12-neighbor mixture, and cone. Normalize each 513-site field
+with 2% uniform mass. For the learned selector, weight the six fields
+by softmax regression, maximizing the log of mass near an outcome
+(soft hit label around .80, width .035, normalized per game).
+Train inputs for the selector exclude both the outer evaluation fold
+and each training example's fold. Four input families and three
+penalties. This is still adaptive discovery on spent games.
+
+- Larger profile: unweighted six 708, learned best **719/2,742
+  (26.22%)**, mean IoU 53.88%. Support features only: map, distances,
+  relative gaps, peak votes and site vs vector disagreement, penalty
+  50. Compared to the original three-way mix, SP 540→567, WE 157→152.
+- Smaller profile: learned best 103, below cone alone at 136 and the
+  separate site rule at 158. Keep that site rule on smaller openings.
+- For the four **previously scored** panels below, use larger-profile
+  lookup only at d <10 px; otherwise use the frozen comparator.
+
+| Prior group | Always-double | Guarded midpoint | Guarded equal six | Guarded learned six |
+|---|---:|---:|---:|---:|
+| Short Pull / 203 | 27 | 36 | 36 | 36 |
+| Timing bank / 155 | 21 | 28 | 28 | 27 |
+| Timing peers / 42 | 4 | 8 | 9 | 7 |
+| Timing stress / 225 | 22 | 44 | 49 | 49 |
+
+No benefit from learning over equal weights here. No pooling, fresh
+grade, claim of 20%, or replacement of frozen models. The stress group
+had earlier R3 exposure. No model that trained on Placement was used
+to predict Placement. 64 local tests passed.
+
+Nested `2a96e79b479e7758b9d088cb5612d346a613a146f0a0acde60183b95e862c22b`;
+replay calls `3d185b5bc05c0f88a45fefce206e176d051ce9a42343a8c9e7237ea987535581`;
+regrade `7d92c2c9b45361edbb20362f15684f10b13163a332512040922853a7bcd06e2e`.
