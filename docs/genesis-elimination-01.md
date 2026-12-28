@@ -76,3 +76,22 @@ not a guarantee under radius, measurement or containment errors.
   Publish only the digest of the code, references and fitted rule.
 
 Rule SHA-256: `916e73d2d9d3c9c8049086732770798b701fa863fa34be82ada2794e3f0d5a36`.
+
+## Sealed before grading
+
+All 900 selected games passed without replacements. No ID, alias
+or ≤6 px joint opening overlaps with the first window. Another
+4,427 eligible games remain outside both evaluations. No fresh
+test outcomes used to choose the safety set, learning rule or cuts.
+
+| Map | Scored if verified | Closest prior opening (px) | Remaining |
+|---|---:|---:|---:|
+| WE | 300 | 6.28 | 293 |
+| SP | 300 | 6.71 | 1,249 |
+| ED | 300 | 6.74 | 2,885 |
+
+At 2026-12-28T08:48:19.448054+00:00 six complete nested orders were locked
+for each R1–R4 prefix. SHA-256 chain:
+
+- Intake: `de7ab2918e196d2727daf75e1dd333f86c0645b06af51b924a2983da67489085`
+- Orders: `15dc49ba73799e26c433f6942df142e26c5a90f1559b91f9310afbfc7b8d6701`
