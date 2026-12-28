@@ -76,3 +76,25 @@ Evidence SHA-256: `833e2a509aad8a0d1e3c2f025a27e72d7df0aa80b6bb24d3e613fcfa6e2a8
 Frozen Diverse selector SHA-256: `12d543ad2ca40a399d1380372f72574a6fae76233be8e909e88c569b66d79a4b`.
 
 Switch receipt SHA-256: `60dd51edf71428a10b098bf7c67dc2a2d32d71954a5309a2fe9db7e71092d6f9`.
+
+## Training freeze
+
+All 1,486 development games were distinct. Of these, 1,412 supplied
+within-game comparisons: 2,017 qualifying disks and 11,777 distinct
+high-ranked misses across lists, giving 15,894 pairs. A miss in
+both top-five groups counts once per game. Pair counts are **not**
+independent observations. The 74 no-winner games supplied no
+preference. The test denominator will include all admitted games.
+
+The 31 inputs use within-list centering. In addition to prior
+movement support, heading and travel, they include forward and
+sideways displacement, map edge, clearance and interactions with
+the last turn. No adviser ordering is passed to the new scoring
+function. Nine synthetic checks passed, including equal weights,
+hard-miss deduplication, gradient, ordering, ties and paired scoring.
+The fit reproduced its exact hash. The complete comparison by
+feature will include training, the older-profile subset of training,
+and test. In training, winners tended to travel less and have lower
+historical movement support than these particular high-ranked misses.
+
+Ranker and protocol SHA-256: `4ea01b08003536808838b4b48547bccbe8b079a0cd5c4a304c66a51f62812c5d`.
