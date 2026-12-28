@@ -98,3 +98,71 @@ scores and all four alternative rankings. The complete prediction
 digest reproduced before grading.
 
 Prediction SHA-256: `801269c56c825bfc878bf056daf9ed3d3deed13bbbf769be0db473c574ad916a`.
+
+## Replication result: the first-pick gain did not repeat
+
+On the 383 admitted matches, the combined weighting scored **30**
+first picks at ≥80% IoU vs **34** for unchanged Arbiter. It changed
+158 choices, rescued four misses and lost eight hits. The paired
+difference was −1.04 percentage points (95% interval −2.87 to +0.78;
+exact two-sided McNemar p = .38770). This does not establish harm
+either. Mean first IoU **did** improve by 1.63 points, but the
+first-pick requirement failed. Do not promote the combined rule.
+
+| Ordering | First hits | Wilson 95% | Mean IoU | Top 3 | Top 5 | Top 10 | Median rank | Travel | Support percentile |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Frozen independent Arbiter | 34 (8.88%) | 6.42%–12.15% | 38.86% | 61 | 87 | 154 | 14 | 72.68% | 66.6 |
+| Short only | 38 (9.92%) | 7.31%–13.33% | 40.77% | 64 | 94 | 155 | 13 | 66.06% | 67.2 |
+| Uncommon only | 27 (7.05%) | 4.89%–10.06% | 38.97% | 57 | 91 | 153 | 13 | 72.68% | 51.2 |
+| Both (primary) | 30 (7.83%) | 5.54%–10.96% | 40.49% | 63 | 92 | 157 | 12 | 67.20% | 53.0 |
+| Short + support across 513 | 36 (9.40%) | 6.87%–12.74% | 42.03% | 67 | 94 | 164 | 12 | 62.14% | 57.3 |
+| Evidence | 27 (7.05%) | 4.89%–10.06% | 36.92% | 62 | 93 | 139 | 14 | 75.85% | 77.6 |
+
+The 513-grid contained a winner in all 383. Genesis retained one or
+more in 355/383 (92.69%), keeping 506 of 6,759 qualifying disks.
+Top-k counts matches with a winner anywhere in the first k. Median
+first-hit rank uses those 355 only. Travel and within-distance
+support percentile are means for the first pick.
+
+### Paired results vs frozen independent Arbiter
+
+| Ordering | Changed picks | Rescued | Lost | Hit rate Δ, pp [95%] | Mean IoU Δ, pp [95%] | Exact p |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Short only | 34 | 4 | 0 | +1.04 [+0.26, +2.09] | +1.91 [+1.07, +2.86] | 0.12500 |
+| Uncommon only | 151 | 2 | 9 | -1.83 [-3.66, -0.26] | +0.11 [-1.07, +1.27] | 0.06543 |
+| Both (primary) | 158 | 4 | 8 | -1.04 [-2.87, +0.78] | +1.63 [+0.34, +2.92] | 0.38770 |
+| Short + support across 513 | 129 | 6 | 4 | +0.52 [-1.04, +2.09] | +3.17 [+1.79, +4.58] | 0.75391 |
+| Evidence | 330 | 18 | 25 | -1.83 [-5.22, +1.57] | -1.94 [-4.42, +0.61] | 0.36038 |
+
+The intervals above use unadjusted whole-game bootstrap percentiles;
+the exact paired test governs the decision. With few changed outcomes
+and a zero cell, bootstrap intervals can exclude zero even when the
+exact test does not reject.
+
+### What held up?
+
+| Comparison vs frozen Arbiter | First 460: rescued / lost | Next 383: rescued / lost |
+| --- | ---: | ---: |
+| Both bonuses (primary) | 13 / 4 | 4 / 8 |
+| Short only | 3 / 0 | 4 / 0 |
+| Uncommon only | 11 / 6 | 2 / 9 |
+
+Short-only improved both first hits and average overlap in both
+windows. It was a descriptive comparison, with just four changed
+hit outcomes here (p = .125). Do not treat it as a substitute
+primary test. Both windows favored the combined weighting on mean
+overlap, but closer average forecasts did not translate to more
+≥80% winners first in this replication. The separate low-support
+control using all distances produced the best mean IoU here, not
+the most first hits.
+
+### Verification
+
+[Protocol](https://github.com/cody-raves/Ring-Console/commit/0877c9b74dcba2bc3c1b307e03feaf1fe36da234)
+and [pre-grade prediction seal](https://github.com/cody-raves/Ring-Console/commit/ffeeb7b19b74744255a49e3b37cce0ffc6a87da1).
+Separate scalar and vector computations agreed within 1e−9 on
+196,479 IoUs and every hit label. The grading digest reproduced.
+The original Evidence, Genesis/Diverse and Arbiter/Finalists hashes
+verified unchanged. No live or blind test results added.
+
+Grade SHA-256: `460dae8c02cf96e92986697929294004faa3f4d0da882604b4fd68aec1d8d95c`.
