@@ -180,3 +180,13 @@ These are geometry checks without shared IDs, not proof of
 identical map builds or separate independent game sources.
 
 Intake SHA-256: `56d00e34432808e2aa1da8fb9930bb5cab35482038bed4a84ee6f5bd171e198b`.
+
+## Choices sealed before scoring
+
+At 2026-12-28T18:36:26.112280+00:00 the new selector's 51,200
+scores, original candidate IDs, frozen Evidence's 410,400 scores
+and four first choices per game were sealed. Every 64-candidate
+set matched the original shortlist implementation and the new
+scores were unchanged when the candidates were shuffled.
+
+Selections SHA-256: `8adc537d3d80c72c0ee658c0865327043865272f72000b925d7367889d51e689`.
