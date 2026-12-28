@@ -60,3 +60,25 @@ inspired the reverse geometry in our frozen baseline. See
 [Motion 01](genesis-motion-01.md) for the full overlap sources,
 map registration and archive pins, and [Origin 05](origin-05.md)
 for prior menu work. No external model code or weights imported.
+
+## Implementation checks
+
+Eleven synthetic tests passed. They cover game weights, tie-aware
+contrasts, a held-out toy signal, numeric serialization, candidate
+permutations and invalid input. The 5,635 training keys and full
+513-disk label matrix matched Evidence's original hashes.
+
+Genesis describes 21 candidate attributes. Arbiter sees those,
+nine map/history inputs and five deviations from the same game's
+candidate means. Local clearance averages the frozen obstruction
+proxy for proposals within 0.25 R5 radii; it is not a server rule.
+The 64 trees use up to 64 training-quantile bins per input,
+depth at most three and deterministic split tie order. Games
+without a winner cannot supply a training preference, but remain
+in every held-out first-pick rate.
+
+**Source boundary:** only the R1 schedule is relaxed for this
+separate test. The new intake replays the prior 1,849 Storm Point
+openings and checks registration across the map, not a new fit to
+the alternate profile. The historical map and mode mix can differ
+from both the training archive and current matches.
