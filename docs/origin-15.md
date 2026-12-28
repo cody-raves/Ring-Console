@@ -165,3 +165,5 @@ Next test: require evidence for **which side** before estimating how
 far to turn. Compare to leaving the original alone, allow abstention
 from correction, and measure net rescues on independent games without
 discarding every alternative outside one sector.
+
+Follow-up: [Origin 16 — left, right or keep](origin-16.md)
