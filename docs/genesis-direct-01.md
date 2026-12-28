@@ -246,3 +246,5 @@ hashes. Independent scalar overlaps agreed within 1e−9. The
 was verified byte-identical to circles@1, not a second test.
 
 Report SHA-256: `f7ce17940db61ebea43225b736c05400749fd1badf5817c33c54b4d7a9453ceb`.
+
+Follow-up: [Genesis Motion 01 — R5 selection by map and distance](genesis-motion-01.md).
