@@ -107,3 +107,101 @@ Each stage uses only the measured prefix and is recorded before
 advancing to its target. The chain covers menu, prefix, original
 pick, both proposals, choices, deletions and shuffle. Forecasts:
 2,140 R3, 492 R4 and 492 R5. These are retrospective commitments.
+
+## Results — do not promote
+
+Genesis **did not win** either new R3 comparison. In 284 tournament
+records the first-pick hit rate fell from 48/284 (16.90%) to 42/284
+(14.79%): 8 gains and 14 losses, **−2.11 percentage points** (paired
+95% interval −5.28 to +1.06; two-sided p = .286). Mean IoU fell from
+54.50% to 52.44% (unrounded change −2.05 points, interval −4.00 to
+−0.11). The hit difference is uncertain, not evidence of improvement.
+
+On 1,364 separate public records, 258 (18.91%) → 255 (18.70%):
+77 gains and 80 losses, −0.22 points (−1.98 to +1.54; p = .873).
+Mean IoU fell from 56.05% to 54.84% (change −1.22 points, interval
+−2.12 to −0.34). Stress did not replicate a gain.
+
+Counts of first picks with IoU ≥ .80; −1/−2/−3 remove that clause
+without retraining. Shuffle is a single descriptive control, not
+the primary statistical test.
+
+| New R3 | Games | Keep | Refine | Reopen | Genesis | Shuffle | −1 | −2 | −3 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| **Tournament** | 284 | 48 | 47 | 51 | 42 | 50 | 47 | 42 | 43 |
+| Tournament SP | 174 | 32 | 30 | 37 | 29 | 33 | 31 | 29 | 30 |
+| Tournament WE | 110 | 16 | 17 | 14 | 13 | 17 | 16 | 13 | 13 |
+| **Public** | 1364 | 258 | 264 | 261 | 255 | 259 | 264 | 255 | 252 |
+| Public SP | 881 | 160 | 163 | 164 | 157 | 158 | 163 | 157 | 156 |
+| Public WE | 483 | 98 | 101 | 97 | 98 | 101 | 101 | 98 | 96 |
+
+### What failed? Post-score diagnostics only
+
+Genesis changed the actual disk on 252/284 and 1,199/1,364 calls.
+On both panels every reopen came from clause 1: the model read
+“very small local correction” as permission for a global change.
+That signal selected the **wrong subset** in these samples. Below,
+each row compares all three fixed choices on exactly the same records.
+
+| Panel / selected action | Games | Keep hits | Refine hits | Reopen hits |
+|---|---:|---:|---:|---:|
+| Tournament / keep | 19 | 4 | 4 | 4 |
+| Tournament / refine | 114 | 23 | 22 | 31 |
+| Tournament / reopen | 151 | 21 | 21 | 16 |
+| Public / keep | 108 | 35 | 36 | 34 |
+| Public / refine | 530 | 96 | 99 | 106 |
+| Public / reopen | 726 | 127 | 129 | 121 |
+
+Reopening could rescue 29 original misses on the primary panel, but
+the rule took only 7 of them, losing 12 original hits on that branch.
+The local branch rescued 1 and lost 2. No primary record had a hit
+**only** from refining (16 such cases on stress). Inverting the switch
+after inspection would be another hypothesis, not a validated fix.
+
+| Hindsight existence of a winner | Full 513 | Same travel / 64 | Local 33 | Any of three proposals | Actually selected |
+|---|---:|---:|---:|---:|---:|
+| Tournament | 284 | 251 | 138 | 77 | 42 |
+| Public | 1,364 | 1,174 | 721 | 427 | 255 |
+
+On both R3 panels, adding the local fine grid to the 64 bearings
+did not increase the number of reachable games. Of 284, **33** had
+no winner at that travel on the tested grids, **174** had one but it
+was absent from all three proposals, **35** had a proposal that the
+selector missed, and **42** got a hit. Public: 190, 747, 172, 255.
+These are availability counts after reveal, not predictions. Exact
+continuous bearings were not tested here. The larger loss is upstream
+of the final three-way choice.
+
+### Previously studied cohorts — not new validation
+
+| Independent round | Calls | Keep | Refine | Reopen | Genesis | Shuffle | −1 | −2 | −3 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| **Backchain** | 558 | 52 | 47 | 75 | 77 | 74 | 58 | 73 | 80 |
+| Backchain R3 | 186 | 41 | 38 | 32 | 35 | 38 | 40 | 35 | 37 |
+| Backchain R4 | 186 | 5 | 4 | 28 | 28 | 22 | 4 | 28 | 28 |
+| Backchain R5 | 186 | 6 | 5 | 15 | 14 | 14 | 14 | 10 | 15 |
+| **Short** | 786 | 86 | 82 | 93 | 96 | 86 | 89 | 96 | 97 |
+| Short R3 | 262 | 54 | 52 | 51 | 57 | 45 | 52 | 57 | 58 |
+| Short R4 | 262 | 18 | 17 | 22 | 19 | 21 | 17 | 19 | 19 |
+| Short R5 | 262 | 14 | 13 | 20 | 20 | 20 | 20 | 20 | 20 |
+| **Olympus 2** | 132 | 17 | 18 | 20 | 17 | 20 | 15 | 19 | 17 |
+| Olympus 2 R3 | 44 | 11 | 12 | 15 | 12 | 15 | 11 | 12 | 12 |
+| Olympus 2 R4 | 44 | 3 | 3 | 4 | 4 | 4 | 3 | 4 | 4 |
+| Olympus 2 R5 | 44 | 3 | 3 | 1 | 1 | 1 | 1 | 3 | 1 |
+
+Some historical late-round gains vs keep are real counts but not
+evidence for routing: **none** of these R4 or R5 rows beat always
+reopening. R5 used reopen 469 times in 492 calls. This comparison
+changes the scoring function as well as search width; it cannot
+attribute a gain to wider angles alone. There was no new R4/R5 test.
+
+**Next experiment:** rank the 64 headings directly before discarding
+alternatives. Compare the same scorer inside and outside the small
+sector. Require new data and separate decisions by round. No retuning
+on these results, no updated blind scores and no production changes.
+
+All ten synthetic tests passed. Rule, prediction chain and aggregate
+report independently reran to identical hashes. Each offered overlap
+also matched the scalar implementation within 1e−9.
+
+Report SHA-256: `84838eb95ea7b3ecfb0c4346f616c942c856dd2fbe9fbc647f3acdd181d1bd42`.
