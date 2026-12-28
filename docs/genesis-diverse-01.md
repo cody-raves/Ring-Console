@@ -121,3 +121,12 @@ for every comparison. No selector code, parameter, roster, choice
 or grading change.
 
 Verifier SHA-256: `becaef294b71d4add82445304e26e1c7e42ea4aeef4c4dc15d7c241543c6afac`.
+
+## Predictions sealed
+
+2026-12-28 19:40:11.294247 UTC. All four lists per game, including
+both first-choice comparisons, were sealed over 248 R1–R4 prefixes.
+The verifier passed on every list. A separate replay reproduced the
+entire predictions receipt before any scoring.
+
+Predictions SHA-256: `3ef99ba5adcb8491f4f04e8ebcf24bbeea72b5bea89d5ce02df211e3a9b6ff1b`.
