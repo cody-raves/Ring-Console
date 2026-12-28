@@ -184,3 +184,5 @@ Next question: can the visible prefix distinguish **keep** from
 Test on different matches. No new blind scores or frozen model changes.
 Rule, forecasts and report reproduced; scalar overlaps checked.
 Report SHA-256: `6325f5973f557036b633b37f4be201ea76a050d80665f5674d19fc6afac536d0`.
+
+Follow-up: [Genesis Route 01 — keep, refine or reopen](genesis-route-01.md).
