@@ -1,4 +1,4 @@
-+# Genesis Fan 01 — keep four R5 headings per distance
+# Genesis Fan 01 — keep four R5 headings per distance
 
 [Duet](genesis-duet-01.md) reduced 510 games with an available
 80% winner at these distances to 55 with one in the final pair.
@@ -55,3 +55,26 @@ inspired the reverse geometry in our frozen baseline. See
 [Motion 01](genesis-motion-01.md) for the full overlap sources,
 map registration and archive pins, and [Origin 05](origin-05.md)
 for prior menu work. No external model code or weights imported.
+
+## Selector freeze before intake
+
+Nine synthetic tests passed. The original two proposals and frozen
+Duet choices reproduced on all 556 Duet games. Each new selector
+tested 24,576 proposals and reproduced its training digest on replay.
+Both start from the first long pick and learned five adjustments.
+
+- Fan favors lower-ranked alternatives after a reversal but discounts
+  them near the map edge. It weights movement mass after a tight pull,
+  discounts shortlist priority after short movement and uses a
+  lateral term specific to Storm Point (inactive on E-District).
+- The matched pair considers open ground, short travel after a short
+  movement, alignment after a tight pull, inward movement after
+  a reversal and repeat-turn alignment after straighter pulls.
+
+Development only (1,356 games): frozen Duet 112 first hits, matched
+pair 117, Fan 123. Availability rose from 146 to 419 games, but
+407 of 462 extra-angle choices landed on fourth-ranked headings.
+This may reflect a preference for the end of the ranking rather
+than reliable angle discrimination. No change after inspecting it.
+
+Selectors SHA-256: `bd48bfcf7f36da109c284e4ee5e816b2d2c4b2a747228ed3df8eda0623ca8f6c`.
