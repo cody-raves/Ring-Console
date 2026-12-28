@@ -248,3 +248,51 @@ selection hash. Scalar and vector IoU agreed within 1e−9 on
 the report digest. All earlier model and test records remain frozen.
 
 Report SHA-256: `9347f8db5353f11003f124615f6480b036751fa2530391a20b4eeb263f8851c7`.
+
+## Exploratory: what did the top misses look like?
+
+This is a post-score breakdown, not a second selection rule.
+Hold the chosen **distance** fixed and use the actual R5 only
+to check whether another heading could have achieved 80% IoU.
+
+| Of 705 missed first picks | Games |
+|---|---:|
+| Winning heading already in the 64 at that distance | 565 |
+| Winning heading only in the larger 513 at that distance | 6 |
+| A continuous angle could work, but no sampled heading did | 1 |
+| Chosen distance too long even with perfect direction | 131 |
+| Chosen distance too short even with perfect direction | 2 |
+
+80.1% of misses had an available angle correction with no distance
+change. This is hindsight opportunity, not estimated recovery.
+The continuous check uses the equal-radius 80% IoU center-distance
+limit, 0.174756 times R5 radius, since R5 is half R4 here.
+
+Compare each wrong top pick on those 705 games to the average
+of the winning options in its own shortlist:
+
+| Attribute | Winning options | Arbiter's wrong first pick |
+|---|---:|---:|
+| Movement mass | 0.0411 | 0.0733 |
+| Travel fraction | 0.797 | 0.874 |
+| Heading alignment with previous pull | 0.289 | 0.763 |
+| Absolute sideways heading component | 0.631 | 0.355 |
+| Signed sideways heading component | −0.036 | −0.009 |
+
+A winning option typically beat a **random** miss on historical
+support but not the miss **selected by the model**. The top
+misses favored continuing forward. These contrasts condition on
+the model failing, so simply reversing that preference is not
+a validated fix. A follow-up could train against top-ranked
+mistakes from out-of-fold training predictions, counting how
+many existing hits an override loses as well as rescues.
+Keep the 648 unselected games out of that work.
+
+Diagnostic replay used the scoring runner's two-thread numeric
+settings to match its exact feature hash. An initial run under
+default settings failed the alignment guard and produced no
+diagnostic result. The two-thread run reproduced the digest below.
+The local-clearance proxy uses a floating-point radius comparison;
+neighbor counts at exactly the cutoff can vary by heading.
+
+Diagnostic SHA-256: `a834a8644a82b0e894250cfeace95023ebe364a6749142ba58509284181d6f02`.
