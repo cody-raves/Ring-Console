@@ -78,3 +78,32 @@ Thresholds offered at training p10/25/50/75/90. This is a candidate
 policy, not a finding about the game's generation process.
 
 Rule and dependency chain SHA-256: `a6627b28855739d90281626db28538e0527855f10b6e39907d5cf205e27c21d8`.
+
+## Evaluation roster and forecasts before scoring
+
+| Archive | Map | Raw | Registration pairs¹ | Peer/known exclusions² | Schedule/nesting rejects | Tested |
+|---|---|---:|---:|---:|---:|---:|
+| Ge1sT0327 | World's Edge | 158 | 30 | 46 | 2 | 110 |
+| Ge1sT0327 | Storm Point | 251 | 66 | 77 | 0 | 174 |
+| WintryWind7 | World's Edge | 1,039 | 426 | 548 | 8 | 483 |
+| WintryWind7 | Storm Point | 973 | 20 | 83 | 9 | 881 |
+
+¹ Primary ID + geometry (maximum joint opening error 1.35 px).
+Stress counts exact unique opening references without IDs.
+² Union, including registration matches. E-District excluded: 51
+primary records without registration and 911 stress records outside
+scope. No full-triple duplicates within either stress map. Raw R1–3
+schedules: WE 4825/2367/1457; SP 4894/2407/1284 (primary also
+accepts 4974 for R1). Nesting slack 1 + √2 source units. No fourth
+entry from the new archives used. Event dates and version differences
+may matter; the two panels are not an independent live replication.
+
+- [Primary data](https://github.com/Ge1sT0327/ALGS-circle-prediction-project/blob/d718be398f2b4b7ea554c701c7d8d896407c1c12/collected_data/full_rings.json): `45e54215cfe528886ab0b1befdf7ea5b269c1910ca6697bcf8c4411da3fd9df5`
+- [Stress data](https://github.com/WintryWind7/ApexRingLab/blob/7f7f2e1d14592db926782333e5f52debd11626d4/data/crawler/public_rings.jsonl): `47cdb18511b845959a06f9464fa15858c75d8c9e16e23a5217562ee03c9266ad`
+- Linked intake SHA-256: `f825ea7f34a804234d17781800d15ea32f602ffff5aad445e0514d274312d581`
+- Linked forecast SHA-256: `da320a2076495942662ab253531bc586391a5167b163d69782c85a381e99f0d2`
+
+Each stage uses only the measured prefix and is recorded before
+advancing to its target. The chain covers menu, prefix, original
+pick, both proposals, choices, deletions and shuffle. Forecasts:
+2,140 R3, 492 R4 and 492 R5. These are retrospective commitments.
