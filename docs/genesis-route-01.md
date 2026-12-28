@@ -205,3 +205,5 @@ report independently reran to identical hashes. Each offered overlap
 also matched the scalar implementation within 1e−9.
 
 Report SHA-256: `84838eb95ea7b3ecfb0c4346f616c942c856dd2fbe9fbc647f3acdd181d1bd42`.
+
+Follow-up: [Genesis Direct 01 — rank all 64 headings](genesis-direct-01.md).
