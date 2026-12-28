@@ -58,3 +58,22 @@ inspired the reverse geometry in our frozen baseline. See
 [Motion 01](genesis-motion-01.md) for the full overlap sources,
 map registration and archive pins, and [Origin 05](origin-05.md)
 for prior menu work. No external model code or weights imported.
+
+## Angle freeze before selector training
+
+Eight synthetic tests passed. Both specialists stayed on their
+designated travel. The archived movement rankings reproduced
+exactly on the 1,386-game SP/ED development set.
+
+| Specialist | Proposals | Raw first hits | Optimized first hits |
+|---|---:|---:|---:|
+| 62.5% | 3,620 | 31 | 49 |
+| 87.5% | 3,582 | 120 | 140 |
+
+Training only. Short combines alignment with the last pull, nearby
+candidate density, a repeat-turn term on ED and a turn-dependent
+continuation term on SP. Long combines repeat-turn, the earlier
+heading, an inward term near the periphery on ED and radial location
+on SP. These are empirical scores, not claims about the game's code.
+
+Angle rules SHA-256: `2b724895d0dbaf154adb8789acfa747f3eb71ce2bac50d2460819028c7f632f0`.
