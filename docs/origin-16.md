@@ -68,7 +68,7 @@ mean coverage. All 310 games count, including 63 with no qualifying heading.
 
 | Map | Games | Full 14 hits → 16 | Mean IoU | Rescued / lost |
 |---|---:|---:|---:|---:|
-| World's Edge | 164 | 12 → 13 | 36.83% → 37.00% | 4 / 3 |
+| World's Edge | 164 | 12 → 13 | 36.82% → 37.00% | 4 / 3 |
 | Storm Point | 146 | 17 → 13 | 37.33% → 35.07% | 4 / 8 |
 | Both | 310 | 29 → 26 | 37.06% → 36.09% | 8 / 11 |
 
@@ -120,5 +120,93 @@ This is a follow-up on a known panel, not a new confirmation sample.
 
 16B plan `cdeb2169d6b4d0af6958ee108cf0d986ee75237e`; before replay,
 manifest `cd7405aa67d3543ca8a5f168759f1c41f54d8c8b2e5779310f2e70e7e05153e4`.
-All 162 synthetic checks passed, including witnesses for all 64 offsets
+All 162 tests passed, including synthetic witnesses for all 64 offsets
 under both choice rules. This checks possibility, not predictive skill.
+
+## 16B result: restored choices, no reliable improvement
+
+The new rule used **54 distinct offsets**, including keep. It kept
+191, went left 58 times, right 57, and reversed exactly four times.
+Reversals count once here, not as two bets. Of 119 changes, 71 crossed
+the old ±45° limit. Five of six rescues crossed it; in four, the old
+sector had no hit at all. The median change was 61.875°.
+
+| Map | Games | Full 14 → 16B first hits | Mean IoU | Rescued / lost |
+|---|---:|---:|---:|---:|
+| World's Edge | 164 | 12 → 14 | 36.82% → 37.98% | 5 / 3 |
+| Storm Point | 146 | 17 → 9 | 37.33% → 31.88% | 1 / 9 |
+| Both | 310 | 29 → 23 | 37.06% → 35.11% | 6 / 12 |
+
+Pooled first-hit rate fell from 9.35% to 7.42%, paired difference
+−1.94 percentage points (95% interval −4.52 to +0.65). Mean IoU fell
+1.95 points (−4.57 to +0.61); mean bearing error rose to 71.12°.
+Against version 16, 16B gained six and lost nine (−0.97 hit points,
+interval −3.55 to +1.29). The ungated 16B chose 56 offsets and hit
+21 times. The apparent gain on World's Edge is uncertain (+1.22
+points, interval −1.83 to +4.88); do not enable it for one map.
+
+### Post hoc diagnosis of the 119 changes
+
+Here, separate the four reversals instead of splitting their credit.
+Only the scoring audit knows the true direction or whether any heading
+in the fixed-distance menu could hit. These are **not** available to
+the predictor.
+
+| Relative to the observed direction | Changes | Any 80% option | Before → after hits |
+|---|---:|---:|---:|
+| Correct side, outside keep band | 58 | 42 | 0 → 5 |
+| Wrong side, outside keep band | 41 | 32 | 0 → 0 |
+| Original within ±11.25° | 16 | 15 | 14 → 2 |
+| Exact reversal chosen | 4 | 3 | 0 → 1 |
+
+- Every lost hit came from moving an already close original. In the
+  keep band the policy changed 16 of 37 picks. Nine of the twelve
+  lost hits were on Storm Point. A "keep" decision caused by the
+  turn guard is not a learned high-confidence keep prediction.
+- On the correct side, angular error decreased on 41/58 games, yet
+  only 5/42 with any qualifying option actually hit. Of the other 37
+  reachable games, 18 overshot and 19 undershot. A blanket change in
+  turn magnitude is not supported by this split.
+- The largest absolute standardized side weights involved open disk
+  asymmetry, nearby height spread and the old score imbalance. The
+  keep score leaned most on the incumbent margin over the best heading
+  outside ±45°. These are training associations, **not** validated
+  game rules. Neither steering experiment merits promotion.
+
+A testable next question is whether a correction beats **leaving this
+specific incumbent alone**. Train against out-of-fold paired rescue,
+loss and no-change outcomes, not just the angular class. Require net
+rescues without lower mean overlap on each map in new non-reserved data.
+Do not fit a keep threshold to this diagnostic.
+
+SHA-256 receipts. Only the calls were sealed before this replay read
+outcomes. The calls and report reproduced exactly in read-only verification.
+
+- 16B calls: `2552f22716db2447b006a2b59597de4c132f7015b047f5df8c5f408bd93125a8`
+- 16B report (after scoring): `ac7773679ba2830f360aa4bf50c49663653b5a1f6d6f8ba00cbae19f0cc95049`
+- Post hoc audit: `f0d9c8542e48bc0d1b612bdf2e2a9463db98e35c39da20874071e9fef21b29be`
+
+## Offline compiled-client and map investigation
+
+- Two signed-angle conventions differed only for exact reversals:
+  64 of 4,096 synthetic heading pairs; magnitude always agreed.
+  The signed-difference routine had 38 direct sites across 20 functions.
+  No verified common direct caller with the checked radius, nearest-sample
+  or generic disk helpers. This does not exclude indirect calls.
+- A different placement routine probes offsets and favors a lower
+  endpoint. Its vertical tests are not evidence of a horizontal BR
+  angle search. Portal receiver and crafter selection favor targets
+  in a known ring; the latter can fall back to the nearest overall.
+  They use an existing circle rather than selecting a new one.
+- A separate helper maximizes distance from the **centroid** of
+  avoided positions, not the nearest obstacle. As a static illustration,
+  ranking unique survival ending origins by distance from the mean of
+  unique invalid-marker origins vs nearest-origin clearance changed the
+  first location on four of five base maps. Including exclusion radii
+  in nearest-boundary clearance changed it versus the centroid on all
+  five. These comparisons assume candidate and avoidance lists for the
+  illustration only. No verified ordinary BR ring caller for that helper.
+- No verified selector or implementation for
+  `IsPositionGoodForAnEndRing`. No client observation was fed into
+  steering. Frozen models, original runs, reserved and blind tests
+  remain separate; only aggregate research notes are published.
