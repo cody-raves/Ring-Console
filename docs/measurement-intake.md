@@ -58,3 +58,59 @@ report `0688b4ed3635098716cb746f3107dfcf479fa2abbb6b9b159e2d57af0b80dfec`.
 Exploratory follow-up B: permit separated bands on one ray only with an
 unambiguous closest midpoint; keep the same support and agreement gates.
 Never overwrite check A.
+
+## Exploratory check B and intake
+
+B paired separated stroke edges, requiring at least 0.5 raw pixels of
+separation and a 0.5-pixel lead over any competing midpoint. The same
+angular support, split and radius checks applied to all 142. It retained
+every pair from A and recovered 44 more, all previously reachable. **140/142**
+passed (72 WE, 68 SP). One pair per map remains unresolved. On the 140,
+107 were reachable under both old and remeasured geometry with **zero**
+individual changes at perfect angle or 64 headings. R5 center difference
+median / p95 / maximum: .015 / .188 / .218 panel px; radius .057 / .090 /
+.160. Travel difference .018 / .245 / .302 px. This checks two readings of
+the same drawing, not the game’s true coordinates. B was added after A;
+it is not an independent replication. B verified report:
+`6eff900cc36b8d47c4074f0674757cd8046ddd7d73b98ad719501a34c8efee6e`.
+
+### Newly acquired ≠ newly played
+
+Two research-only cohorts, kept outside all existing stores. No lookup,
+training, evaluation or upload of raw records. **Zero new blind results.**
+
+- [Apex-Ring-Searcher, March 2024](https://github.com/BoYanZh/Apex-Ring-Searcher/tree/dd02fb44a6306c9415e9cc3e78860b689b0161f6/src/lib/assets):
+  WE and SP only, first five circles only. Use its 16,384 coordinate scale;
+  require the dominant exact schedule for each map, integer coordinates
+  in range and containment within two source units. Collapse identical
+  first-five geometry. Exclude both sides of any remaining same-map
+  near opening (Euclidean distance ≤6 panel pixels in concatenated R1/R2
+  centers), also checking against the 443 + 142 eligible histories and
+  all rows of the other intake. No reserved or blind comparison. The
+  screening is exploratory: schedules were inspected before filtering.
+  Store R1–R4 and R5 separately.
+
+| Map | Source | ≥5 rings | Schedule + geometry | Distinct | Near excluded | Quarantined |
+|---|---:|---:|---:|---:|---:|---:|
+| WE | 5,595 | 5,222 | 3,927 | 3,269 | 188 | 3,081 |
+| SP | 3,691 | 3,362 | 2,262 | 1,879 | 121 | 1,758 |
+| Total | 9,286 | 8,584 | 6,189 | 5,148 | 309 | 4,839 |
+
+- [Four-ring ALGS export, June 2026](https://github.com/Ge1sT0327/ALGS-circle-prediction-project/tree/d718be398f2b4b7ea554c701c7d8d896407c1c12/collected_data):
+  460 rows, 451 distinct paths, 444 plausible after its own rounding and
+  near-opening screens (155 WE, 242 SP, 47 ED). No paired R5. Do not
+  impute a fifth circle from an aggregate ending map.
+- 40 unmatched loose download filenames reduced to 18 unassigned file
+  hashes after exact deduplication. No cohort provenance; none admitted.
+
+These are not necessarily unique matches across all sources. Old map
+builds, coordinate registration, game modes, event provenance and
+sampling bias remain unresolved. Do not pool with current-season data.
+Both intake receipts reproduced: five-ring
+`679f71c4cf834fc8ae30fffd469d7e1889529a6db7f534a4328c70fed318b433`;
+four-ring `4d7af1d4c830681d72f198d592885295f37047597d653aa3aafe6a5c47ddbe0f`.
+
+Next check, only on the previously studied 443 and 142: compare menu
+availability and probability of hitting with one uniformly random choice
+using the new variable distances and the historical fixed control.
+This cannot demonstrate better first-pick skill.
