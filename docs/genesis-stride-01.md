@@ -163,3 +163,5 @@ intervals assume independent games with fixed predictions. Only
 aggregate research published, no existing models or blind tests changed.
 
 Report SHA-256: `188fec0bfa275847c197d32b1f39f2f1ece6b0846e0794a4866f620847e41622`.
+
+Follow-up: [Genesis Duet — two optimized angles and one Arbiter pick](genesis-duet-01.md).
