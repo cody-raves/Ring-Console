@@ -73,3 +73,18 @@ receipt identifies the separate window and output files, not new
 weights. No fitting or parameter selection.
 
 Replication SHA-256: `57cf620c376955edd8b0cbbc1a93fc247528d7ab08f0583a73b275a2228f7342`.
+
+## Second-window intake
+
+Reproduced all 925 eligible openings, the first 500 in their
+original order, the 460 retained keys and their opening geometry,
+and the 46 exact registration controls. The final **425** openings
+had no identity overlap with the first group. Minimum joint R1–2
+distance: 6.53 panel px from the first 500, 7.99 within the 425
+and 7.71 from the other reference sources. Each exceeds 6 px.
+
+**383** passed the five-stage checks. The other **42** were incomplete
+and remain unscored, with no replacements. No remaining openings in
+this pool. After geometry checks, R5 outcomes were stored separately.
+
+Intake SHA-256: `bad40b85625bc0baeda440896728aa378b77abd6d2292edaa655362b4517e696`.
