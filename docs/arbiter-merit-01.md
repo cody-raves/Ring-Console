@@ -76,3 +76,10 @@ used rank on E-District and after reversals, with opposite signs.
 These are learned associations, not rules of the game.
 
 Selectors SHA-256: `7637d773b4cc7a8323cb484221358800525df3c7c78511deeebffd37b827f8b5`.
+
+## Roster check
+
+All 400 E-District games passed. No replacements, duplicate
+identities, alias overlaps or opening vetoes. 592 remain reserved.
+
+Intake SHA-256: `aa75b0e4566264c7177d8ad5753dd7a15c84671c68cc15df5ceccb34147e7aeb`.
