@@ -230,3 +230,5 @@ landmarks. For the next historical test, freeze one variable-travel
 selection rule and the matched controls before revealing LCQ outcomes,
 and first complete provenance, lookup and version checks. No selector
 promotion or additional tuning on the 585.
+
+Next: [Inverse 01](inverse-01.md).
