@@ -648,3 +648,35 @@ by design (9 and 49). All groups previously scored; no fresh test.
 Pairwise `304b7233ae09eb8171a3706014dd93596317a97467c7c290c935a2f013c5a282`;
 replay calls `496824857d65ad26f04cd6f929e5afdfa5e18c11841b59ee87fbfcf3245b3a8c`;
 regrade `85a3e136ac2dfa3507285bdfde65ac675e54d3f27e221392a6be0857a55514cb`.
+
+### Pressure and the 30-degree arc
+
+Motivation: [Faxer07's reverse-geometry hypothesis](genesis-backchain-01.md).
+Measure absolute deviation from outward, **at the observed child**.
+For each near-maximum transition (travel ≥.995 of the available gap),
+count deviations >30°. Historical discovery, not a live forecast.
+
+| Map | R1→2 | R2→3 | R3→4 | R4→5 |
+|---|---:|---:|---:|---:|
+| SP | 0/265 | 0/220 | 0/119 | 6/108 |
+| WE | 5/466 | 14/144 | 4/67 | 9/34 |
+
+All 15 R5 angular exceptions survive ±0.5 raw unit center rounding,
+but only three are certain to retain ≥.995 travel under those shifts.
+On travel ≥.90, smooth vs step-like variation in the observed child’s
+distance to map center gave log loss .307 vs .352 SP and .593 vs .604
+WE, fitted in the other folds. This is an explanatory comparison:
+**neither the actual child nor the true travel is available at prediction**.
+
+Re-estimate a radial origin per map in each training set by fitting
+a softened 30° sector plus background. Under the same earlier site
+model, using the first three transitions scored 157, using all four
+158, a more inclusive ≥.98 training threshold 159, reversing the
+learned shift 157; midpoint 158. Separately boost candidates near a
+possible maximum move within 15/30/60° after correcting for parent
+vs child position. With midpoint, 30° and weight 1.5, long hits
+rose 88→94 but shorter outcomes cost nine, leaving 155. No blanket
+override or hard exclusion. 69 tests passed; internal check sealed.
+
+Arc `d09ef656848de7260961e3320f1f8e3dbd06a0fad692e303d266db5558e369a9`;
+focus `1495f61dee46f0bbf363f683c1c2b62e11ffc586d83e8f89f935c3d6e79ced34`.
