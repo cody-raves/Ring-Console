@@ -336,3 +336,52 @@ and the spent panels. Same sources and credits as above.
 
 Diagnostics `edc84834333b2259716c8186aa44d8a77d5efca8822017d0ab6886ea51322026`;
 profile exploration `87666129e70d4797148d897e7cd8197204d47a9b45c699a16588fa9b78dc401a`.
+
+### Historical analogs · a large difference between archives
+
+**Development only.** Evidence was trained on Placement, so exclude
+it, its derivatives and the frozen comparator from this exercise.
+Compare simple geometry rules trained out of fold on the **spent**
+937 BoYanZh games and separately on 2,742 historical Placement
+examples (893 WE, 1,849 SP; [upstream attribution](genesis-motion-01.md#credit-and-sources)).
+Placement fold: SHA-256 of `Selection20:atlas:` plus key, modulo 4.
+Check all keys and joint R1–2 openings for proximity ≤6 px. No
+interactions with the 245 internal or any live or blind games.
+
+| Training source for cone + location | Smaller opening / 937 | Larger opening / 2,742 |
+|---|---:|---:|
+| Matching | 144 | 330 |
+| Opposite | 70 | 132 |
+| Both, excluding evaluation fold | 131 | 256 |
+
+**Nearby R3 and R4:** using only same-map, same-profile training folds,
+find three games minimizing 0.16 × squared R3 center separation + squared
+R4 center separation (d²). Transfer each old R5 center by half the
+R4 displacement toward the query. Weight by exp(−0.5 × (d/s)²),
+s = max(2 px, third neighbor d). Choose one of 513 disks maximizing
+weighted sigmoid((0.17475555 − normalized center gap)/.035).
+Searched 5 prefix metrics × 3 transport fractions × 5 neighbor counts.
+No true query R5 in retrieval. Selection across folds remains optimistic.
+
+- Larger openings: **653/2,742 (23.81%)**, mean IoU 52.62%, 2,696
+  winners retained in 45 (98.32%). WE 134/893, SP 519/1,849. Independent
+  brute-force neighbors, predictions and scalar IoU reproduced all
+  picks and wins. Smaller openings, same rule: **56/937 (5.98%)**.
+  No verification of the 20% target or a paired advantage vs always-double.
+- Veto training peers within 6/12/24 joint R3–4 pixels (unweighted):
+  595/442/257 hits. Veto openings within 40 px instead: 601.
+  Shuffle training movement vectors: 80. **Do not infer a universal
+  mechanism.** Nearby later rings are doing much of the work.
+- At weighted nearest distance <10 px the rule hit 507/1,670;
+  at ≥20 px it hit 18/222. No exact R5 center repeats within the four
+  map × schedule groups. Similar sites are not identical matches.
+
+Receipts: profile folds
+`b812fd1d8e08205328e45ff5106fa9876bcba52760bf23113bf67f1de7a725f8`,
+analogs `86413d720a99445c50f007a7316d42bddf970e1d2ab79ba91ba3006a44056432`,
+vetoes `d6e4ee6cd368e376430765025b445249e516a5367326956c199c4738e04fc01c`.
+Post-hoc four spent-panel replays: compare matching vs opposite
+profiles, a hybrid (analog for larger profiles, site otherwise), and
+a guard reverting the larger-profile arm to always-double when d ≥10.
+Reforecast receipt:
+`23c1ddfb1040def88f9301d7c0b9f79cfa049da8899c4f088176f1b5ca947178`.
