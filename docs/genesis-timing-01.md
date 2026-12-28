@@ -93,3 +93,23 @@ component member must pass all non-peer **opening** checks. Only the
 fixed representative then advances to the later geometry checks.
 
 Code, input versions and settings SHA-256: `a610ec0eec242d0c3dad7de805f6f5a02f54e1c296138d242e3bcefb26f67de7`.
+
+## Intake before forecasts
+
+| Source | WE | SP | Total |
+| --- | ---: | ---: | ---: |
+| Primary bank | 70/98 | 85/111 | 155 |
+| One representative per qualifying component | 6 | 36 | 42 |
+| R3-exposed stress only | 8 | 217 | 225 |
+
+All 54 bank exclusions were opening overlaps. The nearest retained
+bank opening to a prior reference was 6.37 px on WE, 6.08 px on SP.
+There are no stable bank IDs; matches count as new by geometry.
+The 4,190 prior WE/SP Placement openings replayed by key and XY.
+Of 52 non-singleton components, 42 cleared all non-peer vetoes
+(87 rows before choosing representatives). No retained Placement
+key or known alias overlaps the earlier pool. No later geometry
+failures, replacements or scoring at intake. Prefixes and R5
+outcomes are stored separately.
+
+Intake SHA-256: `4a4f55c1e46339a9df1aaf3f1013d1124e7f518cf769d0cea6ce84af19bc6129`.
