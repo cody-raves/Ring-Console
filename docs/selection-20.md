@@ -50,3 +50,43 @@ Frozen advisers build on [Evidence 513](evidence-513-01.md) and
 for Placement.gg, Overstat, Apex Legends Status, ALGS, akilatrades,
 eastiro and additional screening sources. Only aggregate findings
 and verification digests are published.
+
+### First development cycle · not a fresh grade
+
+Archive receipt `eff16d3508c4ddbae5e095afa2bb4c634c6e5f3c0c7eaea85ef896d127ee2ad4`.
+The original rankings, source chain and disk IoUs reproduced for 1,182
+historical matches. The four search folds contain 234/201/255/247 games;
+the 245-game internal check is not part of the following figures.
+
+| First pick | Hits / 937 | WE / 658 | SP / 279 | Mean IoU |
+| --- | ---: | ---: | ---: | ---: |
+| Frozen always-double | 103 (10.99%) | 60 | 43 | 43.53% |
+| Discovery leader, step 19 | 141 (15.05%) | 77 | 64 | 48.15% |
+
+36 specialist fits per fold × 32 distance/adviser combinations produced
+904 distinct out-of-fold prediction sequences. Selection favored positive
+net wins without mean loss, discounting high disagreement counts and
+losses on individual folds or maps. The leader rescued 77, lost 39
+and changed 893 picks. Fold hit deltas were +12/+8/+7/+11. The winner
+of an adaptive search can be optimistic even when every individual
+prediction was scored out of fold. No significance claim.
+
+The leader shares a direction score across distances plus a separate
+correction per distance. Each game's training mass is split across its
+eligible distances and then across angles using squared positive IoU
+excess above .55. Within-distance log scores are normalized to mean
+density one before adding the predicted log fraction of winning sites
+at that distance. Angle ridge 1, distance ridge 8; no adviser score
+blend. The original frozen movement prior remains an input.
+
+- Removing the eight extra geography features reduced hits to 129.
+  This is a matched exploratory ablation, not evidence of a game rule.
+- The top simple previous-travel cutoff scored 118. For the same .97
+  cutoff, turning the forward prediction 90° or 180° scored 67 or 66.
+- Six empirical historical-neighborhood rules scored 82–105.
+  The best added two hits; the fixed blend tied the comparator.
+- No new WE/SP games were identified in the [Placement index](https://placement.gg/data/zones/index.json);
+  the metadata hash matched Timing 01. No reused histories count as new.
+
+Search finish SHA-256:
+`17d92e2ed5f7552b859ac283ee8a6e4d68f9ccf53cb07a60a10cf02a4acf1857`.
