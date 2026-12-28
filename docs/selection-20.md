@@ -809,3 +809,58 @@ rule. No universal claim about R3 and no new override.
 
 Stability `07de2cb51cdf924c6a91c24736222936777084cb863812695018e3b4db01f131`;
 matched `d94646c76714fd6583cabe5ba52046a47dd795fea4e2d81920a1da7a7731e488`.
+
+### Uncertainty in the site rule; sensitivity to geographic mix
+
+**Smaller openings.** Same eight partitions. Estimate uncertainty in the
+log-density contrast from each training endpoint's contribution at
+16 and 64 px, accounting for covariance. Mean hits: blend 142, site
+142.75, half strength 139.63, whole-field shrinkage 141.75, per-candidate
+shrinkage 140.38, shrinkage relative to the blend's favorite 142.13.
+The last improved average IoU slightly (.5018 vs .5005) but averaging
+its scores over partitions tied site at 146/937. No override.
+
+**Larger openings.** Reweight the original equal-six held-fold picks by
+occupied R4 cell. The observed 708/2,742 breaks down as SP 564/1,849
+(30.50%) and WE 144/893 (16.13%). Giving both maps equal weight:
+23.31%. Keeping the observed map mix and weighting occupied cells
+equally within each map: 27.86% for 64 px and 28.24% for 128 px,
+averages over four grid offsets. Sparse cells get substantial weight.
+This does not remove any training neighbors or predict accuracy where
+the archive has no support. The [earlier tile removal](#withhold-a-location-not-just-a-game)
+is the more appropriate stress test for new locations.
+
+Shrinkage `3d1d76353d199baf54a305e29735b6912570cc67729fccc2b718ff1f37e5dac6`;
+concentration `ed2f280a954ae201168dee221abfef064549647bcaffdbb01dd6697210c68536`.
+
+### Can local shifts improve on the six-way vote?
+
+Geometry only on 2,742 previously used Placement games. Reproduce the
+original results first. Shuffle the four fold labels separately by map
+with PCG64 seeds 2026122911–18. Save every pick before grading; compare
+the same games across all eight shuffles, no seed selection.
+
+Fit a weighted local ridge regression to 12 training neighbors. Explain
+R5 position after subtracting half the R4 displacement; use R4 alone or
+both R4 and .4 × R3. Limit the extra correction to half the input gap.
+Predict the nearest of 513 sites to an average, or let the three closest
+adjusted neighbors vote. Also mix the votes equally with the six-way
+reference. Results are means over repartitions of one historical set.
+
+| First-pick rule | Hits | Mean IoU |
+|---|---:|---:|
+| Equal six | 710.38 | .5375 |
+| Original midpoint, three votes | 634.13 | .5249 |
+| Local R4, average | 181.38 | .4882 |
+| Local R4, vote | 569.75 | .5221 |
+| Local R4, vote + six | 628.63 | .5302 |
+| Local R3–4, vote + six | 606.13 | .5274 |
+| Local R3–4, reverse correction + six | 655.13 | .5235 |
+| Local R3–4, 12 votes + six | 641 | .5346 |
+
+No alternative beat equal six overall on **any** repeat. The reference
+ranged from 685 to 739 hits and retained 2,700.5/2,742 in its 45-site
+menu on average. Not independent matches, and not a baseline comparison:
+the frozen baseline had trained on this archive.
+
+Receipt `63ebc2a0888d60483105f3e8af1a732838806e06bd3d691b31c91b8d730b0294`.
