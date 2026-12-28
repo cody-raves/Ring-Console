@@ -55,3 +55,13 @@ for the overlap checks. No third-party code, weights or prediction tables import
   from a single subset. After grading only, count measured shortfalls
   greater than 2 px under both laws. Do not infer first-pick gains from
   easier constraint satisfaction, or tune on either evaluation group.
+
+## Protocol lock
+
+[Plan](https://github.com/cody-raves/Ring-Console/commit/1d2aa2218f8b7730f74fb87d53d951084c8f5307).
+Ten synthetic tests passed, including equality outside the switch,
+independent integration against the original simulator, input leakage
+rejection, duplicate screening and whole-game resampling. The code,
+unchanged Genesis parameters and development bank provenance are pinned
+before primary intake and first picks. Configuration SHA-256:
+`937b592bd2ae80d61585a653a8311d3dbef995bef9964afc254a1269b02621c1`.
