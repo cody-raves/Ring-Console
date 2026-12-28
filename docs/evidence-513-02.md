@@ -73,3 +73,13 @@ subsets and frozen control choices were sealed from R1–R4.
 The two Evidence arms will share one probability table.
 
 Control SHA-256: `adb59d2e54fbc904b4d4996173087dc10395b4e409aaf6eb2ff5f8c4e0aa5760`.
+
+## First picks before grading
+
+At 2026-12-28T18:24:00.212260+00:00, all 98,496 candidate probabilities
+and one choice per game for each Evidence arm were sealed.
+All probabilities matched exactly after independently shuffling
+the candidate order in each game and restoring global IDs.
+The menus and frozen controls replayed byte for byte.
+
+Selections SHA-256: `3eeef3c8c344497f5f019dee844b2bbaa24db45d8350f0d3e2c016b04bff82bf`.
