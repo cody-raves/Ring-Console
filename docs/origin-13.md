@@ -188,3 +188,5 @@ differ. For ranking, compare the real direction with equal-travel
 alternatives **when all pass**. A useful signal must distinguish
 plausible options and then improve the first pick against the 2D
 reference, not just explain why a location was possible.
+
+Follow-up: [Origin 14 — direction among passing options](origin-14.md)
