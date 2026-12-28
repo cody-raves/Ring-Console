@@ -40,3 +40,15 @@ No tuning, model replacement, live calls or reserved tests.
   Intervals use 19,999 whole-game draws conditional on this fit.
   Other arms (ungated, 2D, motion, Origin 15) descriptive. No promotion
   based on side prediction alone or after-the-fact cutoffs.
+
+## Implementation seal
+
+Before fitting: plan `c97ded05c9c5bf8508be2ac84af00dc5a53a1149`,
+implementation manifest SHA-256
+`77e7adb8c8f2db2d58c307bcc3d64ddeb5718731eb7bcc12b9c45d321b2190a0`.
+158 tests passed, including reflection, wrap, reversals, action thresholds,
+and full-circle retention. The unpenalized keep intercept estimates the
+overall propensity to stay. A side probability forecasts an angular
+region; it is not the probability of an 80% hit. Every choice is recorded
+with the complete 64-heading ranking. The ungated arm removes the side
+confidence and gain checks, not the option of keeping the original.
