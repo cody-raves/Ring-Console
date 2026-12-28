@@ -53,3 +53,14 @@ replication runner has no fit step. Its receipt includes the
 original model hash and the new intake and diagnostics code hashes.
 
 Protocol SHA-256: `da5d0c549673a544fca087c43dd32cac26a9830de913bf546cbb9d55823b0962`.
+
+## Final archive intake
+
+The nine previous selection screens matched. All 192 games
+passed quality checks; none were replaced. No shared keys or
+aliases with the prior games. Minimum joint R1–R2 separation
+was 6.03 px against earlier windows and 8.34 px within the new
+window, both above the registered 6 px exclusion. No eligible
+holdout games remain in this pinned archive after this batch.
+
+Intake SHA-256: `32c40e65f72b591672b6de8fcac6227f89406bc93c3a031d65a89da82c09e428`.
