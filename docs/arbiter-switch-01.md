@@ -125,3 +125,57 @@ three first picks per game from R1–R4 only. Both advisers agreed
 kept Evidence 199 times. A second run reproduced the digest.
 
 Predictions SHA-256: `6688217ce146765ffdcaed87689b22d416b68a5b72de825e38e04efb36c8c5c3`.
+
+## Results: 438 previously ungraded historical matches
+
+**The selective override did not improve on Evidence.** An 80%
+winner means a first pick with at least .80 intersection over
+union. It does not mean 80% of the games were predicted correctly.
+
+| Policy on the same Genesis 45 | First hits | Rate | Wilson 95% | Mean first IoU |
+|---|---:|---:|---:|---:|
+| Keep Evidence | 42/438 | 9.59% | 7.17%–12.71% | 45.49% |
+| Always take prior Arbiter | 34/438 | 7.76% | 5.61%–10.65% | 37.59% |
+| Selective switch | 39/438 | 8.90% | 6.58%–11.94% | 42.84% |
+
+Of 81 overrides, six rescued an Evidence miss, nine lost an
+Evidence hit and 66 left both below .80. The primary paired
+difference was **−3 hits** (−0.68 percentage points, 95% interval
+−2.51 to +1.14, exact two-sided McNemar p = .6072). Mean IoU fell
+by 2.65 points (95% interval −4.25 to −1.08). The first-hit
+difference is inconclusive. Neither success criterion passed.
+
+| Decision | Games | Winner in 45 | Evidence hits | Prior Arbiter hits | Gate hits |
+|---|---:|---:|---:|---:|---:|
+| Agree | 158 | 146 | 22 | 22 | 22 |
+| Keep on disagreement | 199 | 193 | 11 | 6 | 11 |
+| Switch | 81 | 78 | 9 | 6 | 6 |
+
+Always switching on a disagreement would gain 12 but lose 20
+vs Evidence. The gate protected 11 of those 20, but it also
+passed up six of the 12 possible rescues. Compared with always
+taking the challenger, the gate gained five hits (+1.14 points,
+95% interval −0.68 to +2.97). This comparison is descriptive.
+
+### The limit of choosing between two picks
+
+All 438 full grids contained a winner (6,087 qualifying disks).
+The unchanged Genesis lists retained 592 such disks in **417/438
+games (95.21%)**. In hindsight, even a perfect decision between
+the two nominated disks could have scored only 42 + 12 = **54/438
+(12.33%)**. This is a ceiling for this particular pair of picks
+on this sample, not estimated skill or a limit on ring prediction.
+
+The other 384 cases split into **363** with a winning option on
+the 45-list that neither adviser picked, and **21** without one
+on the list. That distinction is why the next research question
+is how to nominate a complementary alternative, not just when to
+veto the same one. No changes were promoted or tried on this cohort.
+
+All 224,694 candidate IoUs agreed across two implementations to
+within 1e-9 and every threshold classification matched. A separate
+read-only run reproduced both the prediction and grading digests.
+These results do not update live blind accuracy or establish
+performance on the current map build.
+
+Grading SHA-256: `60dd51edf71428a10b098bf7c67dc2a2d32d71954a5309a2fe9db7e71092d6f9`.
