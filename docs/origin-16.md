@@ -60,3 +60,60 @@ surface reference, selected a fresh write-once output directory, and
 reran through map verification before stopping at the protocol boundary.
 No policy, threshold, split or scoring change. Superseding implementation:
 `0e21fe4b42ec704490bd28c880f2c3c7b32ca516e196a87c4abbb3592beac13a`.
+
+## Sealed transfer result: neither criterion passed
+
+First-pick hits mean at least 80% intersection over union (IoU), not
+mean coverage. All 310 games count, including 63 with no qualifying heading.
+
+| Map | Games | Full 14 hits → 16 | Mean IoU | Rescued / lost |
+|---|---:|---:|---:|---:|
+| World's Edge | 164 | 12 → 13 | 36.83% → 37.00% | 4 / 3 |
+| Storm Point | 146 | 17 → 13 | 37.33% → 35.07% | 4 / 8 |
+| Both | 310 | 29 → 26 | 37.06% → 36.09% | 8 / 11 |
+
+The policy kept 207 picks (18 original hits), turned left 54 times
+(+4/−5) and right 49 (+4/−6). Seven rescues had no hit within ±45°.
+The paired hit difference was −0.97 percentage points (95% interval
+−3.87 to +1.61, one-sided p=.820); mean IoU difference −0.97 points
+(−3.02 to +1.04). Ungated had 23 hits; motion-only 30, 2D 20, local 15
+had 19. Mean bearing error rose from 68.63° to 69.97°.
+
+The classifier's highest probability was correct 147/310 vs 144/310
+for the training majority. Keep never had the highest probability.
+Log loss was worse: .99480 vs .97585 (gain −.01895, p=.877).
+Of 103 actual turns, 52 went to the correct side, 36 the opposite side
+and 15 should have stayed within the keep band. Predicting a side is
+different from choosing a winning angle.
+
+### Why the first design did not preserve the full circle in practice
+
+All rankings contained 64 headings, but every turn was exactly 56.25°.
+Normalizing each of the three fitted utility curves by its own peak,
+the largest column sum outside the three peaks was below .973. Thus
+for any probability mixture, a nonpeak utility falls below the largest
+probability times its corresponding peak, which some peak always attains.
+An independent linear program confirmed only 0° and ±56.25° could win.
+Those three contain a hit in only 68/310 games, versus 123 for ±45°
+and 247 for the full menu. These counts use outcomes for diagnosis only.
+
+SHA-256, replay verified:
+
+- Fit: `d650f8d394327fd6ac660b0d3fae7bf55485bc21e3e0604059e233a767d61147`
+- Calls: `eaf0bc970b35d70a837c403f4d48e1ed9d1e65915062ba29c30f36f535e8c868`
+- Report: `63ab955d4c776b51841b1efcec98562794858ccd1d1d019fce09a26092e452c9`
+- Structural audit: `1b47c0a20b5a8d1819e8faa33121c157b84b287c4a6fedd158d272821955674d`
+
+## 16B · Exploratory repair fixed before rerun
+
+Same sealed inputs, coefficients, probabilities and evaluation games.
+No refit. Preserve every original heading logit. At clockwise displacement
+t from the incumbent, add half log(right/left) times sin(t), plus half
+the change in keep log odds from training frequency times cos(t).
+This tilts rather than replaces the match-specific scores. Ties at 12
+decimals prefer smallest turn then lower heading index. Keep unless
+the proposed side reaches .50 and adjusted gain reaches .01 **score
+units**, not hit probability. Reversal pools both sides as before.
+Also show the unguarded maximum, realized offsets, and paired results
+against 14 and 16. Require synthetic checks that any offset can win.
+This is a follow-up on a known panel, not a new confirmation sample.
