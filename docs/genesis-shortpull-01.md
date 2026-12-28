@@ -151,3 +151,62 @@ path reproduced on rerun, including the conditional order check
 with columns reversed. No held-out outcomes used in prediction.
 
 Prediction SHA-256: `258c2883d26efd0acf459b0179e4caac7b2a1b90a8b79010ee6cfcdbebd7643f`.
+
+## Held-out historical results
+
+[Prediction seal before scoring](https://github.com/cody-raves/Ring-Console/commit/af75d314a96322240273828d74cabd2f869c0035).
+The conditional rule turned eight frozen misses into first-pick
+wins without losing a frozen win. It passed the primary test,
+but **did not establish a benefit over the constant short bonus**.
+
+### When did R5 pull short?
+
+| Panel | Above map rate: short | At/below rate: short | AUC | Brier vs map rate |
+| --- | ---: | ---: | ---: | ---: |
+| World’s Edge | 28/51 (54.9%) | 18/66 (27.3%) | .707 | .213 vs .243 |
+| Storm Point | 20/35 (57.1%) | 8/51 (15.7%) | .753 | .184 vs .220 |
+| Combined | 48/86 (55.8%) | 26/117 (22.2%) | .728 | .200 vs .233 |
+
+The split held in both maps, and the probability forecasts improved
+on using the map rates alone (lower Brier is better). Of the 86
+above-rate paths, 38 still pulled long by our definition. This
+forecast changes the preference among finalists, not their eligibility.
+
+### First picks with at least 80% disk IoU
+
+| Order | Hits / 203 | Wilson 95% | Mean IoU | WE / 117 | SP / 86 | Top 3 | Top 5 | Top 10 | Median rank |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Evidence 513 | 14 (6.90%) | 4.15%–11.24% | 39.20% | 5 | 9 | 49 | 65 | 93 | 10 |
+| Frozen Arbiter | 20 (9.85%) | 6.47%–14.73% | 41.70% | 8 | 12 | 40 | 64 | 98 | 9 |
+| Constant short bonus | 24 (11.82%) | 8.07%–16.99% | 43.17% | 11 | 13 | 45 | 69 | 103 | 9 |
+| Conditional bonus | 28 (13.79%) | 9.72%–19.21% | 44.36% | 12 | 16 | 49 | 71 | 102 | 9 |
+
+Top-k counts paths with at least one winner in those ranks.
+Median first-winner rank uses covered paths only. All 203 had
+a winner in the 513 grid (3,239 winning candidates); 184/203
+(90.64%) retained one among the same 45 finalists (263 winners).
+The 19 uncovered paths count as misses for all four orders.
+
+| Comparison | Changed first | Rescued | Lost | Hit Δ pp [95%] | Mean IoU Δ pp [95%] | Exact p |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Conditional vs frozen | 23 | 8 | 0 | +3.94 [+1.48, +6.90] | +2.66 [+0.96, +4.53] | 0.0078125 |
+| Conditional vs constant | 9 | 4 | 0 | +1.97 [+0.49, +3.94] | +1.19 [+0.06, +2.48] | 0.125 |
+| Constant vs frozen | 14 | 4 | 0 | +1.97 [+0.49, +3.94] | +1.47 [+0.24, +2.91] | 0.125 |
+
+The conditional rule rescued four frozen misses per map (each
+map separately p = .125). The intervals are paired bootstrap
+percentiles, not inversions of the exact test. With few changes
+and zero observed losses, resampling cannot generate any losses.
+The prespecified exact test determines the decision.
+
+Timing and strength changed together: the conditional arm used
+twice the constant bonus or none. A future comparison with an
+always-on double bonus would help isolate timing. These 203 paths
+are now spent; the agreement screen limits generalization. No
+promotion, change to frozen models or use of live blind results.
+
+The independent scalar and vector calculations agreed within
+1e-9 on all 104,139 disk overlaps with identical hit labels.
+Replaying the fit, predictions and grade reproduced their digests.
+
+Grade SHA-256: `aac3fcf0e8114a7bda480ce26adcdd54d3370e5ef57f11bf18d967944f71f059`.
