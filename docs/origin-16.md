@@ -210,3 +210,5 @@ outcomes. The calls and report reproduced exactly in read-only verification.
   `IsPositionGoodForAnEndRing`. No client observation was fed into
   steering. Frozen models, original runs, reserved and blind tests
   remain separate; only aggregate research notes are published.
+
+Follow-up: [Origin 17 — when to override the original R5 call](origin-17.md)
