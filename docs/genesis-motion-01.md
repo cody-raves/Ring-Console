@@ -127,3 +127,38 @@ support uses same-map neighbors as in Route. These are trained
 preferences, not verified properties of the game. No test used to fit.
 
 Rule and dependency SHA-256: `0f4b5b7fc2e1097650a4c80e3e062cef4c838c3d1ca38acc78b84444488c71ed`.
+
+## Intake and forecast record before scoring
+
+S16: retain **54/72 WE and 46/55 SP**. All had ID agreement; 27
+had ambiguous openings against the full reference inventory. No
+further loss. Of 100 unique pairs, 91 have exact opening centers;
+maximum error 0.53 panel px. No match from the earlier scored
+circles@1 sample. The 671 earlier R5 prefixes are separate.
+
+| Placement | Raw | Excluded¹ | Eligible after opening checks | Held back | Selected | Scored if valid |
+|---|---:|---:|---:|---:|---:|---:|
+| WE | 1,137 | 244 | 893 | 593 | 300 | 300 |
+| SP | 3,845 | 1,996 | 1,849 | 1,549 | 300 | 300 |
+| ED | 4,028 | 543 | 3,485 | 3,185 | 300 | 300 |
+
+¹ Union of exclusions, not summed flags. Matched replay ID and
+opening within 1 px in 128/139/139 checks respectively, all within
+0.02 px. All such controls excluded. 5,327 other opening-eligible
+records left unscored; future R5 quality not checked. No sampling
+replacements. No assumption of equal map, patch or mode mix.
+
+Source and intake SHA-256:
+
+- S16: `5c5ffdb5df07856d17c950c5a571963c59acf26c967552e751aa68b36f5c675b`
+- Placement index: `ab33ecc7fa4e9f6374b4fa6543b74612ebbcad4e913d66f8f042893b1c768ceb`
+- WE: `0d6f4ab70becb0b8d07bfc0bf92efdb6e41aa10ca713df5c47ac8f8a7f05d363`
+- SP: `199a0a37af0903467f0cd9aa7461f3529d1e957a3b38376cbabd1b510ecf39d1`
+- ED: `95602d9cb4f3c9472748a9ae2b24a94680d9cfe9cd4a1edddf473c20fe0684cf`
+- Intake: `d75f6f91bf8d8717d5fcb02f42106113c2811c405216496bd4a8d50f841a4cc5`
+- Complete ranking and controls: `7ad6d5e4110b2d04a273147c00c729570eeaecf3a54e98e2bc35b8c5dc6adf5a`
+
+All 1,671 R5 rankings sealed before scoring. Each ranking is a
+permutation of the original 513 proposals. The previous 671
+incumbents, prefixes and full Direct heading orders matched their
+frozen receipts. All calls are retrospective, not blind ledger entries.
