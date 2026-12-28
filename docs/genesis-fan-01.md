@@ -86,3 +86,12 @@ opening-distance check passed within the new set and against
 earlier windows; no repeated keys or aliases. 992 remain unused.
 
 Intake SHA-256: `1628f635b60d717bc6d75002715c0ca9c489c5245164332d8e8043c003b13068`.
+
+## Eight proposals and frozen comparisons
+
+At 2026-12-28T09:34:41.662804+00:00 all 3,200 proposed disks were
+sealed along with the prior controls. Independently checked the
+22.5° spacing including wraparound and the original first slot
+at each distance on every game.
+
+Shortlists SHA-256: `a89ae72777426fe18267cf4618b938eadc19a018e7dad7bdc31838e1d8d1c4da`.
