@@ -18,6 +18,11 @@ are unchanged. [Per-map scores, hit counts and limitations](docs/direction-field
 
 ## Offline research
 
+[Genesis Backchain: reconstructing R5 to R1](docs/genesis-backchain-01.md) ·
+[Inverse: selecting R5](docs/inverse-01.md). Reverse inference research
+inspired by [Faxer07](https://github.com/Faxer07/Ring-PredictV1-Apex);
+event records from [eastiro](https://github.com/eastiro/apex-ring-lab).
+
 [R5 learning and validation: independent adviser, selector and rule checks](docs/learning-validation.md)
 
 [Unified engine: single screenshot and match tracking](docs/unified-engine.md)
