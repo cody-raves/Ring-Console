@@ -53,3 +53,17 @@ inspired the reverse geometry in our frozen baseline. See
 [Motion 01](genesis-motion-01.md) for the full overlap sources,
 map registration and archive pins, and [Origin 05](origin-05.md)
 for prior menu work. No external model code or weights imported.
+
+## Model freeze before intake
+
+Eight synthetic tests passed. All eight previous Placement rosters
+and opening screens matched their receipts. The 5,635 training
+games contributed 62,592 qualifying disks and 2,828,163 misses
+(2.17% positive). These are correlated labels, not independent games.
+
+One 64-tree fit used 24 inputs. The numeric tree export reproduced
+the training probabilities within 1e-12 for every disk. Deterministic
+refitting reproduced the same digest. No published weights, private
+game data or changes to frozen models.
+
+Model SHA-256: `833e2a509aad8a0d1e3c2f025a27e72d7df0aa80b6bb24d3e613fcfa6e2a88de`.
