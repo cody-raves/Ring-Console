@@ -280,3 +280,29 @@ against discovery and between panels. No refit to transfer outcomes.
 
 Historical forecast receipt before regrading:
 `1279d6581e22cfdade47476389a08a254a0d126b5d6815835648c587f59de8ef`.
+
+### Transfer results · no consistent improvement
+
+The [published receipt](https://github.com/cody-raves/Ring-Console/commit/35e7491b4ae9a8c9da3334fc2ea18ac327fd0875)
+reproduced. Every entry counts. Columns are first-pick hits except the
+last, which counts menus with at least one hit. Always-double uses
+twice the travel bonus, **not** Short Pull's original single bonus.
+
+| Spent group | n | Always-double | Step 19 | Blend | Site | Turn | Opposite | Turn menu / 45 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Short Pull | 203 | 27 | 32 | 35 | 36 | 36 | 37 | 201 |
+| Timing bank | 155 | 21 | 15 | 12 | 17 | 17 | 18 | 153 |
+| Timing peers | 42 | 4 | 1 | 2 | 2 | 2 | 2 | 41 |
+| Timing stress | 225 | 22 | 12 | 7 | 9 | 9 | 11 | 221 |
+
+Turn vs always-double, in row order: +17/−8, +8/−12, +0/−2,
++4/−17 rescues/losses. Mean IoU changed from 43.87%→50.15%,
+42.97%→46.32%, 36.56%→37.18%, and 38.42%→37.88%. The correction
+added no net hits to the site model in **any** group. Its opposite
+tied or did better. These groups differ in acquisition and map mix;
+do not pool them or treat the 17.40% search result as a forecast.
+No promotion. Independent scalar and vector disk checks agreed within
+1e-9 and on every hit. All four panels remain spent.
+
+Transfer grade SHA-256:
+`caddea561f9b3a275aed39d8c9af1efd26fe4dde264263039c68663c956a32b7`.
