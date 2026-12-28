@@ -47,3 +47,33 @@ No changes to deployed predictors, frozen checkpoints, or live blind scores.
   bootstrap intervals (10,000, seed 13601), mean IoU and map breakdowns.
   Intervals do not capture search or event-level uncertainty. Reverse vs
   forward and term deletion check attribution. No promotion or retuning.
+
+## Pre-score call lock
+
+The [plan](https://github.com/cody-raves/Ring-Console/commit/9a44db99165d8032f4c8e9d1747adf5dad70fdd2)
+is fixed. All 150 prefixes passed the pinned event, version, schedule,
+containment and separation checks. No near R1–2 openings (joint 6 px)
+or whole R2–4 center runs (6 px per stage) against the development bank.
+No direct existing lookup match on available stages in the separate bank
+check; no such bank enters selection. Five near R3–4 pairs against the 443
+(WE 2, SP 2, ED 1) leave 145 for sensitivity only. Registered 1,355-panel
+units, no refit: ED R4 radius 63.03 vs development 61.17–62.28. ED lacks
+the WE/SP paired source check. Matching schedule and event version do
+not guarantee identical underlying map builds or registration.
+
+Two menu generators agreed exactly on all 593 histories. Synthetic
+tests checked all 513 scores against explicit particle replays, rotations,
+map isolation and whole-fold exclusion. Eleven policies, 150 choices each.
+Call receipt sealed at 2026-12-28 06:54:00.797 UTC, including code/input
+fingerprints, rules, stage and map checks, ordered picks and menu digest:
+`50c10e5911caad2ecf9cd73f450c872fd3747a9aedf66592751f8239b2a0b17c`.
+
+- Genesis tried 384 proposals per arm. Neither expanded arm retained
+  its new terms. Both make identical picks, differing from base on 14
+  games. The existing reversal × pull term is not Inverse.
+- Arbiter tested 8,192 proposals per arm. Base and forward reverted to
+  development's 8th continuation rank; no challenger passed their stress
+  tests. Inverse retained reverse agreement on SP and on tight incoming
+  pulls (≥90% of room), plus density × reverse on straight histories
+  (turn cosine >0.5), density on short pulls and a south coordinate.
+  It changes 59 picks vs base. These are development choices, not results.
