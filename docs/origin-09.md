@@ -1,5 +1,7 @@
 # Origin 09 · Where did the R5 winners rank?
 
+Follow-up: [Origin 10 · when to override the first R5 pick](origin-10.md).
+
 **The learned score found a better shortlist than the 2D order, not a
 better first pick.** In 265 games with an available winner, the first
 winner's median learned rank was 13 of 64. The learned order had 98
