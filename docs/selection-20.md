@@ -216,3 +216,45 @@ games. SHA-256: Arbiter
 `8fb0ee29316224ab961ea9d91d7ae6e5da98277afa3bf3a871ee6b1b1346276e`;
 site search `f626b6eef6d30ea2e18a4a5cf2399310001cc71e09dd6e191cd220e58b69e4d2`;
 controls `e94d1c16576b4704741b44a22ab20d73ce13cfd8b6ea33cd94a2a57c0ede363b`.
+
+### Fourth cycle · correct left vs right, without moving farther
+
+**163/937 (17.40%) on development**, averaging 50.67% IoU. WE 90/658,
+SP 73/279. Compared with 103 always-double hits, 99 were rescued
+and 39 lost; fold deltas +19/+9/+13/+19. The 45-site layout retained
+922 (98.40%). This result is from adaptive search; **no validation of
+20%**. No earlier result is overwritten.
+
+- For the 158-hit selector there was at least one winning direction
+  at its selected distance in 409 games. A winning direction was
+  within one 5.625° step in 191 cases, two steps in 230. Those are
+  hindsight bounds, including the original hits.
+- A selector comparing the nine distance leaders had a possible hit
+  on 307. Best of 72 learned calibration rules: 154. Training includes
+  games with no winning nominee. No support for adding this chooser.
+- Instead compare opposite turns of 1, 2, 4 or 7 steps **at the
+  selected distance**. Predict half the difference of the two smoothed
+  hit utilities (sigmoid with slope parameter 22 around .80) using
+  antisymmetric feature differences. Inputs: earlier headings, travel,
+  turn size, map, radial direction and R4 location. Ridge 10 after
+  scaling; require twice the estimated cost of leaving center.
+  Cross-fit both adviser predictions and endpoint density inside each
+  training fold. The 163 was selected across 270 configurations.
+  The rule changed 71 picks for seven gains and two losses. Mirroring
+  its correction gave three gains and three losses. All five net gains
+  were on ≥75% moves. Only 1/273 medium pulls was hit.
+- Rebuilding the features and all candidate disks with independent
+  uniform noise in both axes on each measured R1–4 center (fixed
+  radii, 12 draws per width, seeds 281230–281241) yielded average
+  hits of 158.5→162.4 at ±.25 px, 158.8→161.8 at ±1 px. This does not
+  simulate map recognition failures or archive-to-live distribution shift.
+- Separate static-map comparisons used existing obstruction coverage and
+  [ALS](https://apexlegendsstatus.com/interactive-map) invalid/end markers,
+  with rotations and reflections of training displacements as controls.
+  Best aligned setting scored 160; shifting its map layers 65 px
+  east/west/north/south yielded 161/156/160/154. No adoption.
+
+SHA-256: surfaces `de22cf58b5045808eaf718baa22e562542a40462e0038f70262e1084faca2e02`;
+nine `c260da1a26f9055fbe57d986f2453fc80b59708e3b925790980a53b696602507`;
+angular `7977cce923757bed3f304953458bc7f59d838507ee23fb942e37e245da7ecce3`;
+stress `d77b1d81c6998223ce32961082e94f6f357d6299a9374ac6fd39c02c4e44fe94`.
