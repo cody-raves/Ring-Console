@@ -181,3 +181,38 @@ Credit [Placement.gg](https://placement.gg/rings/) (Overstat, ALS, ALGS),
 SHA-256: cone `0e63445600a46ff128098296da3f7df55dbedb4c4e51a1379d0d124814dc6751`;
 distance diagnosis `5754f022cd4a977804bc2a86034f8aa83193b0eb6600be348a851a393cb14340`;
 spatial controls `5a9a76aa0335de3d0c4576d124354e99b79bebba8e927502a869c7c306060ffb`.
+
+### Third cycle · which nearby locations repeat?
+
+The **development-only** best rose to 158/937 (16.86%) with mean
+IoU 50.58%. Against the frozen 103: rescued 92, lost 37. Against the
+146 blend: rescued 38, lost 26. The fixed 45-site packing retained
+922 (98.40%), down three. Movement bins: 35/34/1/88 hits; medium
+pulls are still almost entirely missed.
+
+- Comparing each held game's true endpoint with other-fold training
+  endpoints from the same map and archive, 108 had a neighbor within
+  the 80% hit tolerance. Reflect the held displacement around the
+  outward axis through its R4: 66. This is a diagnostic only.
+- Prediction: estimate same-map endpoint density on the training folds
+  only. At every candidate add half the log ratio of 16 px to 64 px
+  Gaussian densities to the equal blend (normalized 1,355 px panel;
+  add .35 to each density relative to uniform). Chosen from 20 aligned
+  settings; also tried contrasting against rotations and reflections.
+  Moving the aligned field east/west/north/south 65 px at fixed settings
+  gave 137/125/128/139 hits. Substituting R4 gave 139.
+- SP 68→71, WE 78→87 (42→47 and 36→40). Restrict the WE density to
+  *only the other* WE cohort and WE returns to 78 (43 and 35).
+  Pooling may help because of sample size or source dependence.
+  These are not independent replications; no fixed-location claim.
+- A separate nested Arbiter fit corrections to 96 training candidates
+  per game, then ranked all 513. Six feature families × three losses
+  × three penalties did not beat the unmodified 146 (leader: 138).
+  Inner coefficients exclude both evaluation folds; the chosen adviser
+  recipes themselves were tuned on these discovery games.
+
+Same BoYanZh archive and upstream credits as above. No grade on new
+games. SHA-256: Arbiter
+`8fb0ee29316224ab961ea9d91d7ae6e5da98277afa3bf3a871ee6b1b1346276e`;
+site search `f626b6eef6d30ea2e18a4a5cf2399310001cc71e09dd6e191cd220e58b69e4d2`;
+controls `e94d1c16576b4704741b44a22ab20d73ce13cfd8b6ea33cd94a2a57c0ede363b`.
