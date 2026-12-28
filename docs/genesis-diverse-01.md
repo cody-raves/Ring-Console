@@ -63,3 +63,29 @@ inspired earlier reverse-geometry work. [Genesis Motion](genesis-motion-01.md#cr
 lists additional exclusion sources. See [Origin 05](origin-05.md)
 for prior menus. No third-party model code or weights imported.
 Only aggregate evidence and verification digests are published.
+
+## Selector frozen before intake
+
+The diverse lists retained a winner in 373 of 400 **development**
+games vs 244 for the control. These counts are not validation.
+380 games had a winner in at least one list and supplied a training
+preference. Nothing from the reserved 248 was used to fit Arbiter.
+
+Genesis rotates 16 equal sectors with the nearest incoming grid
+heading. The incumbent satisfies its sector if it is already on
+the 7/8 shell. Fill unrepresented outer sectors first, then any
+remaining safety sites, each time maximizing additional covered
+mass. Marginal-gain ties use the lowest incoming-frame grid ID;
+ranking ties use the lowest global ID.
+
+The selector uses 22 centered inputs including the Evidence log
+odds, prior movement support, heading components, earlier turns,
+travel mismatch, clearance, and heading and travel interactions.
+Training uses a weighted RMS scale (floor .01) and a single
+regularized linear adjustment fitted by L-BFGS. No search over
+penalties or variations. Nine synthetic checks passed including
+coverage, game weights, gradient, toy learning, ordering, ties,
+paired counts, intervals and invalid inputs. A second fit exactly
+reproduced the receipt.
+
+Selector and protocol SHA-256: `12d543ad2ca40a399d1380372f72574a6fae76233be8e909e88c569b66d79a4b`.
