@@ -58,3 +58,23 @@ Require positive change, exact two-sided sign randomization p < .05,
 no mean IoU regression, more primary hits than either other fixed
 action and positive stress replication vs keep. Report paired 95%
 bootstrap intervals (10,000 whole games) and hindsight limits separately.
+
+## Rule locked before new-panel intake
+
+10 synthetic tests passed. Original hard picks replayed for all 594
+training prefixes. 4,447 rules tried. **Training only:** keep 51 hits,
+refine 54, reopen 75, Genesis 83. Training routes K/F/R = 15/128/451.
+The fitted rule is aggressive; requesting a branch need not change a
+disk. Numeric inputs rounded to 10 decimal places. First match wins:
+
+1. If absolute local correction (radians) ≤ 0.0245436926 (one step), reopen.
+2. Else if effective neighbors (1 / sum of squared normalized weights)
+   ≤ 10.950079170950001, reopen.
+3. Else if cosine agreement of local and global proposals
+   ≤ 0.9914886272200002 (about 7.48° apart or more), refine.
+4. Otherwise keep.
+
+Thresholds offered at training p10/25/50/75/90. This is a candidate
+policy, not a finding about the game's generation process.
+
+Rule and dependency chain SHA-256: `a6627b28855739d90281626db28538e0527855f10b6e39907d5cf205e27c21d8`.
