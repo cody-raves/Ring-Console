@@ -76,3 +76,11 @@ test set and against prior windows. No identity or alias overlap.
 192 games remain reserved.
 
 Intake SHA-256: `70af54355836341af168aee666a6b23deb715750ed04ac075ddd7ce14ba09662`.
+
+## Grid and frozen controls
+
+At 2026-12-28T18:16:24.844890+00:00 the full grid hash, prior 64- and
+eight-disk subsets, and frozen comparisons were sealed. The
+subsets are used for comparison only, never as classifier inputs.
+
+Control SHA-256: `35f0e7f81318d2e145359f04c752e5389a0e9e82a50e10f5ccaedcaa99316efc`.
