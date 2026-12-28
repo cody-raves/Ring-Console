@@ -306,3 +306,33 @@ No promotion. Independent scalar and vector disk checks agreed within
 
 Transfer grade SHA-256:
 `caddea561f9b3a275aed39d8c9af1efd26fe4dde264263039c68663c956a32b7`.
+
+### After the transfer grade · why test radius schedules?
+
+One important difference is visible **before** R5. The discovery SP
+games had R1 radius 371.6 px. The 217 SP stress games had 403.7 or
+410.4 px (same 1,355 panel). R4 was similar: 53.1 vs 52.9. Short
+travel (<25% of room) occurred in 38/279 vs **3/217**. Recorded exact
+stays: 24 vs zero. The site model chose stay or 12.5% in 116 vs
+124 games. A call in those two bands can also hit slightly longer
+moves. This is a distribution comparison, not a causal game mechanic.
+
+After seeing the results, try a guard: for R1/R4 radii ratios above
+6.30 WE or 7.30 SP revert to always-double, else use the site rule.
+Hits in table order: **36, 23, 4, 22**. In the mixed bank the cutoff
+routes 135 games to the comparator, 20 to site. It cannot change any
+peer/stress pick, by design. In the 937 discovery games and the
+203 Short Pull paths it never chooses the comparator. These counts
+are **post-hoc**, not a new grade. No proof of a profile effect:
+source, map, competitive setting, date and radius mix may coincide.
+
+Separately train the same angular distribution plus location field
+using either discovery or the earlier 2,742 Placement training games.
+Between those two fits the stress hits rose 9→32, but bank fell
+16→12 and Short Pull fell 33→21. The Placement fit never chose the
+two shortest bands on these panels. Per-source tuning is risky.
+Keys and 6 px opening vetoes rechecked across both training archives
+and the spent panels. Same sources and credits as above.
+
+Diagnostics `edc84834333b2259716c8186aa44d8a77d5efca8822017d0ab6886ea51322026`;
+profile exploration `87666129e70d4797148d897e7cd8197204d47a9b45c699a16588fa9b78dc401a`.
