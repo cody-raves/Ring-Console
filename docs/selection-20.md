@@ -468,3 +468,27 @@ than .80 IoU. These do not simulate systematic calibration error.
 
 Size `3b8cac37ea82ec1b721f852a57b5fc3fb1f1612ffa9b9e0991062c343407b7a7`;
 jitter `846122decb43eab9e5551965a8af05413518d4939b0fcbf24a4d0870b171d5f1`.
+
+### Withhold a location, not just a game
+
+Remove reference games whose R4 centers share the query tile (or fall
+within 8 px of the tile). In the random control, remove the same counts
+by map, profile, training fold and query tile. Four translated origins;
+mean over the same 2,742 historical queries, none dropped.
+
+| Tile + buffer | Library removed | Local removal | Random control |
+|---|---:|---:|---:|
+| 32 + 0 px | 0.47% | 11.26% | 23.79% |
+| 32 + 8 px | 0.85% | 4.83% | 23.76% |
+| 64 + 0 px | 1.13% | 7.80% | 23.70% |
+| 64 + 8 px | 1.59% | 4.18% | 23.61% |
+
+This is a deliberate stress test for extrapolation. It demonstrates a
+strong dependence on local support, not a duplicate match or a
+real-world event split. In a separate test, reweighting the original
+three neighbors by R1→2 and R2→3 headings relative to R3→4 reduced
+first hits from 653 to 641 on the larger profile, 56 to 45 on the
+smaller, and reduced mean IoU on both. Keep the late rule unchanged.
+
+Blocks `f414ae5cce545ad2edcd006966989eae883507860b5600df9841cfc09cf57270`;
+turns `84cec17cbb3cb4d529f2732732ccbf1c5806f1d69e526c905cf4a65a22b737c3`.
