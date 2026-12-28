@@ -83,3 +83,10 @@ All 400 E-District games passed. No replacements, duplicate
 identities, alias overlaps or opening vetoes. 592 remain reserved.
 
 Intake SHA-256: `aa75b0e4566264c7177d8ad5753dd7a15c84671c68cc15df5ceccb34147e7aeb`.
+
+## Same eight candidates
+
+At 2026-12-28T18:01:07.105948+00:00 the 3,200 candidate disks and
+frozen control predictions were sealed before applying Merit.
+
+Shortlists SHA-256: `4cae28f258c059b2ebfb57d4ddecc3758873b2e7c5acecf15b8b18b2f9e4f759`.
