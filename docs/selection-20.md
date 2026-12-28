@@ -258,3 +258,25 @@ SHA-256: surfaces `de22cf58b5045808eaf718baa22e562542a40462e0038f70262e1084faca2
 nine `c260da1a26f9055fbe57d986f2453fc80b59708e3b925790980a53b696602507`;
 angular `7977cce923757bed3f304953458bc7f59d838507ee23fb942e37e245da7ecce3`;
 stress `d77b1d81c6998223ce32961082e94f6f357d6299a9374ac6fd39c02c4e44fe94`.
+
+### Transfer challenge · previously scored, never fresh
+
+Freeze the current directional rule from the fourth cycle. Refit only
+on the 937 discovery games; use out-of-fold nominees for the correction.
+Reproduce in reverse row order. Compare always-double, Step 19, equal
+blend, local density, turn correction and opposite turn. Keep every
+game including uncovered ones. Check keys and joint R1–2 proximity
+against discovery and between panels. No refit to transfer outcomes.
+
+- [Short Pull](genesis-shortpull-01.md): 203 repeated historical paths,
+  one per accepted group. Credit BoYanZh, registration controls above.
+- [Timing](genesis-timing-01.md): 155 anonymous historical games via
+  [243002142](https://github.com/243002142/apex-ring-predictor) and
+  apex.xiaoshuiguai.cn / ALGS, 42 Placement peer representatives and
+  225 Placement stress cases with possible previous R3 exposure.
+  Credit Placement.gg, Overstat, ALS, ALGS, akilatrades, eastiro and
+  [WintryWind7](https://github.com/WintryWind7/ApexRingLab).
+  See linked studies for roster limitations and full attribution.
+
+Historical forecast receipt before regrading:
+`1279d6581e22cfdade47476389a08a254a0d126b5d6815835648c587f59de8ef`.
