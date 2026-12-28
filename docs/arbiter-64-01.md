@@ -98,3 +98,60 @@ complete ordering were sealed for each visible prefix. SHA-256:
 
 - Intake: `93b8c81d89c723cd892ea8e3a0c58e11402415b996f3fa23c440a1b7ffa541c1`
 - Predictions: `7b2d396b4892f82cd74fffd4bf0babf8c8051a03a41b0e2eaf31696fb946a0d7`
+
+## Results · 879 held-out games
+
+**Arbiter picked an 80% winner first in 59/879 games (6.71%,
+95% Wilson interval 5.24–8.56%).** Every 64-list still contained
+a winner, just as every 513-list did. Of 56,256 candidate disks,
+1,664 qualified. A uniform random pick among the 64 would give
+26 hits in expectation (2.96%). No unavailable games were dropped.
+
+| Method | First ≥80% | Hit rate | Mean IoU | Top 3 | Top 5 | Top 8 | Top 16 | Median first winning rank |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Arbiter | 59 | 6.71% | 33.68% | 165 | 255 | 364 | 538 | 11 |
+| Original / protected first | 35 | 3.98% | 31.45% | 163 | 259 | 364 | 547 | 11 |
+| Always the third slot | 59 | 6.71% | 33.73% | 163 | 259 | 364 | 547 | 11 |
+| Continue | 61 | 6.94% | 35.42% | 123 | 171 | 233 | 373 | 20 |
+| Movement mass | 66 | 7.51% | 34.90% | 137 | 203 | 301 | 479 | 14 |
+
+Top-k counts mean at least one winning option anywhere in those k,
+not a correct first pick. Original uses Sieve order throughout.
+Fixed third moves the third option first and preserves the order
+of the others. The veto policy and nominee made identical calls.
+
+| Map | Games | Available | Original | Arbiter | Rate | Fixed third | Continue | Mass |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| World’s Edge | 293 | 293 | 13 | 20 | 6.83% | 19 | 18 | 25 |
+| Storm Point | 293 | 293 | 16 | 17 | 5.80% | 19 | 24 | 24 |
+| E-District | 293 | 293 | 6 | 22 | 7.51% | 21 | 19 | 17 |
+
+### What improved, and what did not
+
+- **Versus original:** +24 first hits, +2.73 percentage points
+  (95% paired bootstrap +0.57 to +4.78, exact p = .0149).
+  Arbiter gained 57 hits, lost 33 and kept two original hits.
+  Mean IoU improved by 2.23 points and no map lost hits overall.
+  This passes the registered original comparison. E-District
+  accounts for 16 of the 24 net gains.
+- **Versus the fixed third slot:** 715/879 identical picks. On
+  the 164 overrides Arbiter gained 12 and lost 12 (net zero).
+  153 overrides were on Storm Point. The third slot changes with
+  each game's geometry and frozen Sieve ranking. We have no evidence
+  that the additional adaptive decisions improved first hits.
+- **Versus frozen movement mass:** Arbiter gained 51 and lost 58
+  (−0.80 points, paired interval −3.07 to +1.59, p = .566).
+  Movement mass had the most observed hits, but its lead is uncertain.
+  The control comparisons are exploratory, not a new model choice.
+
+**Decision:** no promotion. The current evidence supports keeping
+the shortlist for research and requiring future selectors to beat
+fixed third and movement mass on separate data. These 879 games
+are spent for confirmatory testing. Historical games may be correlated;
+the intervals assume independent games and fixed predictions.
+
+Training, predictions and grade replayed to identical digests. A
+second scalar scorer agreed on all 56,256 hit classifications.
+Existing models and blind results were unchanged. Aggregate notes only.
+
+Report SHA-256: `db37ebd1a2eaf76a8b5877545248d3b4ec0e47127b07d0824ebd17121733d564`.
