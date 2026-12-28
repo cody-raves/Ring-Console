@@ -115,3 +115,13 @@ Source: [Placement Storm Point](https://placement.gg/data/zones/mp_rr_tropic_isl
 SHA-256 `199a0a37af0903467f0cd9aa7461f3529d1e957a3b38376cbabd1b510ecf39d1`.
 
 Intake SHA-256: `254703ca1a67b023beb76d7d0f1c7a644b1e6aef660f31fab47c2032af8a6a69`.
+
+## Sealed choices before grading
+
+At 19:09:19 UTC on 2026-12-28, recorded the seven complete
+orderings per match, including the frozen Evidence control,
+from 205,200 candidate disks. All original probabilities matched
+the classifier, a four-game permutation check passed and an
+independent rerun reproduced the full selection digest.
+
+Selections SHA-256: `756269b47b96bacb7fe49223607943e25dc8aacfacb956186f6cc69d65a29166`.
