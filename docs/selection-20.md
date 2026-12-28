@@ -414,3 +414,27 @@ no significance claim, no production or blind changes.
 
 Regrade `e6b79b587446288946155e5eaea92d1da784823d45479d67f381d32331854727`;
 guard details `d4482a68fd69dd8851903e47156570e5af3623ceed545d122202788250dc888f`.
+
+### Is neighbor agreement informative?
+
+Keep the same three neighbors, half transport, R3–R4 weighted distance
+and first pick. Count how many transferred centers are within the
+IoU ≥.80 threshold of this pick, **without** looking at the actual
+query R5. No receipt or pick changed. All cases in this table have
+the larger opening and nearest distance below 10 px.
+
+| Archive | Support 0–1 | Support 2 | Support 3 |
+|---|---:|---:|---:|
+| Placement, out of fold | 147/699 | 267/799 | 93/172 |
+| Timing bank | 2/14 | 6/20 | 2/5 |
+| Timing peers | 4/15 | 1/14 | 1/1 |
+| Timing stress | 10/77 | 25/84 | 4/13 |
+
+Unanimity is rare (164 of 172 development examples were SP).
+Even in the development group with 0–1 supporters, the lookup
+beat the simpler cone + location control 147 to 60; confidence
+alone does not imply a better replacement exists. No agreement veto.
+All sets here were previously used; none was a new confirmation.
+
+Development `e46a289b076af37e40e72fac1540776a3fbc3244c9bacee1f0e9979b19d25ea7`;
+transfer `db3a7fca737ff45ae6241fd01730aed7352010b6f9d4f1fad606792456728b88`.
