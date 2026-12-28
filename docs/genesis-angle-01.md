@@ -92,3 +92,24 @@ for the internal Backchain check. No evaluation feedback.
 
 Rule, implementation and provenance receipt:
 `f3fed9a8ce3ac79b38d27e69f87f3350c3a540f408bba6bf6979b3f40386ff36`.
+
+## External replay lock
+
+[Learned rule sealed before test intake](https://github.com/cody-raves/Ring-Console/commit/16b3370884e1d0acea1c36374981bc6c9c394596).
+PUBLIC WE: 967 rows, 78 exclusions by opening and two schedule
+mismatches. **887 R3 calls**. All 34 excluded ALGS controls matched by ID
+and joint opening (30 Ge1sT0327 and four eastiro; maximum .848 px
+rounded up, median zero). PUBLIC release SHA-256:
+`3a5037816e8277d064bbe635b0fa7ebd0ca08c4206ccd6537210b544c2c78f9a`.
+
+Olympus: all 89 Split 1 games for map reference only; all 44 Split 2
+games for transfer. No cross-split near openings. Other historical
+comparisons: 186 Backchain and 262 Short, all distinct. Only the
+observed prefix for each round enters the selector. No true target
+distance for any group. Angle alternatives include both sector edges.
+Report all four cohorts separately. Intake and reference lock:
+`b1c42aa5cfc4feb2bbd907711e6ca25d59ca95fe78309f8433d77653cccaa262`.
+
+Changed calls before grading: R3 1,368/1,379, R4 490/492 and
+R5 492/492. Linked first-pick and prefix SHA-256:
+`b79af59fef8b255d87e06cf5a533a8d307a69577b58f93c97996881f724a124c`.
