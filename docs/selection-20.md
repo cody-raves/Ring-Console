@@ -680,3 +680,32 @@ override or hard exclusion. 69 tests passed; internal check sealed.
 
 Arc `d09ef656848de7260961e3320f1f8e3dbd06a0fad692e303d266db5558e369a9`;
 focus `1495f61dee46f0bbf363f683c1c2b62e11ffc586d83e8f89f935c3d6e79ced34`.
+
+### Can the arc pick a better direction?
+
+Hold predicted travel mass exactly fixed. Redistribute angle mass inside
+and outside a smooth sector using training frequency by radial location
+and step length. Compare measuring pressure at R4, a hypothetical R5,
+or that candidate’s distance from midpoint plus the R4 radius. 108
+combinations (3 transition sources × 3 coordinates × 2 widths × 3
+sectors × 2 strengths). Best using R4→5 labels only: 156; earlier
+transitions only: 157; all four: 155. None beat the 158 control.
+
+In a separate **diagnostic**, 286 historical R4 centers were at least
+5,500 raw units (SP) or 6,000 (WE) from midpoint. Of 191 nonzero R5
+moves within the observed 30° arc, 90/190 shared the previous turn's
+side (one undefined). Predicting side from map, position and travel
+gave 93 correct; adding earlier signed angles gave 90, and magnitude
+RMSE rose 8.93°→9.05°. This subgroup depends on the observed R5,
+so these are not first-pick rates.
+
+**Whole cohort removal.** Fit on one WE group plus the 279 SP games
+and test the other WE group, then swap. All 658 WE games counted:
+always-double 60; cone 78; blend 82; site 78. Four random partitions
+of the same sizes gave 77–84 for site, so reduced training size could
+contribute. These are hash groups, not event or chronological splits.
+No change to the historical controls.
+
+Arc update `1ea4a3a6dd9ccd3bf7f0fc807e049f235649139ead8bf33f340cf5af47404e8e`;
+side `ec8935c6db46cf9d7356d182112ee4613fb9882cc6b4a5bf7d73c87f40430ed6`;
+cohorts `729cbcdd16b58eed80c4c51131484870cfd1127a6152ef4213048cbced2f07e2`.
