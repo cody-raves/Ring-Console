@@ -43,3 +43,18 @@ refit saved models, promote, or retune after evaluation.
    Report paired whole-game 95% bootstrap intervals (19,999 draws).
    Other comparisons are descriptive. No picking a new primary from
    the results. Publish aggregate findings and verification only.
+
+## Implementation freeze
+
+[Registered plan](https://github.com/cody-raves/Ring-Console/commit/75eef45e4283620f011163d6152f52ed368c1396).
+121 Origin tests passed, including omitted-outcome perturbation,
+single vs batch prediction, stationary headings, quarter turns, duplicate
+wins and empty pools. The specialist uses 43 features, centered over the
+63 alternatives. Fit only on out-of-fold incumbent misses, including
+games without any winning alternative. Standardization and clipping use
+the Origin 10 routine. Scores, distances and angle dot products are
+rounded to 12 decimals. The primary proposal must be short or wide;
+the fixed switch rule can then select only it or the incumbent.
+
+Implementation manifest SHA-256:
+`e9f7e84e53c8dfd509b8d1ba70c9ab23149f85d6a7cf5ca4bbaca352b1d36d78`.
