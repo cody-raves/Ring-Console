@@ -155,3 +155,5 @@ second scalar scorer agreed on all 56,256 hit classifications.
 Existing models and blind results were unchanged. Aggregate notes only.
 
 Report SHA-256: `db37ebd1a2eaf76a8b5877545248d3b4ec0e47127b07d0824ebd17121733d564`.
+
+Follow-up: [Genesis Mass — why first picks worked or missed](genesis-mass-01.md).
