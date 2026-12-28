@@ -88,3 +88,13 @@ and remain unscored, with no replacements. No remaining openings in
 this pool. After geometry checks, R5 outcomes were stored separately.
 
 Intake SHA-256: `bad40b85625bc0baeda440896728aa378b77abd6d2292edaa655362b4517e696`.
+
+## Pre-grade prediction seal
+
+Sealed at 2026-12-28 20:33:40.877636 UTC. All six rankings cover
+the same 17,235 finalists (383 × 45), with the Evidence leader
+included each time. Reversing the candidates preserved Arbiter's
+scores and all four alternative rankings. The complete prediction
+digest reproduced before grading.
+
+Prediction SHA-256: `801269c56c825bfc878bf056daf9ed3d3deed13bbbf769be0db473c574ad916a`.
