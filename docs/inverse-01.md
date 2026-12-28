@@ -77,3 +77,49 @@ fingerprints, rules, stage and map checks, ordered picks and menu digest:
   pulls (≥90% of room), plus density × reverse on straight histories
   (turn cosine >0.5), density on short pulls and a south coordinate.
   It changes 59 picks vs base. These are development choices, not results.
+
+## Result — no gain in first picks
+
+All calls were [published by hash before scoring](https://github.com/cody-raves/Ring-Console/commit/fda0194a6cc0480bb8588d507693db320803e0ea).
+The independent scalar overlap implementation agreed with the vectorized
+one to <4e-15 across 76,950 circles. Replaying the lock and scores gave
+the same report. **Do not promote Inverse.** LCQ is now used historical
+evaluation, not a fresh test set for another revision.
+
+| One R5 call | WE /43 | SP /49 | ED /58 | Total /150 | Hit rate | Mean IoU | Mean travel |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Genesis base | 5 | 6 | 3 | 14 | 9.33% | 38.77% | 76.42% |
+| Genesis + Inverse | 5 | 6 | 3 | 14 | 9.33% | 38.93% | 76.50% |
+| Arbiter base | 7 | 4 | 2 | 13 | 8.67% | 36.95% | 90.17% |
+| Arbiter + Inverse | 6 | 3 | 3 | 12 | 8.00% | 35.62% | 88.17% |
+| Density only | 0 | 2 | 0 | 2 | 1.33% | 18.46% | 97.83% |
+| Density × reverse | 1 | 6 | 2 | 9 | 6.00% | 34.61% | 83.08% |
+| Density × forward | 1 | 6 | 1 | 8 | 5.33% | 33.53% | 82.83% |
+
+Mean travel is relative to available movement. Both forward and reverse-deleted
+Genesis rules reproduced Genesis + Inverse exactly. For Arbiter the two
+controls reproduced base exactly. These are **new research runs** of the
+search procedures, not live scores or comparisons to production weights.
+
+- **Genesis** gained 0 and lost 0. The 14 changed choices reflect a different
+  search path, not use of backward information. The paired bootstrap is
+  degenerate at zero because no match changed hit status; not proof of
+  equivalence on new events.
+- **Arbiter** gained 4 and lost 5 across 59 changes. Net −0.67 percentage
+  points (paired 95% bootstrap −4.67 to +3.33). Gains/losses: WE 1/2,
+  SP 1/2, ED 2/1. Both primary exact Holm-adjusted p-values = 1.
+  Removing the five near-pair games, both selectors tie their bases
+  at 12/145 each; Arbiter gains 4 and loses 4. No supported map switch.
+- **Direction diagnostic:** direct backward scoring changed 28 picks
+  vs forward, gained one and lost none (exact p=1). Both beat density
+  alone numerically; neither beat the matched search controls. We have
+  no evidence here that reversing the calculation is the useful part.
+- At least one 80% option existed on **150/150** menus (min/median/max
+  winning options: 6/9/65). A uniformly random menu index would average
+  3.37 hits (2.24%). Availability is hindsight, not a selectable forecast.
+  A useful next question for *different* data is whether the evidence
+  concentrates winners into a small shortlist even when rank one is wrong.
+
+Report receipt: `b821edaf4ee210c650cc32d9cdf1c66afdd00521a7ccf6873ff9c05ff7d26911`.
+All 17 earlier Origin report chains verified. No model updates or blind
+results added.
