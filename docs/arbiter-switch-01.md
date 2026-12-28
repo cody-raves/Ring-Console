@@ -116,3 +116,12 @@ were separated from prefixes at intake. No quarantine file was
 used to source these different-profile histories.
 
 Intake SHA-256: `0f2a609b2246a01b8e767da0114cb0dae0c2af3e039b3db797fb50b91235627b`.
+
+## Sealed before evaluation
+
+2026-12-28 19:48:25.305738 UTC. Saved all 438 lists and the
+three first picks per game from R1–R4 only. Both advisers agreed
+158 times. Of 280 disagreements, the gate switched 81 times and
+kept Evidence 199 times. A second run reproduced the digest.
+
+Predictions SHA-256: `6688217ce146765ffdcaed87689b22d416b68a5b72de825e38e04efb36c8c5c3`.
