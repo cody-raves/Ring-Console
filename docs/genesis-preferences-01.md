@@ -62,3 +62,41 @@ inspired earlier reverse-geometry work. [Genesis Motion](genesis-motion-01.md#cr
 lists additional exclusion sources. See [Origin 05](origin-05.md)
 for prior menus. No third-party model code or weights imported.
 Only aggregate evidence and verification digests are published.
+
+## Diagnosis and test freeze
+
+The top miss (63.81% IoU) and first winner (85.79%) used 87.5%
+travel. Three heading steps separated them. Of the 44 higher
+scores, **41** benefited from the inward-heading input relative
+to the first winner; the rest were neutral. Replacing that one
+column in each miss with the first winner's value put 32 below it.
+This uses hindsight and cannot be a selection rule.
+
+| Input | Mean log-odds contribution to 44 leads | First vs 45 | Leads helped / hurt | Single-input flips |
+|---|---:|---:|---:|---:|
+| Inward heading | +.1446 | +.1116 | 41 / 0 | 32 |
+| Distance from map center | −.0452 | 0 | 0 / 35 | 0 |
+| Movement mass | +.0410 | +.1103 | 30 / 9 | 5 |
+| Local open area | +.0275 | +.1662 | 17 / 27 | 12 |
+| Continuation gap | +.0322 | 0 | 33 / 0 | 1 |
+| Alignment with last pull | −.0144 | +.0162 | 22 / 18 | 2 |
+
+Across **all** inputs mean log-odds lead was .1403; first vs 45
+was .4043. Positive numbers favor the miss. Flip counts overlap.
+All 44 had more estimated open area, yet the model's open-area
+splits actually hurt 27 of them. Raw contrasts and score effects
+are different. The signed descriptive tests use less inward, farther
+from center, higher mass, more open, smaller continuation gap and
+more aligned respectively.
+
+Neutralizing inward heading without any target information moved
+the first qualifying rank from 45 to 18; top-pick overlap rose to
+71.28%, still a miss. No other single diagnostic rescued this case.
+These are correlated features, not independent physical controls.
+
+Eight synthetic tests passed. Exact path integration agreed with
+directly substituting all 513 values for both diagnostic disks on
+every tested input. The 64-tree decomposition reconstructs all
+44 log-odds gaps. No case inputs are passed to transfer prediction.
+
+Protocol and diagnostic SHA-256: `f177960d54ba83c98225baafcfc80da5c46383e72ae491c51bd50b0f2333b7b6`.
