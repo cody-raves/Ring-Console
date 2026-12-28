@@ -89,3 +89,17 @@ paired counts, intervals and invalid inputs. A second fit exactly
 reproduced the receipt.
 
 Selector and protocol SHA-256: `12d543ad2ca40a399d1380372f72574a6fae76233be8e909e88c569b66d79a4b`.
+
+## Historical test intake
+
+All 248 selected games passed geometry. No replacements and no
+key overlap against 7,427 prior archive keys. Minimum joint R1–R2
+distances were 6.22 px to original SP training, 6.49 px to Contrast,
+6.38 px to Preferences and 6.56 px within the final 248. The
+previously screened openings were used for exclusions. The fixed
+intake checks R5 geometry and stores targets separately from the
+prefixes. Only prefixes are used to generate choices.
+
+[Storm Point archive](https://placement.gg/data/zones/mp_rr_tropic_island_mu2_landscape.json) SHA-256: `199a0a37af0903467f0cd9aa7461f3529d1e957a3b38376cbabd1b510ecf39d1`.
+
+Intake SHA-256: `ef4d92a798dc4f3ee4fc37eb58f3f3da59099f661c76a2a8a4dd5eb8dabaa70d`.
