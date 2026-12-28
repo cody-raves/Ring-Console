@@ -864,3 +864,58 @@ menu on average. Not independent matches, and not a baseline comparison:
 the frozen baseline had trained on this archive.
 
 Receipt `63ebc2a0888d60483105f3e8af1a732838806e06bd3d691b31c91b8d730b0294`.
+
+### Can Arbiter learn which past examples to trust?
+
+For each larger-opening query use 12 other-fold late neighbors. Score
+each neighbor by how well its site, midpoint and shift transfers
+worked on **inner** training folds. Learn a softmax adjustment to
+distance weights (ridge 45). Compare location and movement gaps alone
+with additional endpoint reachability, heading and peer-agreement features.
+The latter only use reference outcomes, never the current game's R5.
+
+Same eight repartitions. Equal six averaged 710.38 first hits, full
+learned weights alone 694.75, 50:50 with six 707.38, 25:75 with six
+709. The 50:50 variant went from 186.38 to 191.13 hits **on the
+subset with nearest weighted distance ≥10** (improvement on 7/8 splits)
+but 524→516.25 on closer examples. Distance features alone at 25:75
+tied 710.38 overall. No reason for universal reweighting.
+
+**Follow-up, post hoc:** use 50:50 only when d ≥10, else six. Group
+R4 cells before any model is trained; each held cell is excluded from
+the library, training inputs and learned weights. Use matched random
+counts within maps. Means over four origin shifts, same 2,742 games.
+
+| Partition | Six hits | Selective mix hits | Six → selective mean IoU |
+|---|---:|---:|---:|
+| 32 px cells | 404.25 | 417.25 | .4253 → .4393 |
+| Matched random | 711.25 | 717.25 | .5384 → .5431 |
+| 64 px cells | 291.75 | 306.75 | .3579 → .3739 |
+| Matched random | 709.75 | 714.00 | .5392 → .5426 |
+
+Larger gaps remained costly. The deployment-independent reference
+**uses always-double at d ≥10**, not six. Since always-double trained
+on Placement, the above does not test replacement of that fallback.
+Use only a separate, already scored transfer panel for that comparison.
+No revised forecast or grade on fresh games.
+
+Trust `ad92ee160182094134b6c87aaecd5cf593166ebdd27ae193e5ffcc60fc0d669e`;
+cells `39f6e59cc8747cfdacf54e97de2ca11c082d64f6c39bae2a45f42281fc116c59`.
+
+### Historical fallback comparison · forecasts only
+
+Reforecast the three [Timing 01 groups](genesis-timing-01.md#sources-credits-and-exclusions)
+using the earlier guarded equal-six predictions. Change only the larger-
+opening calls with nearest d ≥10. Compare the original always-double
+fallback, unrestricted equal six, and 50:50 trust plus six. Groups
+previously scored; this is a direct historical challenge, not a fresh
+validation. No result-based choice of panel or replacement of a loss.
+
+Forecast lock `116c4d81622192e7322122c826bad1d1bffee2f74505e2d03175d8e496da0038`.
+
+Separately, 95 tests passed, including synthetic validation checks for
+opening roster, prefix linkage, precommitted outcomes, one local reveal,
+paired exact testing, 10,000 event bootstrap draws and independent disk
+calculation. No real enrollment. An external custodian still has to
+verify match provenance, completeness, exclusions, timing and publication.
+Synthetic audit `473b0462cdcfe762889b3cd16e24995ea7e53dfe5dd4b2a8207a183bee6546f1`.
