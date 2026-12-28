@@ -67,3 +67,12 @@ refitting reproduced the same digest. No published weights, private
 game data or changes to frozen models.
 
 Model SHA-256: `833e2a509aad8a0d1e3c2f025a27e72d7df0aa80b6bb24d3e613fcfa6e2a88de`.
+
+## Holdout intake
+
+All 400 E-District games passed quality checks with no replacements.
+The joint opening separation was above six pixels both within the
+test set and against prior windows. No identity or alias overlap.
+192 games remain reserved.
+
+Intake SHA-256: `70af54355836341af168aee666a6b23deb715750ed04ac075ddd7ce14ba09662`.
