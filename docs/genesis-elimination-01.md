@@ -95,3 +95,88 @@ for each R1–R4 prefix. SHA-256 chain:
 
 - Intake: `de7ab2918e196d2727daf75e1dd333f86c0645b06af51b924a2983da67489085`
 - Orders: `15dc49ba73799e26c433f6942df142e26c5a90f1559b91f9310afbfc7b8d6701`
+
+## Results — 900 new historical matches
+
+**513 → 64, with at least one 80% winner still available in 900/900.**
+The reduction is 87.5% (449 candidates). Original top 64 retained
+456 games; Motion retained 320. The improvement came from covering
+distinct locations. The learned weighting **did not** clear its
+predeclared comparison against geometry alone.
+
+All 900 started with at least one winner. The 63 geometric sites
+alone covered all 900; worst best-site IoU was 81.94%. The archive
+had the nominal radius in 900 and strict containment in 883. The
+17 slight overruns (maximum normalized travel 1.000582 rounded up)
+passed empirically, not by the proof. For the 64-list the nominal
+Wilson 95% interval is 99.57–100%, treating games as independent;
+archive and map dependencies can make that optimistic.
+
+### How far can we cut?
+
+The frozen first pick already belonged to the geometric set in
+92 games. Protecting it separately in the others meant **64** was
+the smallest prefix of the locked Sieve ranking with no losses.
+At 63 it kept 898, at 59 it kept 891 (99%), and at 45 it kept
+859 (95.4%). The standalone 63-site set is not that top-63 prefix.
+These are observed cutoffs, not a global minimum or a guarantee
+that an arbitrary 63-candidate list will work.
+
+Counts denote games retaining a hit; last column counts individual
+winning disks out of 9,993. Flat and Sieve use the same safety set.
+Open and Weighted use unrestricted greedy coverage with uniform and
+learned weights respectively. Random is the expected game count
+for sampling without replacement, with no protected pick.
+
+| Left | Sieve | Flat | Original | Motion | Open | Weighted | Random | Sieve disks |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 513 | 900 | 900 | 900 | 900 | 900 | 900 | 900.0 | 9993 |
+| 256 | 900 | 900 | 848 | 625 | 900 | 899 | 896.3 | 6754 |
+| 128 | 900 | 900 | 683 | 450 | 898 | 898 | 828.6 | 3907 |
+| 96 | 900 | 900 | 589 | 391 | 897 | 896 | 764.0 | 2975 |
+| 64 | 900 | 900 | 456 | 320 | 894 | 892 | 645.9 | 1669 |
+| 48 | 870 | 839 | 388 | 272 | 863 | 878 | 553.9 | 1273 |
+| 32 | 756 | 743 | 321 | 226 | 711 | 781 | 428.5 | 915 |
+| 24 | 674 | 632 | 271 | 197 | 564 | 673 | 348.9 | 756 |
+| 16 | 549 | 384 | 215 | 150 | 302 | 536 | 254.4 | 586 |
+| 12 | 476 | 264 | 177 | 130 | 191 | 461 | 200.4 | 498 |
+| 8 | 348 | 139 | 136 | 102 | 125 | 349 | 140.7 | 357 |
+| 5 | 252 | 78 | 91 | 79 | 95 | 248 | 91.7 | 253 |
+| 3 | 158 | 61 | 69 | 67 | 71 | 155 | 56.7 | 159 |
+| 1 | 38 | 38 | 38 | 42 | 38 | 38 | 19.5 | 38 |
+
+Original top 64 kept **more disks** (2,411 vs 1,669) in **fewer
+games** (456 vs 900). This is why picking the highest 64 scores
+and protecting the most games are different goals. Sieve at 64
+left one winner in 237 games, two in 568, three in 84 and four
+in 11. Keeping every individual winner needed all 513.
+
+### Matched test at 32
+
+| Map | Games | Sieve | Flat | Gained / lost | Sieve at 64 | Smallest zero-loss Sieve prefix |
+|---|---:|---:|---:|---:|---:|---:|
+| WE | 300 | 248 | 253 | 33 / 38 | 300 | 61 |
+| SP | 300 | 258 | 244 | 40 / 26 | 300 | 64 |
+| ED | 300 | 250 | 246 | 35 / 31 | 300 | 64 |
+| all | 900 | 756 | 743 | 108 / 95 | 900 | 64 |
+
+756 vs 743 (+1.44 percentage points, exact paired p = .400).
+World's Edge regressed. The unrestricted weighted arm reached
+781 at 32, but left eight games without a winner at 64.
+These other comparisons are exploratory, not new selection rules.
+
+### Decision
+
+Keep the geometric cover as a research control. No change to
+any production or blind model. Sieve deliberately kept the first
+choice fixed, so its first-pick result remained **38/900 (4.2%)**.
+The next distinct question is whether a selector restricted to
+that cover can improve first picks on other games while retaining
+the original as an option. Do not tune and retest on this panel.
+
+The training rule, full orders and grade reproduced identical
+digests. Independent scalar IoU agreed with the vectorized scorer
+on all 461,700 candidate classifications. No raw records, IDs,
+weights or blind results included.
+
+Report SHA-256: `5aeb3456911f0c749940aaf9acf56f4a5b2686c7068bf18bbf7556bcb82e4afe`.
