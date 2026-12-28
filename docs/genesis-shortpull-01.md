@@ -95,3 +95,31 @@ Prior grades (development only):
 [WE 1](genesis-arbiter-tilt-01.md) `cb27a277d3b5b190ac57ca6abc226afd7abb5af6c74fa0c103dbbbaee32ed0f4`,
 [WE 2](genesis-arbiter-tilt-02.md) `460dae8c02cf96e92986697929294004faa3f4d0da882604b4fd68aec1d8d95c`,
 [SP 2](arbiter-finalists-01.md) `45ec18560ac87b3e49cd521aa77f8c9eced6ec328a3f4cc17cc89726ed1461f5`.
+
+## Development freeze
+
+1,620 distinct verified histories (843 WE, 777 SP), no new
+evaluation outcomes. The development rates were 46.03% and 30.89%
+respectively. Use those exact, unrounded rates to turn the bonus on
+or off. Cross-validation predictions used only each fold's training
+rates, means, scales and coefficients.
+
+| Development only | Above rate: short | At/below: short | AUC | Brier vs map rate |
+| --- | ---: | ---: | ---: | ---: |
+| WE | 261/421 | 127/422 | .727 | .211 vs .249 |
+| SP | 172/284 | 68/493 | .776 | .169 vs .215 |
+| All | 433/705 | 195/915 | .765 | .191 vs .232 |
+
+Largest absolute standardized coefficients in the new distance
+model: open fraction × distance from map center (−.293), heading
+inward (+.226), last travel × open fraction (−.216), and change
+in normalized travel magnitude from R1→2 to R2→3 (+.213).
+Openness samples the map mask at half R4 radius around the R4
+center. Correlated inputs and interaction terms preclude interpreting
+individual coefficients as isolated effects. These are associations,
+not recovered game logic.
+
+All 16 synthetic checks passed. A second fit reproduced the digest.
+The test of first picks remains open.
+
+Fit and code SHA-256: `667c7b43ca31eecd8c2ebe4ff1100181879d37666faa4d999ec6354279140383`.
