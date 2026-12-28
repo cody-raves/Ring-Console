@@ -98,3 +98,62 @@ removed. Retained **262 games / 1,048 moves**. ED: 83 Split 2 league +
 roster, frozen floors and five probability vectors were sealed before
 calculating transfer shortfalls or scoring:
 `b9e1305547039dc3d425e7690e345dd2ffe1be25a7a4f43367875a9ea1f4ff76`.
+
+## Held-out results — the minimum is least reliable near the switch
+
+[Probability lock](https://github.com/cody-raves/Ring-Console/commit/c551d9ff6213a7b56c800a25620f83381323728e).
+**29 of the original 38** shortfalls were near the point where the
+fitted minimum starts requiring the maximum possible displacement.
+On the 262 other games, **53 of 71** fell in the same region. Among
+steps where the minimum could be violated (>2 px), the shortfall rate
+was **20.3% near the switch vs 3.3% elsewhere**. This is a diagnostic
+of our equation, not a recovered game rule.
+
+| Reverse pressure z | Discovery: short / possible | Held out: short / possible |
+|---|---:|---:|
+| Below 0.8 | 8/204 | 17/290 |
+| 0.8 to below 1 | 13/90 | 31/129 |
+| 1 through 1.2 | 16/88 | 22/132 |
+| Above 1.2 | 1/198 | 1/257 |
+
+The pattern repeated within E-District: 26/110 vs 9/206 in the primary
+group and 23/101 vs 5/172 in replication. Storm Point: 4/50 vs 4/169.
+The 240 other held-out steps could not violate this floor; they stay
+in the scoring denominator. In 67 games there were 71 shortfalls
+(R5→4: 3, R4→3: 19, R3→2: 35, R2→1: 14).
+
+| Set | Games | Short / all steps | Base → geometry Brier | Difference [paired 95% CI] |
+|---|---:|---:|---:|---:|
+| E-District Split 2 primary | 103 | 35/412 | .07206 → .06314 | −.00892 [−.01641, −.00191] |
+| E-District Split 1 replication | 79 | 28/316 | .07345 → .06024 | −.01321 [−.02218, −.00443] |
+| Storm Point Split 1 secondary | 80 | 8/320 | .02458 → .02336 | −.00122 [−.00273, −.00003] |
+| Pooled descriptive | 262 | 71/1,048 | .05798 → .05012 | −.00786 [−.01191, −.00403] |
+
+The registered E-District criterion passed. The full geometry rule,
+not the threshold term alone, reduced probability error by 12.4% and
+18.0% on those two groups. Across all groups the highest-risk tenth
+captured 37/71 shortfalls vs 23.14 expected under base (fractional ties).
+Real terrain added nothing to the selected geometry rule; rotated control
+scored .05197 pooled. That does not rule out other terrain effects.
+
+### A separate Storm Point anomaly
+
+Two more of 80 R5→4 pairs moved ≤0.02 px; only one violated the floor.
+Even with the minimum set to zero, the frozen smooth radial law predicts
+0.0121 such moves **within 2 px** in 80 games (independent upper-tail
+probability for at least two ≤0.000072). Across all seven near-stays,
+R5 start and end projected centers coincide while the radius shrinks.
+R4 and R5 end centers differ slightly in raw coordinates in all seven.
+This challenges the smooth law; the records cannot distinguish how
+the game selected the center from how it was recorded. A fixed stay
+mixture did not help on SP (.02371 vs .02336, difference +.00035,
+95% CI −.00050 to +.00165).
+
+**Decision:** test a softer minimum only around the switch against the
+unchanged whole-path model on fresh data. No universal stay rule, no
+conclusion for new World's Edge matches, no change to frozen models or
+blind results. This predicts when a reverse constraint fails, **not**
+whether a forward first pick reaches 80% coverage. These groups are now
+used. Independent recalculation matched the frozen minima and scores;
+verified score SHA-256:
+`b91966febdda66903b39b6c5c48cbba6917671421ac2fec74d437427db9d7aee`.
