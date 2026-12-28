@@ -112,3 +112,75 @@ At 2026-12-28T09:17:43.893146+00:00 Arbiter sealed 201 short and 355 long
 choices, each one of the two previously locked predictions.
 
 Selections SHA-256: `6e7e6b1e6dc7623ae34d0d5807f7b1c752eaccb1d68b55005c6c210fb2daf5b2`.
+
+## Held-out R5 results
+
+**No improvement in first hits.** Arbiter scored 34/556 vs 42/556
+for frozen movement mass. Mean overlap rose from 35.89% to 37.70%,
+but fewer first picks reached 80% IoU on both maps. Neither
+replacement nor adaptive selection met the registered criteria.
+No promotion or retuning. No live blind games or model changes.
+
+Counts are games where the first disk reached 80% IoU. The final
+column is the average overlap across all 556 games, not a hit rate.
+
+| First pick | Storm Point /156 | E-District /400 | All /556 | Wilson 95% | Mean IoU |
+|---|---:|---:|---:|---:|---:|
+| Arbiter choice | 9 (5.77%) | 25 (6.25%) | 34 (6.12%) | 4.41%–8.42% | 37.70% |
+| Frozen movement mass (primary control) | 10 (6.41%) | 32 (8.00%) | 42 (7.55%) | 5.64%–10.05% | 35.89% |
+| Genesis 62.5% | 2 (1.28%) | 9 (2.25%) | 11 (1.98%) | 1.11%–3.51% | 35.99% |
+| Genesis 87.5% | 12 (7.69%) | 32 (8.00%) | 44 (7.91%) | 5.95%–10.46% | 36.74% |
+| Movement mass at 62.5% | 3 (1.92%) | 13 (3.25%) | 16 (2.88%) | 1.78%–4.62% | 36.31% |
+| Movement mass at 87.5% | 10 (6.41%) | 32 (8.00%) | 42 (7.55%) | 5.64%–10.05% | 35.89% |
+| Genesis Mass | 11 (7.05%) | 30 (7.50%) | 41 (7.37%) | 5.48%–9.85% | 34.90% |
+| Arbiter 64 | 10 (6.41%) | 24 (6.00%) | 34 (6.12%) | 4.41%–8.42% | 33.24% |
+| Continuation | 10 (6.41%) | 23 (5.75%) | 33 (5.94%) | 4.26%–8.22% | 35.66% |
+| Original pick | 9 (5.77%) | 12 (3.00%) | 21 (3.78%) | 2.48%–5.70% | 29.04% |
+
+Paired changes on the same games; lift and 95% bootstrap intervals
+are percentage points. Exact p-values use discordant pairs.
+
+| Comparison | Gained | Lost | Lift | 95% interval | Two-sided p |
+|---|---:|---:|---:|---:|---:|
+| Arbiter vs frozen mass | 13 | 21 | −1.44 | −3.60 to +0.54 | .2295 |
+| Arbiter vs always short | 31 | 8 | +4.14 | +1.98 to +6.29 | .0003 |
+| Arbiter vs always long | 3 | 13 | −1.80 | −3.24 to −0.54 | .0213 |
+| Short specialist vs raw short | 10 | 15 | −0.90 | −2.70 to +0.90 | .4244 |
+| Long specialist vs raw long | 12 | 10 | +0.36 | −1.26 to +1.98 | .8318 |
+
+The short specialist's training improvement did not transfer.
+The long specialist added two hits versus the raw long favorite;
+that is weak evidence for an angle improvement. Arbiter switched
+away from long 201 times, rescuing three hits but giving up 13.
+It chose 3 of 11 short winners and 31 of 44 long winners.
+
+### Where the winning options disappeared
+
+Games with at least one qualifying candidate at each step, computed
+after scoring. Availability is a hindsight ceiling, not a forecast.
+
+| Candidate set | Storm Point | E-District | All |
+|---|---:|---:|---:|
+| Frozen 64 | 156 | 400 | 556 |
+| Any retained angle at 62.5% | 30 | 120 | 150 |
+| Any retained angle at 87.5% | 128 | 280 | 408 |
+| Either distance, any retained angle | 145 | 365 | 510 |
+| One Genesis angle per distance | 14 | 41 | 55 |
+| Arbiter's first pick | 9 | 25 | 34 |
+
+Restricting travel lost 46 games. Choosing just one angle per
+distance lost another **455**. Arbiter then missed **21** of the
+55 remaining opportunities (eight short, 13 long; no simultaneous
+hits). Even perfect selection between these two predictions would
+have topped out at 55/556 (9.89%). The clearest next question is
+how many distinct angle options to retain per distance before
+selection, not how to tune this chooser again on these games.
+
+Specialist pairs, selector choices and final report reproduced
+their digests. Independent scalar IoU agreed with vectorized IoU
+within 1e-9 across 35,584 candidates, including every threshold
+decision. Treat these 556 games as spent. The sample has no
+World's Edge and is weighted toward E-District; it does not
+establish performance on a new season or in live play.
+
+Report SHA-256: `d923517f098c352b75aa83a3f25900c764838cb54fecd816292d4d5d56d40220`.
