@@ -167,3 +167,5 @@ their aggregate outputs, not of the manual control-flow interpretation:
 
 - Inventory and schema: `e30af7134720ba19b6b2d2d9c3a0c8a0831cf286c0695cc1329f9038fda482b3`
 - Geometry: `656770c7d7093cba9412190f78fe21d51bb2b90a67f0cac94b7c69ca2d83ccaa`
+
+Follow-up: [Origin 13 — which location matters?](origin-13.md)
