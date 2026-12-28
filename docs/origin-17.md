@@ -169,3 +169,5 @@ changes to frozen models, original calls or blind records. SHA-256:
 - Decisions: `a2f37c6ca4223538d285d73c85667e65c2863785a06c2afd479c6a65c39bb0dd`
 - Report: `1efb3e6ec0797c928b63963cf90ec27919d3b94cd22980e250450e545585cd31`
 - Post hoc diagnostic: `aa787dc2da1522d66d6f57687368eaeda9b413db8e2cb5be3818a500a1b8f381`
+
+Next: [Evidence and predictability audit](predictability-audit.md)
