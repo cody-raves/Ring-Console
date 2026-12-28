@@ -43,3 +43,13 @@ inspired the reverse geometry in our frozen baseline. See
 [Motion 01](genesis-motion-01.md) for the full overlap sources,
 map registration and archive pins, and [Origin 05](origin-05.md)
 for prior menu work. No external model code or weights imported.
+
+## Replication freeze
+
+The original model, prior results, code and parameters matched
+their receipts. All 12 Evidence tests passed, including synthetic
+tie, rank, no-winner and paired-score cases. The separate
+replication runner has no fit step. Its receipt includes the
+original model hash and the new intake and diagnostics code hashes.
+
+Protocol SHA-256: `da5d0c549673a544fca087c43dd32cac26a9830de913bf546cbb9d55823b0962`.
