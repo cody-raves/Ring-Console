@@ -1,0 +1,58 @@
+# Genesis Stride 01 — choose R5 travel before bearing
+
+[Genesis Mass](genesis-mass-01.md) found that in 180 of 800 games
+even a perfect heading could not rescue 87.5% travel. A useful
+predictor must also avoid discarding first hits at long travel.
+
+## Registered before fitting
+
+- New research selector only. Existing models, [64-candidate safety
+  set](genesis-elimination-01.md), live blind records and the 443
+  game reference bank remain unchanged. Use only measured R1–R4
+  and map at prediction time. No new disks or interpolation.
+- Develop on the already scored SP and ED games from Arbiter 64
+  (586) and Genesis Mass (800). Replay frozen predictions and
+  labels, then treat these 1,386 games as spent training data.
+- **Stage one:** choose 87.5%, 62.5%, 37.5% or 12.5% of available
+  center movement using only prior movement lengths, relative
+  turns, location and map. These four distances are on every
+  shortlist. Never use candidate bearing scores or the incumbent
+  to decide the distance. Protect the prior long-pull/outer-location
+  region (≥90% R4 pull and normalized panel radius >.60) at 87.5%.
+- **Stage two:** within the chosen travel take the highest frozen
+  movement-mass score; ties in Sieve order. This isolates shortening.
+  Keep all games, no abstention. Separately score the same rule
+  without protection, frozen previous Genesis and original pick,
+  continuation, and a distance-only learner that optimizes radial
+  feasibility instead of first hits. No post-test switching.
+- Genesis evolves sparse preferences over the four distances for
+  96 cycles per objective. Contrast switches with always 87.5%.
+  Require net gain beyond the best block and best game and gains
+  in ≥3 of 5 deterministic game blocks. Remove terms to challenge
+  the leader. If no rule passes, retain the long distance. First
+  hits are the primary search objective; mean IoU breaks ties.
+- Fresh historical test: next 400 SP and 400 ED, hash ranks
+  1294–1693, same pinned archive, opening, alias, measurement,
+  range and nesting checks. No replacements. No fresh WE records
+  remain. These are disjoint games, not a new season or a live test.
+- **Primary:** proportion of games with first disk IoU ≥80% vs
+  frozen movement mass, paired two-sided exact p < .05, positive
+  net hits, no map losing hits and no mean IoU drop to support
+  replacement. Paired 10,000-game-resample intervals for lift.
+  All other comparisons descriptive. Report how many games
+  required shortening, how many were flagged, and how many
+  gained/lost a geometrically feasible distance and a first hit.
+  Publish fit before intake, then hashes of travel choices and
+  final rankings before grading. No tuning or promotion.
+
+## Credits
+
+[Placement / Rings](https://placement.gg/rings/) and its upstream
+providers Overstat, Apex Legends Status and ALGS supply historical
+matches. [akilatrades](https://github.com/akilatrades/apex-algs-model/blob/4eb0a5cbd3afdc43afc0940dcb4836a315882dd0/data/rings/ring_sequences.txt)
+pointed to that archive. [eastiro / Apex Ring Lab](https://github.com/eastiro/apex-ring-lab/tree/235150fd2a923b9b21ed74448441763165eebd88/data)
+provides registration checks. [Faxer07 / Ring-PredictV1-Apex](https://github.com/Faxer07/Ring-PredictV1-Apex/blob/0c7f083813258ce87521fae1dd1cbdb9c8be6cd7/README.md#L106-L186)
+inspired the reverse geometry in our frozen baseline. See
+[Motion 01](genesis-motion-01.md) for the full overlap sources,
+map registration and archive pins, and [Origin 05](origin-05.md)
+for prior menu work. No external model code or weights imported.

@@ -181,3 +181,5 @@ Intervals treat games as independent and predictions as fixed;
 archive correlations can make uncertainty larger.
 
 Report SHA-256: `25d43cff9306a8dc2df90528c9c5f8d5584ca86f8cf2edd24632f17214829def`.
+
+Follow-up: [Genesis Stride — choosing distance before direction](genesis-stride-01.md).
