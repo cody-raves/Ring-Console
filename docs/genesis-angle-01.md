@@ -113,3 +113,74 @@ Report all four cohorts separately. Intake and reference lock:
 Changed calls before grading: R3 1,368/1,379, R4 490/492 and
 R5 492/492. Linked first-pick and prefix SHA-256:
 `b79af59fef8b255d87e06cf5a533a8d307a69577b58f93c97996881f724a124c`.
+
+## Results — the learned correction did not improve precision
+
+[Forecast lock](https://github.com/cody-raves/Ring-Console/commit/8cb933251897ebd9cf2df11107d3409f3948ba35).
+The original, called **hard**, is the frozen research comparator, not
+the deployed app. Hits are first-pick disk IoU ≥ .80. Only the first
+row is the primary test. Confidence intervals are for paired hit-rate
+changes in percentage points, clustered by game.
+
+| Evaluation | Calls | Hard → Genesis hits | Rescued / lost | Δ pp [95%] | Mean IoU | Mean angle error |
+|---|---:|---:|---:|---:|---:|---:|
+| Public WE R3 | 887 | 174 → 177 | 117 / 114 | +0.34 [−2.93, +3.72] | 58.20 → 56.31% | 58.36 → 61.64° |
+| Olympus Split 2 | 132 | 17 → 14 | 5 / 8 | −2.27 [−8.33, +3.79] | 40.52 → 40.99% | 72.38 → 70.27° |
+| Backchain, reused | 558 | 52 → 62 | 39 / 29 | +1.79 [−1.08, +5.02] | 40.89 → 40.20% | 69.04 → 70.37° |
+| Short, reused | 786 | 86 → 83 | 54 / 57 | −0.38 [−3.05, +2.16] | 41.18 → 41.03% | 71.31 → 71.65° |
+
+Primary 19.62% → 19.95% (paired p=.895). Mean IoU fell 1.89 pp
+[−2.80, −0.95]. Bearing error increased 3.28° [1.88, 4.65].
+The training improvement did not transfer. **Do not promote.**
+
+| Hits by control | Public WE | Olympus | Backchain | Short |
+|---|---:|---:|---:|---:|
+| Original | 174 | 17 | 52 | 86 |
+| Genesis | 177 | 14 | 62 | 83 |
+| Same correction reflected | 175 | 19 | 71 | 86 |
+| Fine peak alone | 177 | 19 | 49 | 84 |
+| 80% mass alone | 180 | 18 | 47 | 82 |
+| Remove continuation | 179 | 15 | 66 | 80 |
+| Remove cumulative alignment | 168 | 15 | 55 | 77 |
+| Remove turn-size reward | 180 | 17 | 53 | 81 |
+| Remove pressure | 188 | 19 | 62 | 86 |
+
+Removing pressure helped or tied the learned rule on all four counts;
+removing cumulative alignment hurt it on three and helped on Olympus.
+These are exploratory deletions, not evidence that an alternate rule
+would win a fresh test. No picking a new winner from this table.
+
+### Where the angle search ran out of room
+
+| Hindsight existence of an 80% call | Full 513 | Same travel, 64 headings | Local 33 angles |
+|---|---:|---:|---:|
+| Public WE, 887 | 887 | 805 | 407 |
+| Olympus, 132 | 132 | 103 | 43 |
+| Backchain, 558 | 558 | 436 | 176 |
+| Short, 786 | 786 | 602 | 233 |
+
+The local angles include finer increments, not simply a subset of the
+64. A post-score check on public WE evaluated the continuous optimum
+too: point at the measured target bearing or clamp to the nearest
+sector edge, keeping predicted travel and radius. Same totals: **805**
+without the sector limit and **407** inside it. Of 887, 82 needed a
+different distance, 398 more needed a direction outside ±22.5° at the
+chosen distance, and 230 had a local winner Genesis failed to choose.
+These are hindsight limits, never inputs.
+
+**Post-score diagnosis:** the rule selected a full 22.5° turn in
+832/887 primary games and all 492 R5 calls. It moved closer to the
+true heading in only 383/887 primary games. For the 257 R3 games
+where the observed bearing fell within ±22.5°, mean angle error grew
+from 11.81° to 21.18°, and hits fell 174 → 102. In the other 630,
+hits rose 0 → 75: a disk can overlap enough even with its center's
+direction outside the sector. Only 60 original hits survived overall.
+A push toward the boundary is not a precise bearing estimate.
+
+By round (R3, R4, R5), original → learned hits: Olympus (11,3,3) →
+(13,1,0); Backchain (41,5,6) → (42,11,9); Short (54,18,14) → (52,18,13).
+Next question: can the visible prefix distinguish **keep** from
+**reopen the full direction search** before asking for a small correction?
+Test on different matches. No new blind scores or frozen model changes.
+Rule, forecasts and report reproduced; scalar overlaps checked.
+Report SHA-256: `6325f5973f557036b633b37f4be201ea76a050d80665f5674d19fc6afac536d0`.
