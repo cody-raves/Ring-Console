@@ -77,3 +77,21 @@ heading, an inward term near the periphery on ED and radial location
 on SP. These are empirical scores, not claims about the game's code.
 
 Angle rules SHA-256: `2b724895d0dbaf154adb8789acfa747f3eb71ce2bac50d2460819028c7f632f0`.
+
+## Arbiter freeze before test intake
+
+The angle fit reproduced the same digest. On the disjoint
+800-game selector development panel, the frozen short specialist
+hit 30 times (raw short 9), the long 63 (raw long 65). At least
+one proposal won in 91 games, including two where both won.
+Arbiter chose short 272 times and scored 78 total hits **in training**.
+
+Across 24,576 proposals, Arbiter learned to start with long and
+discount short near the map periphery. The remaining terms compare
+alignment with the cumulative pull on ED, movement mass on SP
+(negative coefficient), inward direction following reversals
+and a repeat-turn score after straighter pulls. The five-term
+rule passed its discovery stress checks against default long.
+Neither training panel counts as independent evidence.
+
+Selector SHA-256: `545563bb0a6d20648ba852a4e096516441485e0a6c6d36d1fd7fa7cf7b2fd52a`.
