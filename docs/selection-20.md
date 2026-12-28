@@ -919,3 +919,20 @@ paired exact testing, 10,000 event bootstrap draws and independent disk
 calculation. No real enrollment. An external custodian still has to
 verify match provenance, completeness, exclusions, timing and publication.
 Synthetic audit `473b0462cdcfe762889b3cd16e24995ea7e53dfe5dd4b2a8207a183bee6546f1`.
+
+### Spent fallback replay · do not change the guard
+
+[Forecast digest published before regrading](https://github.com/cody-raves/Ring-Console/commit/9cbda787521fd171c724552586c3cc45fd64ae28).
+Read back all 422 calls and reproduce the prior three columns. No change to
+the model for the 20 smaller openings or the 243 close larger ones.
+
+| Prior group | Fallback eligible | Always-double all | Original guard | Six without guard | Trust fallback | Rescued/lost vs guard | Guard → new mean IoU |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Bank / 155 | 96 | 21 | 28 | 22 | 21 | 7/14 | 45.88% → 42.36% |
+| Peer / 42 | 12 | 4 | 9 | 11 | 9 | 0/0 | 47.52% → 50.37% |
+| Stress / 225 | 51 | 22 | 49 | 50 | 51 | 5/3 | 48.27% → 50.95% |
+
+The split stability gain over unguarded six does not justify replacing
+always-double where the library is sparse. Keep the reference unchanged.
+No pooled or fresh rate. Replay receipt
+`369e49cd8093947f7529569b5cb0bf5d053242a78deedfaeedae06ee4a0a4fad`.
