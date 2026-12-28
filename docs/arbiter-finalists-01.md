@@ -98,3 +98,17 @@ and test. In training, winners tended to travel less and have lower
 historical movement support than these particular high-ranked misses.
 
 Ranker and protocol SHA-256: `4ea01b08003536808838b4b48547bccbe8b079a0cd5c4a304c66a51f62812c5d`.
+
+## Historical intake
+
+Reproduced Switch's first 500 and the earlier 438 admitted keys and
+openings. Of **375** remaining, 35 were incomplete and one failed
+nesting. **339** passed, no replacements; no reserve left in this
+schedule. Minimum joint R1–R2 distance 7.32 px within the 375, 7.25
+to the preceding 500 (7.91 to the previously admitted 438), 10.85
+to external reference groups, 18.06 to Placement. Reproduced 38
+exact same-profile registrations; controls excluded. Five-stage
+geometry was screened at intake; outcomes stored separately.
+Only R1–R4 feeds prediction.
+
+Intake SHA-256: `4f577ab3fe1203c0cd6da101b97ba2bf73778d20144b00db0aa2dc9356d8f9fb`.
