@@ -100,3 +100,80 @@ indices and replacing priority with noise left Merit scores and
 physical picks unchanged. No top-score ties. Slate replay matched.
 
 Selections SHA-256: `649a1452a7f71574842ac25b8fbe121d074eeddf2f618b2dd9dddc1cc759e084`.
+
+## Held-out R5 results — 400 E-District games
+
+**No evidence of an improvement.** Merit scored 23 first hits
+versus 30 for frozen Fan on exactly the same eight proposals.
+Merit also scored four fewer than the comparator trained with rank
+as its only extra feature. These differences are uncertain; neither
+establishes that rank must help in general. No replacement, retuning
+or change to any existing model or live blind results.
+
+A hit is one first pick with IoU ≥80%. Mean IoU measures disk
+overlap across all games, not the percentage reaching that target.
+
+| Selector | Hits /400 | Rate | Wilson 95% | Mean IoU |
+|---|---:|---:|---:|---:|
+| Merit (rank-free) | 23 | 5.75% | 3.86%–8.48% | 34.15% |
+| Frozen Fan | 30 | 7.50% | 5.30%–10.50% | 34.21% |
+| Matched, rank available | 27 | 6.75% | 4.68%–9.64% | 33.57% |
+| Frozen Duet | 24 | 6.00% | 4.06%–8.77% | 34.99% |
+| Frozen movement mass (64) | 24 | 6.00% | 4.06%–8.77% | 33.64% |
+| Movement mass (8) | 26 | 6.50% | 4.47%–9.35% | 34.01% |
+| Genesis 87.5% | 26 | 6.50% | 4.47%–9.35% | 33.28% |
+| Genesis 62.5% | 14 | 3.50% | 2.10%–5.79% | 37.22% |
+
+Paired comparisons, Merit minus control. Lift and 95% bootstrap
+interval in percentage points. Exact two-sided p on discordant games.
+
+| Control | Gained | Lost | Lift | 95% interval | p |
+|---|---:|---:|---:|---:|---:|
+| Frozen Fan | 14 | 21 | -1.75 | -4.75 to 1.00 | 0.3105 |
+| Matched, rank available | 10 | 14 | -1.00 | -3.50 to 1.25 | 0.5413 |
+| Frozen Duet | 15 | 16 | -0.25 | -3.00 to 2.50 | 1.0000 |
+| Frozen movement mass (64) | 6 | 7 | -0.25 | -2.00 to 1.50 | 1.0000 |
+| Movement mass (8) | 5 | 8 | -0.75 | -2.50 to 1.00 | 0.5811 |
+
+### What changed without rank?
+
+Merit picked a different disk from Fan in 230 games. In those games
+it rescued 14 hits, lost 21, and changed 195 misses into other misses.
+The table counts picks / hits using the original within-distance
+rank as a label **after** prediction.
+
+| Selector | Rank 1 | Rank 2 | Rank 3 | Rank 4 | 62.5% | 87.5% |
+|---|---:|---:|---:|---:|---:|---:|
+| Merit | 217 / 13 | 83 / 5 | 36 / 4 | 64 / 1 | 85 / 2 | 315 / 21 |
+| Fan | 283 / 20 | 1 / 0 | 2 / 0 | 114 / 10 | 33 / 3 | 367 / 27 |
+| Matched ranked | 364 / 24 | 19 / 2 | 5 / 0 | 12 / 1 | 11 / 0 | 389 / 27 |
+
+Merit used ranks two and three 119 times for nine hits, but its
+first and fourth choices combined produced only 14 hits versus
+Fan's 30. Among the 116 games with a reversal away from the edge
+(negative dot product between the last two displacements; R4
+center within 60% of map half-width from center), Fan chose rank
+four 114 times and got 10 hits overall. Merit chose rank four 46
+times and got six hits overall. The matched selector chose rank
+four nine times and got eight hits overall. This describes the
+selectors, not how the game places rings.
+
+### Where the winners went
+
+- At least one hit existed in the 64-candidate set in 400 games,
+  and at one of the two distances in 363 games.
+- The eight retained disks offered a hit in 123 games (39 short,
+  90 long, six both). Even a perfect chooser among eight could
+  reach only 30.75% on this sample. Narrowing to eight discarded
+  every winning disk in 240 of the 363 games.
+- Of the 123 opportunities, Merit selected 23 (18.70%) and Fan
+  selected 30 (24.39%). Changing the selector cannot recover disks
+  removed before it runs.
+
+All seals and aggregate scores replayed exactly. Independent scalar
+and vector IoU agreed within 1e-9 on all 25,600 candidates and on
+all threshold classifications. Treat these 400 games as spent.
+No cross-map or live accuracy claim. Only aggregate research notes
+and digests are published.
+
+Report SHA-256: `9265b55fad19b5f486064d01c3ad801a8d9cf4440278a79af4dc0fc52de7ea42`.
