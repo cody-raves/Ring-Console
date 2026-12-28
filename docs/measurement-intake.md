@@ -114,3 +114,30 @@ Next check, only on the previously studied 443 and 142: compare menu
 availability and probability of hitting with one uniformly random choice
 using the new variable distances and the historical fixed control.
 This cannot demonstrate better first-pick skill.
+
+## Variable-distance check on the original history
+
+The new research entry point constructs 513 circles from the measured
+prefix, preserving the nominal child radius. It requires the complete
+ordered menu and a finite score for each option before selecting one.
+The 64-at-87.5% subset is diagnostic only. Old entry points are unchanged.
+Four synthetic tests cover geometry, all distances, ties, tampering,
+fixed-only grids and input leakage. Sealed the menu before loading the
+R5 target. All 17 existing Origin receipt chains verified.
+
+| R5 group | Old grid reachable | Variable reachable | Uniform hit, old → variable |
+|---|---:|---:|---:|
+| Public | 344/443 | 443/443 | 4.14% → 1.94% |
+| Tournament | 109/142 | 142/142 | 4.03% → 1.96% |
+
+A winning option means ≥80% disk IoU **somewhere** in the menu, with
+hindsight. No learned scores or forecasts here. The median game has
+nine winning options instead of three, but the menu is eight times as
+large. The uniform baseline averages each game's fraction of winning
+options; it is not an estimate of model accuracy. All 132 previously
+unreachable cases now have an option. Changing travel fixed this menu
+constraint; selection is still unproven. The extra candidates are
+geometrically nested, not necessarily valid under unknown terrain rules.
+These are the original archived measurements on all 585 histories,
+not scores on the 140 rechecked subset or either new intake.
+Verified report `5ce1c16baa1ed2d13850a4e5a2ff01f5bbf12da73d85a8e2744d47fb8281ab07`.
