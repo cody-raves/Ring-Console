@@ -94,3 +94,14 @@ numbers only. The protected flag applies to the center of R4,
 not a measurement of terrain or distance from a playable boundary.
 
 Rule SHA-256: `ed1317fce3ee7150737b1eefeefa412593c79083aaff97ef7432e6ef88e08a37`.
+
+## Predictions before scoring
+
+All 800 selected games passed (400 per map), no replacements.
+Earlier pools excluded, 2,748 eligible games outside this test
+and earlier windows. Replaying discovery reproduced the fitted
+digest. All seven rankings of the same 64 candidates were sealed
+at 2026-12-28T09:03:51.314078+00:00 from R1–R4. SHA-256:
+
+- Intake: `aacadef6c276a6b721a5600810f24a64dbfe5b1762a83a2afce22de3d17b5318`
+- Predictions: `e7507a2395ad329adb3dc02a1196db22fc22ddc53d2fd1c14844ecdf27a522e5`
