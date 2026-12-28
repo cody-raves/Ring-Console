@@ -94,3 +94,25 @@ membership, source profile and aggregate scoring. A second training
 run reproduced the gate from the prior grade-linked receipts.
 
 Gate and protocol SHA-256: `c236fae48c49122f4f65a6fa74c6a93203298e3eabb667083d65815d088efc92`.
+
+## Historical intake
+
+Of 3,691 public SP records, 3,612 had openings and 1,219 matched
+the target opening radii. Of 46 unambiguous ID pairs with S16,
+41 had exact opening centers across profiles. After the specific
+profile check 43 pairs remained, 38 exact, maximum gap 0.185 px.
+All registration games were excluded, not used as evaluation labels.
+
+The opening checks admitted 875 games. Of the first 500 by hash,
+59 lacked five rings and three failed nesting. **438** passed,
+without substitutions. This estimate is conditional on having
+a valid five-stage record. Another 375 openings remain reserved,
+not yet checked for five-stage completeness.
+
+Among the selected 500, minimum joint opening distances were
+6.10 px to any other source peer, 6.86 px within the 500, 8.64 px
+to prior reference groups and 10.38 px to Placement. Outcomes
+were separated from prefixes at intake. No quarantine file was
+used to source these different-profile histories.
+
+Intake SHA-256: `0f2a609b2246a01b8e767da0114cb0dae0c2af3e039b3db797fb50b91235627b`.
