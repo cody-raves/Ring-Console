@@ -90,3 +90,17 @@ mean travel fraction and within-distance support percentile to check
 that the proposed changes actually shift the picks.
 
 Protocol and implementation SHA-256: `13a51aefa43ff485f95bfdca5e2fd5dd7ce1ab30a8b4b82c327ce3bdffc00cf1`.
+
+## Intake
+
+Of 5,595 records, 5,465 had openings and 1,360 matched both radii.
+925 survived the opening screens. Of the first 500 by hash, 37
+were incomplete, two failed nesting and one had a different later
+radius. **460** admitted without replacements. The other 425
+openings (positions 501–925) remain ungraded; later circles not used.
+Registration reproduced 46 exact controls out of 50 pairs. Minimum
+joint opening separation was 9.64 px within the 500, 6.16 against
+any peer or reference and 25.33 against Placement. The R5 labels
+were stored separately after geometry checks.
+
+Intake SHA-256: `b40b87d36a048929b0ae8e696bda6481e0dcae6bc88331e3da203c637b5faf1e`.
