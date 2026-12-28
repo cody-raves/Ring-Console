@@ -135,3 +135,49 @@ Development-only SHA-256: feature removals
 `4f8682e3b3c81e845da795489b1f5736a37fafa9db9c277d7eb58550ac286016`;
 packing `d610032e47572d8b398e27cc23003887f277655a85523bb2f54ba8b71ed4a9ea`;
 stress `0ff8c3d5b9557dc4bb83d040f8cf61ac8f193b857645dda70d2cc9e89e53061f`.
+
+### Second cycle · combine full fields, not just first picks
+
+**146/937 (15.58%), mean IoU 49.46%, 82 rescues and 39 losses vs
+always-double.** This is a development lead, not a new validation.
+The four fold deltas were +13/+6/+9/+15. WE 78/658, SP 68/279.
+Balanced packing conditioned on this first choice retained 925/937.
+
+We tested 33 empirical angular distributions after [Backchain](genesis-backchain-01.md),
+which was inspired by [Faxer07](https://github.com/Faxer07/Ring-PredictV1-Apex).
+Each proposed R5 endpoint defines an axis from map center. From training
+games estimate the distribution of travel and absolute deviation from
+that axis, smoothed by radius from map center. Allow recorded stays and
+near-tangent moves separately. Integrate hit mass for each of the same
+513 decisions, with soft R3→4 contact weighting. This is a heuristic,
+not a claim that the game constructs rings backward. The lead variant
+(31, panel midpoint, separate maps, 85 px radial and 1.6-bin angular
+smoothing) scored 136. A model using only the first choices of that
+variant and Step 19 could at best have hit 184 on this sample, below
+the 188 required for 20%, even given the correct choice in hindsight.
+
+Averaging Step 19 scores and the log of variant 31's probabilities
+(floor 1e-8) across **all** disks chose neither adviser's leader in
+414 games and hit in five games where both leaders missed. Hits by
+actual travel were 33 / 35 / 1 / 77 in the four groups above.
+
+**Rejected approaches.** Predicting 25–75% travel as a separate event
+improved its probability score (best out-of-fold Brier .184 vs .205
+for map only). Yet the best mixture hit only 136 overall and just
+1/273 medium moves. Switching to its medium branch with knowledge of
+actual band hit 27/273. That is a diagnostic, not a forecast.
+
+We also projected 893 WE and 1,849 SP spent training endpoints from
+[Evidence 513](evidence-513-01.md) onto each proposed location, with
+same-map opening separation and key checks. This older Placement.gg
+source differs in radius schedule and final movement. The best aligned
+adjustment reduced 146 to 141. Holding that setting constant and shifting
+the training locations 65 px east/west/north/south gave 148/148/146/140;
+using R4 instead gave 143. No evidence to adopt the spatial correction.
+Credit [Placement.gg](https://placement.gg/rings/) (Overstat, ALS, ALGS),
+[akilatrades](https://github.com/akilatrades/apex-algs-model) and
+[eastiro](https://github.com/eastiro/apex-ring-lab).
+
+SHA-256: cone `0e63445600a46ff128098296da3f7df55dbedb4c4e51a1379d0d124814dc6751`;
+distance diagnosis `5754f022cd4a977804bc2a86034f8aa83193b0eb6600be348a851a393cb14340`;
+spatial controls `5a9a76aa0335de3d0c4576d124354e99b79bebba8e927502a869c7c306060ffb`.
