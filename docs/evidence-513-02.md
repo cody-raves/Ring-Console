@@ -64,3 +64,12 @@ window, both above the registered 6 px exclusion. No eligible
 holdout games remain in this pinned archive after this batch.
 
 Intake SHA-256: `32c40e65f72b591672b6de8fcac6227f89406bc93c3a031d65a89da82c09e428`.
+
+## Candidate sets and controls
+
+At 2026-12-28T18:23:30.573479+00:00 the full candidate grid hash,
+original 64 distinct candidates per game, eight-candidate
+subsets and frozen control choices were sealed from R1–R4.
+The two Evidence arms will share one probability table.
+
+Control SHA-256: `adb59d2e54fbc904b4d4996173087dc10395b4e409aaf6eb2ff5f8c4e0aa5760`.
