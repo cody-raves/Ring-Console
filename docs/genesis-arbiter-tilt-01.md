@@ -79,3 +79,14 @@ Frozen Diverse selector SHA-256: `12d543ad2ca40a399d1380372f72574a6fae76233be8e9
 Switch receipt SHA-256: `60dd51edf71428a10b098bf7c67dc2a2d32d71954a5309a2fe9db7e71092d6f9`.
 
 Frozen independent Arbiter SHA-256: `4ea01b08003536808838b4b48547bccbe8b079a0cd5c4a304c66a51f62812c5d`.
+
+## Pre-intake freeze
+
+The frozen model receipts and dependencies verified. Nine synthetic
+checks passed, including exact threshold, reversal, equal masses,
+within-distance comparisons, candidate membership, withheld outcomes
+and input geometry. No model fitting. Also record each first pick's
+mean travel fraction and within-distance support percentile to check
+that the proposed changes actually shift the picks.
+
+Protocol and implementation SHA-256: `13a51aefa43ff485f95bfdca5e2fd5dd7ce1ab30a8b4b82c327ce3bdffc00cf1`.
