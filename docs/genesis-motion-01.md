@@ -98,3 +98,32 @@ that all records are independently collected or the same game mode.
 - This secondary comparison is descriptive. No selector, threshold or
   approval changes based on either test. The 671 previous R5 records
   are comparison panels only; no overlap of any of them with new fit data.
+
+## Selection rules sealed before test intake
+
+26,074 rule evaluations across 12 searches (including controls), 64 cycles
+each, seeds 2830–2833 for WE/SP/ED/pooled. The original 198 training
+picks, menus and prefixes replayed. **Training only:** keep 9, joint
+36, same score restricted to original travel 23, separately learned
+fixed-travel 33, static 34, pooled 25, joint with motion terms removed
+without refitting 13. Ten synthetic Motion unit tests passed.
+
+Each feature is a difference vs keep divided by the largest absolute
+difference within that game (floor 1e−9). Prefer keep in a tie, then
+the original grid order. Selected joint scores:
+
+- WE: −1 error from incoming move −1 log density +4 distance from
+  original pick −2 travel. 10 training hits.
+- SP: +2 alignment with latest movement +2 alignment with original
+  bearing +0.25 historical motion support −0.5 log hard peak. 17 hits.
+- ED: −0.5 alignment with original bearing +0.5 log hard peak −1
+  absolute error from linear extrapolation of travel fraction +0.5
+  alignment with net movement since R1. 9 hits.
+- Pooled: +0.25 distance from original pick +1 latest alignment
+  +2 log reverse score −0.25 travel extrapolation error.
+
+Normalized displacement uses each stage's available travel. Historical
+support uses same-map neighbors as in Route. These are trained
+preferences, not verified properties of the game. No test used to fit.
+
+Rule and dependency SHA-256: `0f4b5b7fc2e1097650a4c80e3e062cef4c838c3d1ca38acc78b84444488c71ed`.
