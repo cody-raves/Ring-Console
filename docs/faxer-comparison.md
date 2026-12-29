@@ -1,0 +1,49 @@
+# Next-ring comparisons and detector notes
+
+## 2026-12-29 · Four methods on 580 historical paths
+
+**The upgraded model led on the R4 projection. On the native ending task, the small difference did not establish a winner.** This was an offline paired replay, not a live blind trial or a change to the public predictor.
+
+We used [Faxer07's V2 data snapshot](https://github.com/Faxer07/Ring-PredictV2-Apex/tree/f952a5f9be44fd2132be50171ae9c79b982b5e7a) and [published V2 prediction engine](https://github.com/Faxer07/Ring-PredictV1-Apex/tree/6375eb3e9b7613a1af232ccedccf9be11872fe28/Ring_PredictV2) through local numeric adapters, not the standalone app. Thanks to Faxer07 for making this comparison possible.
+
+### What we compared
+
+- **Original:** Ring Console Hybrid2 on Storm Point and World's Edge, Terrain V4 on E-District.
+- **Faxer V2:** one top ending location. For R4 we project two-thirds of the way from the observed R3 center toward that ending and constrain the disk to its parent. **This projection is our adaptation**, not a native R4 feature of Faxer V2.
+- **Upgraded:** uses Faxer's ending probability map, works backward through plausible paths, weights movement distances and map-specific history, and chooses one disk for expected overlap. This tests what the extra steps add to Faxer, not an independent replacement for it.
+- **Hybrid:** original for Storm Point, upgraded for other R4s, Faxer for other endings. The rule was selected on an earlier, smaller replay. Its 462 shared ending calls are ties by design.
+
+### Results
+
+Mean overlap = intersection area divided by union area (IoU), reported as a percentage. Every method returned one disk on each of the 1,160 calls. A point difference is computed before rounding.
+
+| Task | Calls | Original | Faxer V2 | Upgraded | Hybrid | Upgraded − Faxer, points (95% interval) |
+|---|---:|---:|---:|---:|---:|---:|
+| R4 → ending, full input | 580 | 38.98 | 52.21 | 52.68 | 49.75 | +0.47 (−1.03 to +1.99) |
+| R3 → R4, adapted | 580 | 45.59 | 50.00 | 57.17 | 55.14 | +7.17 (+5.67 to +8.66) |
+| Both tasks | 1,160 | 42.29 | 51.11 | 54.93 | 52.44 | +3.82 (+2.75 to +4.89) |
+| Stricter subset, both tasks | 746 | 41.54 | 48.51 | 50.80 | 48.58 | +2.29 (+1.00 to +3.59) |
+
+Upgraded vs Faxer: **702 wins, 458 losses**. At least 80% overlap: 278 vs 138 calls. Under 20%: 201 vs 212. The hybrid beat Faxer by 1.34 points overall, but by only 0.07 on the stricter subset. Intervals use 10,000 paired bootstrap resamples of whole paths, keeping both stages together (seed 5060). They do not account for screening or prior development exposure.
+
+| Map, both tasks | Paths | Original | Faxer V2 | Upgraded | Hybrid |
+|---|---:|---:|---:|---:|---:|
+| Storm Point | 118 | 45.25 | 53.63 | 56.55 | 45.25 |
+| World's Edge | 73 | 44.13 | 47.42 | 51.22 | 51.59 |
+| E-District | 389 | 41.04 | 51.03 | 55.13 | 54.79 |
+
+### Limits and reproducibility
+
+The archive contains R3/R4 offsets and an ending center, not measured HUD radii or R2. We used nominal radii of 203.2, 101.6 and 50.8 m and treated the ending as an R5 proxy. Methods requiring R2 movement received zero incoming movement on R3 → R4. R4 → ending used the real R3/R4 pair where needed. There were no R2 → R3 calls. Thus the hybrid's earlier 70.13% on 49 selected overnight calls (24 with R2 input) is not directly comparable.
+
+All 580 rows were removed together for this run. From 8,986 source rows on these maps, candidates had to be over 12 m from local history and Atlas and over 6 m from published peers, using Euclidean distance across concatenated R3, R4 and ending coordinates. We removed another 66 nearby training paths using a 12 m whole-path guard and 6 m guard on either transition. This left 3,711 SP, 1,048 WE and 3,581 ED rows. The screened local arms used 129 SP, 152 WE and 151 ED records. POI frequencies and movement priors were rebuilt without test paths. The stricter subset requires over 20 m from local history and peers on the whole path (373 rows).
+
+We locked R3 calls before opening R4 inputs, then locked ending calls before grading. Prediction-chain SHA-256: `4128f50d6a1fdba796b2cb17658c1bf76f57e6f5c389704a37ba5e48fcceaa60`. This identifies the local prediction record; it is not an independent timestamp. The original archive and previous work included these rows. No source match IDs or dates establish true independence. E-District dominates this sample and its older Atlas registration is approximate. **Next test:** freeze both methods and record calls before live reveals, reporting uncontaminated calls separately from replays.
+
+## 2026-12-29 · Can we read cluttered spectator R5s?
+
+This measures **detector coverage, not forecast accuracy**. From the same two full-map screenshots per match, V2 automatically read 6 of 12 primary HUD5 images. The new offline reader read 11 of 12. Counting two additional backup frames from one match, the comparison is 6/14 vs 12/14. No new games are implied by the backups.
+
+The new reader checks landmarks and the shared R4 boundary, tries the existing detector, then looks for newly visible pale stroke and fill using aligned HUD4/HUD5 pixels. It tests independent subsets of the edge and rejects competing or poorly supported circles. Changes include screenshot registration as well as clutter handling.
+
+All ten previously measured rims agreed within 0.4 panel pixels in center distance and radius on the 1,355-pixel map. Those references are cross-checks, not server truth. The additional Storm Point result is provisional, corroborated by a backup. A heavily obscured World's Edge rim and one Storm Point backup remained unreadable. This small retrospective check does not change any live eligibility or production settings.

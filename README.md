@@ -20,6 +20,8 @@ are unchanged. [Per-map scores, hit counts and limitations](docs/direction-field
 
 ## Offline research
 
+[Faxer V2 vs Ring Console: 580 historical paths, hybrid results and spectator R5 detection](docs/faxer-comparison.md)
+
 [R5 learning and validation: independent adviser, selector and rule checks](docs/learning-validation.md)
 
 [Unified engine: single screenshot and match tracking](docs/unified-engine.md)
