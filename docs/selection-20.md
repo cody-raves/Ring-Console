@@ -2374,3 +2374,50 @@ hits on 4/4 repeats. On grouped SP 30.5k it rescued 20.5 and lost
 control and primary. No promotion. 255 tests passed. Forecasts
 `d46321ee08eb87d799d909c8d498507a54f53b6e77be9c70e80a5f5e54e4479a`.
 Receipt `72c19297914da7afb7cf6ab4c733c11dd8cc1b7089f6f77a9aa1b73b5ff44aa2`.
+
+### The right half is not necessarily the right spot
+
+[Credit](#credit), especially [Faxer07](https://github.com/Faxer07/Ring-PredictV1-Apex)
+for pull-center geometry and the three-spot direction. Independent
+R4 → R5 development study; neither reproduces nor rates another tool.
+Same 4 historical repetitions and separated nominees as above. No
+internal check or fresh grade. Do not equate an endpoint-distance
+score with disk overlap.
+
+In each training fold, fit the [soft sector](#pressure-and-the-30-degree-arc)
+to R1→2 through R3→4 moves at ≥.995 travel. Far means R4→5 displacement
+has positive dot product with the outward vector **at R4**. Estimate
+its frequency p among training R5s by R4 distance from the fitted center
+(Gaussian width 85 panel units, 5 pseudo-observations each way).
+Multiply existing scores by sqrt(2p) on the far side and sqrt(2−2p)
+on the other, leaving neutral scores alone. This is a ranking weight,
+not independent evidence: the base already sees radial geometry.
+Site control instead multiplies by sqrt(1 + count of feasible training
+R5 centers within one hit tolerance), with no side adjustment.
+
+| Historical split | Always far¹ | Estimated side¹ | First ≥.80 | Side rerank | Site rerank |
+|---|---:|---:|---:|---:|---:|
+| WE random | 55.28% | 62.16% | 18.09% | 17.78% | 18.62% |
+| SP 31k random | 67.76% | 69.20% | 33.32% | 33.02% | 33.67% |
+| SP 30.5k random | 66.57% | 67.28% | 31.44% | 31.15% | 32.17% |
+| WE grouped | 55.14% | 61.73% | 11.00% | 10.86% | 11.76% |
+| SP 31k grouped | 67.76% | 67.75% | 16.67% | 16.96% | 16.12% |
+| SP 30.5k grouped | 66.51% | 64.78% | 17.61% | 17.66% | 17.78% |
+
+¹ Side only (p > .5 predicts far), excluding neutral outcomes. Last
+three columns use all games. For p ≥ .75 on random SP 31k / 30.5k,
+**91.62% / 92.75%** of non-neutral movements went far (691.75 / 513.75
+cases per repetition). The original first choice went far 93.02% /
+92.75% of the time, and **all three** did so in 80.66% / 78.88%.
+The original first actually hit 53.02% / 50.85% on this subset;
+any of three hit 74.41% / 71.78%. WE had only six qualifying cases
+per random repetition. This is a conditional diagnosis, not
+overall accuracy, calibrated confidence or a validation set.
+
+Side reranking lost first hits on 11/12 random comparisons and tied
+once. Site counts improved the random averages but hurt SP 31k grouped
+and lowered mean IoU on all three grouped profiles. No promotion.
+259 tests passed. Forecasts
+`4f99e568b7f9703b29ab2401c87fc0ab882fbc859b3db3374d63a9b0ca0ca2cd`.
+Receipt `09db012a2c6e17365dafa7fc2059a4105c419dd944198af06ccaa1fb88999844`.
+Diagnostic `4ebfef818ea7b5ee7155cd3328bb9f7e585bec90a323f38ad4a9a0be8d973d7f`.
