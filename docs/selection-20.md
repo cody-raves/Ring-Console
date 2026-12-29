@@ -2151,3 +2151,33 @@ cause or give a deployable hit rate. The wider 513-site search and
 blended votes can choose outside these twelve. No validation, blind
 or production changes. [Credit](#credit). 229 tests passed. Receipt
 `2997906bb5c014760ade70209ca42b70f40b867e7fc6da333baf033727b57d72`.
+
+### What if nearby matches suggest unreachable sites?
+
+Larger historical profiles, same eight partitions and 513 legal choices.
+A raw historical endpoint may fall outside the feasible disk for the
+**query**. It is not an illegal forecast: it can still support nearby
+legal choices. The primary comparison moves such sites and midpoints
+radially onto the boundary, without changing shifted vectors, the three
+broader fields, or regional term. Two controls: original three nearest
+and [eight of twelve](#is-voting-too-sensitive-to-three-close-examples).
+Independent direct enumeration reproduced 128/128 sampled IDs.
+[Sources and credit](#credit), including Faxer07's reverse geometry
+inspiration. No use of models pretrained on this archive.
+
+| Group | ≥1 / all 3 raw sites outside | Three: original → project | Eight: original → project | Eight gained / lost | Eight mean IoU |
+|---|---:|---:|---:|---:|---:|
+| WE / 893 | 68.0% / 9.7% | 161.75 → 159.25 | 161.875 → 154.625 | 16.625 / 23.875 | .48058 → .47092 |
+| SP / 1,849 | 59.9% / 8.0% | 605 → 603 | 621 → 612.375 | 25.25 / 33.875 | .58605 → .58168 |
+| SP / 1,448 | 59.5% / 8.1% | 441.625 → 435.75 | 453.625 → 445.125 | 16.5 / 25 | .57155 → .56801 |
+
+Dropping the whole example from all three local votes if the site was
+outside (renormalize; unchanged on empty) left eight at 149.875, 574.875,
+437.375 hits. With a .005 normalized allowance: 151.5, 577.125, 440.
+Filtering only sites or midpoints beyond one hit tolerance changed few
+calls (eight: 163, 622, 452.375). Segment adjustments, reflecting, or
+filtering each channel separately did not give consistent gains. All
+variants kept over 98% in 45. Do not promote or spend another transfer
+replay on these changes. Historical only; 233 tests passed.
+Forecast `ce72b678bfc6b2bbc215e4b071a7aedd2e812221397537c1a6ea4a67a55c61dd`.
+Receipt `df5412df8862cb0f56672c072fa4a082669997c4e26a1f318172602fefdf96e2`.
