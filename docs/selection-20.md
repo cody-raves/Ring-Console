@@ -1098,3 +1098,84 @@ Fresh-source screen: [VeryApex](https://training.vkapex.com/) describes
 323 historical R1–5 sequences across four maps, not a documented
 independent match roster with game IDs, projection, timestamps and
 measurement quality. No outcomes opened or enrolled from that catalog.
+
+### Close-path groups and replay of the shortening rule
+
+Instead of removing neighbors from the analog vote only, connect all
+games within the same map whose combined prefix distance
+√(ΔR4² + 0.16 × ΔR3²) is at most the indicated radius. Assign whole
+connected groups to four folds, training **all** votes including the
+geographic prior without the withheld groups. Compare with reshuffling
+the same map/fold counts. Mean hits / 2,742 over four partitions per
+radius. There is no event/date field in the sealed discovery matrix;
+this is spatial stress, not an event split.
+
+| Radius | Grouped six → length | Matched random six → length | Grouped IoU before → after |
+|---|---:|---:|---:|
+| 4 px | 662.50 → 681.00 | 702.50 → 712.25 | 52.78% → 52.91% |
+| 8 px | 479.25 → 491.25 | 703.75 → 715.50 | 47.39% → 47.43% |
+| 16 px | 257.75 → 270.75 | 711.25 → 719.75 | 34.80% → 35.03% |
+
+Length beats six in 12/12 grouped splits but the **absolute** rate
+drops to 17.92% at 8 px and 9.87% at 16 px. This is why the 26.59%
+random-split result is not a general accuracy estimate.
+Receipt `2f597c1e76d81e8107499c90796fb42a0041545b3483fbd0653306be11b6d49f`.
+
+[Forecast seal published before regrading](https://github.com/cody-raves/Ring-Console/commit/a238ec352d22153425bfa84136d8a051cd63499d).
+Read back all 422 historical calls, checked the reference and used
+both scalar and vector overlap. Only supported large cases can change.
+
+| Group | Supported | Always | Routed reference | Full length | Conditional brake | Brake changes | Reference → brake mean IoU |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Bank / 155 | 39 | 21 | 28 | 28 | 28 | 2 | 45.88% → 45.92% |
+| Peer / 42 | 30 | 4 | 9 | 10 | 10 | 2 | 47.52% → 47.88% |
+| Stress / 225 | 174 | 22 | 49 | 49 | 49 | 8 | 48.27% → 48.38% |
+
+Brake: one rescue among peers and no losses; retained 150, 42 and 217
+in 45. Annulus and distant variants each scored 28/10/53 but both
+lowered bank and peer mean IoU. No promotion. All groups previously
+scored; no pooled grade.
+Receipt `5061e00f9c482d608bac6a3a8b5eb047959e68d2d7fcaa2550b9f02c107ec412`.
+
+**Smaller-profile counterexample.** Apply the same multipliers directly
+to the **site** field (column 0 in this diagnostic is site even though
+the reused arm label is six). Use the 937-game stability splits, training
+lengths within each split only. Site 142.75 → local 125.0 (15.5 rescued,
+33.25 lost); 50.05% → 47.05% mean IoU. Map 126.375, annulus 125.875,
+conditional brake 142.375. None improved on any repeat overall. Smaller
+inputs have different movement statistics and already have an explicit
+distance term. Reject the common multiplier. No fresh or internal grade.
+Receipt `9d8fc39cd97051385ef4bb9d795d40a208bdaf1a961a37adfe1d6a9f58bbea21`.
+
+### Why not replace the explicit travel term?
+
+The smaller-profile rule estimates the fraction of **individual headings**
+at each distance that would win. A length-only vote instead estimates
+whether the predicted distance is close enough for **some** bearing.
+On the same eight repartitions, starting from site at 142.75:
+
+| Distance treatment | Hits / 937 | Mean IoU |
+|---|---:|---:|
+| Remove learned distance term | 128.375 | 48.09% |
+| Replace with length agreement from 12 peers | 105.250 | 44.41% |
+| Replace with angular coverage from those peers | 130.875 | 48.48% |
+| Half learned, half angular coverage (log scale) | 139.875 | 49.70% |
+| Add length agreement to site | 125.000 | 47.05% |
+
+Angular coverage integrates a uniform bearing at each observed training
+distance and uses two map-level pseudo-observations. Numeric angular
+quadrature checks passed. Raw replacement gained 19 long hits on average
+but lost 59.25 at <25% travel, including stays. No variant beat site on
+average. All 114 tests passed at this stage.
+Receipt `529bcfd36c49a0e9389baa5126e759930c6feed6bdc7b602955e2ba294322cdb`.
+
+**Hindsight limit on this family, not a game-wide ceiling.** On average
+393.625 games switch from a 0/12.5% call to ≥75% with the raw replacement:
+19.875 rescues, 54 losses there. A perfect selector between the two top
+calls across all games could get only 166.75 on average. Choosing after
+the fact among all 13 distance variations would give 187.5, versus 188
+needed for 20%. On the original partition those two ceilings are 184
+and 209. Repeats reuse games; no forecast uses these labels. The next
+question is how many additional *directions* are needed before
+selection, not how to tune another length weight.
+Receipt `7b246fb36d3d344d8aade836bb19f15771b19f5403f6079bee9e9e8887a6ff9e`.
