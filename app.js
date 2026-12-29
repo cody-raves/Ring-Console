@@ -11,7 +11,12 @@ const weTuned = document.querySelector("#weTuned");
 const weTunedControl = document.querySelector("#weTunedControl");
 const fieldGrid = document.querySelector("#fieldGrid");
 const fieldGridControl = document.querySelector("#fieldGridControl");
-const nextRingModes = [weTuned, fieldGrid, trialRanking];
+const lockedHybrid = document.querySelector("#lockedHybrid");
+const hybridControl = document.querySelector("#hybridControl");
+const hybridInfo = document.querySelector("#hybridInfo");
+const hybridRoute = document.querySelector("#hybridRoute");
+const hybridAvailable = document.documentElement.dataset.hybrid === "available";
+const nextRingModes = [lockedHybrid, weTuned, fieldGrid, trialRanking];
 const weModel = document.querySelector("#weModel");
 const firstRing = document.querySelector("#firstRing");
 const fileName = document.querySelector("#fileName");
@@ -148,6 +153,7 @@ async function runSequence() {
         ...input, stage, trialRanking: stage === "predict" && trialRanking.checked,
         weTuned: stage === "predict" && weTuned.checked,
         fieldGrid: stage === "predict" && fieldGrid.checked,
+        lockedHybrid: stage === "predict" && lockedHybrid.checked,
       }, progress);
       const result = await run.request.result;
       if (activeJob !== run) return;
@@ -170,6 +176,10 @@ async function runSequence() {
       if (stage === "detect") continue;
 
       const predictions = result.predictions || [];
+      if (lockedHybrid.checked && (result.model !== "Locked Hybrid" || result.route !== hybridRoute.textContent)) {
+        progress("Hybrid version mismatch. Reload the page and try again.");
+        return;
+      }
       if (!predictions.length) {
         progress("No next ring to predict.");
         return;
@@ -184,6 +194,7 @@ async function runSequence() {
       if (trialRanking.checked) summary = `Trial prediction: ${first} only`;
       if (weTuned.checked) summary = `Predicted ${first} only · ${result.model || weModel.textContent}`;
       if (fieldGrid.checked) summary = `Predicted ${first} only · Direction field (experimental)`;
+      if (lockedHybrid.checked) summary = `Predicted ${first} only · Locked Hybrid · ${result.route}`;
       progress(`${summary}. Check the two detected rings.`);
     }
   } catch (error) {
@@ -351,23 +362,42 @@ function updateButtons(changed) {
   const supportsTrial = map.hasAttribute("data-trial");
   const supportsField = map.hasAttribute("data-field-grid");
   const isWE = map.hasAttribute("data-we-tuned");
-  weBacktest.hidden = !isWE || !hasBacktest;
+  const supportsHybrid = hybridAvailable && map.hasAttribute("data-hybrid");
+  const isED = map.dataset.hybrid === "ED";
+  if (isED || map.value === "none") {
+    showInvalidMask.disabled = true;
+    showInvalidMask.checked = false;
+  }
   if (changed === mapId) {
     weTuned.checked = isWE;
-    fieldGrid.checked = trialRanking.checked = false;
+    lockedHybrid.checked = fieldGrid.checked = trialRanking.checked = false;
   } else if (nextRingModes.includes(changed) && changed.checked) {
     for (const mode of nextRingModes) mode.checked = mode === changed;
   }
+  weBacktest.hidden = !isWE || !hasBacktest || lockedHybrid.checked;
+  hybridControl.hidden = !supportsHybrid;
+  hybridInfo.hidden = !hybridAvailable;
+  lockedHybrid.disabled = isRunning || !supportsHybrid;
   weTunedControl.hidden = !isWE;
   weTuned.disabled = isRunning || !isWE;
   fieldGridControl.hidden = !supportsField;
   fieldGrid.disabled = isRunning || !supportsField;
   trialRanking.disabled = isRunning || !supportsTrial;
   const target = Number(firstRing.value) + 2;
+  const isSP = map.dataset.hybrid === "SP";
+  hybridRoute.textContent = isSP ? "Hybrid2" : target === 5 ? "Faxer V2" : "Upgraded";
   weModel.textContent = target === 3 ? "Gap V2" : "V5";
   trialLabel.textContent = isWE ? "Legacy trial · next ring" : "Trial next-ring weights";
   trialNote.textContent = defaultTrialNote;
-  if (fieldGrid.checked) {
+  if (lockedHybrid.checked) {
+    trialNote.textContent = `One prediction for R${target}. ` + (isSP
+      ? "Uses the original Storm Point model on every round."
+      : "Loads public Faxer V2 data from GitHub. Your screenshot stays in this tab.");
+  } else if (isED) {
+    trialNote.textContent = supportsHybrid
+      ? "Classic uses geometry only. Choose Locked Hybrid for a single next-ring estimate."
+      : "Classic uses geometry only. No invalid-zone mask is available.";
+  } else if (fieldGrid.checked) {
     trialNote.textContent = `Estimates R${target} only using aggregate movement from past matches. R3 performed best in historical tests. New games may differ.`;
   } else if (isWE) {
     trialNote.textContent = weTuned.checked || trialRanking.checked
