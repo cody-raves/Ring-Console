@@ -59,3 +59,13 @@ Two next-ring calls from one clipboard sequence, **outside the formal blind seri
 | Mean IoU | 58.29% | 62.54% | 58.94% | 58.94% |
 
 The hybrid was closest on R3 but projected southeast while R4 moved northwest. The observed R4 boundary was measurable. As input to R5, however, that frame triggered the possible-scan check near a stack of markers. That does not establish a scan. R5 is excluded from this comparison. Two related calls do not establish a general ranking.
+
+## 2026-12-29 · World’s Edge, East Village
+
+Sequential clipboard comparison, separate from the historical replay and the formal OBS trial. Each score compares a single saved circle to the measured pale rim on the next screenshot. Faxer V2 uses our projection of its ending spot for R3 and R4. The hybrid uses the upgraded model for those targets, so the identical calls are not independent.
+
+| Target | Original | Faxer V2 | Upgraded | Hybrid |
+|---|---:|---:|---:|---:|
+| R3 | 68.73% | 67.20% | 85.78% | 85.78% |
+
+The R3 prediction file preceded the reveal clipboard file. Eight map landmarks aligned. The hybrid's center was 14.4 pixels from the measured center on a 1,355-pixel map. The 18.58-point advantage over the projection is for this call only.
