@@ -1691,3 +1691,47 @@ No consistent independent-library advantage. Same games as above,
 not eight independent samples; no new enrollment. 206 tests passed.
 [Sources and credit](#credit). No changes to models or blind records.
 Receipt `5a4658841d746eae24b77572ab1306af580f78e931d700f0738b201356efe6ba`.
+
+### Is it just safer to call inside the edge?
+
+**Historical decomposition.** On 2,742 larger games, the combined
+adjustment's distance decision added 22.875 hits on average over eight
+repartitions. Of those, 13.625 came from switching 100% → 87.5%.
+If all distance changes keep the old bearing (stay remains stay),
+710.375 → 725.125 but mean IoU .53747 → .53586. Reselecting the
+original field's best bearing at the new distance reached 733.25
+and .53889. 261 distinct games ever rescued, 157 ever lost, 14 both.
+These are repeated observations, not 21,936 games.
+Receipt `a99fc48c008223e2571253823c4373385721f77d8b62f57c7232966ea45d5ee7`.
+
+**Null:** assuming centers uniform over the legal disk, an 80% hit
+window covers 1.4703% of that disk at full travel and 2.7663% at
+87.5%. Multiply six by the square root of this exact area fraction
+or use different travel distributions instead. For regional radius,
+average the extra regional movement model over bearings at each
+of its 18 distances before integrating each candidate hit window.
+This preserves angular ordering within each distance; it still uses
+the six original advisers, which include a directional vote.
+
+| Extra multiplier | Larger hits / 2,742 | Mean IoU | Larger retained | Smaller hits / 937 |
+|---|---:|---:|---:|---:|
+| None: six / site | 710.375 | .53747 | 2,700.5 | 142.75 |
+| Uniform disk | 694.75 | .53869 | 2,698.25 | 129.5 |
+| Map distance histogram + uniform angles | 719.125 | .53253 | 2,702.875 | 127.75 |
+| Regional distance + uniform angles | 733.5 | .53781 | 2,707.5 | 133.25 |
+| Regional, allow only shorter | 723.25 | .54158 | 2,702.875 | 133.25 |
+| Full movement | 727.375 | .53809 | 2,710.125 | 136.875 |
+
+The area adjustment lost to the reference in all eight larger splits.
+Regional distance rescued 60.875 and lost 37.75 vs six; vs full
+movement it gained 51.25 and lost 45.125. It did not improve the
+smaller site predictor. No universal cap, no changes to the models.
+210 tests passed. [Sources and credit](#credit).
+Receipt `3c058c88fcbe0cc070e96aaa516239ae68f39126ea58589e2ccba8a34ad2f38e`.
+
+**Historical replay seal:** [Timing panels](genesis-timing-01.md#sources-credits-and-exclusions)
+only; regional distance vs guarded six, change only 243 supported
+large-profile calls of 422. Controls: uniform disk, map distance, full
+movement, shortening with and without re-aiming, location + movement
+and its distance decision. No fresh grade. Report panels separately.
+Forecast receipt `8e4be5530c06c3463357aca2319dc4c06c53e986a795b7d3011b13eb92ac7b74`.
