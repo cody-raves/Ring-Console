@@ -89,3 +89,53 @@ of the old Arbiter, the screenshot detector or the source collection.
 - Method and training receipts: `01998ccdbbcbc96ad1dc767fda2001eb62a39a647332088d2f8f3e961d3b243f`
 - E-District transfer: `37ac4e537b472e19cf26055700331285e9bfe9b27efab13f7330972c48d5b443`
 - All 13 forecast receipts: `8312afa6124215f420d79c382d8e1655b2fb0022b7435eca17a6b64b3afb7136`
+
+## Paired results · keep Genesis frozen
+
+[Prediction commitment](https://github.com/cody-raves/Ring-Console/commit/22257d90d7a01f632ded3ecfaa8ce96494ebecd3).
+Scoring receipt SHA-256: `857c844bae38b04be4cb63edc93835e6e0b57b1ed818cec9da5453c70b40eee2`.
+All 16 reference reports reproduced the earlier Genesis counts and
+error sums. No production change.
+
+Arbiter kept the original three in **85.92%** of decisions. It raised
+any-three coverage within 20 m from **63.77% to 64.13%** (+0.36 percentage
+points, about 25 net hits per 7,083 games). First-spot coverage fell
+from 34.13% to 33.85%. Any-three strict 0.80 IoU rose from 15.36% to
+16.02%. Mean nearest distance was effectively unchanged, but increased
+from 19.793724 to 19.793806 nominal meters. That tiny difference is
+not practically meaningful. It still fails the preregistered no-increase
+condition, so we cannot call this a consistent improvement.
+
+| Historical map | Games | Genesis ≤20 m | Guard ≤20 m | Kept | Net hits per repeat |
+|---|---:|---:|---:|---:|---:|
+| World’s Edge | 893 | 65.43% | 65.48% | 86.37% | +0.50 |
+| Storm Point | 3,297 | 68.68% | 69.20% | 81.46% | +17.00 |
+| E-District | 2,893 | 57.66% | 57.92% | 90.86% | +7.75 |
+
+| Grouped repeat | Genesis hits | Guard hits | Changed | Rescued | Lost | Net |
+|---|---:|---:|---:|---:|---:|---:|
+| 1 | 4,492 | 4,498 | 872 | 74 | 68 | +6 |
+| 2 | 4,513 | 4,539 | 1,019 | 101 | 75 | +26 |
+| 3 | 4,537 | 4,558 | 1,267 | 121 | 100 | +21 |
+| 4 | 4,525 | 4,573 | 832 | 97 | 49 | +48 |
+
+The repeats use the **same games**. Across the four sets of decisions,
+the full-triple proposal was chosen 3,324 times (354 rescues, 252 losses);
+a one-backup swap was chosen 666 times (39 rescues, 40 losses). This is
+a breakdown of selected actions, not a randomized comparison. A full
+proposal can still share spots with Genesis. The no-margin diagnostic
+hit 64.38% at 19.86 m and forced alternatives 64.17% at 19.99 m.
+Neither replaces the registered rule.
+
+### Separate E-District transfer checks
+
+| Panel | Genesis → Guard ≤20 m | Changes | Rescued / lost | First spot | Any strict .80 | Nearest m |
+|---|---|---:|---:|---|---|---|
+| 400 | 309 → 310 (77.25 → 77.50%) | 55 | 4 / 3 | 47.00 → 46.25% | 24.50 → 25.00% | 15.76 → 15.65 |
+| 192 | 144 → 145 (75.00 → 75.52%) | 26 | 1 / 0 | 37.50 → 38.02% | 22.40 → 22.92% | 16.18 → 15.98 |
+
+Just one net hit per panel (descriptive exact paired p = 1 in each).
+Among games without close late paths, the counts stayed at 22/38
+and 9/14, with no rescues or losses. These samples do not establish
+that the advantage carries over to new matches. No blind match or
+screenshot is included here.
