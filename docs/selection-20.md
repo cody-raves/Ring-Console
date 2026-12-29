@@ -2245,3 +2245,67 @@ original route alone is insufficient. A separate custodian must still
 verify completeness, provenance, dates and actual upstream identity.
 No such roster has been enrolled. 244 tests passed.
 Preflight `965410b4b5737097751adc796f20fa7c8aa32d5d14c286311f4ea1a8c7d5c848`.
+
+### Equal budgets and geographic generalization
+
+Historical Placement data only ([credits](#credit), including Eastiro
+registration and Faxer07's reverse-geometry inspiration). Four partitions
+per condition; every query held out once in each partition. The sealed
+tables have no event or start time; hash order is not chronology.
+
+Within each map connect R3–4 paths with weighted distance d ≤ .375 ×
+R5 radius (11.28 px WE, 9.93 px SP). Keep entire components together
+in four folds. WE: 531 components, largest 18; SP: 724, largest 187.
+For the random control shuffle fold labels within map and R1 schedule.
+Resample 640 training games per fold without replacement, SP 320 per
+schedule. Train **all** fields from that subset. Use the same random
+priorities for three draws: uniform, favoring common prefixes or
+favoring less common ones. Multiply or divide exponential priorities
+by the training-only count within .375, keeping the smallest values.
+Full = all three other folds, ~670 WE or ~2,473 SP. The SP schedule
+mix is fixed for the 640 arms, not for full: it isn't solely a size
+intervention. No pretrained predictors or fallback.
+
+| First hits, eight of twelve | Uniform 640 | Common 640 | Diverse 640 | Full | Mean IoU, uniform → full |
+|---|---:|---:|---:|---:|---:|
+| WE / 893 random | 18.14% | 18.48% | 17.83% | 18.09% | .47676 → .48201 |
+| SP 31k / 1,849 random | 23.28% | 21.50% | 23.51% | 33.32% | .50481 → .58687 |
+| SP 30.5k / 1,448 random | 22.74% | 20.89% | 22.62% | 31.44% | .49460 → .57102 |
+| WE grouped | 10.81% | 10.69% | 11.00% | 11.00% | .41360 → .41951 |
+| SP 31k grouped | 11.34% | 9.91% | 14.68% | 16.67% | .35818 → .45206 |
+| SP 30.5k grouped | 11.60% | 9.39% | 14.76% | 17.61% | .35870 → .45824 |
+
+SP diverse beat uniform on 4/4 grouped partitions per schedule, not
+consistently with random splits. It still lost to the full library
+on every grouped SP repeat. No basis for deleting examples. All arms
+kept more than 97% in 45. Development only, not a fresh grade.
+Predictions `91c16dcfe0e83b6b1b7c12405211ca31aa3a0a553b1287087c224a90a64ea81f`.
+Receipt `0bd691095a95b5e842b8d30809d9d2f6699013cd58f7e5640fe1eb6528e3c258`.
+
+**Equal support.** For each repeat, fold and SP group, pair games
+without replacement to WE by d at ranks 1, 3 and 12. Divide d by
+R5 radius, add 1/16 and require all three ratios within a factor of
+1.20; maximize pair count then minimize squared log differences.
+At 640 uniform, matched percentages are WE vs SP; n is mean pairs
+per partition. Rates use total hits divided by matched appearances.
+
+| SP group | Random n | Random hits | Grouped n | Grouped hits |
+|---|---:|---:|---:|---:|
+| 31k | 831.25 | 17.41% vs 19.91% | 711.25 | 10.40% vs 12.41% |
+| 30.5k | 808.5 | 17.50% vs 20.93% | 645.5 | 10.34% vs 13.05% |
+
+Matching changes the sample. At full size the random comparison has
+only 526 and 457 pairs on average and gaps are much larger (17.82%
+vs 31.65%, 18.44% vs 32.44%). Distance matching alone is insufficient.
+Neither a map-specific mechanism nor a future forecast is established.
+249 tests passed. Pairing `5ef67fc311fcdacf5b1842f02965f20c11720b5598c5024f470e90a88babef69`.
+Receipt `fa197e9b0bf6d9a01f6762dfdc3af1e9c316cc912b34d13098affb90a41fb268`.
+
+**Source review.** [TZT Esport](https://tozetopesport.com/) describes
+organized scrims, not a verified data export. [Overwolf's ring schema](https://dev.overwolf.com/ow-electron/live-game-data-gep/supported-games/apex-legends/#ring)
+allows a moving active circle; the [match identifier](https://dev.overwolf.com/ow-electron/live-game-data-gep/supported-games/apex-legends/#match_info)
+is provider-specific. Its [318.2.0 release notes](https://dev.overwolf.com/ow-native/getting-started/changelog/ow-changelog/)
+record a coordinate correction. These are not eligible data. A consenting
+custodian would need independent IDs, version, stage, registration and
+escrow evidence, excluding upcoming rings from inputs. No contact,
+download, live access or enrollment.
