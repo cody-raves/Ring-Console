@@ -81,3 +81,99 @@ prefixes and controls. These are historical replays, not live locks.
 - Method SHA-256: `e67efed63642b84a701145a14b82021474d90c6bb3349d27dcab9e2fb008cae8`
 - E-District transfer receipt: `37f1a561227703b9a77c7798e902de24571a78d1e7b855806e7c1409900896cc`
 - All forecast receipts: `db1714f3e5ad245b9eb0731e0b5478523dd03197908e00e83c175097a9b14005`
+
+## Results · prior histories only
+
+**Do not replace the old selector.** With three distinct spots,
+Genesis exchange reached 63.77% vs 63.86% for the previous joint
+backups. Allowing Arbiter to choose the set reduced that to 53.86%.
+The difference between one and three guesses is substantial; that
+does not mean these new triples outperform the existing triples.
+
+[Forecast commitment before scoring](https://github.com/cody-raves/Ring-Console/commit/c0e79033392ca14f64043c8b75ed84276e235288).
+Scores are cumulative within 20 m, paired gains/losses **at three**,
+strict any-three (disk IoU ≥ .80) and mean distance to the nearest
+of three in nominal meters. Minimum center separation was 30.109 m
+rounded. The same games appear in four partitions, not four new tests.
+
+### 7,083 histories held out in groups · average per partition
+
+| Rule | One | Any two | Any three | Rescued / lost | Strict three | Error m |
+|---|---:|---:|---:|---:|---:|---:|
+| Earlier two-step | 33.25% | 51.54% | 63.65% | 304 / 319.25 | 22.76% | 20.05 |
+| Earlier joint backups (control) | 32.81% | 50.86% | 63.86% | 0 / 0 | 22.40% | 20.17 |
+| Distance greedy | 34.15% | 51.71% | 63.78% | 354.75 / 360.75 | 17.39% | 20.38 |
+| Genesis greedy | 34.11% | 50.90% | 63.00% | 524.25 / 585.5 | 14.68% | 19.98 |
+| Genesis exchange | 34.13% | 51.51% | 63.77% | 514.25 / 520.75 | 15.36% | 19.79 |
+| Arbiter | 28.37% | 43.56% | 53.86% | 916.5 / 1624.5 | 13.01% | 22.50 |
+| Arbiter rotated | 10.29% | 23.15% | 35.62% | 961.25 / 2961.5 | 7.43% | 29.12 |
+
+| Map | Games | Prior joint backups | Genesis exchange | Arbiter |
+|---|---:|---:|---:|---:|
+| E-District | 2,893 | 58.00% | 57.66% | 41.79% |
+| Storm Point | 3,297 | 68.77% | 68.68% | 64.37% |
+| World's Edge | 893 | 64.70% | 65.43% | 54.20% |
+
+Against the joint control, Arbiter lost 676, 667, 669 and 820 net
+hits across the four repeats. Genesis exchange changed net hits
+by −29, −2, +15 and −10. The pre-existing greedy arm and its
+reconstruction gave the same hit totals. Exchange slightly reduced
+the mean nearest error but strict any-three coverage fell. There is
+no consistent gain on the primary measure.
+
+### Separate E-District transfer · hit count in parentheses
+
+Neither group entered this learner's fit or retrieval. Earlier
+projects had scored these games. The control here is distance greedy,
+not the grouped study's joint pair. These results must not be pooled
+with the grouped evaluation.
+
+| Window · rule | One | Any two | Any three | Rescued / lost | Strict three | Error m |
+|---|---:|---:|---:|---:|---:|---:|
+| 400 · Distance greedy | 47.25% | 66.50% | 76.25% (305) | 0 / 0 | 30.00% | 16.10 |
+| 400 · Genesis greedy | 47.25% | 66.00% | 77.00% (308) | 13 / 10 | 24.50% | 15.82 |
+| 400 · Genesis exchange | 47.00% | 64.50% | 77.25% (309) | 16 / 12 | 24.50% | 15.76 |
+| 400 · Arbiter | 42.00% | 56.75% | 65.25% (261) | 40 / 84 | 17.00% | 18.81 |
+| 400 · Arbiter rotated | 11.00% | 22.75% | 34.00% (136) | 30 / 199 | 6.50% | 28.71 |
+| 192 · Distance greedy | 39.58% | 58.85% | 73.96% (142) | 0 / 0 | 25.00% | 16.99 |
+| 192 · Genesis greedy | 40.10% | 59.90% | 76.04% (146) | 7 / 3 | 20.31% | 16.49 |
+| 192 · Genesis exchange | 37.50% | 59.38% | 75.00% (144) | 9 / 7 | 22.40% | 16.18 |
+| 192 · Arbiter | 31.77% | 48.44% | 57.81% (111) | 20 / 51 | 15.10% | 20.48 |
+| 192 · Arbiter rotated | 9.38% | 23.44% | 34.90% (67) | 18 / 93 | 6.25% | 29.20 |
+
+The exchange rule gained four and two games over distance greedy.
+But 362 of 400 and 178 of 192 had a close historical R3/R4 path.
+On just the more distant ones, control / Genesis greedy / exchange /
+Arbiter scored 23 / 23 / 22 / 22 of 38 and 9 / 9 / 9 / 3 of 14.
+These small subsets do not demonstrate transfer to unfamiliar areas.
+
+### Why reject the override?
+
+In a post-score replay, Arbiter replaced the Genesis exchange set on
+352/400 and 164/192 openings. Of the 592, it chose either local support
+or the regional travel prior alone on 406 (first matching proposal
+wins ties). The regional travel prior assigns the same weight to all
+directions at each distance. It supplies a travel estimate but cannot
+by itself identify the right direction. The learned selector compared
+ten fixed proposals in training and also saw two new Genesis proposals
+at prediction. That mismatch and its use of symmetric options merit
+testing; neither is proven to account for the loss.
+
+**Numerical caution.** Replaying the entire committed batch reproduced
+the sets. With identical input fields, splitting the 592 into 400 and
+192 changed 31 Arbiter triples. Running one at a time changed 194.
+Only the local-support and regional-prior proposals changed; neither
+Genesis variant changed in this diagnostic. Batch-dependent floating
+point reductions on tied or nearly tied scores make these Arbiter
+results unsuitable for deployment. An isolated diagnostic using fixed
+sum order, higher precision and deterministic tie handling reproduced
+all proposal sets and ordered choices across all three batch layouts.
+It was **not graded** and did not replace any original predictions.
+
+Next test: require evidence for each override relative to the existing
+three spots, compare the same alternatives in training and at prediction,
+and require stable choices for different batch sizes before locking.
+Use independently collected games with R5 held back for confirmation.
+
+- Original score receipt: `7b06726fdd3c10de5ba66d82ce2e53433b78198dc37061b0a68b94abdde69b46`
+- Separate numerical check code: `5aa820d00d57fbcae25aeefd0717da557507f068c60d2c09861ef90c1d02e95e`
