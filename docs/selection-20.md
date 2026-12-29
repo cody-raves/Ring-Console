@@ -1833,3 +1833,20 @@ same 2,742 development and 135/42/225 previously examined Timing games:
 not independent trials, not fresh, no pooling, no selector change.
 [Credit](#credit) and [Timing sources](genesis-timing-01.md#sources-credits-and-exclusions).
 Predictions and donor weights: `3b9b0edc6ecc63fd4b858892ac6e1a9457edfd669d5f3d9856484b81a9c02145`.
+
+| Larger profile | Six: map only | + neighbor distances | + context | + vote concentration | Observed six | Observed regional |
+|---|---:|---:|---:|---:|---:|---:|
+| Bank · 135 | 24.44% | 18.55% | 20.07% | 20.80% | 13.52% | 14.91% |
+| Peer · 42 | 28.29% | 25.30% | 26.09% | 25.67% | 20.83% | 23.21% |
+| Stress · 225 | 29.70% | 27.19% | 26.78% | 26.87% | 19.00% | 20.83% |
+
+First four columns are standardized development rates for six, not new
+predictions. The stress shortfall vs matching on neighbor distances ranged
+from 6.0 to 11.2 percentage points. The maximum imbalance of the three
+distance means averaged .032 development SD there, but .217 SD for bank,
+so the bank adjustment is less convincing. No evidence of a unique cause.
+Regional increased mean IoU from .3951 to .4061, .4828 to .4866 and
+.4906 to .4990 respectively, while retention changed from 98.61% to
+98.70%, 99.70% to 97.62% and 97.00% to 96.89%. These are **unguarded**
+historical controls, not replacement calls or validation. 216 tests passed.
+Receipt `b4c7510eb1dbc07c536e1ea61651942b5f94ad6c1021ac63f65e3905f9711121`.
