@@ -2309,3 +2309,28 @@ record a coordinate correction. These are not eligible data. A consenting
 custodian would need independent IDs, version, stage, registration and
 escrow evidence, excluding upcoming rings from inputs. No contact,
 download, live access or enrollment.
+
+### Can we downweight repeated paths without discarding games?
+
+Same full training folds, 513 options and eight-of-twelve control as
+the equal-size diagnostic. Divide each local vote weight by the square
+root of its training path's neighbor count within .375 R5 radii (include
+itself), then normalize. Falsifiers multiply instead or shuffle the
+counts within the 12 neighbors. Leave broader fields and travel fixed.
+[Credits](#credit). First hits averaged over four historical partitions.
+
+| Map / split | Control | Downweight | Multiply | Shuffle | Rescued / lost | Mean IoU before → after |
+|---|---:|---:|---:|---:|---:|---:|
+| WE random | 161.5 | 163.5 | 161.25 | 159.25 | 10.25 / 8.25 | .48201 → .48176 |
+| SP 31k random | 616 | 622 | 606.75 | 609 | 32 / 26 | .58687 → .58855 |
+| SP 30.5k random | 455.25 | 450.25 | 443 | 450.25 | 22.75 / 27.75 | .57102 → .56984 |
+| WE grouped | 98.25 | 101.75 | 97 | 99.75 | 8.5 / 5 | .41951 → .42306 |
+| SP 31k grouped | 308.25 | 314 | 299 | 305.5 | 22.5 / 16.75 | .45206 → .45883 |
+| SP 30.5k grouped | 255 | 256 | 246.25 | 253.5 | 19.25 / 18.25 | .45824 → .45885 |
+
+All three grouped means improved slightly, but random SP 30.5k lost
+first hits in three of four repeats and tied once. Stronger inverse-count
+weighting cost 22.75 hits there. No reliable general gain. Retained
+more than 97% in 45. 252 tests passed. No adoption or new grade.
+Forecasts `fca454eb2fd46a3948205beea138b80bcb2eda99ec81f694483cf8beafda6b15`.
+Receipt `a49966dfbc9b720b61b639a4b63334e16918c8211da97b1389d1da84342e8832`.
