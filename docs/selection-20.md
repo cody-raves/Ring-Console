@@ -1416,3 +1416,36 @@ Earlier information helps first hits in 7/8 partitions, but the two
 terms may simply be less redundant. The result did not carry over
 consistently under spatial stress. 143 tests passed before this ablation.
 `612ceaed41ecde211a87d6f8289f414443895b616505013983aeb7c6268be0ab`.
+
+### Reverse movement vs. location alone
+
+Inspired by [Faxer07's reverse-local approach](https://github.com/Faxer07/Ring-PredictV1-Apex/blob/6375eb3e9b7613a1af232ccedccf9be11872fe28/Ring_PredictV2/src/PredictionEngine.cpp#L307-L368).
+Independent implementation; no external data, code or constants imported.
+Predict R5 from R1–R4. Give every training endpoint one normalized
+displacement vote, weighted by its proximity to a hypothetical finish
+(16 px bandwidth, two prior votes). Account for how often a location was
+available, using training-only inner folds. Integrate the result over the
+80% overlap window of each of the same 513 candidates. Compare adding
+half its log mass to the reference score with and without local movements.
+
+Eight repeat partitions per **already used development** set. Entries
+are average first-pick hits per partition, not independent replications.
+
+| Openings | Reference | With paths | Location without paths | Gains / losses, location vs reference | Mean IoU, reference → location | Shortlist retained, location |
+|---|---:|---:|---:|---:|---:|---:|
+| Smaller / 937 | 142.750 | 126.375 | 140.625 | 11.250 / 13.375 | 50.05% → 50.16% | 921.125 |
+| Larger / 2,742 | 710.375 | 697.875 | 735.000 | 90.250 / 65.625 | 53.75% → 54.06% | 2,708.750 |
+
+**Reject the primary addition.** Local movement blending beat its
+constant-weight control alone but hurt both references as an addition.
+The secondary location-only term improved the larger set in 8/8 splits
+but the smaller one in just 3/8. This does not establish a fresh win.
+Next check: keep close paths together at 4, 8 and 16 px versus matched
+random partitions. Compare against six, late distance and combined.
+
+An initial guard expected unit adviser mass even with denominator
+flooring. Stopped before grading, allowed positive finite mass up to
+one, and checked identical first picks. All nine smaller caches match
+the initial attempts (keys, folds, picks and support). 153 tests passed.
+No deployment. No live screenshots, reserved data or new evaluations.
+Run receipt `64e8e4ef3e2101f199a7d5ff60727eaf159788b128d5fdaef4ae5f83ae2e6480`.
