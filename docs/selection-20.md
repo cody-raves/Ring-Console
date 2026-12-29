@@ -2455,3 +2455,56 @@ Minimum retention in 45 for the primary was 97.31%. 262 tests passed.
 No adoption, fresh evaluation or live changes. Forecasts
 `5221a2b9d7db89416a4812beb40d12266db80665cb1eb3c5d420dcdea7877d98`.
 Receipt `1d0ad577bf27d17382271a10515488a4ccea343efb851838fcdfef6c717a4e58`.
+
+### Can Arbiter learn which historical vote justifies switching?
+
+[Credits](#credit), including Placement source/registration and
+[Faxer07](https://github.com/Faxer07/Ring-PredictV1-Apex) for geometric
+and three-spot inspiration. Independent historical development; no
+public match records, new validation labels, deployment or model changes.
+
+**Nested control.** Keep the three separated nominees. To train a
+chooser for outer fold j, rebuild predictions for each other fold k
+excluding **both** j and k from the reference library. Use only k's
+labels for those training examples. Check the assigned libraries,
+nominee separation, key order and reproduction of the unchanged first,
+site and same-side selections. At evaluation the three choices use
+the original three training folds. Same four repetitions, not
+independent samples. Use separate WE / SP fits (both SP schedules
+train together). First-hit percentages, averaged over repetitions:
+
+| Profile | Original | Arbiter | Without vote counts | Without explicit radii | Utility | Shuffled |
+|---|---:|---:|---:|---:|---:|---:|
+| WE random | 18.09 | 18.59 | 17.39 | 18.65 | 18.42 | 18.62 |
+| WE grouped | 11.00 | 12.18 | 11.59 | 12.09 | 12.43 | 9.99 |
+| SP 31k random | 33.32 | 33.88 | 33.19 | 33.91 | 33.76 | 33.27 |
+| SP 31k grouped | 16.67 | 16.94 | 16.40 | 16.93 | 16.81 | 16.18 |
+| SP 30.5k random | 31.44 | 32.01 | 31.44 | 32.18 | 32.13 | 31.73 |
+| SP 30.5k grouped | 17.61 | 18.18 | 17.52 | 18.16 | 18.23 | 17.51 |
+
+Conditional logit with L2 penalty 12 (summed loss, ½ λ‖w‖²).
+Features: original score, log counts of feasible training endings
+within hit tolerance (all, close and non-close), fitted side, outward
+and previous-step projections, radius and short/rim flags, interactions
+with nearest-path distance, midpoint distance and same-side status.
+Removing explicit radius terms leaves length information in projections
+and original scores. Shuffling whole training label rows retains
+rank frequencies; this is not chance or a significance test.
+
+The hard objective learns from slates with one winner. The secondary
+utility target (hit + .25 × IoU per spot) learns also from all-miss
+slates. Hard beat original average first hits by 0.27–1.18 percentage
+points but lost mean IoU in 3/6 profiles. Utility improved mean in
+5/6. Grouped SP 30.5k fell .45824 → .45649 even with utility. On
+grouped SP 31k hard gained 24, lost 22, gained 9 and gained 9 first
+hits in the four repetitions. Minimum primary retention in 45 was
+97.20%. **No promotion**. Next: treat protection against large misses
+as its own decision, not just a target weight.
+
+Three SP random batches stopped at optimizer checks before scoring.
+Recomputed all with a damped Newton solve (gradient max < 1e-5),
+matching every pick in the 13 previously complete batches.
+268 tests passed. Nested libraries
+`34f632c145d40782c4d3959e9ecf88ebf1d4bc2f24a94634a9aa9ba3dbda734d`.
+Forecasts `ea4b03e8588881c259adfd757fdb5d4d13fbb7492f0c4fa1e6b942d3342b519e`.
+Receipt `935f3b2a98c7b21e101949f7bbcebccb3e0c73ec67192adc72f3012ca7765f97`.
