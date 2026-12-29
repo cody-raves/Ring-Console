@@ -2693,3 +2693,75 @@ single extra hit for 76 changes on stress. Mean overlap fell in two
 groups. Bank first rate 18.71%, below 20%; peer is small and stress
 previously exposed at R3. No pooling, promotion or fresh grade.
 Receipt `2db5950989d48537956d3ef455e92aa6b204e72e11f236db229c1f6518f151b6`.
+
+### Three spots from Ring 2
+
+How often does at least one proposed center come within **100 m of
+the recorded R5 center** given R2? The scoring radii (R2 100 m, R3
+50 m, R4 20 m), minimum spot spacings (150/75/30 m), and .0254 m
+per game unit follow [Faxer07's published definitions](https://github.com/Faxer07/Ring-PredictV1-Apex/blob/25825ab1c9eb7752c2561dffab9257dbe02f3f4e/rings.js#L1-L28).
+[Their reference scores](https://github.com/Faxer07/Ring-PredictV1-Apex/blob/25825ab1c9eb7752c2561dffab9257dbe02f3f4e/Ring_PredictV2/tools/export_v1_data.js)
+use other rosters. This is our independent **historical** benchmark,
+not their model or a matched head-to-head. No R6, live, blind, reserved
+or fresh data. [Credits](#credit): Placement.gg via akilatrades
+(Overstat, ALS, ALGS), eastiro registration. The 5,635 previously
+used [Evidence training games](evidence-513-01.md) plus the 1,448
+spent Storm Point 30.5k games. The same games recur at each stage.
+
+From each map's history, remove the query game before using any ending.
+Keep R5 centers that would fit inside the known ring. Weight each by
+exp(−½(d/(.25r))²), where d is the distance between the two same-stage
+centers and r is that stage's radius. Scale the 513 grid to r minus the
+known R5 radius. Greedily maximize additional covered weight,
+imposing the above spacing; ties use grid order (origin first). Use
+only the current center and schedule in the primary arm. No predicted
+or actual later ring as an input. Score all rows, even empty pools
+(0 R2, 0 R3, 41 R4); check distances independently in panel and
+meter coordinates. Counts below are cumulative successes.
+
+| From | Map | N | Midpoint | First | Any two | Any three |
+|---|---|---:|---:|---:|---:|---:|
+| R2 | E-District | 2,893 | 665 | 1,566 | 2,238 | 2,520 |
+| R2 | World's Edge | 893 | 209 | 438 | 630 | 734 |
+| R2 | Storm Point | 3,297 | 429 | 1,793 | 2,447 | 2,806 |
+| R2 | All | 7,083 | 18.40% | 53.61% | 75.04% | **85.56%** |
+| R3 | All | 7,083 | 8.17% | 43.74% | 61.49% | 73.15% |
+| R4 | All | 7,083 | 5.53% | 38.44% | 53.30% | 61.26% |
+
+E-District R2: 54.13% first, 87.11% any three, 22.99% midpoint.
+Adding R1 similarity (Gaussian width .5 R1 radius) to R2 weights
+across all maps gives 53.72% / 85.29%; uniform feasible weights
+31.29% / 68.80%. Excluding all references with R2 centers within
+100 m of the query gives **31.81% / 65.88%**. Nearby historical
+coverage matters. This stress test is not an event or time holdout.
+The first spot stays fixed when backups are added. A distance hit is
+not disk overlap: for equal 50.8 m R5 disks, .80 IoU needs about
+**8.88 m**. Just 0.52% first / 0.79% any three from R2 at that
+stricter threshold. The stage scores above have different tolerances.
+
+**What the website actually does.** Offline replay of the
+[Dec 23 Pages package](https://github.com/cody-raves/Ring-Console/tree/56d0fec33dee0593cde20018587ca235aba8c980)
+classic chain using measured R1–R2 on the 1,355 panel, no detector.
+One R5 spot, not three. No mask for ED (no matching layer); bundled
+map masks for WE/SP. No optional single-step modes. The same pixel
+fraction is computed inside a bounding box; verified identical paths
+and scores against full raster on three records per map. R2 → R5 at
+100 m: ED 444/2,893, WE 141/893, SP 395/3,297; **980/7,083 (13.84%)**.
+The independent historical spot rule rescued 3,296 and lost 479 vs
+classic. Neither this comparison nor the homepage's older next-ring
+scores measure real-world screenshot accuracy. No deployment.
+
+**Existing R4 picks, no change to forecasts.** Regrade the [four
+repeat splits](#separate-a-useful-top-three-from-a-better-first-choice)
+on WE and SP only, 4,190 games. The former spacing is retained here,
+not replaced with 30 m. At 20 m, grouped: 35.11% first, 43.11% raw
+three, **62.85%** distinct three. Random: 52.37%, 59.09%, **77.59%**.
+At .80 IoU those same first / distinct-three rates are 15.79% /
+32.66% grouped and 29.42% / 46.72% random. Applying 100 m after R4
+would give nearly everyone a hit even at center, so don't do that.
+Not evidence of the fresh selection goal. 279 tests passed.
+
+Historical nominations `5299df8802e1ff4bb36098839ea0152b75a3c102548e45316ab81afceba168bb`.
+Spot receipt `a5b1e9a401bbe498bcf0e961ad5589273ef5f5fcb0ae80e96d34642d4df0612c`.
+Regrade `52c1427a82f95872e5a13dd28bb1e6175baf5df86e6055c4848056927980320b`.
+Pages replay `a2e9c3d6e349c335a0921c19a75aee2b2187f13d965435480cb0738f8498eff0`.
