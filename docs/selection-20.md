@@ -1935,3 +1935,55 @@ hypothesis, not a replacement selected on these replays. Do not pool.
 No fresh validation, no promotion. [Attribution](#credit).
 221 tests passed. Receipt
 `fff81164fbd4c785a273581ab756d750739b2e50e6e1d16c9ba2af5dd3ae0c31`.
+
+### When should additional examples change a pick?
+
+**Development only.** Reuse the sealed eight SP partitions. Use regional
+on both sides even when sparse; no always-double (trained on Placement).
+New coverage means d fell from ≥10 to <10 px. The 31k group averaged
+26.75 extra hits per 220.625 newly covered games; the 30.5k group
+19.375 per 186.5. Even in already covered games there were 9.75 and
+21 additional hits. Restricting changes there to ≥25% closer examples
+gave +5.625 and +9.875 instead; restricting to moves under the .8-IoU
+center tolerance gave +6 and +2.375. A closer example helps, but those
+simple filters leave wins behind. These deltas compare geometric controls,
+not replacing always-double. Receipt
+`8e7db3d50dddb759a9e5a42d6b0a8d980f27114d4f82712ec7a0a4e7e06fa9d1`.
+
+For previously supported rows only, compare the two picks by a weighted
+mean of sigmoid votes for their proximity to earlier sites, vectors and
+midpoints (width .035 of travel, equal transports). Soft vote margin =
+expanded minus original. Primary: exclude every one of the two libraries'
+12 late and 12 parent neighbors, then take the closest 12 remaining by
+late distance. Those examples can still contribute to the regional prior.
+Compare to reversing the vote. Average hits across eight repeats, not
+independent events:
+
+| Regional decision | 31k (mean n=1,324.625) | 30.5k (mean n=1,026.5) |
+|---|---:|---:|
+| Original library | 451.375 | 314.875 |
+| Expanded | 461.125 | 335.875 |
+| Exclude all local nominations | 458.125 | 330.500 |
+| Reverse that vote | 454.375 | 320.250 |
+| Nearest 12 including nominators | 466.750 | 338.125 |
+| Exclude the two sets of 3 main nominators | 464.750 | 332.250 |
+| Same exclusion, revert only below −.05 | 466.250 | 339.375 |
+
+Reject the primary. The last secondary rule gained/lost 18/12.875 and
+13.75/10.25, with mean IoU .59222 → .59670 and .57761 → .57972.
+It improved first hits on 7/8 and 6/8 repetitions. The broader local
+votes overlap; this is a hypothesis chosen after comparison, not proof.
+[Credit](#credit). Receipt
+`4c0b88850cf8ee3af0f75c10cc75a681b3d0184db6639ca98bf9903d328ba87b`.
+
+**Source review.** [Bohedata](https://www.bohedata.site/) lists its
+source as Apex Legends Status. [ApexMapViewer](https://www.apexmapviewer.com/)
+describes ALGS/Overstat sources and keyed API access. These may overlap
+existing archives. No verified unexposed event roster, IDs, projection
+or authorized staged intake from either one. No games enrolled.
+
+**Historical replay design.** Apply the −.05 rule unchanged to originally
+supported larger SP only. Primary comparator: expanded regional under
+the same 10 px guard. Record zero cutoff, inclusion and strict exclusion as
+controls. Repeat spent Timing panels separately. 225 tests passed.
+Prediction digest: `d9e00eb734b46c8872fa56be2208760629b484cf60d565bfc0cc48bd92b6203c`.
