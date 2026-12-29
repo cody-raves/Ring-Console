@@ -2212,3 +2212,36 @@ for supported large profiles (d < 10 px). Same small and sparse fallback.
 Secondary: scaled, reversed, shared and regional wide. Same games,
 qualifications and [credit](genesis-timing-01.md#sources-credits-and-exclusions).
 Forecasts `656d2641968cbde986f6da7b34cad2b1e545c4c35447692183f775794044aee3`.
+
+### Vote width replay and provenance check
+
+Historical only. Reproduced all earlier control calls and counts. No
+reason to change the selector: no panel gained hits and all three lost
+mean overlap. Do not retune on these panels.
+
+| [Timing](genesis-timing-01.md#sources-credits-and-exclusions) | Frozen always | Eight → wide | Gained / lost | Mean IoU | 45 kept |
+|---|---:|---:|---:|---:|---:|
+| Bank / 155 | 21 | 28 → 28 | 1 / 1 | .45995 → .45972 | 150 |
+| Peer / 42 | 4 | 9 → 8 | 0 / 1 | .51503 → .49635 | 42 |
+| Stress / 225 (R3-exposed) | 22 | 61 → 59 | 1 / 3 | .53722 → .53103 | 217 |
+
+Scaled 28/10/59, reversed 28/8/59, shared 27/8/59, regional wide
+29/10/54. No fresh or internal score. [Research credits](#credit).
+Receipt `735e79299bb6002f375379532973f7980823385c372bd36f8a1ab7a506074809`.
+
+**Future validation, synthetic rehearsal only.** The original intake
+checked historical IDs and openings, but source receipts only within
+the new batch. A synthetic old receipt passed under changed IDs and
+geometry. This does not establish a collision in real data. For any
+future comparison require the additional preflight at intake and again
+before forecast and grade. Before play independently pin a receipt
+inventory covering all prior opening rows and IDs/aliases. After close
+obtain an independently pinned ordered event manifest covering **all**
+games, even excluded games. Abort on incomplete accounting, a historical
+receipt collision or digest drift; never repair by silently omitting
+matches. Keep the original peer vetoes and minimum. Independently
+approve the preflight code and its result before later stages. The
+original route alone is insufficient. A separate custodian must still
+verify completeness, provenance, dates and actual upstream identity.
+No such roster has been enrolled. 244 tests passed.
+Preflight `965410b4b5737097751adc796f20fa7c8aa32d5d14c286311f4ea1a8c7d5c848`.
