@@ -1735,3 +1735,76 @@ large-profile calls of 422. Controls: uniform disk, map distance, full
 movement, shortening with and without re-aiming, location + movement
 and its distance decision. No fresh grade. Report panels separately.
 Forecast receipt `8e4be5530c06c3463357aca2319dc4c06c53e986a795b7d3011b13eb92ac7b74`.
+
+### Regional travel replay · historic only
+
+[Forecast digest](https://github.com/cody-raves/Ring-Console/commit/0bb353e243cb51244026bd76a137e1a7cb75d031)
+published before rereading the old answers. Reproduced baseline, guard
+and earlier location predictions; independent scalar disk check. Primary:
+regional distance with uniform bearings for the extra vote. Same
+[historical panels and credit](genesis-timing-01.md#sources-credits-and-exclusions).
+
+| Panel | Always | Guard → regional | Changes | Gained / lost | Mean IoU | Kept in 45 |
+|---|---:|---:|---:|---:|---:|---:|
+| Bank / 155 | 21 | 28 → 28 | 11 | 0 / 0 | .45879 → .45528 | 150 |
+| Peer / 42 | 4 | 9 → 11 | 5 | 2 / 0 | .47516 → .47595 | 42 |
+| Stress / 225 | 22 | 49 → 52 | 38 | 4 / 1 | .48266 → .49436 | 218 |
+
+The uniform disk control got 28/9/49, the map-wide histogram 28/11/50,
+and full movement 28/7/49. Allowing only shorter regional adjustments
+gave 28/10/49 with or without re-aiming. The primary didn't help bank
+hits and hurt its mean. Small peer sample; stress had prior R3 exposure.
+No pooling, promotion or fresh claim. Receipt
+`e5c5570fedbb0a6b6bb771362e494e82118d754cd54431e19c8bbdeee4e061f4`.
+
+**Source audit:** [Wang et al. §III](https://arxiv.org/html/2612.01565v1#S3)
+describe 3,218 unique historical matches and stage timelines, including
+some incomplete timing. Their [companion study](https://arxiv.org/html/2612.25746v1#S2)
+references the same corpus. No separately verifiable archive of eligible
+events located; no matches enrolled or results consulted from this lead.
+
+### How much travels beyond close examples?
+
+Repeat the earlier connected-group stress at 4/8/16 px joint R3–4
+separation. Keep entire components on the same side of the split.
+Each row averages four divisions of the same 2,742 development games.
+Matched shuffles preserve counts within maps, not geographic separation.
+
+| Gap | Six → regional distance | Mean IoU | Regional / 45 retained | Full extra movement | Location + movement | Matched shuffle, six → regional |
+|---|---:|---:|---:|---:|---:|---:|
+| 4 | 662.5 → 687.25 | .52782 → .52833 | 2,702.5 | 692 | 695.5 | 702.5 → 723.75 |
+| 8 | 479.25 → 488.75 | .47389 → .47326 | 2,696.75 | 508.25 | 513 | 703.75 → 720.25 |
+| 16 | 257.75 → 268.5 | .34800 → .35036 | 2,683.5 | 298.25 | 296.75 | 711.25 → 722.25 |
+
+Regional distance improved hits vs six in all 12 separated splits,
+but its absolute rate fell from 25.06% at 4 px to 9.79% at 16.
+The extra heading information helped more with broad separation.
+No comparison here to always-double, which trained on this archive.
+
+All 24 call files sealed before scoring. The first reporter rejected
+the undefined mean on the empty d <10 stratum at 16 px. A separate
+reader checked all seals, group assignments and previous control counts
+and recorded the unavailable mean as null without changing predictions.
+Receipt `e5c01244245d90603542719552a1603c4de525edf0419fec961eaf09be14a77b`.
+
+**Is history informative for distance?** On the eight ordinary repeated
+partitions, fit 96 extremely randomized trees per training fold, minimum
+leaf 24. Targets are exact fractions of uniform headings reaching .8 IoU
+at each of the nine distances. Add the square root of predicted fractions
+(2% training mean, +1e−6 before the root) as a multiplier on six scores.
+As a control, permute the past movement features together in each map
+and 50 px radial band, training only. Six remains unshuffled in every arm.
+
+| Extra predictors | Mean first hits | Mean IoU | Coverage MSE, lower better |
+|---|---:|---:|---:|
+| Map and R4 radius from panel center | 734 | .53721 | .004894 |
+| Also R4 coordinates | 731.125 | .53802 | .004892 |
+| Also R3→4 movement | 734.125 | .53858 | .004883 |
+| All preceding movements | 733.25 | .53784 | .004871 |
+| Shuffled preceding movements | 733 | .53750 | .004908 |
+
+All movements beat the shuffled coverage error in 8/8 but the first-hit
+count in only 2/8. The simpler regional distance adjustment got 733.5.
+The incremental information did not buy reliable selection gains.
+No fresh or internal evaluation. 213 tests passed. [Credit](#credit).
+Receipt `f1a4fc84a5d10877cd63cd5f7ca61cdbd192a446e4102d8de5ab84ba0a73d151`.
