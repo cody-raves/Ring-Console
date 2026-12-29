@@ -3,6 +3,55 @@
 Research only. Window: Dec 28, 2026 21:39:42 to Dec 29 05:39:42 UTC at
 the latest. No edits to deployed predictors, prior models or scores.
 
+### Run report · historical data only
+
+**The 20% first-pick milestone is unverified.** No independent fresh
+batch qualified. There was no one-shot grade, promotion or change to
+the existing models, live application or blind results. The binding
+constraint is choosing one R5 center, not finding a good one among 513.
+
+| Historical comparison from measured R1–4 | First ≥.80 IoU | Mean IoU | First ≤20 m | Any three ≤20 m | Hit in 45 |
+|---|---:|---:|---:|---:|---:|
+| 937 · frozen always-double | 10.99% | .4353 | 27.64% | — | — |
+| 937 · compact site + one-step area backups | 15.23% | .5005 | 32.59% | 65.42% | 98.69% |
+| 7,083 · grouped direct strict | 14.90% | .4294 | 32.61% | 63.54% | 98.14% |
+| 7,083 · grouped near × conditional | 15.05% | .4310 | 33.25% | 63.65% | 98.16% |
+
+Compare rows **within each pair**. Dashes are omitted comparisons,
+not misses. “Site” is a research model of ending locations, not the
+deployed website. The balanced 45 and the three spots are separate
+outputs. [Faxer07's distance convention and data credits](#three-spots-from-ring-2):
+20 m after R4 is wider than the roughly 8.88 m allowed for .80 IoU
+with equal 50.8 m circles. Both scores matter; they are not interchangeable.
+
+- **937 games, eight splits:** 103 strict hits versus 134–152, averaging
+  142.75. On average 82 misses became hits and 42.25 hits became misses:
+  +4.24 percentage points (38.6% relative). The same first picks reduced
+  average center error from 36.46 to 29.96 nominal meters. At 20 m the
+  baseline hit 259 vs 298–311 on each split. Of the 937, 78 were strict hits on
+  all eight splits, 127 on some and 732 on none. These are repeated
+  measurements of the same games.
+- **7,083 games, four grouped splits:** the two-step rule scored
+  1,056–1,082 strict hits. 346 games were hits on all four splits,
+  1,607 on some and 5,130 on none. Its 26.22% on random splits dropped
+  to 15.05% when similar paths stayed together. The gain over direct
+  ranking was small and inconsistent. No clean always-double comparison
+  on this training history.
+- **Decision:** keep separate precision and three-spot scores. A
+  [small turn](#hindsight-what-could-a-small-turn-fix) could have fixed
+  many near misses in hindsight, but learning the turn rescued only
+  4.5 net hits per 7,083 on average and lowered mean IoU. Reject that
+  change. Next step: [independently held R5 outcomes](#independent-r5-comparison)
+  with a registered comparison before the answers are released.
+
+Closing audit: 356 tests passed. Verified 159 prior result digests and
+the linked checkpoint indexes 04–39. Recomputed strict outcomes and
+shortlist retention for both highlighted research rules from saved
+picks, including grouped distance counts. No new fit or enrollment.
+Audit receipt `56714fad49e3814ba53bbbd51a0e191e580131ebce4a16d724c866e93cdee928`.
+
+### Original objective
+
 **Goal:** on independently screened, previously unused games, make one
 R5 call from the measured R1–4. At least 20% of all games must reach
 disk intersection over union ≥ 0.80 on that first call. Compare against
