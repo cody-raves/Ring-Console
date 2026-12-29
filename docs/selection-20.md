@@ -3014,3 +3014,53 @@ Receipt `6be34f3491a504f5438b980caf83b132db0a71052c516fbae73995b78b0ee19f`.
 Initial pair audit reused key 2-1 for first and three, retaining only
 the latter there. Recomputed with rank-specific keys from the same
 sealed calls. Range audit `ebc7349984e21f6f0f81e0c6324e32d91fe12f33c5e53fd58be60a09d2bceb6c`.
+
+### Can we pick the two backups together?
+
+Keep the strict one-step first pick. Compare the existing greedy
+additions with the pair maximizing **joint** 20 m coverage of the same
+estimated endpoint mass. Require ≥30 m between all three spots.
+Remove mass served by first, sort remaining single-spot gains, skip
+pairs when their sum cannot beat the incumbent, subtract mass in the
+intersection and rank the two backups by solo contribution. Compare
+to exhaustive search on four synthetic distributions with and without
+a half-weight extra strict objective. Reproduce all earlier reference
+menus exactly. Same [historical protocol and credit](#three-spots-from-ring-2).
+
+Grouped, any three 63.62 → 63.86% (+16, +19, +20, +12 hits across
+four repeats; 111.50 rescued, 94.75 lost on average). ED +.63,
+WE +.62, SP −.21 points; the first **two** got worse on all three
+maps on average. Random 78.78 → 79.11%. Using the distance lead
+instead: grouped 63.78 → 63.83%. Adding the half-weight bonus to
+the strict-lead pair: 63.37% at 20 m. No consistent advantage.
+The first pick is identical by construction.
+
+Forecasts `ef97a847bcb8371848865d736985b58ea279acf8b30d47de526bba1c8062c6fa`.
+Receipt `5479c9333e72a0f1a7a57c848217dd6bc96c8a4fc1091475c287e00178b67fbc`.
+Audit `68f7df34ce8ecea540fbfaa3525891d96b8dd5c3c21838e60a276e05cab5a7ba`.
+
+### Does treating possible endings as exact grid points hurt selection?
+
+Keep all 513 **output** centers. Treat each possible ending as spread
+uniformly over its polar cell rather than at its center. For each
+prediction integrate the angular fraction covered by its strict
+tolerance across 256 equal-area radial midpoints in each cell, using
+exact disk fraction for the center prediction. Use this fractional
+matrix H in both the earlier correction and the strict vote. H is
+no longer symmetric; use its transpose for the backward step and
+for exposure. The official match outcome and disk scorer do not change.
+
+Uniform legal-disk check: the old grid credited a center pick with
+3.516% rather than the correct 3.054%. With the new integration all
+513 uniform probabilities are within .000001 absolute of the exact
+circle intersection. But on grouped games one update moved first hits
+14.157 → 14.200% (+0, −4, +16, +0 per repeat), +3 hits per 7,083 on
+average, mean IoU .4270 → .4277. Backups at 20 m: 63.62 → 63.69%.
+Rotating just the final scoring adjustment yielded 14.210%.
+Random first hits 26.22 → 26.12%. Five updates grouped: 14.51 → 14.37%.
+No material selection improvement. Same [data, credits and historical
+limitations](#three-spots-from-ring-2). 313 tests passed.
+
+Forecasts `df61de07e1b7af18d0dbb1b507b52f95dfb257e23bd238863ee6f999a581b307`.
+Receipt `249e36e91860b43bd87af8f50bf8dc1a795ce5ba71aca98cc205aca726a39ba1`.
+Audit `4880f27782dec29b50cd13acd0dab498c602a05191e4fea4887740e237d446a9`.
