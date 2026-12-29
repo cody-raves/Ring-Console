@@ -3126,3 +3126,95 @@ change in selection. No deployment.
 Receipt `0948d7cb860d0e82406de0b595d80e7ec74b44fcf2e273d8eb8b53efede1b940`.
 Transfer seal `f2c7b24095a1ed812ee50d22b522e0abb1f4fa7dedb11264b0b0e342b6d4710f`.
 Receipt `f8184e5210d3c5a7195bc563f3302ab508ff032c984a8ea717f5b81af62009f4`.
+
+### Before any prospective validation
+
+[The protocol](#independent-r5-comparison) requires both provenance
+and stage chronology. The earlier provenance route by itself allowed
+a callback supplying normalized answers without necessarily verifying
+the original stage clocks. In the supplemental offline route the only
+answer callback supplies raw packets. Independently register code,
+predictor, plan, contract and prior inventory; then the manifest,
+accounting and prefix receipts, stage record and distinct salted
+commitments to raw and normalized answers. The published digest bundle
+binds those inputs to the sealed predictions. Recheck provenance,
+reconstruct the prefix, replay the registered predictor and independent
+always-double comparison before requesting the raw answers. A stale
+or mismatched raw R5 consumes the single attempt.
+
+13 new synthetic checks; no enrollment, escrow or new outcome. This
+cannot prove source authenticity or independent timing. A detached
+custodian, permissions, protected single-use register and directory
+remain necessary. It does not extend the current run's time limit.
+Supplemental gate code digest
+`f2adf2b2e2e625e5c267c773ce05ebb07203dd180d6b83bdcb4d382f0be24c7f`.
+
+### Can confidence steer Arbiter's first selection?
+
+[Same 7,083 spent games and credits](#three-spots-from-ring-2).
+Keep the actual prior rings, all 513 candidates, and three-spot
+separation. For each map, hold out fold j; for each training fold k
+rebuild the adviser fields excluding **both** j and k. Never pool
+inner labels across outer splits, maps or repeats. Reproduce outer
+one- and five-step menus. 240 batches, including all six double
+exclusions per map, split and repeat. No later game data or grades
+from the earlier blind tests, no frozen-model changes.
+
+In each training match sample the top 16 by one-step strict mass
+and 48 other candidates uniformly, without looking at outcomes.
+Train 40 boosted trees, seven leaves, learning rate .08, minimum
+60 candidate rows per leaf, L2 8. Score **all 513** at inference.
+Inputs: strict and 20 m mass, five-step strict, Precision, regional
+and late evidence, radius, five advisers, peak and margin over a
+separated rival, closest prefix distance, local support, distance
+to original first and ratio to its mass. Remove the last six for
+the context ablation. The shuffle swaps entire winner vectors
+before sampling; not a significance test. Ties keep first if possible.
+Compare the unrestricted ranker to a switch permitted only below
+the median inner peak. Rebuild backups from the same one-step weights.
+
+| Selector | Grouped strict | Mean IoU | Any three 20 m | Kept in 45 | Random strict |
+|---|---:|---:|---:|---:|---:|
+| Original one-step | 14.16% | .4270 | 63.62% | 97.86% | 26.22% |
+| Arbiter | 14.65% | .4295 | 63.55% | 98.18% | 26.61% |
+| Only below median | 14.21% | .4269 | 63.51% | 98.15% | 26.19% |
+| Without context | 14.90% | .4294 | 63.54% | 98.14% | 26.49% |
+| Require agreement of both rankers to change first | 14.87% | .4289 | 63.56% | 98.00% | 26.73% |
+| Geometric mean of Arbiter and original mass | 14.93% | .4297 | 63.79% | 98.03% | 26.35% |
+| Shuffled training outcomes | 7.37% | .3329 | 61.83% | 97.81% | 11.89% |
+
+Grouped Arbiter switched 64.67% of picks, rescuing 313.75 hits
+and losing 279 per repeat. **Storm Point** provided +54.25 net;
+E-District −17.25 and World's Edge −2.25. SP gained 18/61/56/82
+hits over four repeats while ED lost hits in three of four. WE mean
+fell .0035. Unrestricted learning helped some maps; confidence by
+itself didn't show which replacements were better. No promotion.
+
+Advisers `a27bc2d55d337ac9b56dfd1e574db98531f00438a887ae5336e0c9c00669494e`.
+Forecasts `29594ab4699fff79270b5c0180b72d543fbf6ea005088eef521de99de6429cba`.
+Receipt `c6040a5715a578a84a7cb08a28b46af7be5e37124426f50da4ee6c607161e806`.
+Audit `f227fd753d544b8a08b72251b66a840464756a8aad057d762103e603b265a8b6`.
+
+**Replication on the compact profile.** Use the same eight previous
+stratified partitions of 937 discovery games, rebuilding inner fields
+within each map. The compact archive's saved site control is indexed by
+repeat, match, adviser; an initial shape assertion stopped a wrong-axis
+read before forecasting. Corrected to select the adviser axis. No edits
+to prior forecasts or labels. [Source and measurement credits](#credit).
+
+| First policy | Hits / 937, repeat average | Mean IoU |
+|---|---:|---:|
+| Frozen always-double | 103 | .4353 |
+| Earlier compact site | 142.75 | .5005 |
+| Map-local one-step | 97.75 | .4260 |
+| Arbiter | 111 | .4573 |
+| Without context | 116 | .4617 |
+| Agreement | 103.5 | .4381 |
+
+Arbiter vs frozen: 77.875 rescues, 69.875 losses on average,
+ahead on six of eight splits. It lost to compact site on **all eight**.
+The 45 balanced slots retained 918.875/937 on average for Arbiter.
+No independent cohort or inference from rerunning the same matches.
+336 tests passed.
+Forecasts `27873cc115457f8a1a4d8af490850a215cdcbf9f39ab32dca9b013ac4074a347`.
+Receipt `c0b637a564a5bdd0688a56ee5f737d6efd90d3cd50f64efb47bc7bb6b87d12af`.
