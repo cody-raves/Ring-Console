@@ -2508,3 +2508,55 @@ matching every pick in the 13 previously complete batches.
 `34f632c145d40782c4d3959e9ecf88ebf1d4bc2f24a94634a9aa9ba3dbda734d`.
 Forecasts `ea4b03e8588881c259adfd757fdb5d4d13fbb7492f0c4fa1e6b942d3342b519e`.
 Receipt `935f3b2a98c7b21e101949f7bbcebccb3e0c73ec67192adc72f3012ca7765f97`.
+
+### Opening similarity, archived map evidence and override cost
+
+Same nested split, three distinct nominations, unchanged first pick
+and [credits](#credit) as above. Independent hypothesis; credit
+[Faxer07](https://github.com/Faxer07/Ring-PredictV1-Apex) for inspiration.
+These are **not** measurements of that tool. No new holdout or deployment.
+
+Each training R5 center that fits within the query R4 contributes
+according to R1 and R2 center similarity. Use Gaussian weights of
+width .35 and .15 on RMS center offsets normalized by query ring
+radii. Count exact, smoothed and strongest votes near each nominee.
+Add static obstruction clearance, signed archived ALS exclusion and
+ending-circle margins, three area fractions within the hit tolerance
+and opening interactions. These are hints, not known game rules.
+Controls shift map evidence 65 panel units east or disrupt the opening
+association by permuting training R1–2 pairs. No query R5 in fitting.
+
+A separate ridge regression (λ=12, inputs and IoUs centered within
+each training game) predicts relative overlap. **Guard** lets the
+combined ranker override only with a predicted overlap at least as high
+as the original first choice; a different alternate can still win.
+
+| First ≥.80 (%) | Original | Prior Arbiter | +Opening | +Map | Both | Both + guard | Guarded mean vs original |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| WE random | 18.09 | 18.59 | 18.34 | 18.65 | 18.39 | 18.65 | +.00278 |
+| WE grouped | 11.00 | 12.18 | 12.09 | 12.18 | 12.21 | 11.65 | +.00819 |
+| SP 31k random | 33.32 | 33.88 | 33.72 | 33.84 | 33.78 | 33.49 | +.00211 |
+| SP 31k grouped | 16.67 | 16.94 | 16.89 | 16.90 | 16.75 | 17.09 | +.00931 |
+| SP 30.5k random | 31.44 | 32.01 | 32.17 | 32.01 | 32.03 | 31.84 | +.00410 |
+| SP 30.5k grouped | 17.61 | 18.18 | 18.06 | 18.51 | 18.32 | 18.09 | +.00369 |
+
+The combined unguarded ranker lost to shuffled openings on five
+of six averages. This tests incremental value for choosing among
+three **after** using R3–4, not whether R1–2 can predict broad areas.
+The guard improved mean IoU vs the original in all six averages, and
+reduced losses >.20 IoU vs uniformly accepting the same number of
+unguarded overrides in expectation. Example, grouped SP 31k: 129
+large losses vs 149.79 expected, 164 large gains vs 150.02. Compared
+to the unrestricted combined model, the guard cost 5.25 first hits
+on random SP 31k but gained 6.25 grouped. First hits beat the original
+by only 0.17–0.65 points on average. Repetitions share games.
+Retention in 45 ≥97.20%. No fresh first-pick claim. 271 tests passed.
+
+Source audit: [VESA scrim history](https://huggingface.co/datasets/VESA-apex/apex-scrims/commits/main)
+and [documentation](https://huggingface.co/datasets/VESA-apex/apex-scrims/blob/main/README.md)
+do not certify complete stationary R1–5, registration, disjoint games
+or independent custody. Not enrolled or graded.
+
+Forecasts `1e889aa93458dab503f47b3ea43dfac3d1dc8530ad73bf703a9df785d398263d`.
+Receipt `14162c237377ffd99b5e7be14e423e19d4b5a9c86a13eb5bf94d0dc5329e250f`.
+Switch diagnostics `220d67247a8709b55574642964438300a7854470d164900b6c6ae53c7cc41c72`.
