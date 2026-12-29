@@ -1850,3 +1850,29 @@ Regional increased mean IoU from .3951 to .4061, .4828 to .4866 and
 98.70%, 99.70% to 97.62% and 97.00% to 96.89%. These are **unguarded**
 historical controls, not replacement calls or validation. 216 tests passed.
 Receipt `b4c7510eb1dbc07c536e1ea61651942b5f94ad6c1021ac63f65e3905f9711121`.
+
+### Storm Point · does the R1 schedule matter?
+
+Use the 1,849 Placement SP histories above and 1,448 spent openings
+with R1 30,500 instead of 31,000 but identical R2–5 sizes. Re-read the
+corrected [Contrast](contrast-64-01.md) (800), [Preferences](genesis-preferences-01.md)
+(400) and [Diverse](genesis-diverse-01.md) (248) intakes against all
+three published receipt chains. No old predictors, no held-back records
+beyond the games *already graded* in those three studies.
+[Credit](#credit): Placement.gg via akilatrades, Overstat, ALS, ALGS,
+Eastiro registration; reverse-geometry motivation from Faxer07.
+
+Use eight repeated stratified four-fold partitions. Every development
+game is forecast out of fold by six and regional-radius using three
+equal-sized libraries: 1,086 from the first schedule, 1,086 from the
+second, and 543 each. Also compare the entire 31k training fold complement
+to adding all eligible 30.5k training games. Score separately on the two
+development groups. Secondary diagnostic: SP peer (36) and stress (217)
+from spent Timing, never used to train. No fallback, hidden adviser,
+deployment, or fresh or internal grade. No selecting the best partition.
+A schedule difference can reflect era or population; it is not an intervention.
+
+Plan: `81fd32b47389b6c057ffe9e7287e071bb9b364d7e84a1ff9a8fbbea5bed34c12`.
+Scorer: `6d0b0728a2f117fdbbfb8b33146c52795f24be7c400b7847aca92dc9b3f6cced`.
+Verifier: `fde05eb22b8d003a0a27d994933eb20afcf3a51e04066755f9b361c9d58587f1`.
+Eight-part prediction seal: `b0dd3a1518de4090455d5a8e84cf93753a5e4ac7c351167ca85e1ed764e90410`.
