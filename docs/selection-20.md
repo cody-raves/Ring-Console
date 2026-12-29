@@ -1900,3 +1900,12 @@ Independent check: 160 training libraries, 142,000 nearest-example distances
 and 1,280 sampled picks reconstructed. Second disk calculation agreed;
 219 tests passed. Receipt
 `3b05083033bd8fce438bfa31813b32b4aed735405b3bfa86a44f29efc2273d02`.
+
+**Follow-up forecast seal.** Repeat the archived Timing replay with
+the original 10 px guard. Change only larger SP, using all 3,297 library
+games. Reproduce previous six and regional calls first. Compare with
+each corresponding smaller library, and with always-double. Split the
+change into replacement where already supported vs replacing fallback
+only where the extra examples bring a query below 10 px. Same three
+spent panels separately; no change to the frozen reference.
+`5bccaecb700ea42e4753874b9f11327b1a92e2c29cc77a96f60adc0ea179f293`.
