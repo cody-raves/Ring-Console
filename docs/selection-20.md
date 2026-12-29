@@ -1493,3 +1493,44 @@ Only the 243 supported larger-profile cases can change. Primary:
 location-only addition vs guarded reference. Compare six, late and
 combined, and retain local paths as a diagnostic. No fresh grade.
 `37d290e8e22e64116b51d7bba9037c50111b03264bb9f60fe0359434aa3be999`.
+
+### Supported replay, separated paths and a sparse challenge
+
+[Pre-grade receipt](https://github.com/cody-raves/Ring-Console/commit/c5fd9aa250e5585cae7b7e9bdece6d7c384056ca).
+Rerunning from the measured prefixes reproduced calls, old results and
+the control on each spent Timing panel. Only d <10 larger-profile calls
+can change. The location adjustment multiplies the six-way vote by
+the square root of local opportunity-adjusted probability within 80%
+hit tolerance. No path-conditioned vote in this primary comparison.
+
+| Panel | Always | Guarded → location | Changes | Gains / losses | Mean IoU | Kept in 45 |
+|---|---:|---:|---:|---:|---:|---:|
+| Bank / 155 | 21 | 28 → 28 | 12 | 0 / 0 | .45879 → .45896 | 150 |
+| Peers / 42 | 4 | 9 → 8 | 15 | 2 / 3 | .47516 → .45804 | 42 |
+| Stress / 225 | 22 | 49 → 50 | 57 | 4 / 3 | .48266 → .49560 | 216 |
+
+No consistent benefit. Adding path-conditioned votes gave 29, 7 and 48.
+`e8d22b9f8740004d21042b47ce42e3c51275eef39e8496bb562cfa8ad176528e`.
+
+**Larger development only.** Reproduce the previous group partitions,
+keeping entire components of nearby R3–R4 pairs together. Average over
+four splits each, 2,742 queries per split. No pre-trained comparator
+on this data. Matched random partitions preserve map/fold counts.
+
+| Separation | Six | Late | Combined | Location | Six → location mean IoU | Random six → location |
+|---|---:|---:|---:|---:|---:|---:|
+| 4 px | 662.50 | 681 | 684.25 | 695.50 | .52782 → .53316 | 702.50 → 729.75 |
+| 8 px | 479.25 | 491.25 | 486 | 513 | .47389 → .48292 | 703.75 → 726.75 |
+| 16 px | 257.75 | 270.75 | 268.50 | 296.75 | .34800 → .37304 | 711.25 → 738 |
+
+Location improved on six in 12/12 grouped splits but only reached
+10.82% at 16 px. This is a historical stress diagnostic, not a fresh
+win or evidence of transfer. 166 tests passed.
+`ed26f97a2f66306812cb3fd49ca1a8187f8bda2bbb1db9dcb34aa6639f46b784`.
+
+**Sparse challenge seal.** Keep all supported and smaller calls.
+Test the very same location adjustment against the current fallback
+on the other 159 larger cases with d ≥10 in the same 422 Timing games.
+Compare unrestricted six, path-conditioned and pressure/location alone
+diagnostically. No threshold changes. No evaluation on fresh cases.
+`6e6d9ce6e7d10eb620ee2332d2b64f19aaf8948cf8105f0b964a9e4478eccb52`.
