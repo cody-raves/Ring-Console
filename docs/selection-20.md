@@ -1631,3 +1631,63 @@ Neither verifies the external provenance or publication time of a
 future event roster. No new enrollment, internal check or fresh grade.
 Historical replay receipt
 `89706ee885110bcef80874a1207013364aab06f2b4904860322f34e3b745d604`.
+
+### Do 64 headings at the chosen distance rescue more games?
+
+Larger historical profile, 2,742 games. Within each of four outer
+folds, fit the chooser using predictions for the other three folds,
+each made from just the two remaining folds. Keep the six-vote
+distance and compare its 64 headings (stays locked). Optimize the
+log of the total softmax probability on any winning heading, with
+a .002 offset and ridge 100. No current game's outcome in its fit.
+Same [sources and credit](#credit).
+
+| First hits per split | Original | Eight repartitions, mean | Beats six |
+|---|---:|---:|---:|
+| Six | 708 | 710.375 | — |
+| Reweight adviser scores | 712 | 715.875 | 6/8 |
+| Add peer features | 715 | 705.25 | 2/8 |
+| Add motion instead | 701 | 714.375 | 3/8 |
+| Both (primary) | 718 | 707.75 | 3/8 |
+| Both, half adjustment | 712 | 713.75 | 6/8 |
+| Both, 1.25× margin | 720 | 712.75 | 7/8 |
+| Randomly rotated training answers | 203 | 224.25 | 0/8 |
+
+Primary **reject**: 87 rescues vs 89.625 lost, mean IoU .53747 →
+.53796, balanced 45 retained 2,700.5 → 2,703.375. The gain on the
+original partition didn't repeat. No model change or fresh grade.
+Receipt `6d7b5e909b258886269cda2f431f0f8f9634310e4e224ec540cffe32d3a2fa15`.
+
+### Correction: what did the “location” term actually add?
+
+The earlier 735 vs 710.375 result included **two** signals. Reproduce
+both sets of calls exactly, add the regional movement distribution
+alone, then weight it by the square root of the observed / expected
+ending densities with a +1 smoothing count. Integrate over each hit
+window and multiply the original six scores by the square root of the
+resulting mass. The original six already include a pressure adviser.
+
+| Historical first pick on 2,742 | Mean hits | Mean IoU | Retained in 45 |
+|---|---:|---:|---:|
+| Six unchanged | 710.375 | .53747 | 2,700.5 |
+| Extra movement | 727.375 | .53809 | 2,710.125 |
+| Site ratio alone within movement-weighted windows | 708.25 | .53839 | 2,701.75 |
+| Both | 735 | .54055 | 2,708.75 |
+| Both, adjust heading at original distance | 716.5 | .53962 | 2,701.875 |
+| Both, take adjusted distance, original best heading there | 733.25 | .53889 | 2,707.5 |
+
+Site after movement: 20.25 rescues vs 12.625 losses, positive in
+8/8 repeats. Shifting the map lookup 65 px east/west gives 727.625 /
+726.25; reversing the ratio gives 718.75. The last row changes only
+the distance decision, but uses the full joint score to do so.
+Neither adjustment isolates a physical rule.
+
+**Separate libraries.** Use two folds for six and the extra movement
+model and one equal-sized map-matched library for site estimates.
+Six 624.25 → extra movement 650.75 → both 655.375 (shared) or
+656.25 (disjoint). Difference fluctuated from −15 to +18, positive
+in 4/8 repeats; disjoint also uses more unique training games.
+No consistent independent-library advantage. Same games as above,
+not eight independent samples; no new enrollment. 206 tests passed.
+[Sources and credit](#credit). No changes to models or blind records.
+Receipt `5a4658841d746eae24b77572ab1306af580f78e931d700f0738b201356efe6ba`.
