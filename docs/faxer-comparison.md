@@ -47,3 +47,15 @@ This measures **detector coverage, not forecast accuracy**. From the same two fu
 The new reader checks landmarks and the shared R4 boundary, tries the existing detector, then looks for newly visible pale stroke and fill using aligned HUD4/HUD5 pixels. It tests independent subsets of the edge and rejects competing or poorly supported circles. Changes include screenshot registration as well as clutter handling.
 
 All ten previously measured rims agreed within 0.4 panel pixels in center distance and radius on the 1,355-pixel map. Those references are cross-checks, not server truth. The additional Storm Point result is provisional, corroborated by a backup. A heavily obscured World's Edge rim and one Storm Point backup remained unreadable. This small retrospective check does not change any live eligibility or production settings.
+
+## 2026-12-29 · One sequential E-District comparison
+
+Two next-ring calls from one clipboard sequence, **outside the formal blind series**. Local prediction files preceded the corresponding reveal files, but there is no independent timestamp, and the player did not receive the R3 lock before providing the reveal. These calls are separate from the 580-path replay. Faxer here means our projection of the V2 ending spot onto the target ring. The hybrid selects the upgraded method on both stages.
+
+| Target | Original | Faxer projection | Upgraded | Hybrid |
+|---|---:|---:|---:|---:|
+| R3 | 84.45% | 85.75% | 93.17% | 93.17% |
+| R4 | 32.14% | 39.34% | 24.72% | 24.72% |
+| Mean IoU | 58.29% | 62.54% | 58.94% | 58.94% |
+
+The hybrid was closest on R3 but projected southeast while R4 moved northwest. The observed R4 boundary was measurable. As input to R5, however, that frame triggered the possible-scan check near a stack of markers. That does not establish a scan. R5 is excluded from this comparison. Two related calls do not establish a general ranking.
