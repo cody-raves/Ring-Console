@@ -2129,3 +2129,25 @@ did any of 12 reach .80? Also report the first one and first three.
 This is a **hindsight availability check**, not the ceiling of the
 full grid or a new selector. Assignment and proposals:
 `9415ff370851a0a40eadcf0c1f6537a3839b0da22fb53de85a0370735d64e6c0`.
+
+**Matched availability.** Within each map sum successes over matched
+appearances and divide by the number of those appearances, keeping the
+two sides paired. Eight reuses, not eight new samples. Entries are bank
+vs held development percentages. Sample sizes are averages per repeat.
+
+| Map | Matched | First | Any of three | Any of twelve |
+|---|---:|---:|---:|---:|
+| WE | 46.375 / 59 | 8.63 vs 11.32 | 15.36 vs 20.75 | 31.00 vs 37.47 |
+| WE stricter | 34 / 59 | 8.82 vs 12.13 | 17.28 vs 23.16 | 33.46 vs 43.75 |
+| SP | 64.5 / 76 | 18.02 vs 18.41 | 27.13 vs 34.11 | 52.71 vs 53.10 |
+| SP stricter | 52.125 / 76 | 19.18 vs 21.82 | 29.98 vs 37.41 | 56.35 vs 57.55 |
+
+Mean nearest distances were 22.60 vs 22.03 px on WE and 14.09 vs 13.44
+on SP. All 59 WE and 76 SP bank games (including unmatched) averaged
+15.5 and 37.375 hindsight hits among 12. The WE primary shortfall was
+present across all eight splits. On SP, hits appeared later in the list,
+but by 12 the matched difference was small. This does not establish a
+cause or give a deployable hit rate. The wider 513-site search and
+blended votes can choose outside these twelve. No validation, blind
+or production changes. [Credit](#credit). 229 tests passed. Receipt
+`2997906bb5c014760ade70209ca42b70f40b867e7fc6da333baf033727b57d72`.
