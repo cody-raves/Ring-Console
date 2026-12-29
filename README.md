@@ -18,6 +18,8 @@ are unchanged. [Per-map scores, hit counts and limitations](docs/direction-field
 
 ## Offline research
 
+[Arbiter Guard: when to override Genesis’s three R5 picks](docs/arbiter-guard-01.md)
+
 [Genesis + Arbiter: three distinct R5 predictions within 20 m](docs/genesis-trio-01.md)
 · [Selection 20: first-pick research](docs/selection-20.md)
 
