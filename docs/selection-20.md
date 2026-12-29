@@ -2041,3 +2041,21 @@ rings in an issue. This is a protocol outline, **not** an enrollment.
 Publish aggregates, methods, attribution and receipts only. A comparison
 with another predictor would need its own agreed protocol. See
 [the data and research credits](#credit).
+
+### Is voting too sensitive to three close examples?
+
+Same eight partitions of 1,849 / 1,448 historical Storm Point games,
+with both schedules available in the training folds. **Primary:** within
+the 12 nearest training games by R3–4 distance, choose eight without
+replacement and let the nearest three of those vote. Average raw site,
+midpoint and shift votes across all 495 subsets before normalizing each
+field. Leave the broader votes, cone and regional travel term unchanged.
+For a zero-based third index c, each possible leading triple occurs
+C(11−c, 5) times. Verify against enumerating all subsets directly.
+Secondary comparisons include taking four neighbors directly, dropping
+the nearest and reversing the marginalized weights.
+
+No adviser trained on these games, no fallback or internal or fresh grade.
+[Credits](#credit). Plan `44c60a65b7aa5bbe6d7880da0534509cf93b7d75227be3db12036a4578a1e432`.
+Independent verifier `01fca2da75030a456b461e9e43909a7e58fc2a2e4a13855566bc4d675139db4b`.
+Prediction digest `d2b45b8aa09692208c7f98677fcf53377dc17b6fe15933473e33beb77eea1b87`.
