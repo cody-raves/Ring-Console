@@ -88,3 +88,13 @@ Sequential clipboard comparison, separate from the historical replay and the for
 All three prediction files preceded their respective clipboard reveals. Eight landmarks aligned at each step. The hybrid led the Faxer projection by 18.58 percentage points on R3 and 9.01 on R4. On R5 the frozen hybrid used Faxer's native pick, so they tied by design. The hybrid averaged 9.20 points above Faxer across these three related calls in one match.
 
 On the 1,355-pixel map, the hybrid missed the measured centers by 14.4, 15.7 and 4.3 pixels respectively. The upgraded model alone missed the measured R5 center by about 0.5 pixels, inside the detector's 2-pixel uncertainty. With a measured radius of just 29.7 pixels, treat the R5 percentages as estimates. This one result does not establish which model is better on R5 generally.
+
+## 2026-12-29 · World’s Edge, Monument
+
+Separate sequential clipboard comparison, outside the formal OBS trial. The R3 prediction file preceded the reveal file and eight map landmarks aligned. Faxer here means our projection of V2's ending pick, not a native R3 prediction.
+
+| Target | Original | Faxer projection | Upgraded | Hybrid |
+|---|---:|---:|---:|---:|
+| R3 | 75.08% | 55.63% | 80.26% | 80.26% |
+
+The measured center moved 65.0 pixels west and 12.3 south on the 1,355-pixel map. The shared upgraded and hybrid pick missed the center by 20.7 pixels and led the Faxer projection by 24.63 percentage points on this call.
