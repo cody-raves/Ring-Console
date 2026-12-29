@@ -2560,3 +2560,63 @@ or independent custody. Not enrolled or graded.
 Forecasts `1e889aa93458dab503f47b3ea43dfac3d1dc8530ad73bf703a9df785d398263d`.
 Receipt `14162c237377ffd99b5e7be14e423e19d4b5a9c86a13eb5bf94d0dc5329e250f`.
 Switch diagnostics `220d67247a8709b55574642964438300a7854470d164900b6c6ae53c7cc41c72`.
+
+### Early vs late evidence before choosing three
+
+Historical development only. [Credit](#credit) including archived
+ALS circles and [Faxer07](https://github.com/Faxer07/Ring-PredictV1-Apex)
+for inspiration. Independent weights; no external predictor results.
+Now apply the intervention to **all 513** centers. For each R5 proposal,
+give feasible training endpoints within the hit tolerance a vote of
+exp(−½ × squared opening mismatch / .35²), with the same R1–2
+normalization as above. Add ½ log(1 + vote sum) and .25 times each of
+two area fractions (free, outside exclusions) to the eight-of-twelve
+log score. Use the unchanged separated three procedure. Compare equal
+votes without surfaces (**Count**), and R3–R4 similarity without
+surfaces (**Late**, one R5-radius bandwidth). All use measured R1–4.
+
+| Historical split | Original | Combined | Count | Late | Original 3 | Combined 3 | Keep #1, change backups |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| WE random | 18.09 | 19.18 | 19.32 | 19.09 | 33.73 | 34.74 | 34.60 |
+| WE grouped | 11.00 | 12.82 | 12.85 | 12.63 | 25.53 | 27.27 | 26.79 |
+| SP 31k random | 33.32 | 34.52 | 34.29 | 34.29 | 52.18 | 53.26 | 52.61 |
+| SP 31k grouped | 16.67 | 16.56 | 16.56 | 16.83 | 33.86 | 33.79 | 33.86 |
+| SP 30.5k random | 31.44 | 31.82 | 32.34 | 32.37 | 47.76 | 48.81 | 48.91 |
+| SP 30.5k grouped | 17.61 | 18.27 | 18.46 | 19.01 | 35.51 | 35.84 | 35.53 |
+
+Percentages meeting .80 IoU, averaged over four historical repetitions.
+Combined lost to plain counts in four of six, tied in one and won in
+one. On grouped SP 31k the combined rule rescued 42.75 but lost 44.75;
+mean IoU fell .45206 → .44251. On grouped WE it rescued 27.25 and lost
+11, but replacing opening weights with ones and dropping the mask did
+just as well. **Do not compare to frozen always-double on these 4,190**
+because the training histories overlap. These are internal comparisons.
+273 tests passed. Forecasts
+`e7f4857cbb30a1f871ca11ab1fc29ccd4572c4c7fab2a2762b979dceb6c432ca`.
+Receipt `785ab6e8b39c3c8d4f8921318fe17eca00d39f4bf39842a4a03f3b51712a76d6`.
+
+### Different historical profile: which pick should change?
+
+Repeat the fixed additive intervention on the earlier compact site
+scores from the [eight existing partitions](#how-much-depended-on-our-first-partition)
+of the same 937 spent discovery games. No new split or weight choice.
+[Credits](#credit): BoYanZh, ichang22, ALS and Faxer07.
+Frozen always-double: **103/937 (10.99%)** first, mean IoU .43526.
+Original site: **15.23%** first, .50050 mean. Combined: **14.69%**
+first, .49929 mean, 81 rescues and 46.375 losses vs always-double,
+at least 923/937 retained in 45. **Versus site** it rescued 15.125
+and lost 20.25; worse in seven of eight partitions. Independently
+checked equal-radius lens, paired first hits and retained hits.
+
+| Compact | First before → after | Any three before → after | Change backups only: any three |
+|---|---:|---:|---:|
+| WE 658 | 12.35 → 11.68 | 24.45 → 24.37 | 25.82 |
+| SP 279 | 22.04 → 21.77 | 48.25 → 47.36 | 47.98 |
+| All 937 | 15.23 → 14.69 | 31.54 → 31.22 | 32.42 |
+
+Changing backups only added 11, 3, 7, 5, 15, 5, 7 and 13 hits among
+three, driven by WE. This is **not** a first-pick improvement. Reusing
+matches makes these counts dependent. Not fresh confirmation; no adoption.
+Compact forecasts
+`1eebb999c2f9505d9184b57effcb245b2d7d4023b0116785e9a4492c99ea5621`.
+Compact receipt `73570e3753baf55acfb14c03eb8bde59a0480a669d5bb51e9b25c3b6bcf55ccb`.
