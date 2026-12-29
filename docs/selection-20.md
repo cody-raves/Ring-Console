@@ -1284,3 +1284,15 @@ Next: on already scored Short Pull and Timing, replay opposite-side
 as primary, same-side and subtraction as controls. No changes to
 the 402 larger profiles. No promotion or fresh claim.
 Forecast digest `00d603a02d53eafa854b8eecc89f0bc620c4783f816aef7adfc1a0229296dfd3`.
+
+### Signed-turn replay · do not adopt
+
+[Published before regrading](https://github.com/cody-raves/Ring-Console/commit/e6414437df5a36161b840278613382462dd0a7c9).
+The opposite-side rule changed 56 of 203 Short picks (97 eligible):
+**two gains, four losses**. First hits fell 36 → 34, even as mean
+IoU increased 50.21% → 50.37%. Retained 201 in 45. Same-side had
+33 hits, subtraction 34. Four Bank switches under the primary,
+28 hits unchanged; other routes identical. No further signed-turn
+weight tuning. All 132 current research tests passed. The internal
+245 and fresh validation remain unopened. Keep the reference.
+Receipt `67d2ba3bee5fa316d8b88ce9cd6de282963de448e82818d43e2946cc87aa99a5`.
