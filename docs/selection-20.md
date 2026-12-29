@@ -2181,3 +2181,34 @@ variants kept over 98% in 45. Do not promote or spend another transfer
 replay on these changes. Historical only; 233 tests passed.
 Forecast `ce72b678bfc6b2bbc215e4b071a7aedd2e812221397537c1a6ea4a67a55c61dd`.
 Receipt `df5412df8862cb0f56672c072fa4a082669997c4e26a1f318172602fefdf96e2`.
+
+### How precise should a neighbor vote be?
+
+Large historical development partitions only. Previous local sigmoid
+width .035, normalized by R5 radius. Change the three local fields only.
+Primary: use sqrt(.035² + (d / (5 × radius))²), capped at .14, with
+each neighbor's total vote integral in the plane kept constant. Negative
+control: reverse the widths within ranks 1–3 and separately within 4–7.
+Fixed wide: .070 for all local votes. Shared: use the second neighbor's
+width for the group. Other fields and regional factor unchanged.
+[Sources and credit](#credit). The 237 tests include numerical checks
+of that integral. First-pick hits averaged across eight reuses:
+
+| Group | Eight | Scaled | Reversed | Fixed wide | Shared | Wide gains / losses | Mean IoU before → wide |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| WE / 893 | 161.875 | 163.625 | 166.625 | 164.875 | 164.625 | 13.75 / 10.75 | .48058 → .48307 |
+| SP / 1,849 | 621 | 626.375 | 618.25 | 628.875 | 630.25 | 31.75 / 23.875 | .58605 → .58968 |
+| SP / 1,448 | 453.625 | 454.625 | 452 | 457.5 | 458.25 | 20.625 / 16.75 | .57155 → .57490 |
+
+Fixed wide helped in 7/8, 7/8 and 6/8; 45-site retention 878.75,
+1828.75, 1432.5. The simpler regional control also improved with .070
+(161.75 → 166.125, 605 → 612.375, 441.625 → 446.5). The primary scaled
+width has not shown why distance would be the cause.
+Forecast `e5f3400901d96d7224b7f090487c2c951f321ea68cf61c51f6a77764bafe931a`.
+Receipt `dfc4e90b9f7f2ba4456abc077df6b5667429d4262e381dbb14f80b6e19ba0d52`.
+
+**Spent Timing replay.** Post-hoc comparison: eight vs eight fixed wide
+for supported large profiles (d < 10 px). Same small and sparse fallback.
+Secondary: scaled, reversed, shared and regional wide. Same games,
+qualifications and [credit](genesis-timing-01.md#sources-credits-and-exclusions).
+Forecasts `656d2641968cbde986f6da7b34cad2b1e545c4c35447692183f775794044aee3`.
