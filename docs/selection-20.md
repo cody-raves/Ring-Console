@@ -1876,3 +1876,27 @@ Plan: `81fd32b47389b6c057ffe9e7287e071bb9b364d7e84a1ff9a8fbbea5bed34c12`.
 Scorer: `6d0b0728a2f117fdbbfb8b33146c52795f24be7c400b7847aca92dc9b3f6cced`.
 Verifier: `fde05eb22b8d003a0a27d994933eb20afcf3a51e04066755f9b361c9d58587f1`.
 Eight-part prediction seal: `b0dd3a1518de4090455d5a8e84cf93753a5e4ac7c351167ca85e1ed764e90410`.
+
+**Result.** Eight-repeat mean first-hit rates, six / regional, in percent.
+The 1,086 columns compare equally sized libraries. The last two add examples;
+they do not isolate a schedule effect.
+
+| SP tests | 31k · 1086 | 30.5k · 1086 | Mixed · 1086 | All 31k train | Both train |
+|---|---:|---:|---:|---:|---:|
+| 31k / 1,849 | 27.45 / 28.05 | 25.47 / 26.18 | 26.08 / 26.82 | 29.64 / 30.21 | 31.96 / 32.72 |
+| 30.5k / 1,448 | 24.95 / 26.09 | 23.67 / 25.03 | 24.59 / 26.01 | 26.33 / 27.58 | 28.65 / 30.50 |
+| Peer / 36 | 21.53 / 23.61 | 15.97 / 16.67 | 20.14 / 21.53 | 26.74 / 27.43 | 23.96 / 26.04 |
+| Stress / 217 | 18.20 / 19.53 | 19.70 / 20.97 | 19.41 / 20.74 | 18.72 / 19.99 | 22.52 / 24.08 |
+
+No general advantage to matching the starting size: the 30.5k group
+itself did better with the opposite library. Adding examples improved
+both rules on both development groups and stress in all eight partitions,
+but only twice each on peer. For regional, mean IoU changed .5653 → .5799,
+.5423 → .5637, .4932 → .5216 and .5001 → .5159 in row order. Both-library
+45-site retention was 98.75%, 98.46%, 100% and 97.52% respectively.
+Same games across repeats. No claim about always-double, or a fresh win.
+
+Independent check: 160 training libraries, 142,000 nearest-example distances
+and 1,280 sampled picks reconstructed. Second disk calculation agreed;
+219 tests passed. Receipt
+`3b05083033bd8fce438bfa31813b32b4aed735405b3bfa86a44f29efc2273d02`.
