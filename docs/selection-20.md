@@ -1534,3 +1534,26 @@ on the other 159 larger cases with d ≥10 in the same 422 Timing games.
 Compare unrestricted six, path-conditioned and pressure/location alone
 diagnostically. No threshold changes. No evaluation on fresh cases.
 `6e6d9ce6e7d10eb620ee2332d2b64f19aaf8948cf8105f0b964a9e4478eccb52`.
+
+### Sparse fallback result — historical replay only
+
+The [forecast seal](https://github.com/cody-raves/Ring-Console/commit/15af14c8353ddd0cd00b8f130388f97dbeb590bf)
+reproduced before grading. Guarded uses frozen always-double on the sparse
+subset. Only that subset can change; hit, mean and shortlist counts
+cover each entire previously used Timing panel. Gains/losses count
+crossings of 0.80 first-pick disk IoU versus guarded.
+
+| Panel | Sparse / total | Changed | Guarded → location hits | Gained / lost | Mean IoU | Shortlist kept |
+|---|---:|---:|---:|---:|---:|---:|
+| Bank | 96 / 155 | 95 | 28 → 27 | 12 / 13 | .45879 → .43772 | 150 → 153 |
+| Peer | 12 / 42 | 12 | 9 → 10 | 1 / 0 | .47516 → .50362 | 42 → 42 |
+| Stress | 51 / 225 | 48 | 49 → 53 | 7 / 3 | .48266 → .50869 | 217 → 217 |
+
+For reference, unrestricted six / path-adjusted / pressure alone gave
+22 / 23 / 24 hits on Bank, 11 / 11 / 8 on Peer and 50 / 52 / 52 on Stress.
+Location cuts losses compared with six on Bank but still loses a first
+hit and .02108 mean IoU there versus guarded. Keep the fallback. The
+direction of the effect is inconsistent; these are not fresh validation
+matches. No change to frozen methods, blind records or live predictions.
+
+Receipt: `63ad43a7fbcaf3dc4524503d1b8310eb5a5e6bd4c89d5d7feacda33abe112894`.
