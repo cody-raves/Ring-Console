@@ -1808,3 +1808,28 @@ count in only 2/8. The simpler regional distance adjustment got 733.5.
 The incremental information did not buy reliable selection gains.
 No fresh or internal evaluation. 213 tests passed. [Credit](#credit).
 Receipt `f1a4fc84a5d10877cd63cd5f7ca61cdbd192a446e4102d8de5ab84ba0a73d151`.
+
+### Is the comparison fair across historical sources?
+
+On the larger profile only, the 42 peer and 225 stress prefixes share
+the development coordinate spacing and phase and identical R2–4 radii
+on each map. SP R1 differs (403.743 rather than 410.361 px) for 13/36
+peer and 210/217 stress versus 0/1,849 development SP games. All 135 bank
+prefixes instead use a coarser .08270 px grid. Even there, under nearest
+rounding with radii fixed, the weighted R3–4 distance to a development
+example can shift by at most .075 px. This does **not** exclude systematic
+registration differences. Prefix-only receipt
+`3f1bbd515d66654c6dba877ee49ea0550fb507f18b6eff9b7f6ef246301d46d8`.
+
+**Historical diagnostic, before regrade.** Use the same three training
+folds to predict the held development fold and its assigned Timing rows.
+Run unguarded geometric six and regional-radius without fallback. All eight
+repartitions reproduced both original development picks for every game.
+Compare six to development donors on the same map and fold, first all,
+then 12 nearest by log(2 + distance) for training neighbors 1, 3 and 12.
+Sensitivity checks also match R4 position and incoming motion, then vote
+concentration. Match with replacement, no outcome matching. Reuse the
+same 2,742 development and 135/42/225 previously examined Timing games:
+not independent trials, not fresh, no pooling, no selector change.
+[Credit](#credit) and [Timing sources](genesis-timing-01.md#sources-credits-and-exclusions).
+Predictions and donor weights: `3b9b0edc6ecc63fd4b858892ac6e1a9457edfd669d5f3d9856484b81a9c02145`.
