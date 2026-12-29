@@ -3396,3 +3396,98 @@ weights, rotated weights and strict-oriented backups. This is an audit
 of old histories, never a blind grade. [Sources and credits](#credit)
 and [Faxer07's scoring convention](#three-spots-from-ring-2).
 Forecasts `e6635e3887189450351af3a43d221d393a0c62e6f8f18cf2c4ebb4125d7073a5`.
+
+### Same predictions, new scoreboard · retrospective only
+
+[Published menu receipt](https://github.com/cody-raves/Ring-Console/commit/7d63d369c2ca07588fe2d4d4a49467f717f5ec68).
+The equal-radius check stopped on **one** bank record. Its R5 radius
+exceeded R4/2 by 0.5 raw grid unit (0.04135 panel px). No call or
+record changed. A separate diagnostic used both actual radii for IoU,
+rechecked with scalar and vector lens calculations, and used the
+known R4/2 as nominal 50.8 m scale for distances. Scaling by recorded
+R5 instead altered **zero** 20 m classifications across all 513 × 625
+pairs. No claim of absolute in-game calibration. Same [Short Pull](genesis-shortpull-01.md#attribution-and-inputs)
+and [Timing sources and credit](genesis-timing-01.md#sources-credits-and-exclusions).
+
+Counts show **always-double → guarded challenger**. Only the original
+first picks existed at the original evaluation. Newly constructed
+backups are historical diagnostics, not backfilled blind calls.
+
+| Spent group | First ≥.80 IoU | First within 20 m | 20 m rescued/lost | Any three 20 m | First mean error (nominal m) |
+|---|---:|---:|---:|---:|---:|
+| Short Pull, 203 | 27 → 36 | 60 → 69 | 25/16 | 144 → 139 | 36.19 → 29.97 |
+| Bank, 155 | 21 → 28 | 45 → 50 | 12/7 | 106 → 106 | 37.42 → 35.25 |
+| Peer, 42 | 4 → 9 | 7 → 17 | 13/3 | 28 → 29 | 42.86 → 35.61 |
+| Stress, 225 | 22 → 49 | 46 → 92 | 60/14 | 168 → 170 | 41.58 → 34.85 |
+
+The first pick improved on both measures in all four. Gains in
+three-spot coverage were not consistent. With the guard fixed,
+optimizing backups for strict hits instead changed strict any-three
+from 51/37/12/72 to 61/47/17/76 across the four rows, but **reduced**
+20 m any-three to 129/98/27/163. Peer is small; Stress may have R3
+exposure. No pooling, fresh grade or change to existing predictors.
+350 tests passed.
+Diagnostic plan `9e904d425664d5dc2e5950e9127a25a416d3650f12e8897baec423df6c9cd60b`.
+Receipt `ea418a88ca9a7ca09be6ac69242ccb1f596b950defa87bf185b76b69410b18b0`.
+
+### Hindsight: what could a small turn fix?
+
+**Diagnostic only.** Inspect all grid hits, keeping the first choice's
+distance or heading fixed. A zero move has no heading and stays at zero
+for either single-coordinate repair. A nonzero ray may move to zero.
+Allow a small turn of up to four steps (22.5°) each way, or one radial
+step (12.5% of available travel). Same [sources](#credit) and
+[distance conventions](#three-spots-from-ring-2); no predictions
+changed. All 513 grids contained at least one strict hit per game.
+That does not imply we could identify one.
+
+| First ≤20 m but IoU <.80 | Misses | Only angle can fix¹ | Only distance¹ | Either¹ | Neither alone¹ | Small turn possible | One radial step possible |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Compact site, 937 | 162.625 | 106.375 | 16.375 | 14.125 | 25.75 | 99.25 | 22.625 |
+| Grouped one-step, 7,083 | 1,321.25 | 847 | 218.75 | 151.5 | 104 | 988 | 289.5 |
+| Short Pull guard, 203 | 33 | 20 | 3 | 3 | 7 | 21 | 5 |
+| Bank guard, 155 | 22 | 15 | 3 | 1 | 3 | 13 | 3 |
+| Peer guard, 42 | 8 | 5 | 2 | 1 | 0 | 6 | 2 |
+| Stress guard, 225 | 43 | 32 | 6 | 3 | 2 | 34 | 7 |
+
+¹ Unrestricted changes of one coordinate. Last two columns overlap.
+First two rows average the prior eight and four splits respectively.
+Among grouped near misses 74.78% admitted a small angular repair;
+among 4,759 outside 20 m only 257.25 did. Across **all** strict
+misses the same option was available in just 1,245.25/6,080.25.
+We do not know before reveal whether the first pick is near or which
+way to turn. The angular search also has more choices than radial.
+353 tests passed.
+Audit `b87a35b53fb2c464fc5ecdf990e0687fc213563859ea1d9b72064306acb8574a`.
+
+### Can we predict the small turn without the answer?
+
+Reuse the [grouped historical map splits and credits](#how-much-does-the-chosen-radius-change-the-answer)
+and the nested adviser cache, never the hindsight flags. Take the original
+one-step strict angle and its four neighbors each way at the same length.
+Zero stays zero. Estimate the change vs keeping the original, with
+36 boosted trees (7 leaves, .08 rate, minimum 60 rows, L2 8) per map,
+outer fold and repeat. Target: strict hit + .25 × 20 m hit + .25 × IoU.
+Features: strict and 20 m mass, five-step mass, the Precision score and
+seven vote and context inputs, those eleven differences normalized by
+local range, movement length, and absolute step size. Ties keep the
+original when possible. Exclude stays in fitting, include them in scores.
+
+| 7,083 grouped | First ≥.80 | First 20 m | Mean IoU | Strict on random split |
+|---|---:|---:|---:|---:|
+| Keep one-step | 14.16% | 32.81% | .4270 | 26.22% |
+| Learn signed adjustment¹ | 14.22% | 32.32% | .4252 | 26.10% |
+| Train on strict only | 14.05% | 31.97% | .4232 | 26.12% |
+| Train on 20 m only | 13.31% | 32.57% | .4262 | 24.33% |
+| Reverse training outcome columns | 13.93% | 32.22% | .4240 | 25.81% |
+| Shuffle training outcome rows | 13.57% | 32.48% | .4245 | 25.90% |
+
+¹ Learn scores for each of the nine options; no direction sign input.
+3,337.25 changes, 188.25 rescued, 183.75 lost on average. Net −4.25
+ED, −8 WE, +16.75 SP. WE lost hits on every repeat; SP won on every
+repeat but lost mean IoU. At 20 m the first pick lost 34.5 net across
+maps and any three fell to 63.44%. **Reject the correction.** No
+promotion or fresh claim. 356 tests passed.
+Forecasts `01cf4d20f901e632b32a0e1d814e953c96b32e0e58fcbf70a98940538f7aa93d`.
+Receipt `2c6ddc8b86044e10547fe8c06cff6ef2da9032d64a64b42a9c25f6df31f493d5`.
+Paired audit `70abf771727c4118fe38e30308d804ae2463893d2d42a78e235ab24b23d95d3f`.
