@@ -2421,3 +2421,37 @@ and lowered mean IoU on all three grouped profiles. No promotion.
 `4f99e568b7f9703b29ab2401c87fc0ab882fbc859b3db3374d63a9b0ca0ca2cd`.
 Receipt `09db012a2c6e17365dafa7fc2059a4105c419dd944198af06ccaa1fb88999844`.
 Diagnostic `4ebfef818ea7b5ee7155cd3328bb9f7e585bec90a323f38ad4a9a0be8d973d7f`.
+
+### Can less similar paths break a tie on the same side?
+
+Same [credit](#credit), historical data, splits and 3 distinct
+nominations. Keep first unless one of the other nominees on its
+same side of the fitted radial half-plane wins after the site
+multiplier. Count only feasible historical endings **outside** the
+close-path neighborhood (.375 R5 radii in the weighted R3/R4
+metric). A neutral stay may only be replaced by another neutral.
+This removes close matches from the **additional** votes, not the
+original selector. For grouped evaluations there are no close
+training paths by design. Four-repeat averages:
+
+| Profile | Original | Same side, non-close | Rescue / loss | Mean IoU before → after | First-hit deltas, by repeat |
+|---|---:|---:|---:|---:|---|
+| WE random | 18.09% | 18.65% | 10 / 5 | .48201 → .48500 | +5, +6, +4, +5 |
+| WE grouped | 11.00% | 12.07% | 13 / 3.5 | .41951 → .42226 | +9, +12, +7, +10 |
+| SP 31k random | 33.32% | 33.32% | 24.25 / 24.25 | .58687 → .58718 | −5, +2, +4, −1 |
+| SP 31k grouped | 16.67% | 16.59% | 19.5 / 21 | .45206 → .44925 | +5, −8, −6, +3 |
+| SP 30.5k random | 31.44% | 31.70% | 19.5 / 15.75 | .57102 → .57162 | −7, +13, +3, +6 |
+| SP 30.5k grouped | 17.61% | 17.92% | 16.75 / 12.25 | .45824 → .45699 | +5, +5, +9, −1 |
+
+On random WE, same-side voting with **all** examples did slightly
+better (18.81%). Allowing either side but excluding close votes got
+18.67%, vs 18.65% excluding the same number randomly. Removing the
+12 nearest voters instead cut it to 17.97%; rotating the non-close
+votes by 90° gave 17.72%. Single votes per connected group of
+training paths scored 18.56%. Neither distance exclusion nor a new
+underlying mechanism is established. All repeats reuse games; eight
+positive WE differences are not eight independent experiments.
+Minimum retention in 45 for the primary was 97.31%. 262 tests passed.
+No adoption, fresh evaluation or live changes. Forecasts
+`5221a2b9d7db89416a4812beb40d12266db80665cb1eb3c5d420dcdea7877d98`.
+Receipt `1d0ad577bf27d17382271a10515488a4ccea343efb851838fcdfef6c717a4e58`.
