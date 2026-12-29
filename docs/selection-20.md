@@ -2620,3 +2620,54 @@ matches makes these counts dependent. Not fresh confirmation; no adoption.
 Compact forecasts
 `1eebb999c2f9505d9184b57effcb245b2d7d4023b0116785e9a4492c99ea5621`.
 Compact receipt `73570e3753baf55acfb14c03eb8bde59a0480a669d5bb51e9b25c3b6bcf55ccb`.
+
+### Does sparse support justify smaller votes?
+
+[Credit](#credit) and the same historical, not chronological, splits.
+Restrict the extra vote to feasible R5 endings. For late distance d
+(weighted R3–4 path distance in R5-radius units) set w = exp(−d²/2),
+s = sum of w. Blur each .80 hit boundary by a normal CDF with width
+.015 + .06/(1+s), then multiply ½ log(1 + weighted votes) by s/(s+3)
+and add to the original log score. **Count** instead uses uniform hard
+votes; **Late** uses hard votes weighted by w. Same grid and separated
+top three. The gate control vetoes first choices with lower estimated
+IoU than original, using weighted endpoint overlaps plus three units
+of prior weight on the original score field integrated by grid area.
+
+| First hit % | Original | Count | Late | Adaptive | Adaptive Δ (pp), geographic band | Δ without largest (pp) |
+|---|---:|---:|---:|---:|---:|---:|
+| WE random | 18.09 | 19.32 | 19.09 | 18.06 | −0.03 [−0.73, +0.68] | −0.09 |
+| WE grouped | 11.00 | 12.85 | 12.63 | 11.37 | +0.36 [−0.26, +1.02] | +0.29 |
+| SP 31k random | 33.32 | 34.29 | 34.29 | 34.28 | +0.96 [+0.17, +1.73] | +0.82 |
+| SP 31k grouped | 16.67 | 16.56 | 16.83 | 16.86 | +0.19 [−0.28, +0.67] | +0.20 |
+| SP 30.5k random | 31.44 | 32.34 | 32.37 | 32.63 | +1.19 [+0.44, +1.99] | +1.17 |
+| SP 30.5k grouped | 17.61 | 18.46 | 19.01 | 18.47 | +0.86 [+0.30, +1.47] | +0.88 |
+
+Average paired differences per game across four repetitions. Draw
+10,000 bootstrap samples of whole connected path components, with
+replacement; compute match-weighted changes. Groups formed **before**
+SP schedule filtering (531 WE, 724 SP); 527 / 449 SP components
+represented per schedule. Brackets: central 95% of draws with fixed
+fits. Sensitivity to geographic mix only, not intervals for new events,
+fresh accuracy or multiple-test-adjusted evidence. Omitting the largest
+group is a scoring diagnostic, not a refit.
+
+Adaptive mean IoU fell on random WE and grouped SP 31k; on the latter
+.45206 → .44971, and .44946 with gate. Even the strongest observed
+grouped adaptive profile did not clear 20%. ≥96.86% retained in 45
+for original, adaptive and gated. 276 tests passed. Forecasts
+`0eb18f16c9350662e6715ab4e0a9ad1548e4866137d619e43f51345cb3d72996`.
+Receipt `145db57ab00315f083d558a20dfbd25d9f74020b62e6dda7a7f4105fd2970390`.
+Mix `d0af51f45a09c4ab6b64d969af1da9784b8247a6aadfe61b0fcd8d4ec859e0c3`.
+
+### Adaptive historical replay · calls only
+
+[Timing sources and limitations](genesis-timing-01.md#sources-credits-and-exclusions).
+Compare adaptive vs eight-of-twelve, only where the original expanded
+guard found support (277 broad-profile cases under 10 panel units).
+Keep the old fallback. Secondary: gated, uniform, late, nearest three,
+rotated. Report the three spent groups separately; no new validation,
+reselection, live or blind data. Measure disk feasibility and normalize
+with each query's R4 radius divided by two; historical R5 radii differ
+by under .5%. Verify original calls and native equal-radius results.
+Forecasts `fec60fe5cad36f5b00a147133b31c4fe8a54dd2dd3dc86253513d06aab20ce0e`.
