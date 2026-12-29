@@ -1557,3 +1557,77 @@ direction of the effect is inconsistent; these are not fresh validation
 matches. No change to frozen methods, blind records or live predictions.
 
 Receipt: `63ad43a7fbcaf3dc4524503d1b8310eb5a5e6bd4c89d5d7feacda33abe112894`.
+
+### How much of the gap survives comparable histories?
+
+Same historical sources, registration and [credit](#credit). Rebuild
+every equal-size library in the 16 draws above, reproducing first
+distances and predictions. Compare the same late-three rule in the
+smaller vs larger opening profiles, never crossing profiles for retrieval.
+
+| Map | Equal libraries | Overlap-weighted | One-to-one | Pairs per draw |
+|---|---:|---:|---:|---:|
+| WE | 4.26 → 13.00% | 4.72 → 8.81% | 6.04 → 8.73% | 199.69 |
+| SP | 10.04 → 11.16% | 10.81 → 8.69% | 12.14 → 9.45% | 121.56 |
+
+Arrows here compare **archives**, not model changes. Equal-prior,
+fold-excluded propensity fit using R4 location, normalized prior
+motions, and log(2+d) at neighbors 1 and 3. Overlap effective sizes
+WE 433 / 475, SP 205 / 1,120. Alternative: maximize number of unique
+pairs with R4 gap ≤80 px, normalized incoming vector discrepancy ≤.50,
+same .995 contact status, (2+d) ratios ≤1.5, then minimize scaled
+squared mismatch. Average maximum standardized differences on core
+features after weighting / pairing: .075 / .238 WE, .092 / .077 SP;
+across expanded features .138 / .299 and .261 / .319 respectively.
+Residual imbalance, source/schedule confounding and limited common
+support rule out causal claims. Receipt
+`9b999ac4596568e529af34bf165aef87f8c344e0b0f4c265ac56d9d13bec162d`.
+
+### Can we just take the single closest example?
+
+On the matched subset, nearest alone beat late-three on both maps in
+both profiles. Recheck with full reference libraries, using eight
+repartitions, no seed choice. Each neighbor proposes the grid disk
+nearest to its half-transported R5. Precision reweights the three
+smooth hit votes by 1 / (d² + (half of hit tolerance in px)²).
+Half mixes the normalized precision and reference fields equally.
+
+| Historical first hits, average | Reference | Three | Nearest | Precision | Half | Half reversed | Any of three, hindsight |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Smaller / 937 | 142.75 site | 52.75 | 62.75 | 54.875 | 66.125 | 54.375 | 139.375 |
+| Larger / 2,742 | 710.375 six | 634.125 | 620.25 | 647.75 | 667.625 | 505.25 | 1,044.25 |
+
+Half lost to the reference in every repeat. On larger openings it
+rescued 72.375 but lost 115.125, mean .5375 → .5309; 45 retained
+2,700.5 → 2,704.75. Do not replace the reference. Larger training
+archive never receives an adviser pretrained on it.
+`29a336e943a8bc76b9fab29935da8e9bc778cd857e7373f477122019d8b3c6c0`.
+
+**Hindsight audit.** Six and at least one of three both won on 636.75
+larger games per partition. Three added 407.5 possible rescues, but
+missed 73.625 existing six hits. Across all 2,031.625 six misses,
+the complete grid had 1,131.375 angle-only remedies, 199.75
+distance-only, 75.75 either, and 624.75 requiring both. A moving
+choice can shorten to stay; a stay has no bearing. No future outcomes
+used for prediction. Receipt
+`b1ae19a189e8da568a68202a263f7184258dfd9f3bb68a069520bc340cd5b798`.
+
+**Bracketing control.** Where d₁ ≥10 px, check for R4 triangles
+containing the query among 12 neighbors within 1.5 × d₃. Replace
+the three local votes, not the broader votes. Compare a non-bracketing
+trio with equal replacement count and each gap within 10%, else keep
+the reference for that control. At 8 px grouped separation, six /
+triangle / control average 479.25 / 479.25 / 477 hits; at 16 px,
+257.75 / 253.25 / 258. On the matched subset alone, +2 then −4 vs
+six. No consistent improvement. Receipt
+`f112aaab3796c535f03755f5112cc1cbad3aad5bcfae802e8220306391ada746`.
+
+**Pre-grade checks.** The offline guarded-reference wrapper rebuilds
+the fixed method and separately orders the baseline, checking every
+forecast field before requesting answers. Replayed all 625 previously
+scored prefixes exactly. An additional completed-stage wrapper pins
+each game's R4 clock and raw outcome escrow. 199 tests passed.
+Neither verifies the external provenance or publication time of a
+future event roster. No new enrollment, internal check or fresh grade.
+Historical replay receipt
+`89706ee885110bcef80874a1207013364aab06f2b4904860322f34e3b745d604`.
