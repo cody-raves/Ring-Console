@@ -3312,3 +3312,87 @@ their own first choice. This cannot validate the compact method.
 Forecasts `f7777f2a5496e74691e862a36cc749bdabddf1ae27a7b611ab0d67a6157c454d`.
 Receipt `930b323d4e10574f173668de2112e41ca4077149dae661b77e2533df3fd94de0`.
 Paired audit `24990f8931b95c9332b507c5bb32e1fbf5588ff42306a4186d2915474825174f`.
+
+### Is three-spot coverage just geometry?
+
+No refitting. Rotate all three calls **together** around the known
+center at all 64 headings, including the original. Preserve order,
+spacing and travel. This is a descriptive control; rotated centers
+can lie on unsuitable terrain. Random member is the expected result
+of selecting uniformly from the three original picks. It is not
+an alternative forecast. [Roster, approach and Faxer07 metric
+credit](#three-spots-from-ring-2). These are R5 center distances,
+not hit rates on the next intermediate ring.
+
+| Known ring / target | First | Random member | Mean rotated first | Any three | Mean rotated three |
+|---|---:|---:|---:|---:|---:|
+| R2 / 100 m | 53.61% | 29.82% | 18.40% | 85.56% | 39.22% |
+| R2 / 100 m, purge nearby histories | 31.81% | 22.77% | 15.60% | 65.88% | 37.40% |
+| R3 / 50 m | 43.74% | 25.35% | 12.84% | 73.15% | 31.89% |
+| R4 / 20 m | 38.44% | 20.89% | 12.17% | 61.26% | 32.57% |
+| R4 grouped / 20 m | 32.81% | 21.86% | 13.21% | 63.62% | 38.40% |
+| Same grouped picks / ≥.80 IoU | 14.16% | 7.34% | 4.09% | 22.01% | 10.04% |
+
+First four rows: historical leave-one-game-out spot rule. Last two:
+original one-step strict rule with related paths held together.
+Both direction and ordering contributed, and the choice of tolerance
+still dominates headlines. 7,083 spent games, not a new event or a
+comparison against another person's model. 344 tests passed.
+Orbit audit `01ad2a2600c433db90beb2875aaa4fc7c5a1af4f893145aad36c215b068eb870`.
+
+### Should Arbiter learn “near enough” before “precise”?
+
+Historical development. Same map-local, double-exclusion training
+as [the full-field experiment](#can-confidence-steer-arbiters-first-selection).
+Keep its first 12 signals and the same 16+48 sample per training match.
+Replay the direct strict model's three calls exactly. Train two more
+models on those candidates: near (within 20 m) and, among those near,
+strict (≥.80 IoU). Rank **all 513** by their product. This decomposition
+does not require independence, but it doesn't make the model outputs
+calibrated probabilities. Fix the same backup generator for each first
+pick. [Data and credit](#three-spots-from-ring-2) including Faxer07.
+
+| Grouped, 7,083 | First ≥.80 | First 20 m | Three 20 m | Mean IoU | Random split first ≥.80 |
+|---|---:|---:|---:|---:|---:|
+| Direct strict | 14.90% | 32.61% | 63.54% | .4294 | 26.49% |
+| Near only | 12.87% | 33.78% | 63.71% | .4399 | 20.81% |
+| Near × conditional | 15.05% | 33.25% | 63.65% | .4310 | 26.22% |
+| Product × direct | 15.04% | 33.21% | 63.75% | .4319 | 26.51% |
+| Product, do not lower near score vs direct | 14.89% | 33.46% | 63.84% | .4330 | 26.17% |
+| Product with conditional rows shuffled | 12.76% | 31.80% | 63.31% | .4218 | 19.72% |
+
+Product vs direct, grouped: 228.5 rescues / 218 losses averaged over
+the same four partitions. Net +4.75 ED, −4.75 WE and +10.5 SP; change
+by partition pooled +25/+7/−3/+13. Each map's conditional geographic
+sensitivity band for strict hits crossed zero. Retained 98.16% in 45.
+Shuffling broke alignment, not all signal. The strict gain reversed on
+random splits. No adoption. No fresh sample or trained-on comparison.
+347 tests passed.
+Forecasts `d451b4ef02dd7b10054bcde70ed9bbeccf24ae10916c46fcac2584c995d14754`.
+Receipt `2d092fa6ad5659fb24f42c98efbbb01a1acdee3b7df3ac39af92d6c1a1ce120c`.
+Paired audit `a57fb5ba39e72fb3fe5676b74860a4bae25dac6fb78505fbd65354bc2e9f7030`.
+
+**Compact check.** Replay direct menus and the two reference models
+on the 937 spent games. Direct strict 116 → product 116.75, 39 rescues
+and 38.25 losses on average, mean IoU .4617 → .4645. Always-double
+103, compact site 142.75. Product lost to site on all eight splits;
+shuffling conditional rows reached 119. Keeping site distance while
+using product alone to select direction scored 129.625; site log
+score plus half log product at that distance scored 144 but mean
+fell .5005 → .4989. No change to the guarded challenger.
+Forecasts `6a8a9370ea215362a54d021a3a11127329777caec2917a5951cc1b9e2ac31ff9`.
+Receipt `73af2da17a007d6a883939982d67b5a1165dbdb7fcc0969e0930eb78d420a6d4`.
+
+### Paired 20 m check on the four previously scored panels · calls only
+
+Use the same [625 reference pairs](#prefix-only-replay-and-validation-planning).
+No changes to either first selection. Generate retrospective second
+and third choices at ≥30 m separation from the same one-step area
+weights for each: use compact site scores on smaller profiles, the six
+normalized adviser scores on larger (including the sparse fallback).
+Score **separately by old panel** at 20 m, check recorded R5 radii
+and both distance and IoU on the entire grid. Compare with uncorrected
+weights, rotated weights and strict-oriented backups. This is an audit
+of old histories, never a blind grade. [Sources and credits](#credit)
+and [Faxer07's scoring convention](#three-spots-from-ring-2).
+Forecasts `e6635e3887189450351af3a43d221d393a0c62e6f8f18cf2c4ebb4125d7073a5`.
