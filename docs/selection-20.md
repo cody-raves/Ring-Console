@@ -3218,3 +3218,97 @@ No independent cohort or inference from rerunning the same matches.
 336 tests passed.
 Forecasts `27873cc115457f8a1a4d8af490850a215cdcbf9f39ab32dca9b013ac4074a347`.
 Receipt `c0b637a564a5bdd0688a56ee5f737d6efd90d3cd50f64efb47bc7bb6b87d12af`.
+
+### Does Arbiter at least choose a better heading?
+
+Same eight repeats of the 937 spent [discovery games](#credit).
+Replay the original frozen, compact site and full Arbiter menus exactly.
+Fix the distance to compact site's first pick and maximize Arbiter's
+score over just that ring of candidates (center stays at center).
+
+| Heading and distance rule | Strict hits / 937 | Mean IoU | First within 20 m |
+|---|---:|---:|---:|
+| Site unchanged | 142.75 | .5005 | 305.375 |
+| Site distance, Arbiter angle | 130.75 | .4794 | 281.375 |
+| Site angle score at Arbiter distance | 118.25 | .4751 | 281.25 |
+| Site distance, Arbiter limited to ±22.5° | 142.5 | .4960 | 297.375 |
+| Site distance, site log score + half log Arbiter | 145 | .4998 | 302.875 |
+| Site distance, Arbiter turned 90° | 73.125 | .3547 | 151.625 |
+
+Arbiter's heading at the original distance gained 42.875 and lost
+54.875 strict hits on average; worse on **all eight repeats**. Even
+the favorable blend gained 23.625 but lost 21.375 and gave up some
+mean IoU and 20 m hits. In hindsight, of 273 true moves between
+25% (inclusive) and 75% (exclusive) of maximum travel, site caught
+just 1.625, vs 3.625 for Arbiter. Do not infer the correct distance
+is available at prediction time. No change to the first pick.
+338 tests passed.
+Forecasts `be217898d9f1edc5154c834a60fd51daeea55dd747293d68db9bd6129ead7d84`.
+Receipt `b8cdc8184a20145b38b758abd688ada40a1ae6e55cbc3a40020bae96d571c6c1`.
+
+### Should backups cover different travel distances?
+
+Same 937 discovery matches, eight historical splits, actual R1–4.
+Build a nine-bin movement prior **only** from the other folds of
+the same map. Split each length between adjacent eighths, add one
+pseudocount per bin and spread each mass uniformly over its bearings.
+Use it instead of uniform area to initialize [one inversion step](#are-neighboring-hits-counting-one-ending-many-times)
+on the compact site log scores. First and any-three results are
+different questions. Nominal 20 m center tolerance and 30 m spot
+spacing after R4 inspired by [Faxer07](https://github.com/Faxer07/Ring-PredictV1-Apex);
+[credits](#credit). No claim about his model.
+
+| First / backup weights | First ≥.80 | Any three ≥.80 | First 20 m | Any two 20 m | Any three 20 m |
+|---|---:|---:|---:|---:|---:|
+| Site / previous map-local | 15.23% | 21.62% | 32.59% | 50.05% | 61.07% |
+| Site / site area without inversion | 15.23% | 20.70% | 32.59% | 50.31% | 63.70% |
+| Site / site area one step | 15.23% | 21.95% | 32.59% | 51.83% | 65.42% |
+| Site / movement prior one step | 15.23% | 22.92% | 32.59% | 51.61% | 64.67% |
+| Site / same but force a middle option if needed | 15.23% | 21.88% | 32.59% | 51.61% | 63.75% |
+| Site / optimize for strict hits instead | 15.23% | 25.87% | 32.59% | 48.88% | 61.42% |
+| Movement prior strict / movement prior | 13.77% | 21.62% | 33.44% | 51.39% | 64.35% |
+| Site distance, prior angle / movement prior | 15.66% | 23.65% | 32.66% | 51.24% | 64.38% |
+
+Changing **only** the backups gained 40.75 games within 20 m on
+average with one-step area vs previous map-local, 16.125 vs site area
+without inversion. Rotating prior-based backups by 90° fell to 49.27%.
+Reserving a medium pull rescued six net medium outcomes but cost 8.625
+net hits overall vs unconstrained prior backups. Selecting freely with
+the movement prior lost strict hits in all eight repeats, and reversing
+the training distances did just as well (13.89%). Holding site distance
+while choosing an angle from the corrected field gained 4 strict hits
+on average (range +1 to +7), mean IoU .5023 and 919.5/937 retained
+in 45. Exploratory across many arms, not a fresh test. 341 tests passed.
+Forecasts `d6f8b7b252524ded61f180592e1ca0091ff9654ffb383918dbfda0bb4d5a935d`.
+Receipt `a334341c0e8dcff3277399a252d356cba2ba22c551832fb965286c081838cb82`.
+
+### How much of that change holds with nearby paths grouped?
+
+Related but **not identical** rule; use the [larger panel's own
+map-local fields](#how-much-does-the-chosen-radius-change-the-answer)
+and replay its original one- and five-step menus exactly. Same 7,083
+spent histories, four repeats; no pooling with the compact profile.
+Rebuild the movement prior on same-map training folds only. The new
+angle must stay at the old distance. 20 m and ≥30 m spacing as above.
+
+| Grouped rule | Strict first | Strict any three | 20 m any three |
+|---|---:|---:|---:|
+| Original one-step strict | 14.16% | 22.01% | 63.62% |
+| Same distance, new angle weights | 14.26% | 22.91% | 63.67% |
+| Same first, new backup weights | 14.16% | 22.78% | 63.67% |
+| Same first, choose backups for strict | 14.16% | 24.73% | 61.52% |
+| Precision first, uncorrected backup weights | 13.96% | 20.83% | 62.17% |
+| Precision first, one-step area backups | 13.96% | 21.51% | 62.95% |
+| Precision first, one-step movement backups | 13.96% | 22.33% | 63.25% |
+
+With Precision fixed, one-step area vs uncorrected rescued 170.25
+and lost 115.5 netting +54.75 per repeat; +26 ED, +21.5 SP, +7.25 WE.
+With the original one-step first, area vs uncorrected gained 48, but
+adding the observed travel prior on top of area only gained 3.25.
+The angle adjustment to one-step netted 7.25 strict hits, yet reversing
+the training movement lengths got 14.35% first. **No clear evidence
+the movement distribution caused the gain.** Compare backups against
+their own first choice. This cannot validate the compact method.
+Forecasts `f7777f2a5496e74691e862a36cc749bdabddf1ae27a7b611ab0d67a6157c454d`.
+Receipt `930b323d4e10574f173668de2112e41ca4077149dae661b77e2533df3fd94de0`.
+Paired audit `24990f8931b95c9332b507c5bb32e1fbf5588ff42306a4186d2915474825174f`.
