@@ -18,6 +18,9 @@ are unchanged. [Per-map scores, hit counts and limitations](docs/direction-field
 
 ## Offline research
 
+[Genesis + Arbiter: three distinct R5 predictions within 20 m](docs/genesis-trio-01.md)
+· [Selection 20: first-pick research](docs/selection-20.md)
+
 [Genesis Backchain: reconstructing R5 to R1](docs/genesis-backchain-01.md) ·
 [Inverse: selecting R5](docs/inverse-01.md). Reverse inference research
 inspired by [Faxer07](https://github.com/Faxer07/Ring-PredictV1-Apex);

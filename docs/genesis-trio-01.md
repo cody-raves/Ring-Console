@@ -1,0 +1,70 @@
+# Genesis + Arbiter 01 · three distinct R5 spots
+
+**Question:** Given measured rings 1–4, is at least one of three
+proposed centers within 20 nominal meters of the actual R5 center?
+Every pair must be ≥30 m apart. A match can only count once. No R6.
+This is a new offline research branch, not a change to any old model
+or the live predictor.
+
+## Protocol before training
+
+- Use [Selection 20's grouped history](selection-20.md#how-much-does-the-chosen-radius-change-the-answer):
+  E-District 2,893, Storm Point 3,297, World's Edge 893. Four fixed
+  four-fold partitions (seeds 2026122951–54), keeping connected groups
+  of similar measured R3–4 paths in one fold. Exclude the whole outer
+  fold from the training pipeline. Each training game's adviser scores
+  also exclude its own inner fold. Map-specific fitting. No random split.
+- **Primary:** any of three within 20 m vs the prior strict lead with
+  [jointly selected backups](selection-20.md#can-we-pick-the-two-backups-together)
+  on identical games and folds. Compare the old two-step selector and
+  distance-first greedy as well. Report cumulative first, two, three,
+  paired rescues/losses, strict .80 IoU and mean nearest error.
+  Average across the same games, never multiply the sample size by four.
+- **Transfer check:** fit once using the first partition's out-of-fold
+  E-District training fields, reconstruct adviser fields from all 2,893
+  histories and project onto the 400 and 192 other E-District openings.
+  Do not fit on either window. Compare with the same fixed distance-first
+  greedy rule on both sets. Also show the subset with no close training
+  path under the original grouping distance. Keep both windows separate.
+- The grouped games are held out per fit; the two transfer sets are
+  held out for this entire learner. All are historical data that other
+  studies have already evaluated, not unseen to the project or a future
+  event test. No qualifying new roster identified. No access to live,
+  blind, reserved or quarantined matches. Publish a digest of all calls
+  before this experiment's scoring. No tuning on results or automatic promotion.
+
+## What learns
+
+Genesis learns a nonnegative blend summing to one of eight spatial
+distributions from earlier map-local signals: one- and five-step
+reconstructions, local support, fixed site, translated direction, recent
+path, parent and regional travel. Fit against actual 20 m hits across
+all 513 candidate centers with squared loss and a fixed .00025 penalty
+toward the one-step rule. Start with the strongest spot, remove its
+covered mass, and repeat. Also try replacing each center once, keeping
+the other two fixed, to increase the union of covered mass.
+
+Arbiter learns which **sets** to favor. Its training options are the
+eight fixed greedy triples and the two reconstruction exchange triples.
+Each adviser scores each union once, with additional features for local
+support and gap to historical examples. Fit a regularized conditional
+logit on games where the sets disagree about a hit, sharing target
+weight across successful alternatives. No arm labels or slot numbers.
+At prediction time also offer both learned Genesis triples. Order
+the chosen set by Genesis's incremental coverage. Compare Genesis
+alone, and rotate all three Arbiter picks by 90° as a geometry check.
+A hit in a backup spot is not a first-pick hit.
+
+## Credit
+
+[Faxer07](https://github.com/Faxer07/Ring-PredictV1-Apex/blob/25825ab1c9eb7752c2561dffab9257dbe02f3f4e/rings.js#L1-L28)
+inspired the three-spot question and the distance, spacing and scale
+conventions. The selectors are our own; this is not a comparison
+against his model or an import of his code or weights.
+Historic records: [Placement.gg](https://placement.gg/rings/) and its
+upstream Overstat, Apex Legends Status and ALGS sources, identified via
+[akilatrades](https://github.com/akilatrades/apex-algs-model/blob/4eb0a5cbd3afdc43afc0940dcb4836a315882dd0/data/rings/ring_sequences.txt).
+Map registration checks from [eastiro](https://github.com/eastiro/apex-ring-lab/tree/235150fd2a923b9b21ed74448441763165eebd88/data).
+See [Evidence 513](evidence-513-01.md) and [its replication](evidence-513-02.md)
+for the prior windows, overlap screening and intake digests. Public
+material is limited to methods, aggregate results and receipt hashes.
