@@ -2334,3 +2334,43 @@ weighting cost 22.75 hits there. No reliable general gain. Retained
 more than 97% in 45. 252 tests passed. No adoption or new grade.
 Forecasts `fca454eb2fd46a3948205beea138b80bcb2eda99ec81f694483cf8beafda6b15`.
 Receipt `a49966dfbc9b720b61b639a4b63334e16918c8211da97b1389d1da84342e8832`.
+
+### Separate a useful top three from a better first choice
+
+Revisit the [earlier distinct nominations](#what-the-smaller-profile-scores-hide)
+on the larger historical profiles. [Credit](#credit), including
+[Faxer07](https://github.com/Faxer07/Ring-PredictV1-Apex) for the
+top-three research direction. Independent implementation; these are
+**our own** measurements, not another predictor's results. No fresh
+grade, changed models or deployment.
+
+Use the full training libraries and the same four grouped and random
+splits per map. Reproduce the regional and eight-of-twelve first picks.
+Raw three takes the three highest scores; distinct keeps the first,
+then requires each additional center to be more than twice the 80%
+hit tolerance from all earlier nominees. No outcome can satisfy two
+distinct picks at once. A success means disk IoU ≥.80. Average rates:
+
+| Eight of twelve | First | Raw three | Distinct two | Distinct three | Reranked first |
+|---|---:|---:|---:|---:|---:|
+| WE / 893 random | 18.09% | 27.16% | 27.55% | 33.73% | 18.25% |
+| SP 31k / 1,849 random | 33.32% | 43.88% | 45.17% | 52.18% | 32.92% |
+| SP 30.5k / 1,448 random | 31.44% | 40.92% | 41.26% | 47.76% | 31.66% |
+| WE grouped | 11.00% | 18.17% | 19.54% | 25.53% | 11.11% |
+| SP 31k grouped | 16.67% | 24.66% | 26.76% | 33.86% | 16.58% |
+| SP 30.5k grouped | 17.61% | 25.67% | 27.87% | 35.51% | 18.11% |
+
+Even **two** separated choices beat three raw scores in each row on
+average. This is retrospective coverage, not an automatic choice.
+The reranker chooses the highest local mean of the exponentiated
+score among the three, weighting grid cells by their area in the
+unit disk, normalizing within one hit tolerance. This smooths an
+already smooth vote; it is not a separate source of probabilities.
+A flat field would give a naive count 65 sites at stay vs 6 on the rim.
+
+On random SP 31k this reranker rescued 9.25 and lost 16.5, losing
+hits on 4/4 repeats. On grouped SP 30.5k it rescued 20.5 and lost
+13.25, gaining on 4/4. Retention in 45 stayed above 97% for the
+control and primary. No promotion. 255 tests passed. Forecasts
+`d46321ee08eb87d799d909c8d498507a54f53b6e77be9c70e80a5f5e54e4479a`.
+Receipt `72c19297914da7afb7cf6ab4c733c11dd8cc1b7089f6f77a9aa1b73b5ff44aa2`.
