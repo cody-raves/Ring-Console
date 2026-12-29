@@ -2865,3 +2865,58 @@ Audit `2a23e4adbc095661908583c05de83c07014b425adc022927aae7bb267092aa7e`.
 Backups seal `395420e49509fe15d0f01a4d06ff2ada23ec9ceebd6a1a1a159b42f5188a7082`.
 Receipt `4c57d34c39d8634621433185f9d5e8ecad63eb8514967b2c76a40f615c73f56b`.
 Audit `7f6f81a53afce6ed8380c580be8a2c87105aa495cd662ce22cee7f1a1b7108e7`.
+
+### Does a historical ending need the same movement length?
+
+**No advantage over the simpler late vote.** Same WE/SP historical
+splits, actual R1–4 and all 513 candidates, no changes to past
+forecasts or the independent validation protocol. [Credit](#credit)
+including Placement.gg via akilatrades, Overstat/ALS/ALGS, eastiro;
+[Faxer07](https://github.com/Faxer07/Ring-PredictV1-Apex) for the
+historical-ending idea and distance targets. Independent implementation.
+
+For each training ending reachable from the query R4, compare its
+distance from the query R4 to its distance from its own R4. Multiply
+the late weight by exp(−½ × squared difference / 8.88²) in meters,
+using the full-precision .80 tolerance. Normalize back to the same
+total weight per query. Control: swap factors between adjacent
+donors by late mismatch, cycling the last three of an odd group.
+One donor stays unchanged. A first implementation required exact
+nesting of archived coordinates and stopped before any forecasts:
+four WE and 172 SP records exceeded by >1e−8 px, at most .071 px.
+Preserve those measurements within the existing archive tolerance;
+still require exact feasibility of transferred centers.
+
+| Split | Late ≥.80 | Length ≥.80 | Swap ≥.80 | Late mean IoU | Length mean IoU |
+|---|---:|---:|---:|---:|---:|
+| Grouped | 16.69% | 16.61% | 16.21% | .4473 | .4450 |
+| Random | 30.39% | 30.56% | 30.13% | .5626 | .5631 |
+
+Grouped rescues / losses vs Late per repeat: WE 7.75 / 8.75,
+SP 32 / 34.5. Grouped 20 m first 35.36% → 35.35%; any three
+68.10% → 68.27%. Balanced retention 98.06%. Reweighting on
+direction mismatch instead got 15.94% strict. No promotion.
+
+**Sensitivity to reveal center only.** Reuse the previous
+Precision forecasts. Displace each recorded R5 center by 2 panel
+pixels (3.38 m WE, 3.84 m SP), same direction for every match,
+16 directions. Hold radii, prefixes and predictions fixed. Grouped
+20 m any-three hits with new backups: 66.71–67.42% vs old
+62.06–62.76%, paired gain +4.27 to +5.02 points. Random gain +2.09
+to +2.85 points. This does **not** prove robustness to arbitrary
+match-specific errors. Under any displacement ≤2 px, 55.51% of
+grouped games have a guaranteed 20 m hit with the new three by
+triangle inequality. For the **first** Precision pick the guaranteed
+floors are 30.30% at 20 m and only 7.75% at ≥.80 IoU. Stress bounds,
+not error estimates, independent trials or confidence intervals.
+
+No fresh enrollment. A [DGS scoreboard](https://apexlegendsstatus.com/tournament-stable/faq)
+alone is insufficient: observer data can be lost and manual scoring
+is possible. Still need independently held, calibrated, complete
+round records. 299 tests passed.
+
+Stopped plan `64cb7c856deb7e9195e93504eaf17128331fdb2975b90d05862d46a6e4888470`.
+Length seal `5c7409a007919d37b26ec781861c435d06376252ffbb494faaaf8c31de9046f5`.
+Receipt `0bdf38b6ab16818138dd6cf57a451f5d1d1a1a56ff968da18aa1483c85322c8d`.
+Audit `e9f15b52cdd348c9b7c41c09c165e89a7cf81cb85dbde0a426f5999463972298`.
+Margin `2d3dcee13016e29ad8da68ef3c31b6c196c213fb8d46af257cca71878317a97f`.
