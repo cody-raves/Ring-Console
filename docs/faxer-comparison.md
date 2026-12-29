@@ -91,14 +91,17 @@ On the 1,355-pixel map, the hybrid missed the measured centers by 14.4, 15.7 and
 
 ## 2026-12-29 · World’s Edge, Monument
 
-Separate sequential clipboard comparison, outside the formal OBS trial. The R3 and R4 prediction files each preceded their reveal files. Eight map landmarks aligned at each step. For R3 and R4 we projected V2's ending pick; these are not native V2 next-ring predictions.
+Separate sequential clipboard comparison, outside the formal OBS trial. Each prediction file preceded its corresponding reveal file. Eight map landmarks aligned on the R3 and R4 comparisons and seven on R5. For R3 and R4 we projected V2's ending pick; R5 uses its native prediction.
 
-| Target | Original | Faxer projection | Upgraded | Hybrid |
+| Target | Original | Faxer V2 | Upgraded | Hybrid |
 |---|---:|---:|---:|---:|
 | R3 | 75.08% | 55.63% | 80.26% | 80.26% |
 | R4 | 42.14% | 53.21% | 63.82% | 63.82% |
-| Mean IoU, R3–R4 | 58.61% | 54.42% | 72.04% | 72.04% |
+| R5 | 33.14% | 17.19% | 40.89% | 17.19% |
+| Mean IoU, R3–R5 | 50.12% | 42.01% | 61.66% | 53.76% |
 
 The R3 center moved 65.0 pixels west and 12.3 south on the 1,355-pixel map. The shared upgraded and hybrid pick missed the center by 20.7 pixels and led the Faxer projection by 24.63 percentage points.
 
-R4 moved 8.0 pixels west and 11.9 north. The upgraded and hybrid pick correctly called northwest but went 20.8 pixels too far west. It led the northeast Faxer projection by 10.61 points. These are two related calls in one match, with identical upgraded and hybrid picks on both.
+R4 moved 8.0 pixels west and 11.9 north. The upgraded and hybrid pick correctly called northwest but went 20.8 pixels too far west. It led the northeast Faxer projection by 10.61 points.
+
+R5 moved 22.0 pixels east and 8.7 north. The upgraded model stayed near center and missed by 20.0 pixels. The frozen hybrid used Faxer's northwest pick, missing by 35.3 pixels. The measured radius was 29.8 pixels, so the detector's 2-pixel uncertainty matters. Upgraded led the hybrid by 23.70 percentage points on R5 and 7.90 on the three-round mean. The entire difference came from one ending in one match.
