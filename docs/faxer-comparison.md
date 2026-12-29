@@ -32,6 +32,20 @@ Upgraded vs Faxer: **702 wins, 458 losses**. At least 80% overlap: 278 vs 138 ca
 | World's Edge | 73 | 44.13 | 47.42 | 51.22 | 51.59 |
 | E-District | 389 | 41.04 | 51.03 | 55.13 | 54.79 |
 
+### R5 routing replay
+
+We rebuilt the same 580-path split and reproduced every original prediction and score. We then kept all 580 hybrid R4 calls fixed and changed who picked the ending. This is a retrospective comparison on the same data, not another 580 games or a deployed change.
+
+| Ending rule | R5 proxy IoU | Both stages, 1,160 calls | Overall change vs locked hybrid (95% interval, points) |
+|---|---:|---:|---:|
+| Locked: original on Storm Point, Faxer elsewhere | 49.75% | 52.44% | Reference |
+| Replace only the 462 Faxer picks with upgraded | 50.11% | 52.62% | +0.18 (−0.45 to +0.83) |
+| Use upgraded for all 580 endings | 52.68% | 53.91% | +1.47 (+0.64 to +2.31) |
+
+Most of the gain came from replacing **our original Storm Point model**, not Faxer. On those 118 endings, original scored 41.60%, Faxer 53.72% and upgraded 54.24%. On the 462 directly replaced calls, upgraded beat Faxer 263 times and lost 199, with a mean difference of +0.46 points (−1.11 to +2.03). On the stricter 373-path subset the overall means in table order were 48.58%, 48.69% and 49.70%.
+
+**What to test next with V2:** keep the native ending pick as a baseline. For R4, sample possible endings from the full V2 heatmap, work backward to R4 circles that fit inside the observed R3 and contain each ending, then choose the reachable disk with the highest probability-weighted average IoU. Normalize candidate weights within each ending so endings with more possible paths do not get extra votes. Our +7.17 points on R4 were against our own straight-line projection, not a native V2 R4 feature. We also used movement and map priors, so test the selection rule and path weighting separately on new games.
+
 ### Limits and reproducibility
 
 The archive contains R3/R4 offsets and an ending center, not measured HUD radii or R2. We used nominal radii of 203.2, 101.6 and 50.8 m and treated the ending as an R5 proxy. Methods requiring R2 movement received zero incoming movement on R3 → R4. R4 → ending used the real R3/R4 pair where needed. There were no R2 → R3 calls. Thus the hybrid's earlier 70.13% on 49 selected overnight calls (24 with R2 input) is not directly comparable.
