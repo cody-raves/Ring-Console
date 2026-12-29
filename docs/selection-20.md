@@ -2920,3 +2920,97 @@ Length seal `5c7409a007919d37b26ec781861c435d06376252ffbb494faaaf8c31de9046f5`.
 Receipt `0bdf38b6ab16818138dd6cf57a451f5d1d1a1a56ff968da18aa1483c85322c8d`.
 Audit `e9f15b52cdd348c9b7c41c09c165e89a7cf81cb85dbde0a426f5999463972298`.
 Margin `2d3dcee13016e29ad8da68ef3c31b6c196c213fb8d46af257cca71878317a97f`.
+
+### Are neighboring hits counting one ending many times?
+
+A first-pick field scores overlapping disks, not exclusive locations.
+Treating it as a distribution over final centers can count the same
+endpoint multiple times. Try the following correction, using only the
+earlier predicted fields. Historical research; [credit](#credit)
+including Placement.gg via akilatrades, Overstat/ALS/ALGS, eastiro
+and [Faxer07](https://github.com/Faxer07/Ring-PredictV1-Apex) for
+the three-spot and distance framework. Independent implementation.
+
+Let H mark pairs among the 513 centers within the strict tolerance,
+a denote the represented annular areas, and q the normalized
+area-weighted exponential of the Precision log scores. Start p = a.
+Five times, normalize p × H(q / Hp) / Ha (elementwise products and
+division). Use Hp for the strict choice or sum p within 20 m for a
+distance choice. No outcome fitting; the weights need not be calibrated.
+Verify against an explicit conditional-probability implementation.
+
+**Fixed WE/SP experiment, 4,190 historical games.** Five-step strict
+vs Precision: 16.46 vs 16.69% grouped and 30.05 vs 30.39% random.
+Grouped WE +5.75 hits per repeat (+.64 points) but SP −15.5 (−.47);
+mean IoU .4473 → .4534 across both. Grouped distance first vs Area
+37.37 vs 37.21%; spatially rotating just the correction got 37.69%.
+Precision first with corrected backups: 67.99 vs 68.10% any three.
+A single iteration, taking the distance-first option, got 69.68%
+any three, exploratory only (10.21% strict first).
+Forecasts `643812739eec1c37229cbd7fcc9d6f930736a441af513e9436568412f5248b0e`.
+Receipt `51a8e132958cf513d3f51088b7692cdb669a979590157f7fe8a3cf1294b7114c`.
+Audit `1866a8bdfbf0a6d6c302afc1410f4dd65fb080aec2e53b698c7d0d866cdefee4`.
+
+### How much does the chosen radius change the answer?
+
+**Historical only, all 7,083 games.** Include E-District without
+assuming a calibrated terrain or pressure layer. Rebuild on each map
+separately using only training histories and their R5 endpoints.
+Use actual R3/R4 for late retrieval, R4 for parent retrieval; average
+the closest-three votes over eight-of-twelve subsets (direct endpoint,
+half correction, translated displacement) plus the late and parent
+12-neighbor smoothers. Add half the log regional travel prior,
+estimated over map-center distances with Gaussian width 1.5 R4 radii,
+18 length bins and uniform bearings. Precision adds half log(1 +
+weighted feasible late-site votes). Compare to the one-step correction
+above. Greedily add uncovered weight at 20 m, ≥30 m apart. All three
+spots are committed before scoring, 513 choices at each step.
+
+Four repeats of four folds, held groups connected by close R3/R4
+paths (ED 468, SP 724, WE 531), compared with random folds. Each game
+counts once per repeat. No event or time holdout, no new data.
+[Source and metric credit](#three-spots-from-ring-2), including Faxer07.
+These methods are ours. Not an evaluation of his predictions.
+
+| 20 m after R4 | First | Any two | Any three | First .80 IoU |
+|---|---:|---:|---:|---:|
+| Distance-first, ED grouped | 29.98% | 45.88% | 57.05% | 8.72% |
+| Distance-first, SP grouped | 37.78% | 56.66% | 69.40% | 10.18% |
+| Distance-first, WE grouped | 34.27% | 52.35% | 64.81% | 8.09% |
+| Distance-first, all grouped | 34.15% | 51.71% | 63.78% | 9.32% |
+| Strict-first, all grouped | 32.81% | 51.18% | 63.62% | 14.16% |
+| Distance-first, all random | 51.20% | 69.42% | 79.17% | 18.71% |
+| Strict-first, all random | 48.82% | 68.87% | 78.78% | 26.22% |
+
+Both use one update. Switching to strict-first preserved nearly all
+of the 20 m top-three rate while gaining 4.84 points of stringent
+first hits on the grouped split. Mean IoU .4401 → .4270, shortlist
+97.98 → 97.86%. Do not equate a hit somewhere in three to selection.
+
+**Original questions.** ED strict-first vs uncorrected map-local
+Precision: 10.56 → 11.80% (+40, +37, +35, +31 per repeat); mean IoU
++.0114. Holding Precision first unchanged, using the updated distribution
+for backups rather than the original area weights: 55.81 → 56.64% any
+three, vs 48.62% rotating the new backup weights. Conditional geographic
+sensitivity bands on ED: +.65 to +1.88 and +.25 to +1.40 percentage points
+respectively. Strict did not transfer uniformly: WE +.28, SP −.74
+points. Pooled Precision → strict 13.96 → 14.16%. No promotion or
+comparison to frozen always-double on its own training games.
+
+**Same predictions rescored**, post-hoc sensitivity, grouped. Meters
+assume 50.8 m R5 radius. Neither a 30 m threshold nor one full radius
+is equivalent to the preselected 20 m target.
+
+| Tolerance | Distance first | Any three | Strict first | Any three |
+|---|---:|---:|---:|---:|
+| 10 m | 11.63% | 21.89% | 16.69% | 26.55% |
+| 15 m | 23.88% | 44.77% | 25.69% | 46.95% |
+| 20 m | 34.15% | 63.78% | 32.81% | 63.62% |
+| 30 m | 47.47% | 80.22% | 44.30% | 79.61% |
+| 50.8 m | 69.68% | 95.07% | 65.29% | 94.69% |
+
+307 tests passed. Forecasts `38c1f9d6405b33a3bb7d9a65c3f333c2e0e3f35138a07f944be529673fb0daca`.
+Receipt `6be34f3491a504f5438b980caf83b132db0a71052c516fbae73995b78b0ee19f`.
+Initial pair audit reused key 2-1 for first and three, retaining only
+the latter there. Recomputed with rank-specific keys from the same
+sealed calls. Range audit `ebc7349984e21f6f0f81e0c6324e32d91fe12f33c5e53fd58be60a09d2bceb6c`.
