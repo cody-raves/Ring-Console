@@ -1909,3 +1909,29 @@ change into replacement where already supported vs replacing fallback
 only where the extra examples bring a query below 10 px. Same three
 spent panels separately; no change to the frozen reference.
 `5bccaecb700ea42e4753874b9f11327b1a92e2c29cc77a96f60adc0ea179f293`.
+
+### What did the added examples actually rescue?
+
+Same historical Timing panels. The two arms below use the original
+10 px cutoff throughout. Within each cell: six / regional, **first hits**.
+
+| Panel | Always | Prior | Change existing only | Newly supported only | Change both |
+|---|---:|---:|---:|---:|---:|
+| Bank / 155 | 21 | 28 / 28 | 27 / 27 | 29 / 30 | 28 / 29 |
+| Peer / 42 | 4 | 9 / 11 | 9 / 8 | 9 / 11 | 9 / 8 |
+| Stress / 225 | 22 | 49 / 52 | 50 / 54 | 50 / 54 | 51 / 56 |
+
+The expanded library newly supported 4, 6 and 24 games respectively.
+For regional, those games gained/lost 2/0, 0/0 and 3/1 first hits; the
+already supported changes gained/lost 0/1, 1/4 and 11/9. This explains
+why simply swapping libraries lost three peer hits despite higher overlap.
+
+For regional changing both, mean IoU rose from .45528 to .46468, .47595
+to .50770 and .49436 to .51659. Retention was 150/155, 42/42 and
+219/225. Versus always-double: 9/1, 6/2 and 44/10 rescues/losses.
+**29/155 (18.71%) and 8/42 (19.05%) still miss 20%.** Stress reached
+56/225 (24.89%), with prior R3 exposure. Newly supported only is a
+hypothesis, not a replacement selected on these replays. Do not pool.
+No fresh validation, no promotion. [Attribution](#credit).
+221 tests passed. Receipt
+`fff81164fbd4c785a273581ab756d750739b2e50e6e1d16c9ba2af5dd3ae0c31`.
