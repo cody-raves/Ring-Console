@@ -67,5 +67,7 @@ Sequential clipboard comparison, separate from the historical replay and the for
 | Target | Original | Faxer V2 | Upgraded | Hybrid |
 |---|---:|---:|---:|---:|
 | R3 | 68.73% | 67.20% | 85.78% | 85.78% |
+| R4 | 38.75% | 62.49% | 71.50% | 71.50% |
+| Mean IoU, R3–R4 | 53.74% | 64.85% | 78.64% | 78.64% |
 
-The R3 prediction file preceded the reveal clipboard file. Eight map landmarks aligned. The hybrid's center was 14.4 pixels from the measured center on a 1,355-pixel map. The 18.58-point advantage over the projection is for this call only.
+Both prediction files preceded their respective clipboard reveals. Eight landmarks aligned on each step. On the 1,355-pixel map, the hybrid missed the measured centers by 14.4 pixels on R3 and 15.7 pixels on R4. It led the Faxer projection by 18.58 and 9.01 percentage points respectively. These are two calls in one match, not two independent matches. At R5, the frozen hybrid uses Faxer's native pick, so that comparison is a tie by design.
