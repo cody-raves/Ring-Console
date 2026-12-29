@@ -1223,3 +1223,64 @@ and [Timing](genesis-timing-01.md) groups. First comparison Evidence only.
 No changes to the 402 larger routes. Verify all 625 baseline and
 reference IDs. No fresh grade or substitution.
 Forecast digest `6009874aed1d412a5d7a3e9db1a293956e4bc020b9d46e720ea3f204fc647ecc`.
+
+### Heading challenges · development only
+
+The reflected **incoming** direction replay changed five Short picks,
+no hits gained or lost; one Bank change, one gain. Both-adviser
+agreement changed two Short picks, net zero. No other changes. This
+is insufficient support. Receipt
+`e19aecb54854405802dde45a37e52dd36a65e263bf07833889a09c1ad338a600`.
+
+Now with the 937 search matches, keep travel fixed and reconsider
+the 64 headings only on proposals of at least 75% travel. Compare
+two different ideas: train a correction to the site scores on nested
+folds, or use similar prior games to tilt those scores. All eight
+reshuffles reuse the same games.
+
+| First-pick rule | Original hits | Reshuffled hits (avg) | Avg IoU on reshuffles |
+|---|---:|---:|---:|
+| Frozen always-double | 103 | 103 | 43.53% |
+| Site reference | 158 | 142.75 | 50.05% |
+| Learned: geometry + advisers, soft (primary) | 142 | 139.75 | 49.95% |
+| Learned: geometry only, soft | 151 | 146.375 | 50.16% |
+| Similar turns: same side (primary) | 138 | 130.125 | 49.65% |
+| Similar turns: opposite side | 153 | 150.625 | 50.16% |
+| Mirror vs radial prior, not side-balanced | 162 | 153.875 | 49.78% |
+
+For nested training, remove the outer fold from every fit. Inside the
+other three folds, obtain adviser fields from two folds and train the
+heading adjustment on predictions for the third. Fit a regularized
+conditional logit correcting the reference, giving soft weights
+max(IoU − .55, 0)² normalized per supported game. Score every game.
+The primary changed 233 original choices, rescued 14 and lost 30.
+Geometry-only is exploratory (two centered outward features are
+equivalent, effectively reducing their penalty); adding advisers
+did not help. Independent readback reproduced all nine sets of calls.
+Cache `c23813c6b12cc91768fe101c930fb6fa96d2a28df7be2b70f31eab96d7668ab4`;
+result `31a8ecafadeb088fe525ece85c79259d50b6aa3e020e4eb2f470dad31a0be932`.
+
+Similar turns: in the outward frame compare same-map long pulls
+in other folds, weighting R4 location (32 px) and prior movement
+(.4 normalized units). Compare a vote to its reflection across
+the outward axis, smoothing toward a radial reference. The
+opposite-side version rescued 23.5 and lost 15.625 per reshuffle,
+mostly on Storm Point. It still lost five net on the original
+split. Without the endpoint popularity score its average incremental
+gain fell from 7.875 to 1.875. Subtracting the original tilt instead
+of rewarding the other side also helped on reshuffles. This could
+be correcting a bias, not detecting a game rule.
+`7ce4da4aa8bf769cbcbe68f628e01e52672f4cd431a1760dd671ea387f190fcb`;
+`53f4a745be6ebb3e43d915a083a0cb2e144604e721f02c13bbb64c8fc29d7b1e`.
+
+Randomly reflecting each training turn in the local term gave a
+5th–95th percentile of 138.125–143.5 hits for the eight-split mean
+(128 draws), below 150.625. On the original split 153 is inside
+141–155. Fixed site and smoothing scores still use real training
+outcomes. This stress test is not a p-value or an independent grade.
+`cb28829182879235ef704af5da70205bb5b7acc7ee3ab730e8adf4d72e37ce7d`.
+
+Next: on already scored Short Pull and Timing, replay opposite-side
+as primary, same-side and subtraction as controls. No changes to
+the 402 larger profiles. No promotion or fresh claim.
+Forecast digest `00d603a02d53eafa854b8eecc89f0bc620c4783f816aef7adfc1a0229296dfd3`.
