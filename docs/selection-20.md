@@ -1376,3 +1376,43 @@ openings may change. Reproduce always-double, routed reference
 and late IDs. Compare combined to reference, early/late separately.
 No use of the internal 245. Forecast digest
 `eaabf8184cffa27dfa9f0ef22559b929181ab4195f62de8ee6f5e00574c7838d`.
+
+### Distance replay, spatial separation and matched controls
+
+[Seal](https://github.com/cody-raves/Ring-Console/commit/76a89615d9c9d50ac0065f0bd25fd5195c6132e6)
+before regrading. Same previously scored Timing sources. Combined
+vs current historical reference (site on smaller openings, six if
+supported on larger ones, otherwise always-double):
+
+| Group | Always | Reference | Combined | Changed | Gains / losses vs reference | Mean IoU before → after |
+|---|---:|---:|---:|---:|---:|---:|
+| Bank / 155 | 21 | 28 | 28 | 4 | 0 / 0 | 45.88% → 45.83% |
+| Peers / 42 | 4 | 9 | 10 | 4 | 1 / 0 | 47.52% → 47.36% |
+| Stress / 225 | 22 | 49 | 50 | 31 | 3 / 2 | 48.27% → 49.03% |
+
+Combined kept a winner in 150, 42 and 216 menus respectively.
+Small effects with two mean declines. **Do not promote.**
+`259c9e5de41c4ca0bebedc59105fe1a4689dee869ab76bf939c8111358c44408`.
+
+Repeat [close path grouping](#close-path-groups-and-replay-of-the-shortening-rule)
+on the 2,742 larger development cases. Four partitions per condition,
+every group excluded from every fitted component when evaluated.
+
+| Min separation | Six | Late distance | Combined | Combined per 100 | Combined, matched random counts |
+|---|---:|---:|---:|---:|---:|
+| 4 px | 662.50 | 681.00 | 684.25 | 24.95 | 717.25 |
+| 8 px | 479.25 | 491.25 | 486.00 | 17.72 | 719.25 |
+| 16 px | 257.75 | 270.75 | 268.50 | 9.79 | 723.25 |
+
+At larger separations, combined trails late. Spatial stress doesn't
+estimate general accuracy, but it shows why random splits alone
+cannot support a claim of 20% on new matches.
+`05a9a202e35720f052224f5eb5f7057d47746711085efe5a458517debe546e3d`.
+
+**Matched ablation.** Replace only the early factor in the combined
+rule by a 24-neighbor R5 factor, same retrieval features and kernel.
+Eight reshuffles: 732.875 → 727.000, mean IoU .53897 → .53921.
+Earlier information helps first hits in 7/8 partitions, but the two
+terms may simply be less redundant. The result did not carry over
+consistently under spatial stress. 143 tests passed before this ablation.
+`612ceaed41ecde211a87d6f8289f414443895b616505013983aeb7c6268be0ab`.
