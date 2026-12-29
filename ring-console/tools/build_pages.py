@@ -14,6 +14,9 @@ OUTPUT = ROOT / "build" / "Ring-Console"
 STATIC = ROOT / "static"
 PAGES = ROOT / "pages"
 ENGINE = ["ring_console/__init__.py", "ring_console/vision.py", "ring_console/invalid_zones.py",
+          "ring_console/locked.py", "ring_console/locked_inputs.py", "ring_console/locked_pair.py",
+          "ring_console/locked_heat.py", "ring_console/locked_paths.py",
+          "ring_console/data/locked_pair.json", "ring_console/data/locked_paths.npz",
           "ring_console/trial.py", "ring_console/worlds_edge.py",
           "ring_console/grid_model.py", "ring_console/data/field_grid_v1.json",
           "ring_console/data/worlds_edge_terrain.json",

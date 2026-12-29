@@ -10,7 +10,20 @@ Estimate the next Apex Legends ring from a full-map screenshot. The GitHub Pages
 2. Select **Predict** once. The app automatically crops the map, detects both rings, then predicts. It stops if it cannot detect the pair.
 3. Check that the detected outlines follow both visible rings. The new circles are estimates. Each additional step uses the previous guess, so errors can accumulate.
 
-## Opt-in next-ring forecast
+## Locked Hybrid on GitHub Pages
+
+Choose **Storm Point**, **World's Edge** or **E-District**, check **Locked Hybrid**
+and select **Predict**. It returns one next-ring circle. Use the next screenshot
+for the following round. The label shows which model will make the call.
+
+Storm Point uses Hybrid2 throughout. The other two maps use the upgraded
+model for R3/R4 and Faxer V2's top ending pick for R5. Those maps fetch
+three verified public data files from GitHub, without sending image or ring data.
+In a [28-match comparison](docs/faxer-comparison.md), Locked Hybrid averaged
+**69.24%** overlap on 60 calls. The sample includes replays, not a blind
+estimate of future performance. Existing defaults are unchanged.
+
+## Opt-in Direction field
 
 Choose **Direction field** on World's Edge or Storm Point for one prediction
 from the measured pair. On 320 time-ordered Atlas matches, mean overlap for
@@ -20,7 +33,7 @@ are unchanged. [Per-map scores, hit counts and limitations](docs/direction-field
 
 ## Offline research
 
-[Faxer V2 vs Ring Console: 580 historical paths, hybrid results and spectator R5 detection](docs/faxer-comparison.md)
+[Faxer V2 vs Ring Console: 28 screenshot matches, 580 historical paths and spectator R5 detection](docs/faxer-comparison.md)
 
 [R5 learning and validation: independent adviser, selector and rule checks](docs/learning-validation.md)
 

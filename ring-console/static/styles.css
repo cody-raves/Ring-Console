@@ -159,11 +159,12 @@ select {
   display: none !important;
 }
 
-#weTunedControl:has(:checked) {
+#weTunedControl:has(:checked),
+#hybridControl:has(:checked) {
   border-color: var(--cyan);
 }
 
-#weTuned {
+#weTuned, #lockedHybrid {
   accent-color: var(--cyan);
 }
 

@@ -1,6 +1,7 @@
 // Each tab owns one worker. Screenshots are structured-cloned locally, never posted via HTTP.
 // Keep the adapter, worker and engine on the same Pages cache revision.
 const workerUrl = new URL("./worker.js", document.baseURI);
+document.documentElement.dataset.hybrid = "available";
 workerUrl.search = new URL(document.currentScript.src).search;
 let engine = null;
 let ready = false;

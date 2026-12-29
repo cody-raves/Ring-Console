@@ -89,6 +89,7 @@ def analyze_image_bytes(
     trial_ranking: bool = False,
     we_tuned: bool = False,
     field_grid: bool = False,
+    locked_hybrid: bool = False,
 ) -> dict:
     started_at = time.perf_counter()
     image = decode_image(image_bytes)
@@ -172,7 +173,14 @@ def analyze_image_bytes(
         }
 
     details = {}
-    if field_grid:
+    if locked_hybrid:
+        from . import locked
+        if we_tuned or trial_ranking or field_grid:
+            raise ValueError("Choose only one next-ring model.")
+        winner, route = locked.predict(detected, map_id, crop_info.width)
+        predictions, prediction_candidates = [winner], []
+        details = {"model": "Locked Hybrid", "route": route}
+    elif field_grid:
         from . import grid_model
         if we_tuned or trial_ranking:
             raise ValueError("Choose only one next-ring model.")
@@ -948,15 +956,22 @@ def ring_edge_gap(parent: RingCircle, child: RingCircle) -> float:
 
 
 def playable_fraction(center: np.ndarray, radius: float, playable_mask: np.ndarray) -> float:
+    # Only examine the disk bounds. The same inclusive pixel test is used by
+    # the frozen model; a full-size temporary per candidate is costly in WASM.
     h, w = playable_mask.shape[:2]
-    yy, xx = np.ogrid[:h, :w]
-    circle = (xx - center[0]) ** 2 + (yy - center[1]) ** 2 <= radius**2
+    x, y = center
+    x0, x1 = max(0, int(x-radius)-1), min(w, int(x+radius)+2)
+    y0, y1 = max(0, int(y-radius)-1), min(h, int(y+radius)+2)
+    if x1 <= x0 or y1 <= y0:
+        return 0.0
+    yy, xx = np.ogrid[y0:y1, x0:x1]
+    circle = (xx - x) ** 2 + (yy - y) ** 2 <= radius**2
 
     total = int(np.count_nonzero(circle))
     if total == 0:
         return 0.0
 
-    playable = int(np.count_nonzero(circle & playable_mask))
+    playable = int(np.count_nonzero(circle & playable_mask[y0:y1, x0:x1]))
     return playable / total
 
 

@@ -1,8 +1,27 @@
 # Next-ring comparisons and detector notes
 
+## 2026-12-29 · Locked Hybrid on 28 screenshot matches
+
+**Locked Hybrid averaged 69.24% next-ring overlap**, versus 68.20% for upgraded on every call and 61.18% for Faxer V2 with our early-round projection. These are paired replays and sequential comparisons, **not a new blind trial**. The 580 historical paths below are separate.
+
+| Target | Calls | Locked Hybrid | Upgraded | Faxer V2 |
+|---|---:|---:|---:|---:|
+| R2 → R3 | 28 | 72.01% | 70.65% | 65.04% |
+| R3 → R4 | 21 | 70.48% | 67.71% | 57.00% |
+| R4 → R5 | 11 | 59.82% | 62.90% | 59.29% |
+| All next rings | 60 | **69.24%** | **68.20%** | **61.18%** |
+
+One score per reveal: the intersection area of the predicted and measured disks divided by their union, averaged across calls. No recursive guesses or missing outcomes. We used 49 primary overnight calls (24 games), eight sequential calls from Energy Bank, East Village and Monument, and three Boardwalk calls replayed after the screenshots arrived together. Without Boardwalk the same columns are 69.41%, 68.23% and 61.49%. We excluded 13 diagnostic calls, the console-only reveal and unconfirmed endings.
+
+The original 70.13% hybrid score used only those 49 overnight calls. They informed the routing choice. The larger sample's 1.04-point lead over upgraded is inconclusive (descriptive 95% interval −1.10 to +3.67 points, 10,000 paired resamples of whole matches, seed 5060). Keeping Storm Point unchanged and replacing the other ten R5 picks with upgraded scored 69.88% (+0.64 points, −0.40 to +1.74). This exploratory variant is **not** the Pages option.
+
+**[Try Locked Hybrid](https://cody-raves.github.io/Ring-Console/predictor.html):** select Storm Point, World's Edge or E-District, then check Locked Hybrid. Storm Point always uses the original Hybrid2. Elsewhere R3 and R4 use the upgraded model and R5 uses the native top ending. For the standalone Faxer comparison only, R3/R4 project that ending in proportion to the remaining radius decrease. The upgraded model itself uses Faxer's ending distribution.
+
+The browser implementation reproduced all 84 saved next-ring calls within 0.001 pixels on identical measured inputs. This checks the port, not accuracy: some calls have no usable outcome. Detecting circles again from a screenshot can shift the inputs. The browser uses the public data credited below and runs the calculations locally. The model selection does not read a later screenshot.
+
 ## 2026-12-29 · Four methods on 580 historical paths
 
-**The upgraded model led on the R4 projection. On the native ending task, the small difference did not establish a winner.** This was an offline paired replay, not a live blind trial or a change to the public predictor.
+**The upgraded model led on the R4 projection. On the native ending task, the small difference did not establish a winner.** This was an offline paired replay, not a live blind trial.
 
 We used [Faxer07's V2 data snapshot](https://github.com/Faxer07/Ring-PredictV2-Apex/tree/f952a5f9be44fd2132be50171ae9c79b982b5e7a) and [published V2 prediction engine](https://github.com/Faxer07/Ring-PredictV1-Apex/tree/6375eb3e9b7613a1af232ccedccf9be11872fe28/Ring_PredictV2) through local numeric adapters, not the standalone app. Thanks to Faxer07 for making this comparison possible.
 

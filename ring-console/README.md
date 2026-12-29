@@ -10,6 +10,18 @@ Select **Predict** once to crop the map, detect both rings and predict in order.
 Check the two detected outlines before relying on the forecast. If detection
 fails, check the ring pair and use a full, unzoomed screenshot.
 
+**Locked Hybrid** is an optional Pages mode for Storm Point (Hybrid2 on R3–R5),
+World's Edge and E-District (upgraded R3/R4, Faxer V2 R5). It gives one
+prediction from the visible pair. Choose another mode by checking it, or
+uncheck the active mode for the classic chain. On a map change, select the
+mode again. This option is not part of the local Flask UI.
+
+For World's Edge and E-District the worker fetches three public JSON files
+from [Faxer07's pinned data release](https://github.com/Faxer07/Ring-PredictV2-Apex/tree/f952a5f9be44fd2132be50171ae9c79b982b5e7a)
+on first use (about 0.6 MB). It verifies SHA-256 after normalizing CRLF to
+LF. A failed download or verification stops that forecast. No executable
+or archive from Faxer is bundled. See [model credits and comparisons](../docs/faxer-comparison.md).
+
 World's Edge defaults to one next-ring estimate: **Gap V2** for R3, **WE V5**
 for R4 and R5. Each estimate uses only the two visible rings, a local terrain
 layer and the map's invalid zones and listed endings. The gap is the
@@ -24,8 +36,8 @@ See the [paired comparison](../docs/direction-field.md).
 
 Turn off all next-ring options to use the classic chain through R5.
 The older trial remains available on World's Edge and Storm Point.
-For E-District select **No
-invalid-zone mask**. See the [research findings](https://github.com/cody-raves/Ring-Console/blob/main/docs/e-district.md).
+For E-District select **E-District**; it has no invalid-zone mask.
+See the [research findings](https://github.com/cody-raves/Ring-Console/blob/main/docs/e-district.md).
 
 The Pages build runs the same Python detector through Pyodide in a dedicated
 Web Worker. The first image triggers a download of about 27 MB of code and
@@ -75,7 +87,7 @@ Run `python -B -m unittest discover -s tests` from this directory for the offlin
    The two radii are measured independently; touching rings are allowed.
    If the top appears cut off, recapture the full, zoomed-out map.
 3. Assigns the larger circle as the earlier ring.
-4. Predicts one ring in tuned or trial mode, or a sequence in classic mode.
+4. Predicts one ring in a next-ring mode, or a sequence in classic mode.
 5. Draws detected and predicted rings over the cropped map.
 
 ## Historical scores

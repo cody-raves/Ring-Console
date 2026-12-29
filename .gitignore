@@ -10,6 +10,7 @@ pages-release/
 source-release/
 
 # Keep captured screens, offline experiments and package exports local
+ring-console/ring_console/data/faxer/
 replay/
 tools/map-research/
 *.rpak
