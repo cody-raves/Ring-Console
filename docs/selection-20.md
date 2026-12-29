@@ -2059,3 +2059,36 @@ No adviser trained on these games, no fallback or internal or fresh grade.
 [Credits](#credit). Plan `44c60a65b7aa5bbe6d7880da0534509cf93b7d75227be3db12036a4578a1e432`.
 Independent verifier `01fca2da75030a456b461e9e43909a7e58fc2a2e4a13855566bc4d675139db4b`.
 Prediction digest `d2b45b8aa09692208c7f98677fcf53377dc17b6fe15933473e33beb77eea1b87`.
+
+### Keep the closest match, reduce its influence
+
+All 384 sampled IDs matched independent enumeration. Mean over the
+eight historical partitions. First picks with disk IoU ≥.80:
+
+| SP group | Regional | Eight of 12 | Gained / lost | Mean IoU | Retained in 45 |
+|---|---:|---:|---:|---:|---:|
+| 31k / 1,849 | 605 | 621 | 58.50 / 42.50 | .57991 → .58605 | 1,827.875 |
+| 30.5k / 1,448 | 441.625 | 453.625 | 44.875 / 32.875 | .56365 → .57155 | 1,431 |
+
+Eight improved first hits on 8/8 and 7/8 repeats. Gains were +14.25
+and +10.5 within 10 px versus +1.75 and +1.5 elsewhere. Dropping the
+nearest instead cost 65.375 and 50.625 hits. Counted as changes relative
+to regional, weighting just the first three with the new weights gave
+−1.75 and +1.5; adding a fourth directly with ordinary smoothing gave
++14.25 and +6.75. Using six-element subsets gave +20.875 and +18.125.
+No selected subset size, no fresh or internal grade. 227 tests passed.
+Receipt `e8487c4d546dbfc3a78ffab35732299796137930507d882f70c19b646815b189`.
+
+**Do not generalize to WE.** Reproduce regional on the earlier eight
+splits of 893 WE development games. Eight changed 161.75 → 161.875
+hits (+21 / −20.875), winning only 4/8 repeats. Mean IoU .47850 → .48058,
+45 retained 880 → 879.875. Six-element subsets reached 168.625 (7/8),
+four reached 170.125 (8/8); dropping the closest fell to 132. Receipt
+`520973253b01faf6fd910daae5596bd0695e99817cb3cbb3fa9db89314643866`.
+
+**Timing diagnostic.** Regrade the same historical bank, peer and stress
+panels, changing only the supported larger profiles, both maps, from
+expanded regional to eight of 12. Six, four, direct fourth neighbor
+and dropping nearest are secondary. Leave all other calls unchanged.
+No outcome-based exceptions, no fresh validation or model change.
+Predictions: `11c683a4a932333d1ba060300d9dee52aaa73dbcfa40dd8a44b5e3ef1296aa9d`.
