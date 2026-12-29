@@ -1179,3 +1179,47 @@ and 209. Repeats reuse games; no forecast uses these labels. The next
 question is how many additional *directions* are needed before
 selection, not how to tune another length weight.
 Receipt `7b246fb36d3d344d8aade836bb19f15771b19f5403f6079bee9e9e8887a6ff9e`.
+
+### Where did the heading disappear?
+
+BoYanZh development groups only, same registration and sources as above.
+On the original split, compare current first hits with an **after-the-fact**
+choice of any heading at that same predicted distance. Measured travel
+groups are not available at prediction time.
+
+| Actual R5 travel | Games | Site first | Any heading at chosen distance | Misses requiring another distance |
+|---|---:|---:|---:|---:|
+| Under 25%, including stays | 119 | 69 | 88 | 31 |
+| 25 to below 75% | 273 | 1 | 15 | 258 |
+| At least 75% | 545 | 88 | 306 | 239 |
+
+There are 218 possible angle-only rescues on long pulls. Selecting
+one heading per distance plus stay retains 307 winners; selecting two,
+three or five spread-out headings per moving distance retains 458, 560
+or 728. For 45 positions, raw score order within each distance retains
+453, equal spacing 557, spread by chord separation 765, the established
+balanced geometry **922**. Average over eight reshuffles: 434.625,
+543.25, 754 and 924.75. Keep balanced 45. A new direction chooser
+may change the first ID but should not replace the shortlist.
+Receipt `6a592f60b83261f2ede3b9036dbae8dec86c3674adbc674d3827c357cbad2a0d`.
+
+### Reflect the incoming direction? Exploratory result and replay seal
+
+Compare 30 variants, including unchanged site. On ≥75% **proposed**
+moves, always reflecting the R3→4 heading across the R4 outward axis
+gives 133 first hits vs 158. A post-hoc condition changes the result:
+only on a full-distance site proposal and only if Evidence 513 scores
+the reflected ID above the original, keep the distance and switch.
+On the original split: 160 (seven gained, five lost). Repartitions:
+142.75 → 147.625, mean overlap 50.050% → 50.067%. All eight improve
+but only 16 distinct games were ever rescued and seven ever lost.
+SP contributes 4.5 of the 4.875 gain and loses ~0.046 points mean
+IoU. Requiring both Evidence and the anchored frozen Arbiter reduces
+support to very few games. Not independent replications or a game rule.
+Receipt `7d7cf0e23bbd5b6edf765b3c6902dc6016e105ef977877f089f8a0393f9123f4`.
+
+Replay both conditions on previously scored [Short Pull](genesis-shortpull-01.md)
+and [Timing](genesis-timing-01.md) groups. First comparison Evidence only.
+No changes to the 402 larger routes. Verify all 625 baseline and
+reference IDs. No fresh grade or substitution.
+Forecast digest `6009874aed1d412a5d7a3e9db1a293956e4bc020b9d46e720ea3f204fc647ecc`.
