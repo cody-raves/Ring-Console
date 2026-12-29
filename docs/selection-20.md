@@ -3064,3 +3064,65 @@ limitations](#three-spots-from-ring-2). 313 tests passed.
 Forecasts `df61de07e1b7af18d0dbb1b507b52f95dfb257e23bd238863ee6f999a581b307`.
 Receipt `249e36e91860b43bd87af8f50bf8dc1a795ce5ba71aca98cc205aca726a39ba1`.
 Audit `4880f27782dec29b50cd13acd0dab498c602a05191e4fea4887740e237d446a9`.
+
+### Can the model identify the matches where backups help?
+
+**Same 7,083 historical games and exact same strict one-step picks**
+as [the three-map comparison](#how-much-does-the-chosen-radius-change-the-answer).
+Forecasts checked against that seal. Within each map, repeat and fold,
+sort without labels into four similar-sized bands, using a seeded
+shuffle for ties. No games excluded. Rank by estimated weight within
+the strict window of first. These are retrospective bands, not
+thresholds for new games.
+
+| Grouped paths | Low | Second | Third | High |
+|---|---:|---:|---:|---:|
+| Estimated mass | 13.44% | 18.64% | 24.14% | 34.66% |
+| First .80 IoU | 9.01% | 12.23% | 14.81% | 20.60% |
+| First within 20 m | 25.00% | 30.43% | 34.61% | 41.24% |
+| Any three within 20 m | 58.93% | 61.94% | 66.08% | 67.57% |
+
+High-band strict rate across four repeats: 19.71–21.46%; across maps
+ED 16.82%, WE 16.74%, SP 24.94%. Ranking by closeness to the nearest
+historical prefix instead: low 10.21 → high 17.82%. **Overall 14.16%**,
+not 20%. Estimated mass overstates strict success (22.71 vs 14.16%)
+and any three at 20 m (81.74 vs 63.62%). Don't present it as odds.
+
+Sort instead by **additional** forecast mass covered by spots 2/3.
+They rescue a first miss on 24.86 / 29.47 / 32.48 / 36.47% of all
+games in each band at 20 m. Showing backups to just the upper half
+retains 55.88% of rescues, 50.03% overall within 20 m, vs 32.81%
+first and 63.62% for all three. No clear reason to hide the backups.
+
+**Can the scores be made more realistic?** For each map separately,
+fit just an intercept and nonnegative slope on the log odds of the
+estimated mass using out-of-fold results **only on the other two
+maps** in the same repeat and split. Apply to the held map's existing
+predictions, never changing order or coordinates. Three binary events
+separately; not a joint probability model. The base forecasts still
+use training games from their own map. No fresh data.
+[Historical and metric credit](#three-spots-from-ring-2).
+
+| Grouped Brier loss, lower better | Strict | 20 m first | 20 m any three |
+|---|---:|---:|---:|
+| Raw | .12809 | .22760 | .25661 |
+| Rate on other maps | .12264 | .22427 | .23780 |
+| Recalibrated | .11970 | .21284 | .22687 |
+| Shuffled within fold and R1 schedule | .12341 | .22908 | .23864 |
+| Distance to nearest training prefix | .12164 | .21886 | .23130 |
+| Fit on random splits instead | .12429 | .21840 | .23195 |
+
+Grouped log loss raw → adjusted .423 → .400, .649 → .616, .745 → .645.
+The adjusted three-spot average looks close at 63.53% vs 63.62%
+observed, but **overstates ED** (65.71 vs 57.37%) and **understates SP**
+(62.74 vs 68.99%). WE 59.40 vs 64.08%; its three-spot Brier was
+slightly worse than the donor rate. Separate event odds even violated
+nesting on two of 28,332 grouped predictions (four repeats of 7,083
+games). On random splits strict Brier slightly worsened .17343 →
+.17392. Useful signal, not trustworthy per-match probabilities or a
+change in selection. No deployment.
+
+320 tests passed. Trust seal `06be56d232c417ea6b84b615688f916b9bcf698f4b82f843832fa181ac00c527`.
+Receipt `0948d7cb860d0e82406de0b595d80e7ec74b44fcf2e273d8eb8b53efede1b940`.
+Transfer seal `f2c7b24095a1ed812ee50d22b522e0abb1f4fa7dedb11264b0b0e342b6d4710f`.
+Receipt `f8184e5210d3c5a7195bc563f3302ab508ff032c984a8ea717f5b81af62009f4`.
