@@ -68,6 +68,9 @@ Sequential clipboard comparison, separate from the historical replay and the for
 |---|---:|---:|---:|---:|
 | R3 | 68.73% | 67.20% | 85.78% | 85.78% |
 | R4 | 38.75% | 62.49% | 71.50% | 71.50% |
-| Mean IoU, R3–R4 | 53.74% | 64.85% | 78.64% | 78.64% |
+| R5 | 66.57% | 83.18% | 97.69% | 83.18% |
+| Mean IoU, R3–R5 | 58.02% | 70.96% | 84.99% | 80.16% |
 
-Both prediction files preceded their respective clipboard reveals. Eight landmarks aligned on each step. On the 1,355-pixel map, the hybrid missed the measured centers by 14.4 pixels on R3 and 15.7 pixels on R4. It led the Faxer projection by 18.58 and 9.01 percentage points respectively. These are two calls in one match, not two independent matches. At R5, the frozen hybrid uses Faxer's native pick, so that comparison is a tie by design.
+All three prediction files preceded their respective clipboard reveals. Eight landmarks aligned at each step. The hybrid led the Faxer projection by 18.58 percentage points on R3 and 9.01 on R4. On R5 the frozen hybrid used Faxer's native pick, so they tied by design. The hybrid averaged 9.20 points above Faxer across these three related calls in one match.
+
+On the 1,355-pixel map, the hybrid missed the measured centers by 14.4, 15.7 and 4.3 pixels respectively. The upgraded model alone missed the measured R5 center by about 0.5 pixels, inside the detector's 2-pixel uncertainty. With a measured radius of just 29.7 pixels, treat the R5 percentages as estimates. This one result does not establish which model is better on R5 generally.
