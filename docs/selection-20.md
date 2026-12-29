@@ -2671,3 +2671,25 @@ reselection, live or blind data. Measure disk feasibility and normalize
 with each query's R4 radius divided by two; historical R5 radii differ
 by under .5%. Verify original calls and native equal-radius results.
 Forecasts `fec60fe5cad36f5b00a147133b31c4fe8a54dd2dd3dc86253513d06aab20ce0e`.
+
+### Adaptive replay result · historical only
+
+After the [prediction seal](https://github.com/cody-raves/Ring-Console/commit/3d6ba6db35be9caf483d975dc4a2f8eba064054c),
+reproduced the three earlier first-hit totals and cross-checked IoU.
+[Timing sources, prior exposures and credits](genesis-timing-01.md#sources-credits-and-exclusions).
+Whole-group first hits; rescues and losses vs eight-of-twelve. Last
+column is **only** the subset eligible for reranking, not all cases.
+
+| Group | Always | Eight → adaptive | Rescued / lost | Mean IoU | Kept in 45 | Any of three, supported |
+|---|---:|---:|---:|---:|---:|---:|
+| Bank / 155 | 21 | 28 → 29 | 1 / 0 | .45995 → .45817 | 150 | 22 → 23 / 43 |
+| Peer / 42 | 4 | 9 → 11 | 3 / 1 | .51503 → .52427 | 42 | 16 → 20 / 36 |
+| Stress / 225 | 22 | 61 → 62 | 6 / 5 | .53722 → .53153 | 219 | 88 → 87 / 198 |
+
+Secondary first hits in the same order: plain counts **29 / 13 / 64**,
+late weights 29 / 12 / 63, gated 29 / 10 / 62, three nearest 29 / 10 / 62,
+rotated 27 / 8 / 58. Adaptive switched 7 / 12 / 76 calls, with a
+single extra hit for 76 changes on stress. Mean overlap fell in two
+groups. Bank first rate 18.71%, below 20%; peer is small and stress
+previously exposed at R3. No pooling, promotion or fresh grade.
+Receipt `2db5950989d48537956d3ef455e92aa6b204e72e11f236db229c1f6518f151b6`.
