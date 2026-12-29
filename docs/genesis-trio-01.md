@@ -68,3 +68,16 @@ Map registration checks from [eastiro](https://github.com/eastiro/apex-ring-lab/
 See [Evidence 513](evidence-513-01.md) and [its replication](evidence-513-02.md)
 for the prior windows, overlap screening and intake digests. Public
 material is limited to methods, aggregate results and receipt hashes.
+
+## Forecast seal
+
+All 12 map/partition files and one separate transfer file were
+written and verified against roster, split, ordering and pairwise
+spacing checks before this study's score pass. All eight synthetic
+checks passed. Commitments cover method, training parameters, forecasts,
+prefixes and controls. These are historical replays, not live locks.
+
+- [Protocol](https://github.com/cody-raves/Ring-Console/commit/8ec5ba45cfedc28bf84e16a14352f50899e6db17)
+- Method SHA-256: `e67efed63642b84a701145a14b82021474d90c6bb3349d27dcab9e2fb008cae8`
+- E-District transfer receipt: `37f1a561227703b9a77c7798e902de24571a78d1e7b855806e7c1409900896cc`
+- All forecast receipts: `db1714f3e5ad245b9eb0731e0b5478523dd03197908e00e83c175097a9b14005`
