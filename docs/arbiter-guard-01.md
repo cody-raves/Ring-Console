@@ -73,3 +73,19 @@ Status and ALGS via [akilatrades](https://github.com/akilatrades/apex-algs-model
 Registration: [eastiro](https://github.com/eastiro/apex-ring-lab/tree/235150fd2a923b9b21ed74448441763165eebd88/data).
 [Prior grouping and selection experiments](selection-20.md).
 Only aggregate results, methods and verification hashes are public.
+
+## Frozen predictions before scoring
+
+[Registered plan](https://github.com/cody-raves/Ring-Console/commit/f73fe06b6aa60c128a25db79eed3fc6381d60d5d).
+20 synthetic tests passed. All 72 temporary two-fold blends were fitted
+away from their inner and outer query groups. The main evaluation
+uses the old Genesis calls without changing their IDs or order.
+All transfer rows replayed individually; every outer group replayed
+in chunks of at most 71 with three singleton checks per fold. Checks
+cover alternatives, selections, and rounded gain and uncertainty for
+identical adviser inputs. This verifies batch behavior of this gate, not
+of the old Arbiter, the screenshot detector or the source collection.
+
+- Method and training receipts: `01998ccdbbcbc96ad1dc767fda2001eb62a39a647332088d2f8f3e961d3b243f`
+- E-District transfer: `37ac4e537b472e19cf26055700331285e9bfe9b27efab13f7330972c48d5b443`
+- All 13 forecast receipts: `8312afa6124215f420d79c382d8e1655b2fb0022b7435eca17a6b64b3afb7136`
