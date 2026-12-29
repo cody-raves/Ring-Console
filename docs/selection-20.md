@@ -1987,3 +1987,57 @@ supported larger SP only. Primary comparator: expanded regional under
 the same 10 px guard. Record zero cutoff, inclusion and strict exclusion as
 controls. Repeat spent Timing panels separately. 225 tests passed.
 Prediction digest: `d9e00eb734b46c8872fa56be2208760629b484cf60d565bfc0cc48bd92b6203c`.
+
+### Vote replay: do not replace the expanded rule
+
+[Forecasts sealed before historical regrade](https://github.com/cody-raves/Ring-Console/commit/506bfe4376d8afd402cee0a7654553619a532f1f).
+The −.05 override rescued one hit in each of bank and peer but lost
+two in stress. Against the expanded regional control:
+
+| Spent panel | Changed | First hits | Mean IoU | 45 retained |
+|---|---:|---:|---:|---:|
+| Bank / 155 | 3 | 29 → 30 | .46468 → .46269 | 150 |
+| Peer / 42 | 3 | 8 → 9 | .50770 → .51084 | 42 |
+| Stress / 225 | 9 | 56 → 54 | .51659 → .51392 | 219 |
+
+Other first-hit counts (bank / peer / stress): zero cutoff 30/10/50,
+include nominators 29/9/54, strict exclusion 30/9/55. No rule improves
+all three. Stop tuning this switch. No new matches, interventions, or
+blind scores. [Sources and credit](#credit). Receipt
+`2d2b4bcd2ebfb3eb1f29a96449977a7290117bd25c25fbfd1e7348db2f4b2aa3`.
+
+### Independent R5 comparison
+
+**First question for a collaborator:** Can you identify a future batch of
+World’s Edge or Storm Point events, with stable game IDs and measured
+circle centers and radii, where a third party can hold back R5?
+
+At first we only need the source, map names, proposed event window,
+coordinate convention and whether the records can be split by round.
+Please don't post IDs, screenshots, replays, private links or later
+rings in an issue. This is a protocol outline, **not** an enrollment.
+
+1. **Before play:** agree on permission, independent custody, whole
+   events, a fixed sample minimum and end date, the two methods and
+   scoring rules. Register hashes and timestamps outside the scoring
+   machine. Verify stage numbering, clock and 1,355 px map registration
+   on separate controls. No grading on the control matches.
+2. **After the window closes:** the custodian accounts for every game.
+   Screen privately by source/event, UTC start, game ID and aliases,
+   per-game provenance digest, map, radius profile and measured R1–2.
+   Check duplicate IDs, receipts and joint R1–2 centers within 6 px
+   against prior games and the batch. Freeze the inclusion report.
+3. **Predict:** release R3–4 in the same order, never R5. Independently
+   commit the salted R5 packets and normalized answers; keep both
+   private. Publish the prefix and prediction digests before release.
+   No cherry-picking games, late substitutions, previews or refitting.
+4. **Reveal once:** compare the registered challenger against frozen
+   always-double on identical games. A hit means first-pick disk IoU
+   ≥.80. Target ≥20% hits, more hits with two-sided exact paired
+   McNemar p < .05 and no decrease in mean IoU. Report rescues/losses,
+   uncertainty by event and 45-choice coverage (aim ≥95%) separately.
+   Missing stages or a failed receipt require review, not replacements.
+
+Publish aggregates, methods, attribution and receipts only. A comparison
+with another predictor would need its own agreed protocol. See
+[the data and research credits](#credit).
