@@ -2809,3 +2809,59 @@ Cross seal `8419f3c267b41ff9397a53dad25f69d40c3ebf214e32f1549eadba2bda75d4fb`.
 Bridge receipt `1090fc20fc80c713f8f43b9edcde27baaf94f69747e86e5a0410ea2b5cd6d0f1`.
 Cross receipt `9edec61944088077075c762c19f73d23c8c01b2d2943baa93597d83e3c92c539`.
 Paired audit `e60cf7f8817f2676d4d4b4d40e015d3816f68e82bd49f395b391be6ad1d5f664`.
+
+### How close is the first spot, and what do two backups add?
+
+**Keep two scoreboards.** Use the [Faxer07 center-distance
+definition](#three-spots-from-ring-2) from actual R4 to the R5 center:
+≤20 m for first, any two or any three; ≥30 m between new spots.
+Also keep the original first-pick ≥.80 disk IoU and mean IoU. A 20 m
+hit can be a miss at the much tighter 8.88 m threshold. Score the
+union of three successes once per game, not overlap of a larger disk.
+[Credits](#credit) including Placement.gg via akilatrades,
+Overstat/ALS/ALGS, eastiro and Faxer07. Independent implementation.
+
+Same historical 893 WE and 3,297 SP games and splits as above.
+Precision = Weighted from the previous section. Area = weight the
+513 centers by represented annular area times the exponential of
+the base log score, normalize, and maximize weight within 20 m.
+This is a ranking rule, **not** calibrated probabilities. In the
+first experiment the planned combination (three Area votes plus
+weighted reachable training endpoints within 20 m) **failed**:
+29.48% grouped vs 35.36% Precision. Choosing the best Precision
+site within 20 m of that combined pick only recovered 13.74%
+strict hits vs 16.69%. Area alone was an exploratory alternative
+that improved distance. The follow-up reuses these games.
+
+| Split / first | Within 20 m, first | Any two | Any three | First mean error | First ≥.80 | First mean IoU |
+|---|---:|---:|---:|---:|---:|---:|
+| Grouped / Precision | 35.36% | 55.33% | 68.10% | 37.95 m | 16.69% | .4473 |
+| Grouped / Area | 37.21% | 55.69% | 67.88% | 34.39 m | 9.03% | .4656 |
+| Random / Precision | 53.23% | 72.48% | 81.45% | 28.22 m | 30.39% | .5626 |
+| Random / Area | 55.61% | 72.47% | 81.07% | 26.94 m | 19.36% | .5604 |
+
+In both rows per split the next spot covers the largest **remaining**
+Area weight, excluding already covered sites. Keeping Precision first
+and using its old backups (>2 strict tolerances apart) gave 63.11%
+grouped. Increasing spacing alone gave 65.94%; targeting uncovered
+weight gave 68.10%. Against the old backups, per grouped repeat:
+439.25 rescues vs 230.25 losses. Improvements in all four repeats
+on both maps. Fixed-fit group resampling bands on the change:
+WE +1.77 to +5.68 points; SP +4.06 to +6.55. Even with Area first,
+rotating the backup weights 90° gave only 53.94%, uniform 49.66%.
+
+Area first reduced grouped misses beyond 50.8 m from 32.73% to
+25.91%. Its first-hit improvement at 20 m was less clear on WE
+(−0.62 to +3.29 points) than SP (+0.63 to +3.42). Exploratory
+compromise: take the highest Precision score among sites with ≥90%
+of the best Area weight within 20 m. Grouped first 36.71%, any
+three 68.30%, first strict 14.99%, mean IoU .4636. No new winner
+declared. No fresh matches, live data, tuning of frozen models or
+deployment. 294 tests passed.
+
+Location seal `d155e0a1917512a67a9189177345457f3a377bf31902bb19b07f8503fc867ee8`.
+Receipt `cf82c301f0829c7ded9da4e39099dade896e1665811810b78665b540065e6cb5`.
+Audit `2a23e4adbc095661908583c05de83c07014b425adc022927aae7bb267092aa7e`.
+Backups seal `395420e49509fe15d0f01a4d06ff2ada23ec9ceebd6a1a1a159b42f5188a7082`.
+Receipt `4c57d34c39d8634621433185f9d5e8ecad63eb8514967b2c76a40f615c73f56b`.
+Audit `7f6f81a53afce6ed8380c580be8a2c87105aa495cd662ce22cee7f1a1b7108e7`.
