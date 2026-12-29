@@ -1449,3 +1449,47 @@ one, and checked identical first picks. All nine smaller caches match
 the initial attempts (keys, folds, picks and support). 153 tests passed.
 No deployment. No live screenshots, reserved data or new evaluations.
 Run receipt `64e8e4ef3e2101f199a7d5ff60727eaf159788b128d5fdaef4ae5f83ae2e6480`.
+
+### Relative travel and asymmetric terrain
+
+**Historical, 8 repeated partitions per sample.** Compare R3→4
+travel against its own typical value around similar R4 positions.
+Training games exclude themselves in this ranking. Reweight by
+closeness in percentile (width .20), shrink toward geography by
+12 effective examples, and compare expected angular hit fractions
+at each distance. The adjustment cannot change the leading heading
+at a given distance. A lower Brier score for <25% travel is better.
+
+| Profile | Location → percentile Brier | Reference → adjusted hits | Rescued / lost | Mean IoU | 24 shuffled histories, hits |
+|---|---:|---:|---:|---:|---:|
+| 937 smaller | .11266 → .11296 | 142.75 → 142 | 2.875 / 3.625 | .50050 → .49849 | 141.82 |
+| 2,742 larger | .02328 → .02338 | 710.375 → 707 | 13.50 / 16.875 | .53747 → .53583 | 708.73 |
+
+Percentiles did not improve short-pull estimation or first choices.
+The shuffles break historical pairings within map and radial band,
+not a test of causation. No change to models.
+`6348d8604d3fc08c43519893128f576c67c3e3fcd0db8945e76e01a60cc7235a`.
+
+**Outward vs inward free space.** At the smaller profile's proposed
+long distances (≥75%), compare the ground inside each candidate disk,
+weighted toward its outer vs inner side using the fixed obstruction
+raster. Original split: 158→158. Mean: 142.75→144.375, 2.375 gains
+against 0.75 losses. A 65 px north shift achieved 144.625; without
+site density the change was 142→140.5. Reject as a reliable signal.
+`eec667a1e2009943a74f72308379977bd1f816027185fefcdee7e44013453c0a`.
+
+**Fresh intake remains empty.** The [DGS API access notes](https://apexlegendsstatus.com/tournament/api)
+do not establish access to complete third-party stage histories.
+A synthetic offline adapter exercises separated completed-stage
+extracts, modeled on the fields in [Hot-Metal's LiveAPI schema mirror](https://github.com/Hot-Metal/apex-legends-liveapi/blob/main/events.proto).
+It requires a separately pinned projection, stage origin, clock and
+radius schedule. No live connection or actual event records. A source
+custodian must still verify completeness, stages, calibration, identity
+and independent publication of the commitments.
+
+**Pre-score replay seal.** Reforecast the same 422 previously scored
+[Timing](genesis-timing-01.md#sources-credits-and-exclusions) matches.
+Only the 243 supported larger-profile cases can change. Primary:
+location-only addition vs guarded reference. Compare six, late and
+combined, and retain local paths as a diagnostic. No fresh grade.
+`37d290e8e22e64116b51d7bba9037c50111b03264bb9f60fe0359434aa3be999`.
