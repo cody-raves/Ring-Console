@@ -2765,3 +2765,47 @@ Historical nominations `5299df8802e1ff4bb36098839ea0152b75a3c102548e45316ab81afc
 Spot receipt `a5b1e9a401bbe498bcf0e961ad5589273ef5f5fcb0ae80e96d34642d4df0612c`.
 Regrade `52c1427a82f95872e5a13dd28bb1e6175baf5df86e6055c4848056927980320b`.
 Pages replay `a2e9c3d6e349c335a0921c19a75aee2b2187f13d965435480cb0738f8498eff0`.
+
+### Should two historical matches have to agree?
+
+**No replacement.** Same 4,190 spent WE/SP games as above. First
+pick with IoU ≥ .80, using actual R1–4. Percentages average four
+repartitions of the same matches, not 16,760 independent games.
+
+| Split | Base | Weighted | Bridge | Tight | Cross | Permuted |
+|---|---:|---:|---:|---:|---:|---:|
+| WE grouped | 11.00 | 12.63 | 11.45 | 11.67 | 12.15 | 11.93 |
+| SP 31k grouped | 16.67 | 16.83 | 16.85 | 16.63 | 16.52 | 16.71 |
+| SP 30.5k grouped | 17.61 | 19.01 | 18.75 | 17.71 | 18.16 | 18.51 |
+| Grouped overall | 15.79 | 16.69 | 16.35 | 15.95 | 16.16 | 16.31 |
+| Random overall | 29.42 | 30.39 | 30.14 | 29.83 | 29.66 | 30.10 |
+
+Weighted is the [late vote](#early-vs-late-evidence-before-choosing-three)
+on top of the eight-of-twelve score. For each candidate, consider
+distinct training games whose reachable endings it would hit.
+Bridge gives credit to pairs with centers farther apart than one
+hit tolerance (0.174756 R5 radii); Tight uses the rest. Cross uses
+different training R3–4 families instead of endpoint separation;
+Permuted shuffles family IDs. Replace the weight sum inside the log
+by the square root of twice the sum of qualifying weight products.
+No requirement on the base score.
+
+Cross never beat Weighted over 3 strata × 2 splits × 4 repeats
+(22 losses, 2 ties). Grouped per repeat: 61.75 rescues vs 84 losses;
+mean IoU .4473 → .4462. Bridge vs Weighted on grouped WE: 11.75
+rescues vs 22.25 losses; −1.18 points (conditional resampling
+band −2.13 to −0.27). Both SP Bridge bands include zero. These
+are descriptive resamples by group with forecasts fixed. An exploratory
+bonus for Bridge share reached 16.72% grouped, just five extra hit
+observations over all repeats. Not a reliable upgrade. At least
+96.6% retained in the balanced shortlist in every full stratum.
+No fresh test, comparison to frozen always-double or promotion.
+285 tests passed. [Credit](#credit): Placement.gg via akilatrades,
+Overstat/ALS/ALGS, eastiro and [Faxer07](https://github.com/Faxer07/Ring-PredictV1-Apex)
+for historical ending inspiration; independent implementation.
+
+Bridge seal `cf0acd2184e8008d3702b1a739db778ff7271346d6a33d2686c25ee5d36addb4`.
+Cross seal `8419f3c267b41ff9397a53dad25f69d40c3ebf214e32f1549eadba2bda75d4fb`.
+Bridge receipt `1090fc20fc80c713f8f43b9edcde27baaf94f69747e86e5a0410ea2b5cd6d0f1`.
+Cross receipt `9edec61944088077075c762c19f73d23c8c01b2d2943baa93597d83e3c92c539`.
+Paired audit `e60cf7f8817f2676d4d4b4d40e015d3816f68e82bd49f395b391be6ad1d5f664`.
