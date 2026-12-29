@@ -2092,3 +2092,40 @@ expanded regional to eight of 12. Six, four, direct fourth neighbor
 and dropping nearest are secondary. Leave all other calls unchanged.
 No outcome-based exceptions, no fresh validation or model change.
 Predictions: `11c683a4a932333d1ba060300d9dee52aaa73dbcfa40dd8a44b5e3ef1296aa9d`.
+
+### How far did the subset gains transfer?
+
+Reproduced the frozen historical calls, support mask and previous hit
+totals. This is the same spent [Timing archive](genesis-timing-01.md#sources-credits-and-exclusions),
+with the same credit, qualifications and no promotion.
+
+| Group | Always | Expanded → eight | Gained / lost | Mean IoU | 45 retained |
+|---|---:|---:|---:|---:|---:|
+| Bank / 155 | 21 | 29 → 28 | 0 / 1 | .46468 → .45995 | 150 |
+| Peer / 42 | 4 | 8 → 9 | 2 / 1 | .50770 → .51503 | 42 |
+| Stress / 225 | 22 | 56 → 61 | 7 / 2 | .51659 → .53722 | 217 |
+
+Secondary first hits, same order: six 29/7/62, four 28/7/60,
+fourth added directly 29/9/60, nearest removed 28/11/55. All primary
+net changes were on SP. In the bank's 13 supported WE cases, expanded
+and eight both scored 0/13. Do not conclude the WE rate is zero.
+Stress is R3-exposed, not a substitute for fresh results. Receipt
+`c2d1a3d41a1aa267941341d661e3c7d4f1dd421c3047d7a1ca954b2bb73090bb`.
+
+### Are useful examples available in the first place?
+
+Larger profiles, historical Timing bank only (59 WE, 76 SP). Use the
+same development splits per map, same three training folds for each pair.
+Assign each bank game once per partition. Pair it to a unique held
+development game using only R1–4. Maximize number paired subject to
+(2+d) ratios ≤1.25 at neighbors 1, 3 and 12, same side of 10 px cutoff,
+then minimize mismatch of distances, position and prior movement.
+Stricter check: radial position difference ≤90 px and incoming fraction
+difference ≤.25. No replacement for unmatched cases.
+
+Each neighbor suggests one of the 513 disks by shifting its historical
+endpoint by half the R4 difference, then snapping to the grid. Primary:
+did any of 12 reach .80? Also report the first one and first three.
+This is a **hindsight availability check**, not the ceiling of the
+full grid or a new selector. Assignment and proposals:
+`9415ff370851a0a40eadcf0c1f6537a3839b0da22fb53de85a0370735d64e6c0`.
