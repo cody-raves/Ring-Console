@@ -1296,3 +1296,83 @@ IoU increased 50.21% → 50.37%. Retained 201 in 45. Same-side had
 weight tuning. All 132 current research tests passed. The internal
 245 and fresh validation remain unopened. Keep the reference.
 Receipt `67d2ba3bee5fa316d8b88ce9cd6de282963de448e82818d43e2946cc87aa99a5`.
+
+### Can the previous stage supply extra examples?
+
+In the same two historical development sources, R3→4 and R4→5
+each roughly halve the radius. Normalize by the measured radius
+difference. Edge here means at least .995 of available travel.
+
+| Source / map | Matches | Exact stays, R4 → R5 | Edge, R4 → R5 | Length correlation |
+|---|---:|---:|---:|---:|
+| Smaller WE | 658 | 5 → 26 | 67 → 34 | .254 |
+| Smaller SP | 279 | 2 → 24 | 119 → 108 | .186 |
+| Larger WE | 893 | 0 → 13 | 63 → 31 | .174 |
+| Larger SP | 1,849 | 0 → 22 | 563 → 350 | .206 |
+
+Within each map and profile, use the 24 closest training R3 parents
+to each query R4. Compare parent location at 32 px scale and the
+incoming normalized vector in each parent's outward frame at .4 scale.
+Transfer the R3→4 movement in that frame, mapping positive lengths
+to the corresponding training R5 quantiles; zeros stay zero.
+Weight each existing R5 candidate by (.02 + smooth hit vote)^.25.
+Mean first hits over eight reshuffles, with no labels from the held
+fold, no frozen advisers on the larger archive, no fresh games:
+
+| Rule | Smaller / 937 | Larger / 2,742 |
+|---|---:|---:|
+| Reference (site / six) | 142.750 | 710.375 |
+| Joint without length adjustment | 134.125 | 693.250 |
+| Joint, adjusted (primary) | 132.250 | 697.500 |
+| Joint, shuffle adjusted movements | 137.125 | 701.750 |
+| Change heading only | 137.875 | 691.500 |
+| Change distance only | 140.125 | 727.375 |
+
+**Reject joint transfer.** One larger SP R3→4 displacement exceeds
+1.01 of available travel. Omitting it as an earlier training example
+gives 697.375 vs 697.500, no held games removed. Distance-only
+averages all 64 angle votes at each positive distance. The larger gain
+is 34.875 rescues minus 17.875 losses, mean IoU .53747 → .53820,
+2,706.625 winners retained in 45 vs 2,700.500. Both maps improve in
+8/8 reshuffles, but this is post hoc. Test against simpler controls.
+The first reporter tried to average an undefined distance subgroup
+on the smaller archive. Omit only those inapplicable subgroup summaries
+in a separate readback, without changing any of the 18 sealed forecasts.
+Calls `81462c8fd229ad7800caa529f2fe31e2b27cc824b6ab9edc1e7bcfdec0c5057d`;
+result `97389e0eb175f527411c7883f1012506778d8412f91e90efdb78612ffa30c18a`.
+
+### What portion of the distance gain came from early moves?
+
+Larger geometry archive only. Keep the top heading per distance from
+the six-vote field. The previous-stage weight uses 24 training games,
+adjusts lengths to training R5 quantiles, then averages the smooth
+hit vote over 128 headings. Versus 64 headings this changes one
+choice across nine partitions, no hit change. The late rule uses 12
+R5 examples and a length tolerance alone. Combine by the geometric
+mean of **multipliers**; do not change the six-vote score itself.
+
+| Rule | Original hits | Mean hits over 8 reshuffles | First hits per 100 | Mean IoU |
+|---|---:|---:|---:|---:|
+| Six | 708 | 710.375 | 25.91 | .53747 |
+| Early, map average only | 719 | 720.375 | 26.27 | .53698 |
+| Early, local | 723 | 727.375 | 26.53 | .53819 |
+| Late, local | 717 | 729.000 | 26.59 | .53848 |
+| Combined | 725 | 732.875 | 26.73 | .53897 |
+
+64 within-map shuffles of the adjusted lengths gave means from
+715.875 to 721.125. The early and late rules respectively find
+33.375 and 35 winners the other misses. Combining gains 3.875 vs late,
+six wins / one tie / one loss; change is +4.375 on SP, −.5 on WE.
+Keeps 2,706.75 in 45 on average. Independent calculation reproduced
+the calls. Different scoring windows and neighborhood sizes confound
+this contrast. The 2,742 historical games trained the frozen comparator;
+these **cannot** establish a win over it or meet the fresh milestone.
+Control `227b2597bba7c1769eb0b097c230e850e817a123037cf1983aba5528be017647`;
+combined `a3e70ee139073bdab8a618065be17d494729facc86d31abdbacde7338647f2e0`.
+
+**Replay seal, not fresh.** Same [Timing](genesis-timing-01.md)
+bank / peers / stress, 422 games. Only the 243 supported larger
+openings may change. Reproduce always-double, routed reference
+and late IDs. Compare combined to reference, early/late separately.
+No use of the internal 245. Forecast digest
+`eaabf8184cffa27dfa9f0ef22559b929181ab4195f62de8ee6f5e00574c7838d`.
