@@ -2,6 +2,8 @@
 
 December 30, 2026 · Storm Point, World’s Edge and E-District · Offline research
 
+**Selection V1.5:** [Reopening all 129 candidates on disagreements](#r5-selection-v15) prevented 253 net severe misses and gained 102 top-five hits, but lost 55 first hits versus V1.4.
+
 **Selection V1.4:** [Candidate agreement and confidence](#r5-selection-v14) separated stronger calls from weaker ones. Reranking disagreements gained 35 first hits but lost 57 top-five hits versus V1.3.
 
 **Selection V1.3:** [Comparing the ten candidates head to head](#r5-selection-v13) gained 130 top-five hits and avoided 44 severe misses, but lost 16 first-pick hits versus balanced V1.1.
@@ -550,6 +552,85 @@ We blended V1.3 scores equally with a new model for expected overlap adjusted fo
 We trained on the two other maps’ main-collection outcomes for each target map. On each donor map, proxy rankings came from the opposite donor alone. Within the proxy training, we separated groups of folds and excluded close matches at each split. The earlier heat bank retained its own map-specific historical exclusions. These proxies differ from the full two-donor selectors. We verified V1.3 rankings and the ten original candidates before scoring the saved predictions. All recent rankings and agreement flags were reproduced from R1–R4.
 
 Versus V1.3, approximate 95% paired intervals in percentage points were [−0.111, +0.087] for mean first IoU, [+0.084, +0.512] for top one, [−0.554, +0.034] for top three and [−0.773, −0.176] for top five. These are 5,000 within-map resamples with fixed models, not adjusted for repeated research on the archive.
+
+## R5 selection V1.5
+
+**Reopening all 129 candidates helped avoid severe misses, but fewer first picks reached 80%.** Compared with V1.4 across 11,905 historical games, mean first overlap gained 0.157 percentage points. V1.5 prevented 271 severe misses and introduced 18. First-pick hits fell by 55 games, while top-three, top-five and top-ten hits increased by 32, 102 and 205 respectively.
+
+### What did the wider pool actually contribute?
+
+We kept all 4,600 historical agreements untouched. On the other 7,305 games V1.5 rescored every candidate on the original grid. A control applied the exact same scoring and backup rules to V1.4’s ten candidates only. Compared with that control, expanding the pool:
+
+- Increased first overlap by 0.109 percentage points and prevented 187 net severe misses.
+- Lost 33 first hits and 15 top-three hits. Only three of the 102 net top-five gains over V1.4 came from expansion; the other 99 were already present with the new scoring on the old ten.
+- Found a top-ten hit in 402 games the old ten missed, while losing 197 that the old ten covered. Of the 402 recovered games, 26 hit on pick one, 31 by pick three, 59 by pick five and **343 only at picks six through ten**.
+
+V1.5 changed 1,942 first picks relative to V1.4. In 1,331 cases it promoted a candidate from outside the old ten. In those games alone, it prevented 224 severe misses, introduced 12 and lost 37 net first hits. The larger pool helped most as protection from bad misses.
+
+### Expanded pool · 11,905 historical games
+
+First IoU is the mean intersection over union of the first pick with the measured R5. Top *k* counts each game once if any of the first *k* predictions reaches at least 80% IoU. Severe means first IoU below 20%. Dashes indicate unavailable predictions.
+
+| Ranking | First IoU | Top 1 | Top 3 | Top 5 | Top 10 | Severe |
+|---|---:|---:|---:|---:|---:|---:|
+| **Selection V1.5** | 52.898% | 18.29% | 40.24% | 52.37% | 68.49% | 1,430 |
+| Same rule, old ten | 52.789% | 18.57% | 40.37% | 52.35% | 66.77% | 1,617 |
+| Keep V1.4 first | 52.741% | 18.76% | 40.41% | 52.45% | 68.53% | 1,683 |
+| No risk protection | 52.890% | 19.09% | 40.44% | 52.22% | 68.41% | 1,751 |
+| Selection V1.4 | 52.741% | 18.76% | 39.97% | 51.52% | 66.77% | 1,683 |
+| Selection V1.3 | 52.754% | 18.46% | 40.24% | 51.99% | 66.77% | 1,647 |
+| V1.3 pairwise only | 49.243% | 19.82% | 39.82% | 52.53% | 66.77% | 2,574 |
+| Selection V1.2 | 52.722% | 18.61% | 40.13% | 50.86% | 66.77% | 1,692 |
+| Balanced V1.1 | 52.755% | 18.60% | 40.09% | 50.90% | 66.77% | 1,691 |
+| Hit-only V1.1 | 51.058% | 20.69% | 40.53% | 51.04% | 66.77% | 2,310 |
+| Selection V1 | 51.304% | 19.19% | 39.78% | 51.17% | 66.77% | 2,206 |
+| Guarded V1 | 53.614% | 16.56% | 26.51% | — | — | 1,276 |
+| Heat map (129) | 50.280% | 20.52% | 40.29% | 51.42% | 66.97% | 2,456 |
+| Heat map (same ten) | 50.313% | 20.60% | 40.34% | 51.17% | 66.77% | 2,458 |
+| Upgraded | 52.627% | 18.35% | — | — | — | 1,772 |
+
+All three maps gained mean overlap and top-five coverage and lost first-pick hits. Net severe misses fell by 115 on Storm Point, 75 on World’s Edge and 63 on E-District. Excluding the 580 external proxies, mean overlap gained 0.144 points with 237 fewer severe misses and 55 fewer first hits.
+
+### Expanded pool · 13 recent replays
+
+| Ranking | First IoU | Top 1 | Top 3 | Top 5 | Top 10 | Severe |
+|---|---:|---:|---:|---:|---:|---:|
+| **Selection V1.5** | 60.117% | 5/13 | 6/13 | 8/13 | 10/13 | 1 |
+| Same rule, old ten | 60.117% | 5/13 | 6/13 | 8/13 | 10/13 | 1 |
+| Keep V1.4 first | 55.372% | 4/13 | 6/13 | 8/13 | 10/13 | 2 |
+| No risk protection | 60.117% | 5/13 | 6/13 | 8/13 | 10/13 | 1 |
+| Selection V1.4 | 55.372% | 4/13 | 6/13 | 8/13 | 10/13 | 2 |
+| Selection V1.3 | 55.372% | 4/13 | 6/13 | 8/13 | 10/13 | 2 |
+| V1.3 pairwise only | 52.161% | 4/13 | 6/13 | 7/13 | 10/13 | 3 |
+| Selection V1.2 | 56.168% | 4/13 | 6/13 | 8/13 | 10/13 | 2 |
+| Balanced V1.1 | 56.168% | 4/13 | 6/13 | 8/13 | 10/13 | 2 |
+| Hit-only V1.1 | 58.741% | 5/13 | 6/13 | 8/13 | 10/13 | 2 |
+| Selection V1 | 54.271% | 4/13 | 6/13 | 7/13 | 10/13 | 2 |
+| Guarded V1 | 57.684% | 3/13 | 6/13 | — | — | 2 |
+| Heat map (129) | 58.001% | 5/13 | 6/13 | 7/13 | 10/13 | 3 |
+| Heat map (same ten) | 58.001% | 5/13 | 6/13 | 7/13 | 10/13 | 3 |
+| Upgraded | 61.336% | 3/13 | — | — | — | 2 |
+
+Six agreements were preserved. Of the seven disagreements, just one changed first pick, from 19.58% to 81.27% overlap on E-District. The old-ten control also selected it. The 4.75-point gain over V1.4 therefore does not demonstrate a benefit from expansion. These previously studied replays were excluded from selector training and are not prospective blind tests.
+
+### Paired comparison with Faxer V2
+
+Native Faxer V2 returned three picks in the local replay. The 45 historical no-calls are excluded on both sides. The models share some heat information. All scores use IoU, not distance to center.
+
+| Same games | First IoU | Top 1 | Top 3 | Severe |
+|---|---:|---:|---:|---:|
+| V1.5 · 11,860 historical | 52.87% | 18.24% | 40.16% | 1,430 |
+| Faxer V2 · 11,860 historical | 51.26% | 17.50% | 28.78% | 2,152 |
+| V1.5 · 13 recent | 60.12% | 5/13 | 6/13 | 1 |
+| Faxer V2 · 13 recent | 52.99% | 5/13 | 7/13 | 4 |
+
+### How we tested the wider pool
+
+V1.5 only reopens the grid where the two V1.3 first picks disagree, using the saved V1.4 agreement flag. It generates a new list of ten from all 129 legal centers without moving any circles. First-pick scoring averages V1 forecasts and the hybrid heat map for expected overlap and hit probability. It combines a new severe-risk estimate with heat-based risk. Utility equals expected IoU plus 0.50 times hit probability minus 0.15 times severe risk. Replacing V1.4’s first pick requires more than 0.003 utility gain and no higher estimated risk. Each backup combines remaining uncovered heat with V1 hit likelihood discounted for redundant coverage.
+
+“Keep V1.4 first” opens the grid only for backups. “No risk protection” ranks the primary by expected overlap plus the hit bonus, without the risk penalty, veto or minimum improvement. The new risk model trains on main-collection games from the other two maps only. Earlier forecasts and the map-specific heat bank retain their original exclusions. We saved the new rankings before grading, verified baseline scores, and reproduced all four orders from R1–R4 on all 13 recent games.
+
+Against V1.4, approximate 95% paired intervals in percentage points were [+0.025, +0.284] for first IoU, [−0.714, −0.202] for top one, [−0.126, +0.664] for top three and [+0.437, +1.268] for top five. Against the same scoring on the old ten, first IoU was [+0.005, +0.212] and top five [−0.235, +0.277]. These 5,000 within-map resamples keep models fixed and do not adjust for repeated studies of this archive. The live predictor and blind-test locks are unchanged.
 
 ## Other R5 experiments
 
