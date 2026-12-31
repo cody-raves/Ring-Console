@@ -2,6 +2,8 @@
 
 December 30, 2026 · Storm Point, World’s Edge and E-District · Offline research
 
+**Selection V1.6:** [Promoting candidates from ranks six to ten](#r5-selection-v16) added 30 net top-five hits. A simpler heat-map rule added 43. Both preserved the first pick.
+
 **Selection V1.5:** [Reopening all 129 candidates on disagreements](#r5-selection-v15) prevented 253 net severe misses and gained 102 top-five hits, but lost 55 first hits versus V1.4.
 
 **Selection V1.4:** [Candidate agreement and confidence](#r5-selection-v14) separated stronger calls from weaker ones. Reranking disagreements gained 35 first hits but lost 57 top-five hits versus V1.3.
@@ -631,6 +633,97 @@ V1.5 only reopens the grid where the two V1.3 first picks disagree, using the sa
 “Keep V1.4 first” opens the grid only for backups. “No risk protection” ranks the primary by expected overlap plus the hit bonus, without the risk penalty, veto or minimum improvement. The new risk model trains on main-collection games from the other two maps only. Earlier forecasts and the map-specific heat bank retain their original exclusions. We saved the new rankings before grading, verified baseline scores, and reproduced all four orders from R1–R4 on all 13 recent games.
 
 Against V1.4, approximate 95% paired intervals in percentage points were [+0.025, +0.284] for first IoU, [−0.714, −0.202] for top one, [−0.126, +0.664] for top three and [+0.437, +1.268] for top five. Against the same scoring on the old ten, first IoU was [+0.005, +0.212] and top five [−0.235, +0.277]. These 5,000 within-map resamples keep models fixed and do not adjust for repeated studies of this archive. The live predictor and blind-test locks are unchanged.
+
+## R5 selection V1.6
+
+**A simple heat-map rule made fewer swaps and gained more top-five hits than the trained model in this replay.** Both kept the first prediction and the same ten circles. The gain came from changing which backups a player would see first.
+
+### Did the swaps help?
+
+On 11,905 historical games, each hit means at least one circle among the first *k* reached 80% overlap (intersection over union) with the actual Ring 5. Gains and losses below are games versus V1.5, not counts of individual circles.
+
+| Promotion rule | Swaps | Top 3 gained / lost | Net | Top 5 gained / lost | Net | Of 343 recovered into top 5 |
+|---|---:|---:|---:|---:|---:|---:|
+| V1.6 learned | 2,576 | 38 / 41 | −3 | 129 / 99 | +30 | 13 |
+| Heat swap | 1,983 | 28 / 17 | +11 | 112 / 69 | +43 | 27 |
+| Always swap | 7,305 | 55 / 76 | −21 | 342 / 335 | +7 | 40 |
+
+The 343 are the games where V1.4 missed with all ten and V1.5 found a hit only at ranks 6–10. V1.6 brought one of those into the top three, versus three for each control. This subset is identifiable only after seeing the outcome. Forcing a swap recovered the most of those games, but it also displaced 335 existing top-five hits across the full archive.
+
+**Why did the heat rule finish ahead?** It gained 17 fewer new hits than V1.6 but lost 30 fewer existing hits. When only the trained model proposed a swap (1,287 games), it added 64 top-five hits and lost 68. When only heat proposed a swap (694 games), it gained 41 and lost 31. Both proposed the exact same exchange in 623 games, gaining 17 net top-five hits. The rules proposed different swaps in another 666, where V1.6 gained 17 and heat gained 16. These are post-grade diagnostics, not new rules fitted to the replays.
+
+| Historical map | Games | V1.6 net top 3 | V1.6 net top 5 | Heat net top 3 | Heat net top 5 |
+|---|---:|---:|---:|---:|---:|
+| E-District | 4,244 | −8 | +9 | +8 | +18 |
+| Storm Point | 5,165 | +3 | +13 | +1 | +11 |
+| World’s Edge | 2,496 | +2 | +8 | +2 | +14 |
+
+Excluding the 580 external proxies, V1.6 gained 20 net top-five hits and heat gained 36. Of 1,919 games where V1.5 first reached 80% at ranks 6–10, 615 were on agreement lists that this test never changed.
+
+### Promotion test · 11,905 historical games
+
+First IoU is the average overlap of pick one, not the best pick after the fact. Severe means first overlap below 20%. Dashes mean that depth was not available.
+
+| Ranking | First IoU | Top 1 | Top 3 | Top 5 | Top 10 | Severe |
+|---|---:|---:|---:|---:|---:|---:|
+| **Selection V1.6** | 52.898% | 18.29% | 40.22% | 52.62% | 68.49% | 1,430 |
+| Always swap | 52.898% | 18.29% | 40.07% | 52.43% | 68.49% | 1,430 |
+| Heat swap | 52.898% | 18.29% | 40.34% | 52.73% | 68.49% | 1,430 |
+| Selection V1.5 | 52.898% | 18.29% | 40.24% | 52.37% | 68.49% | 1,430 |
+| Selection V1.4 | 52.741% | 18.76% | 39.97% | 51.52% | 66.77% | 1,683 |
+| Selection V1.3 | 52.754% | 18.46% | 40.24% | 51.99% | 66.77% | 1,647 |
+| V1.3 pairwise only | 49.243% | 19.82% | 39.82% | 52.53% | 66.77% | 2,574 |
+| Selection V1.2 | 52.722% | 18.61% | 40.13% | 50.86% | 66.77% | 1,692 |
+| Balanced V1.1 | 52.755% | 18.60% | 40.09% | 50.90% | 66.77% | 1,691 |
+| Hit-only V1.1 | 51.058% | 20.69% | 40.53% | 51.04% | 66.77% | 2,310 |
+| Selection V1 | 51.304% | 19.19% | 39.78% | 51.17% | 66.77% | 2,206 |
+| Guarded V1 | 53.614% | 16.56% | 26.51% | — | — | 1,276 |
+| Heat map (129) | 50.280% | 20.52% | 40.29% | 51.42% | 66.97% | 2,456 |
+| Heat map (same ten) | 50.313% | 20.60% | 40.34% | 51.17% | 66.77% | 2,458 |
+| Upgraded | 52.627% | 18.35% | — | — | — | 1,772 |
+
+### Promotion test · 13 recent replays
+
+| Ranking | First IoU | Top 1 | Top 3 | Top 5 | Top 10 | Severe |
+|---|---:|---:|---:|---:|---:|---:|
+| **Selection V1.6** | 60.117% | 5/13 | 6/13 | 8/13 | 10/13 | 1 |
+| Always swap | 60.117% | 5/13 | 6/13 | 7/13 | 10/13 | 1 |
+| Heat swap | 60.117% | 5/13 | 6/13 | 8/13 | 10/13 | 1 |
+| Selection V1.5 | 60.117% | 5/13 | 6/13 | 8/13 | 10/13 | 1 |
+| Selection V1.4 | 55.372% | 4/13 | 6/13 | 8/13 | 10/13 | 2 |
+| Selection V1.3 | 55.372% | 4/13 | 6/13 | 8/13 | 10/13 | 2 |
+| V1.3 pairwise only | 52.161% | 4/13 | 6/13 | 7/13 | 10/13 | 3 |
+| Selection V1.2 | 56.168% | 4/13 | 6/13 | 8/13 | 10/13 | 2 |
+| Balanced V1.1 | 56.168% | 4/13 | 6/13 | 8/13 | 10/13 | 2 |
+| Hit-only V1.1 | 58.741% | 5/13 | 6/13 | 8/13 | 10/13 | 2 |
+| Selection V1 | 54.271% | 4/13 | 6/13 | 7/13 | 10/13 | 2 |
+| Guarded V1 | 57.684% | 3/13 | 6/13 | — | — | 2 |
+| Heat map (129) | 58.001% | 5/13 | 6/13 | 7/13 | 10/13 | 3 |
+| Heat map (same ten) | 58.001% | 5/13 | 6/13 | 7/13 | 10/13 | 3 |
+| Upgraded | 61.336% | 3/13 | — | — | — | 2 |
+
+Both selective policies swapped three times. Neither gained or lost a hit at three or five. Forcing a swap on all seven disagreements lost one top-five hit. These replays are excluded from training but have been examined in prior experiments; they are not new blind tests.
+
+### V1.6 compared with native Faxer V2
+
+The paired comparison excludes 45 historical games where native Faxer V2 made no call. Both methods use some shared heat information. We score overlap, not center distance.
+
+| Same games | First IoU | Top 1 | Top 3 | Severe |
+|---|---:|---:|---:|---:|
+| V1.6 · 11,860 historical | 52.87% | 18.24% | 40.13% | 1,430 |
+| Faxer V2 · 11,860 historical | 51.26% | 17.50% | 28.78% | 2,152 |
+| V1.6 · 13 recent | 60.12% | 5/13 | 6/13 | 1 |
+| Faxer V2 · 13 recent | 52.99% | 5/13 | 7/13 | 4 |
+
+### How V1.6 works
+
+The 4,600 historical agreements stay fixed. On each disagreement, evaluate all 20 ways to exchange one pick at ranks 2–5 with one at ranks 6–10. For each depth, estimate how often a candidate would hit when all retained picks miss. The difference between the incoming and outgoing estimates is the predicted change. Swapping into fourth or fifth has zero effect on top three. V1.6 requires no predicted loss at either depth and more than 0.5 percentage points of predicted improvement averaged across both. This is a forecast threshold, not a guarantee.
+
+The heat control applies that gate to the heat-map mass not already covered by retained circles, using the nominal R5 radius. The forced control takes the trained proposal even when it fails the gate. Both share V1.5’s ten candidates. Neither is a new standalone heat map.
+
+For each target map, train the promotion classifier only on main-collection games from the other two maps. Construct proxy shortlists for each donor map using V1 forecasts trained on the opposite donor map, a heat-based risk estimate for the anchor and V1.5’s backup ordering. This avoids training on saved donor rankings that could depend on target-map labels. The proxies include all donor games and approximate the protected anchor. Evaluation uses exact V1.5 shortlists and only changes disagreements. Earlier heat and forecast exclusions still apply. We saved all rankings before grading and independently checked them against the actual circles.
+
+Approximate 95% paired intervals in percentage points versus V1.5: V1.6 top three [−0.168, +0.118], top five [+0.008, +0.496]; heat swap top three [−0.017, +0.202], top five [+0.143, +0.580]. Heat minus learned at top five was +0.109 points [−0.168, +0.370], so the ranking between them is uncertain. These 5,000 within-map resamples hold the models fixed and do not account for repeated archive experiments. No change to the live predictor or blind-test locks.
 
 ## Other R5 experiments
 
