@@ -2,9 +2,11 @@
 
 December 31, 2026 · Storm Point, World’s Edge and E-District · Offline research
 
+**Selection V3.1:** [Results vs V3.0, Guarded and Faxer](#r5-selection-v31) · Selection V3.1 averaged 53.631% first overlap in 11,905 historical replays, with 1,231 severe misses and 6,224 top-five hits (net 0 vs V3.0).
+
 **Selection V3.0:** [Keeping V2.9’s first pick and choosing four V2.5 backups](#r5-selection-v30) added 63 net top-three hits and 18 net top-five hits versus V2.9 across history. Neither hit count changed on the 13 recent replays.
 
-[Interactive comparison: V2 through V3.0](https://cody-raves.github.io/Ring-Console/#selection) · [Aggregate results by sample and model](r5-selection-v2-v30.csv)
+[Interactive comparison: V2 through V3.1](https://cody-raves.github.io/Ring-Console/#selection) · [Aggregate results by sample and model](r5-selection-v2-v30.csv)
 
 The CSV reports mean first overlap as a percentage. Severe misses and top-one, top-three and top-five hits are counts, not percentages. Divide by games for rates. The history sample contains all 11,905 records. The paired sample is a subset that excludes 45 missing Faxer calls from every model. The fresh sample contains 13 previously studied replays, not new blind tests. A blank top-five field means the model returned only three picks. Model codes omit the version dot (v21 is Selection V2.1, v30 is V3.0). The references are v18 (V1.8 heat), v19 (strict V1.9), guard (Guarded Terrain 1) and faxer (native Faxer V2).
 
@@ -65,6 +67,26 @@ The CSV reports mean first overlap as a percentage. Severe misses and top-one, t
 **The confidence estimate was useful. The rule for hiding backup picks was not.** On 11,905 historical games, our first ring averaged **70.61% overlap** when rated high and **45.02%** when rated low. At a budget of two picks per game, always showing the first two found 101 more endings within 20 m than switching between one and three.
 
 We’re keeping the confidence estimate for prospective testing. This study did not change the [live Locked Hybrid](faxer-comparison.md). The experimental **Spot Hybrid** here keeps Specialist V1’s first prediction, chosen for expected overlap, and adds two distinct targets for 20 m coverage.
+
+## R5 selection V3.1
+
+Mean IoU is first-pick overlap. Severe counts first picks below 20%. Top 1, 3 and 5 count games with at least one pick reaching 80% IoU at that depth. Changes are Selection minus the named control, in percentage points for mean IoU and games for counts. Fewer severe misses is better.
+
+| Sample | Result or change | Mean IoU | Severe | Top 1 | Top 3 | Top 5 |
+|---|---|---:|---:|---:|---:|---:|
+| History (11,905) | V3.1 | 53.631% | 1,231 | 1,994 | 4,691 | 6,224 |
+| History | Δ vs V3.0 | +0.007193 pp | -1 | 0 | 0 | 0 |
+| History | Δ vs Guarded | +0.017039 pp | -45 | +22 | +1,535 | — |
+| Matched (11,860) | V3.1 | 53.593% | 1,231 | 1,982 | 4,662 | 6,184 |
+| Matched | Δ vs V3.0 | +0.00722 pp | -1 | 0 | 0 | 0 |
+| Matched | Δ vs Guarded | +0.017104 pp | -45 | +22 | +1,519 | — |
+| Matched | Δ vs Faxer V2 | +2.328694 pp | -921 | -93 | +1,249 | — |
+| Recent (13) | V3.1 | 57.684% | 2 | 3 | 7 | 8 |
+| Recent | Δ vs V3.0 | 0 pp | 0 | 0 | 0 | 0 |
+| Recent | Δ vs Guarded | 0 pp | 0 | 0 | +1 | — |
+| Recent | Δ vs Faxer V2 | +4.696191 pp | -2 | -2 | 0 | — |
+
+Matched excludes the same 45 historical games without a Faxer call for every model. Guarded and Faxer return three picks, so their top-five comparisons are unavailable. These are offline results on a reused archive and 13 previously studied replays, not new blind tests or a change to the live predictor.
 
 ## Could we tell before seeing R5?
 
