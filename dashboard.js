@@ -37,7 +37,7 @@ const read = async path => {
 };
 const norm = s => s.normalize('NFKD').toLowerCase().replace(/[’']/g,'').replace(/\s+/g,' ');
 const matches = (s,q) => norm(q.trim()).split(' ').every(word => s.includes(word));
-let reports,files,revision,frames,rings;
+let reports,files,revision,frames,rings,series;
 const mapNames = {WE:'World’s Edge',SP:'Storm Point',ED:'E-District'};
 let match = 'WE-0003', stage = 4, study = 0, metric = 0, sample = 0;
 const pageHead = (title,desc,action='') => `<div class="lead"><div><h1>${title}</h1><p>${desc}</p></div>${action}</div>`;
@@ -51,9 +51,9 @@ function overview(){
   match=Object.hasOwn(rings,p.get('match'))?p.get('match'):'WE-0003';
   stage=index('ring',5,5)-1;
   if(stage<0)stage=4;
-  study=index('study',3);
+  study=index('study',4);
   sample=index('sample',studies[study].ranges.length-1);
-  metric=index('metric',[0,4,1,0][study]);
+  metric=index('metric',[0,4,1,0,4][study]);
   main.innerHTML = pageHead('Ring research','Explore how Apex Legends rings move and how accurately we can predict them.',
     '<a href="#library" class="button find">'+icon('search')+' Search 90 reports</a>')+
     `<div class="panels">
@@ -67,10 +67,11 @@ function overview(){
     </section>
     <section class="panel benchmark" id="performance">
       <div class="panel-head"><h2>${icon('chart')}Model comparison</h2>
-       ${select('study','Study',[[0,'Next ring'],[1,'R5 selection'],[2,'Season 31'],[3,'Direction field']],study)}</div>
+       ${select('study','Study',[[0,'Next ring'],[4,'R5 · V2–V3.0'],[1,'R5 · V1.8–1.9'],[2,'Season 31'],[3,'Direction field']],study)}</div>
       <div class="bench-body"><div id="samples"></div><div id="scores" aria-live="polite"></div></div>
     </section></div>
     <section class="shelf"><div class="line"><h2>Research highlights</h2><a href="#library">All ${reports.length} reports</a></div>
+      <a class="entry latest" href="#selection"><span class="tag">R5 selection</span><span class="entry-content"><strong>Compare V2 through V3.0</strong><span>See how first picks, severe misses and backup coverage changed across 11 versions.</span></span><span class="meta">Interactive</span></a>
       <div class="entries">${pinned.map(p=>reportEntry(reports.find(r=>r.path===p))).join('')}</div>
     </section>
     <section class="shelf" id="discoveries"><div class="line"><h2>What the tests revealed</h2><a href="classic.html#discoveries">Original charts</a></div>
@@ -129,15 +130,90 @@ function drawMap(){
   $('#radius').textContent=active.center_x ? 'Radius '+Math.round(+active.radius)+' px · '+active.quality : 'R'+(stage+1)+' under review';
   $('#radius').setAttribute('aria-live','polite');
 }
+const seriesFile='r5-selection-v2-v30.csv';
+const versions={
+  v30:['V3.0','Rebuild the backups from V2.5'],
+  v29:['V2.9','Lock the first two picks'],
+  v28:['V2.8','Protect existing backups'],
+  v27:['V2.7','Learn which backup to replace'],
+  v26:['V2.6','Start with Guarded, then decide when to switch'],
+  v25:['V2.5','Confirm severe-miss warnings'],
+  v24:['V2.4','Learn from failure patterns'],
+  v23:['V2.3','Rescue hits within the top five'],
+  v22:['V2.2','Detect severe misses'],
+  v21:['V2.1','Choose the landing area first'],
+  v2:['V2','Let a backup take first place'],
+  v19:['V1.9','Limit heat promotions to one per match'],
+  v18:['V1.8','Optimize each backup · heat'],
+  guard:['Guarded','Guarded Terrain 1 · three picks'],
+  faxer:['Faxer V2','Native ending forecasts · three picks']
+};
+const cohorts=['history','paired','fresh'];
+const sampleLabels=['History · 11,905','Matched · 11,860','Recent · 13'];
+const keys=['mean_first_iou_pct','top1','top3','top5','severe'];
+const titles=['Mean IoU','Top 1','Top 3','Top 5','Severe'];
+const descriptions=['Average first-pick overlap','80%+ on pick one','80%+ within three picks','80%+ within five picks','First picks below 20%'];
+const notes=[
+  'The full archive includes 580 ending proxies. Choose Matched to compare Faxer on games with a forecast.',
+  'All models exclude the same 45 records without a Faxer forecast. Guarded and Faxer only return three picks.',
+  'These 13 previously studied games were excluded from training. They are replays, not new blind tests.'
+];
+const seriesRows=i=>Object.keys(versions).map(id=>series.find(r=>r.cohort===cohorts[i]&&r.model===id)).filter(Boolean);
+const rate=(r,key)=>r[key]===''?null:key===keys[0]?+r[key]:100*r[key]/r.games;
+const value=(r,key)=>rate(r,key)===null?'—':rate(r,key).toFixed(3)+'%';
+const reportLink=id=>'#report/r5-predictability.md~r5-selection-'+id;
+function selection(){
+  const p=params();
+  let subset=Math.max(0,cohorts.indexOf(p.get('sample')));
+  let measure=keys.includes(p.get('metric'))?keys.indexOf(p.get('metric')):2;
+  main.innerHTML=pageHead('R5 selection · V2 to V3.0','How often does the right circle make the shortlist? Compare all 11 versions on the same matches.',
+    `<a class="button" href="archive/files/${seriesFile}" download>Download scores</a>`)+
+    `<div class="filters series-tools">${segments('subset','Match sample',sampleLabels,subset)}
+     ${segments('measure','Highlighted metric',titles,measure)}
+     <button id="define">${icon('info')}Metrics</button></div>
+    <section id="series"></section>`;
+  document.title='R5 selection · V2 to V3.0 · Ring Console';
+  $('#define').onclick=definitions;
+  function update(){
+    const key=keys[measure],rows=seriesRows(subset);
+    const summary=[
+      'V3.0 kept V2.9’s first pick and gained 63 net top-three hits and 18 net top-five hits over V2.9. The top-five difference was inconclusive.',
+      'V3.0 had 920 fewer severe misses and 1,249 more top-three hits than Faxer. Faxer had 93 more first-pick hits.',
+      'No top-three or top-five hit changed between V2.9 and V3.0. Both hit 7 of 13 at three picks and 8 of 13 at five.'
+    ][subset];
+    $('#series').innerHTML=`<div class="series-intro"><p>${summary}</p><p>${notes[subset]}</p></div>
+      <div class="line"><h2>${descriptions[measure]}</h2><span class="meta">${measure===4?'Lower is better':'Higher is better'}</span></div>
+      <div class="ranking">${rows.map(r=>{
+        const [label,method]=versions[r.model],x=rate(r,key);
+        const count=measure&&x!==null?nfmt(+r[key])+' / '+nfmt(+r.games):'';
+        const title=r.model.startsWith('v')?`<a href="${reportLink(r.model)}">${label}</a>`:label;
+        return `<div class="version-row ${r.model.startsWith('v')?'':'baseline'}">
+          <strong>${title}</strong><span class="method">${method}</span>
+          ${x===null?'<span class="meta">Three picks only</span>':`<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect width="${x}" height="10"/></svg>`}
+          <b>${value(r,key)}</b>${measure?`<span class="meta">${count}</span>`:''}</div>`;
+      }).join('')}</div>
+      <div class="line shelf"><h2>All metrics</h2><a href="#data/${seriesFile}?q=${cohorts[subset]}">View counts</a></div>
+      <p>Top 1, 3 and 5 show the share of games with at least one ring at 80% overlap or better. A dash means no fifth pick.</p>
+      <div class="table-scroll"><table><thead><tr><th>Model</th>${titles.map(t=>'<th>'+t+'</th>').join('')}</tr></thead>
+        <tbody>${rows.map(r=>`<tr><td>${versions[r.model][0]}</td>${keys.map(k=>`<td>${value(r,k)}</td>`).join('')}</tr>`).join('')}</tbody>
+      </table></div><a href="${reportLink('v30')}">Read the V3.0 method and uncertainty estimates</a>`;
+    sortable($('#series table'));
+    save({sample:cohorts[subset],metric:key});
+  }
+  wire('subset',i=>{subset=i;update()});
+  wire('measure',i=>{measure=i;update()});
+  update();
+}
 // Each study keeps its own denominators. Published rounded values, not model runs.
 const studies = [
   {ranges:['All rings','R3','R4','R5'],source:'report/faxer-comparison.md',label:'Next-ring comparisons'},
   {ranges:['History · 11,905','Recent · 13'],source:'report/r5-predictability.md~r5-selection-v19',label:'R5 selection V1.9'},
   {ranges:['Both maps','World’s Edge','Storm Point'],source:null,label:'Season 31 results'},
-  {ranges:['Archive','Gameplay'],source:'report/direction-field.md',label:'Direction field'}
+  {ranges:['Archive','Gameplay'],source:'report/direction-field.md',label:'Direction field'},
+  {ranges:['History','Matched','Recent'],source:'selection',label:'Compare all versions'}
 ];
 function setupChart(){
-  const metrics=study===1?['Mean IoU','Top 1','Top 3','Top 5','Severe']:study===2?['Mean IoU','80% hit rate']:[];
+  const metrics=study===1||study===4?titles:study===2?['Mean IoU','80% hit rate']:[];
   $('#samples').innerHTML=segments('sample','Test subset',studies[study].ranges,sample)
    +(metrics.length ? segments('metric','Metric',metrics,metric):'');
   wire('sample',i=>{sample=i;chart()});
@@ -152,6 +228,14 @@ function chart(){
     values=[[69.24,68.20,61.18],[72.01,70.65,65.04],[70.48,67.71,57.00],[59.82,62.90,59.29]][sample];
     subtitle='Mean overlap · '+[60,28,21,11][sample]+' calls from '+[28,28,21,11][sample]+' matches';
     note=(sample===3?'R5 uses Faxer’s native ending.':'R3 and R4 use our projection of Faxer’s ending.')+' These include replays, not just blind calls.';
+  } else if(study===4){
+    const selected=seriesRows(sample).filter(r=>['v30','v29','v25'].includes(r.model));
+    const k=keys[metric];
+    labels=selected.map(r=>'Selection '+versions[r.model][0]);
+    values=selected.map(r=>rate(r,k));
+    display=selected.map(r=>value(r,k)+(metric?' · '+nfmt(+r[k]):''));
+    subtitle=descriptions[metric]+' · '+nfmt(+selected[0].games)+' games';
+    note=notes[sample];
   } else if(study===1){
     labels=['V1.9 · one per match','V1.8 · heat','V1.8 · learned'];
     const total=sample?13:11905;
@@ -175,7 +259,7 @@ function chart(){
     subtitle='Mean overlap · '+(sample?'27 calls from 10 matches':'1,770 calls from 590 matches');
     note='The archive gain reversed on the smaller gameplay sample. Some games informed tuning. Neither set is a blind test.';
   }
-  const src=studies[study];
+  const src=study===4?{...studies[study],source:'selection?sample='+cohorts[sample]+'&metric='+keys[metric]}:studies[study];
   $('#scores').innerHTML=`<h3>${subtitle}</h3>
     <div class="bars">${labels.map((label,i)=>`<div class="bar"><div class="line"><span>${label}</span><b>${display?display[i]:values[i].toFixed(study===1&&!metric?3:2)+'%'}</b></div>
       <svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect width="${values[i]}" height="10"/></svg></div>`).join('')}</div>
@@ -201,8 +285,8 @@ function save(params){
 function library(){
   const p=params(), topics=[...new Set(reports.map(r=>r.topic))].sort();
   main.innerHTML=pageHead('Research library','Search titles, findings and the full text of every published report.',
-    '<a class="button" href="archive/catalog.json" download="ring-console-catalog.json">Download catalog</a>')+
-    `<div class="filters">${search('query','Search reports, e.g. terrain or V1.9',p.get('q')||'')}
+    '<a class="button" href="archive/catalog.json?v=d3aba18" download="ring-console-catalog.json">Download catalog</a>')+
+    `<div class="filters">${search('query','Search reports, e.g. terrain or V3.0',p.get('q')||'')}
     ${select('topic','Topic',[['','All topics'],...topics.map(t=>[t,t])],p.get('topic'))}
     ${select('order','Sort order',[['','Highlights first'],['title','Title: A to Z'],['tables','Most tables']],p.get('order'))}</div>
     <div class="line result"><span id="count" role="status"></span><button id="reset">Clear filters</button></div>
@@ -259,6 +343,7 @@ function report(path,section){
   main.innerHTML=`<div class="line crumb"><a href="#library">Research library</a><a href="${link(r.path)}">Original on GitHub</a></div>
     <div class="reading"><aside><span class="tag">${esc(r.topic)}</span><p>${esc(r.note)}</p>
     ${heads.length?select('sections','On this page',[['','Jump to section'],...heads.map(h=>[h.id,(h.level>2?'· ':'')+h.title])],section):''}
+    ${r.path==='r5-predictability.md'?'<p><a href="#selection">Compare Selection V2–V3.0</a></p>':''}
     ${r.tables?'<label class="check"><input id="tables" type="checkbox">Tables only ('+r.tables+')</label>':''}
     <button id="define">${icon('info')}Metrics</button>
     ${r.tables?'<p class="meta">Select a column heading to sort a table.</p>':''}</aside>
@@ -394,7 +479,7 @@ function route(){
   const [path,fragment]=bits.join('/').split('~');
   let section;
   try { section=decodeURIComponent(fragment||'') } catch { section='' }
-  const name=tab==='report'?'library':['data','library','log'].includes(tab)?tab:'overview';
+  const name=tab==='report'?'library':['selection','data','library','log'].includes(tab)?tab:'overview';
   for(const a of document.querySelectorAll('nav a')){
     if(a.hash==='#'+name)a.setAttribute('aria-current','page');
     else a.removeAttribute('aria-current');
@@ -402,6 +487,7 @@ function route(){
   document.title='Ring Console · Apex Legends ring research';
   window.scrollTo(0,0);
   if(tab==='report')report(path,section);
+  else if(tab==='selection')selection();
   else if(tab==='data')dataView(path);
   else if(tab==='library')library();
   else if(tab==='log')production();
@@ -411,10 +497,11 @@ function route(){
   }
 }
 async function init(){
-  const [catalog,topics,rs,fs]=await Promise.all([
-    read('archive/catalog.json').then(JSON.parse),read('tools/topics.json').then(JSON.parse),
-    read('archive/files/'+capture),read('archive/files/map-captures/frames.csv')
+  const [catalog,topics,rs,fs,scores]=await Promise.all([
+    read('archive/catalog.json?v=d3aba18').then(JSON.parse),read('tools/topics.json?v=d3aba18').then(JSON.parse),
+    read('archive/files/'+capture),read('archive/files/map-captures/frames.csv'),read('archive/files/'+seriesFile)
   ]);
+  series=objects(scores);
   revision=catalog.revision;
   const priority = path=>pinned.includes(path)?pinned.indexOf(path):99;
   reports=catalog.reports.map(({path,text})=>{

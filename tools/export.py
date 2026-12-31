@@ -10,11 +10,11 @@ import json
 from pathlib import Path, PurePosixPath
 import subprocess
 
-REVISION = "38c38a1566bc00da8367a768e1d5d7e6037803a6"
+REVISION = "d3aba1843c82fedcd532acdf6109b1e1ee8611bb"
 SITE = Path(__file__).resolve().parents[1]
 REPOSITORY = SITE.parent / "r5-predictability-docs"
 ARCHIVE = SITE / "archive"
-EXPECTED = {".md": 90, ".csv": 73, ".json": 3, ".py": 38, ".png": 2}
+EXPECTED = {".md": 90, ".csv": 74, ".json": 3, ".py": 38, ".png": 2}
 DOWNLOADS = {".csv", ".json"}
 PREDICTOR = (
     "ring-console/static/we-backtest.json",

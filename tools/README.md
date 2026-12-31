@@ -9,3 +9,5 @@ This is the GitHub Pages branch. The public docs on main remain the source of tr
 5. Inspect the diff and deploy only reviewed files to gh-pages. Keep predictor assets, runtime, and .nojekyll when refreshing this dashboard. A predictor-only rebuild must not overwrite the research index or archive.
 
 The report catalog is also available at `archive/catalog.json`. Paths are relative to the pinned docs tree except for predictor JSON paths, which start at the repository root. The data explorer serves the original CSV and JSON at `archive/files/<path>`.
+
+The R5 comparison (#selection) reads `docs/r5-selection-v2-v30.csv` from the snapshot. Counts are integers; only mean first IoU is already a percentage. Preserve the history, paired and fresh cohorts separately and never fill an unavailable top-five score with zero. When refreshing the snapshot, update the revision query strings in the HTML and dashboard so a cached archive cannot hide new report sections.
