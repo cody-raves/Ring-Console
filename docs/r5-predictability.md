@@ -2,6 +2,8 @@
 
 December 30, 2026 · Storm Point, World’s Edge and E-District · Offline research
 
+**Selection V1.2:** [Switching between balanced and hit-only picks](#r5-selection-v12) gained one net 80% first hit and added one net severe miss across 11,905 games.
+
 **Selection V1.1:** [Reranking the same ten circles](#r5-selection-v11) gained 1.45 overlap points over V1 and avoided 515 net severe misses, with 70 fewer 80% first picks.
 
 **Candidate selection:** [Ranking 129 possible R5 circles](#r5-candidate-selection-v1) raised the top-three hit rate from 26.51% to 39.78% but lowered average first-pick overlap.
@@ -366,6 +368,54 @@ We froze Selection V1’s ten finalists per game before grading. The second stag
 For each test map, we rebuilt training lists on the other two maps’ intake games only. Each donor map’s list came from a first stage fitted on the opposite donor map. Upstream heat retained the original map-specific exclusions. The test lists matched the frozen V1 receipt exactly. Excluding 580 ending proxies without R1/R2, V1.1 averaged 52.78% versus 51.33% for V1.
 
 Paired differences versus Selection V1 in percentage points (approximate 95% intervals): first IoU +1.45 [+1.16, +1.75], top one −0.59 [−1.18, 0.00], top three +0.31 [−0.22, +0.83], top five −0.27 [−0.72, +0.19]. These are 5,000 within-map resamples with fixed models, not a correction for repeated archive testing. The live predictor and blind-test locks are unchanged.
+
+## R5 selection V1.2
+
+**Switching between the two V1.1 rankings did not improve the overall result.** Of 11,905 historical games, the two selectors disagreed on 5,931 first picks. V1.2 chose the hit-only ranking 174 times. It gained 23 first-pick hits and lost 22, introduced six severe misses and prevented five. Average first-pick overlap fell 0.033 percentage points versus balanced V1.1.
+
+First IoU is the mean intersection over union of pick one with the measured R5. Top *k* counts each game once if any of the first *k* circles reached **at least 80% overlap**. Severe means the first pick scored below 20%. Guarded only has three picks.
+
+### Switch results · 11,905 historical games
+
+| Ranking | First IoU | Top 1 | Top 3 | Top 5 | Severe |
+|---|---:|---:|---:|---:|---:|
+| **Selection V1.2** | 52.722% | 18.61% | 40.13% | 50.86% | 1,692 |
+| Balanced V1.1 | 52.755% | 18.60% | 40.09% | 50.90% | 1,691 |
+| Hit-only V1.1 | 51.058% | 20.69% | 40.53% | 51.04% | 2,310 |
+| Selection V1 | 51.304% | 19.19% | 39.78% | 51.17% | 2,206 |
+| Guarded V1 | 53.614% | 16.56% | 26.51% | — | 1,276 |
+| Heat map (129) | 50.280% | 20.52% | 40.29% | 51.42% | 2,456 |
+| Switch without risk check | 52.683% | 18.71% | 40.06% | 50.86% | 1,718 |
+| Switch without overlap check | 52.730% | 18.86% | 40.14% | 50.88% | 1,690 |
+| Switch on predicted hit gain alone | 51.663% | 20.78% | 40.51% | 51.09% | 2,180 |
+
+**Where the decision went wrong.** The model estimated a 1.32-point overlap gain on the 174 switches. It actually lost 2.24 points on those games (75 better, 97 worse and two ties). It predicted lower risk, but the severe count rose by one. Across all history, the net change was one extra game at top one, four extra at top three and five fewer at top five.
+
+Removing only the overlap check allowed 228 more switches. Compared with keeping the balanced list on those 228 games, those extra changes gained 30 net first-pick hits and prevented two net severe misses. Across all 402 switches in this variant, that left 31 more hits, one fewer severe miss and 0.025 points lower overall IoU than balanced. The aggregate hides differences: severe misses rose by five on Storm Point. Removing both checks gained 260 net first hits but added 489 net severe misses. These are exploratory comparisons, not reasons to change the live pick.
+
+### Switch results · 13 recent replays
+
+| Ranking | First IoU | Top 1 | Top 3 | Top 5 | Severe |
+|---|---:|---:|---:|---:|---:|
+| **Selection V1.2** | 56.168% | 4/13 | 6/13 | 8/13 | 2 |
+| Balanced V1.1 | 56.168% | 4/13 | 6/13 | 8/13 | 2 |
+| Hit-only V1.1 | 58.741% | 5/13 | 6/13 | 8/13 | 2 |
+| Selection V1 | 54.271% | 4/13 | 6/13 | 7/13 | 2 |
+| Guarded V1 | 57.684% | 3/13 | 6/13 | — | 2 |
+| Heat map (129) | 58.001% | 5/13 | 6/13 | 7/13 | 3 |
+| Switch without risk check | 56.168% | 4/13 | 6/13 | 8/13 | 2 |
+| Switch without overlap check | 56.168% | 4/13 | 6/13 | 8/13 | 2 |
+| Switch on predicted hit gain alone | 58.136% | 4/13 | 6/13 | 8/13 | 2 |
+
+The experts disagreed five times. V1.2 kept the balanced ranking every time. This tie provides no evidence about whether switching helps on new matches. These are previously scored replays, not new blind games.
+
+### How the switch was tested
+
+V1.2 chooses one entire V1.1 list. It cannot change a circle or add a candidate. The top ten therefore still included an 80% hit in 7,949 historical games and 10 recent games. A regularized linear model estimated changes in first-pick IoU, 80% hits and severe misses from switching. It used pre-reveal differences in model scores, heat, terrain, candidate separation and agreement. The primary rule required a positive estimated hit-rate gain, no predicted decrease in overlap and no predicted increase in severe misses. Agreements kept the balanced order.
+
+We excluded each evaluation map from switch training and both lower-level training stages. Each training map’s proxy rankings came from the opposite donor map only, using two internal groups of original folds with near-neighbor exclusions to train the second stage. Those single-map proxies are not identical to the two-map experts used for evaluation. The original upstream heat retained its map-specific exclusions. We reproduced the frozen rankings before scoring; the 13 recent outcomes never entered training.
+
+Versus balanced V1.1, the approximate 95% paired intervals in percentage points were [−0.076, +0.008] for first IoU, [−0.101, +0.118] for top one, [−0.034, +0.109] for top three and [−0.092, +0.008] for top five. All include zero. These use 5,000 within-map resamples with fitted models fixed. They do not adjust for repeated research on this archive. The live predictor and blind-test locks remain unchanged.
 
 ## Other R5 experiments
 
