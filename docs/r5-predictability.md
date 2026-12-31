@@ -1,0 +1,91 @@
+# When is Ring 5 predictable?
+
+December 30, 2026 · Storm Point, World’s Edge and E-District · Offline research
+
+**The confidence estimate was useful. The rule for hiding backup picks was not.** On 11,905 historical games, our first ring averaged **70.61% overlap** when rated high and **45.02%** when rated low. At a budget of two picks per game, always showing the first two found 101 more endings within 20 m than switching between one and three.
+
+We’re keeping the confidence estimate for prospective testing. This study did not change the [live Locked Hybrid](faxer-comparison.md). The experimental **Spot Hybrid** here keeps Specialist V1’s first prediction, chosen for expected overlap, and adds two distinct targets for 20 m coverage.
+
+## Could we tell before seeing R5?
+
+One model estimated how much the first disk would overlap the eventual R5. Another estimated the chance that the first center would miss by more than 20 m but one of the backups would hit. They answer different questions. Neither moved the first pick.
+
+| Expected first overlap | Games | Mean estimate | Actual first overlap | Under 20% overlap | First within 20 m | Any of three within 20 m |
+|---|---:|---:|---:|---:|---:|---:|
+| High (≥65%) | 1,437 | 68.31% | 70.61% | 1.88% | 74.74% | 94.36% |
+| Medium (50% to <65%) | 5,111 | 56.74% | 57.81% | 9.04% | 53.20% | 82.78% |
+| Low (<50%) | 5,357 | 45.18% | 45.02% | 15.14% | 27.46% | 65.95% |
+| All | 11,905 | 52.93% | 53.60% | 10.92% | 44.22% | 76.61% |
+
+Overlap is intersection area divided by union area (IoU), always for **pick one**. A 20 m hit counts a game once. High confidence is not a guarantee: only 38.20% of high calls exceeded 80% overlap. They covered 12.1% of the archive, not the full population.
+
+| Map | High calls | High mean IoU | Medium | Low |
+|---|---:|---:|---:|---:|
+| Storm Point | 1,092 | 71.26% | 59.17% | 46.38% |
+| World’s Edge | 121 | 62.87% | 54.22% | 44.95% |
+| E-District | 224 | 71.59% | 57.89% | 43.52% |
+
+Storm Point accounted for most high calls, but the ordering held on all three maps. As an extra check, selecting 1,437 games using the smallest disagreement between three forecast methods gave 66.42% mean IoU. The two selections need not include the same games. That is a difference in identifying good calls, not an improvement to the circles.
+
+## Similar inputs, different endings
+
+We paired games on the same map when **both** R3 centers and R4 centers were within the indicated distance. The last column compares two actual R5 disks, not a forecast with an outcome. Thresholds are cumulative.
+
+| Maximum gap at each ring | Pairs | Median R5 gap | Mean R5 gap | R5 gap >40 m | Actual R5 vs R5 IoU |
+|---|---:|---:|---:|---:|---:|
+| 1 m | 10 | 8.76 m | 14.03 m | 1 | 74.19% |
+| 2 m | 47 | 14.58 m | 23.08 m | 13 | 62.30% |
+| 5 m | 495 | 15.09 m | 27.46 m | 138 | 58.37% |
+| 10 m | 3,626 | 25.39 m | 33.80 m | 1,319 | 50.03% |
+
+The 5 m comparison involved 798 distinct games. After taking the closest pairs first without reusing a game, 104 of 366 still finished over 40 m apart. In those cases, a single center cannot be within 20 m of both. Restricting to the main historical collection also left 106 of 424 over 40 m apart.
+
+Among the 495 pairs:
+
+- When R4 traveled at least 98% of the available distance in both games (center shift divided by the difference in radii), the actual R5 disks averaged 69.56% overlap in 278 pairs. When both fell short of that threshold, the average was 45.06% in 150 pairs. The other 67 straddled the threshold.
+- When the model rated both games high, the two endings averaged **12.37 m apart** and overlapped **76.75%** (102 pairs). When both were low, the endings averaged **43.52 m apart** and overlapped **40.37%** (126 pairs). The other 267 pairs averaged 59.84% overlap.
+
+No two R3/R4 center pairs were exactly identical. Near matches are a small, clustered subset, and measured positions have uncertainty. These comparisons show variation, not a hard ceiling on achievable accuracy or proof of randomness.
+
+## Should we hide the backups?
+
+| Strategy on 11,905 games | Picks per game | Within 20 m |
+|---|---:|---:|
+| First only | 1 | 44.22% |
+| Random one or three, expected rate at fixed budget | 2 | 60.41% |
+| One or three by earlier disagreement rule | 2 | 63.11% |
+| One or three by lower estimated IoU | 2 | 63.33% |
+| One or three by predicted backup benefit | 2 | 63.47% |
+| **Always first two** | **2** | **64.32%** |
+| Always three | 3 | 76.61% |
+
+For the fixed-budget comparison we ranked games within each map before using outcomes. Half received three spots, half one, with two for the middle game if the count was odd. This tests ranking, not a single-game rule. The benefit model added 886 hits but lost 987 versus always showing two (7,556 vs 7,657 hits). It trailed on every map.
+
+For a single game, the model shows three when the predicted benefit reaches the median on its training records and one otherwise. That rule averaged 2.008 picks and hit 63.66% (7,579 games). On 13 recent replays it hit 9/13, compared with 7/13 for one and 10/13 for two or three. Nine were replays and four had earlier pre-reveal controls. None is a new blind test of this model.
+
+### Did R1 and R2 help?
+
+On the same 11,325 games with opening rings, including the earlier movements changed the fixed-budget hit rate from 63.34% to 63.19% (17 fewer hits). Error in the predicted first overlap was nearly unchanged: 22.539 vs 22.544 percentage points of root mean squared error. The extra inputs showed no clear benefit here. We tested them for predicting confidence and choosing the number of spots, not for relocating the first ring.
+
+## Other R5 experiments
+
+The table below compares the **same 11,860 historical games** with native Faxer V2 picks. Its 45 no-calls were excluded from both sides, not counted as misses. Upgraded uses Faxer’s probability map; these are related approaches, not independent systems.
+
+| Experimental method | Mean first IoU | Hit within 20 m, first | Hit within 20 m, any three |
+|---|---:|---:|---:|
+| Specialist V1 with Spot Hybrid backups | 53.56% | 44.16% | 76.56% |
+| V1 targeting 20 m for all picks | 52.14% | 48.01% | 79.02% |
+| Faxer V2 (local replay) | 51.26% | 45.34% | 75.70% |
+
+Optimizing for a 20 m hit helped center coverage but cost first-ring overlap. The three-pick score must not be compared with a single-pick score.
+
+- **Directional corrections:** V1.7 averaged 53.34% first overlap on the paired history, V2.1 52.77% and Upgraded 52.65%. None of V1.1–V1.7 improved on V1 overall. A one-hour search improved on V1.7 by 0.07 percentage points on 1,210 records held apart for that check (approximate paired 95% interval −0.12 to +0.25). A later low-confidence adjustment changed 83 calls with essentially no mean gain.
+- **Random 100-game test:** The goal was over 80% mean first overlap. We reserved 100 games and excluded 33 near neighbors, selected on 1,000 validation games and refit on 11,772 records. The selected center (80% hybrid, 20% learned) averaged **51.19%**, versus 51.26% for the hybrid and 49.91% for the learned model alone. Fourteen of the 100 blend calls exceeded 80%. These games were withheld for that experiment only; this archive has been studied repeatedly.
+
+## Method and limits
+
+Historical records: 10,695 from the main collection, 588 Atlas additions, 42 captures and 580 external ending proxies with nominal radii. The proxies lack R1/R2. Source matching and removal of near duplicates can change observed spread; records are not guaranteed independent. The 13 recent games are separate.
+
+The original Spot Hybrid used forecasts made with historical exclusions. We trained two shallow gradient-boosted models for each target map using only the other two maps’ main-collection forecasts and outcomes. The new models use normalized R3-to-R4 movement, direction relative to map pull, and the geometry and disagreement of proposed spots. The optional version adds R1/R2 motion. We fixed the confidence bands and saved forecasts before scoring. The 98% pull observation came from earlier exploration of this same archive.
+
+These are retrospective results, not live accuracy claims. The next check is to record the confidence band before R5 appears in new matches, including misses, without changing the original prediction.

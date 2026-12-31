@@ -33,6 +33,8 @@ are unchanged. [Per-map scores, hit counts and limitations](docs/direction-field
 
 ## Offline research
 
+[R5 predictability: confidence, similar openings, backup picks and the 100-game test](docs/r5-predictability.md)
+
 [Faxer V2 vs Ring Console: 28 screenshot matches, 580 historical paths and spectator R5 detection](docs/faxer-comparison.md)
 
 [R5 learning and validation: independent adviser, selector and rule checks](docs/learning-validation.md)
