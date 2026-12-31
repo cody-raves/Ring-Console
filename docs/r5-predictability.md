@@ -2,6 +2,8 @@
 
 December 30, 2026 · Storm Point, World’s Edge and E-District · Offline research
 
+**Selection V1.9:** [Limiting heat promotions to one per match](#r5-selection-v19) lost nine net top-five hits versus V1.8 heat. A final-step-only limit with pick three protected gained eight. Both results were inconclusive.
+
 **Selection V1.8:** [Optimizing each backup position independently](#r5-selection-v18) gained 17 net top-five hits with heat and lost 11 with the learned rule versus V1.7. The differences were inconclusive.
 
 **Selection V1.7:** [Allowing backup swaps on first-pick agreements](#r5-selection-v17) gained 48 net top-five hits with heat and 31 with the learned rule versus their V1.6 counterparts. Recent hit counts stayed unchanged.
@@ -848,6 +850,68 @@ We kept the first pick, ten candidates and V1.7 weights fixed. For each position
 Each isolated test takes the best eligible challenger for its position. The combined rule maximizes the sum of eligible gains subject to each position and challenger being used at most once. These are independent estimates, not a joint coverage forecast. No refitting or outcome-based choice of swaps. We froze all ten rankings before grading, independently rescored the circles and reproduced all ten orders from R1–R4 on every recent replay. Live prediction locks stayed unchanged.
 
 Approximate 95% paired intervals for changes from V1.7 in percentage points: heat top three [−0.059, +0.126], top five [−0.034, +0.319]; learned top three [−0.151, +0.050], top five [−0.252, +0.067]. All include zero. These 5,000 within-map resamples keep the models fixed and do not adjust for repeated archive experiments.
+
+## R5 selection V1.9
+
+**One heat promotion per match did not improve on V1.8 heat.** Across 11,905 historical games, V1.9 lost 14 net top-three hits and nine top-five hits. Applying the restriction only to the final step gained three and eight respectively, but that version allows an earlier promotion. Neither difference clearly establishes an advantage. No hit changed in the 13 recent replays.
+
+### Historical results · 11,905 games
+
+Top *k* counts a game once when at least one of the first *k* circles reaches 80% intersection over union (IoU) with the actual R5. First IoU is the average for pick one. Severe means first IoU below 20%.
+
+| Ranking | First IoU | Top 1 | Top 3 | Top 5 | Top 10 | Severe |
+|---|---:|---:|---:|---:|---:|---:|
+| V1.8 learned | 52.898% | 18.29% | 40.16% | 52.79% | 68.49% | 1,430 |
+| V1.8 heat | 52.898% | 18.29% | 40.45% | 53.28% | 68.49% | 1,430 |
+| **V1.9 · one per match** | 52.898% | 18.29% | 40.33% | 53.20% | 68.49% | 1,430 |
+| One at final step, protect #3 | 52.898% | 18.29% | 40.47% | 53.35% | 68.49% | 1,430 |
+| One at final step, allow #3 | 52.898% | 18.29% | 40.45% | 53.34% | 68.49% | 1,430 |
+| Multiple at final step, protect #3 | 52.898% | 18.29% | 40.48% | 53.31% | 68.49% | 1,430 |
+
+### What counts as one promotion?
+
+V1.7 can already promote a backup before V1.8 evaluates the list. To enforce **one for the entire match**, V1.9 goes back to the ten candidates before those exchanges (V1.5), keeps picks one and three fixed, and permits one heat-based swap from ranks 6–10 into 2, 4 or 5. If nothing qualifies, it keeps the original order.
+
+V1.9 made a promotion in 4,707 games: 662 into second, 1,549 into fourth and 2,496 into fifth. It kept all 2,178 first-pick hits and the same 8,154 top-ten hits. Against V1.8 heat, it gained 69 top-three hits but displaced 83, and gained 84 top-five hits but displaced 93. Against V1.8 learned, it gained 20 net top-three and 49 net top-five hits.
+
+### Isolating the last step
+
+These controls keep V1.7’s earlier decisions and only change the final step. Net results are against V1.8 heat. They do **not** impose a one-swap limit across the whole match.
+
+| Final step | Rankings different from V1.8 heat | Net top 3 | Net top 5 |
+|---|---:|---:|---:|
+| Cap at one, allow pick three | 200 | +1 | +7 |
+| Protect pick three, allow multiple | 202 | +4 | +3 |
+| Cap at one and protect pick three | 369 | +3 | +8 |
+
+With the final step capped, also protecting pick three contributed just one more net top-five hit. The additional earlier opportunity to promote a circle matters more in this replay: the final-step-only rule had 17 more hits at both top three and top five than strict V1.9.
+
+| Map | Games | Strict net top 3 | Strict net top 5 | Final step only, net top 3 | Final step only, net top 5 |
+|---|---:|---:|---:|---:|---:|
+| E-District | 4,244 | −6 | −15 | 0 | 0 |
+| Storm Point | 5,165 | −3 | +3 | +2 | +6 |
+| World’s Edge | 2,496 | −5 | +3 | +1 | +2 |
+
+Removing the 580 external proxies left 11,325 games. Strict V1.9 lost 14 net top-three and seven top-five hits against V1.8 heat. The final-step-only rule with both restrictions gained three and eight.
+
+### Recent results · 13 replays
+
+| Ranking | First IoU | Top 1 | Top 3 | Top 5 | Top 10 | Severe |
+|---|---:|---:|---:|---:|---:|---:|
+| V1.8 learned | 60.117% | 5/13 | 6/13 | 8/13 | 10/13 | 1 |
+| V1.8 heat | 60.117% | 5/13 | 6/13 | 8/13 | 10/13 | 1 |
+| **V1.9 · one per match** | 60.117% | 5/13 | 6/13 | 8/13 | 10/13 | 1 |
+| One at final step, protect #3 | 60.117% | 5/13 | 6/13 | 8/13 | 10/13 | 1 |
+| One at final step, allow #3 | 60.117% | 5/13 | 6/13 | 8/13 | 10/13 | 1 |
+| Multiple at final step, protect #3 | 60.117% | 5/13 | 6/13 | 8/13 | 10/13 | 1 |
+
+Strict V1.9 made seven promotions. Two rankings differed from V1.8 heat. Neither change moved a match across the threshold at any measured depth. These are previously examined replays, not new blind tests.
+
+### Method and uncertainty
+
+For each allowed exchange, estimate the heat-map mass covered by the incoming circle but not the retained picks, minus the corresponding mass for the outgoing circle. Keep V1.8’s gate: no predicted loss at top three or top five, with more than 0.5 percentage points of predicted gain averaged over both. Take the best qualifying swap, breaking ties by earlier destination then earlier challenger. No model refitting. We reproduced V1.7 and V1.8 heat rankings, froze all new calls before scoring, checked the actual circle overlaps independently, and reproduced all four new rankings from R1–R4 for all recent games. No live predictor or blind-test lock changed.
+
+Approximate 95% paired intervals in percentage points versus V1.8 heat: strict V1.9 top three [−0.319, +0.084], top five [−0.302, +0.151]; both restrictions at the final step only, top three [−0.042, +0.092], top five [−0.025, +0.160]. All include zero. These 5,000 within-map resamples hold models fixed and do not correct for repeated archive tests.
 
 ## Other R5 experiments
 
