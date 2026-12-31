@@ -2,6 +2,8 @@
 
 December 30, 2026 · Storm Point, World’s Edge and E-District · Offline research
 
+**Stay or correct:** [Testing the R5 decision](#should-r5-stay-or-move) prevented one severe miss but lost 0.018 points of overlap.
+
 **Guarded Terrain:** [Risk, terrain and correction distance](#r5-risk-terrain-and-correction-distance) found a small gain from variable steps, but 26 extra severe misses.
 
 **New signals:** [Testing opening rings and terrain](#do-early-rings-and-terrain-improve-ring-5) found that local terrain helped predict miss direction, with no clear gain in average overlap.
@@ -246,6 +248,33 @@ The distance model estimated overlap gains at 0%, 1.5%, 3%, 6%, 9% and 12% of ra
 ### Test design
 
 We saved forecasts before grading. Direction and distance training used only intake games from the other two maps. For distance training, each donor map’s direction came from the other donor. The historical total is 11,905: 11,325 with complete openings plus 580 ending proxies without R1/R2, which kept the Spot pick for terrain and distance tests. Recent games were scored separately, not used to fit. The intervals use 5,000 paired resamples within maps with fixed models. These are repeated archive experiments, not new blind validation or a live model change.
+
+## Should R5 stay or move?
+
+**Keep Guarded Terrain V1 for the blind test.** The new model prevented one severe miss and introduced none, but it lost 0.018 percentage points of first-pick overlap. None of the stay rules improved average overlap without increasing severe misses.
+
+We compared keeping the original Spot Hybrid center with taking V1’s fixed correction (3% of the R5 radius, about 1.5 m). The first estimate was how much overlap staying would gain. The second was whether staying would increase the risk of falling below 20% overlap. We stayed only for positive estimated gain and no estimated increase in risk. The backups never changed or counted toward the score.
+
+| First pick | Historical overlap (11,905) | Severe misses | New / prevented vs V1 | Recent overlap (13) |
+|---|---:|---:|---:|---:|
+| Spot Hybrid | 53.5973% | 1,300 | 32 / 8 | 57.568% |
+| Guarded Terrain V1 | 53.6139% | 1,276 | 0 / 0 | 57.684% |
+| Adaptive distance | 53.6514% | 1,302 | 29 / 3 | 58.220% |
+| Stay on estimated gain alone | 53.6344% | 1,298 | 24 / 2 | 58.083% |
+| **Stay on gain and risk** | **53.5960%** | **1,275** | **0 / 1** | **57.684%** |
+| Stay on gain and a geometric safety check | 53.5987% | 1,275 | 0 / 1 | 57.684% |
+
+**Where the gain went.** The risk filter rejected 3,971 of the 4,743 proposed skips. That group included all 24 new severe misses but also averaged **+0.115 points** from staying. Among the 772 skips it allowed, staying helped 332 times and hurt 440, averaging **−0.277 points** per changed game. Overlap fell on each map, most on Storm Point. Both V1 and the new model had 361 large losses (at least 20 points behind Upgraded).
+
+As a separate check, we allowed the learned rule to skip only when adaptive distance also chose to stay. That kept 307 of 3,772 skips and scored 53.6096% with 1,275 severe misses. Applying the same veto while keeping adaptive distance’s other moves scored 53.6020% with 1,281 severe misses.
+
+On the 11,860 historical games with native Faxer V2 picks, the new model scored 53.557%, V1 53.576% and Faxer 51.264%. On the 13 recent replays, the filter rejected all five suggested skips. It repeated V1 exactly, including both severe misses. Those are not new blind tests.
+
+### How we tested the decision
+
+For each held-out map, both models trained on intake games from the other two maps. Each training game’s proposed direction came from the opposite donor map. Features included direction strength, alternative picks, ring geometry and heat-map mass near the severe boundary. Training softened that boundary over four overlap points; grading used the measured circles and a strict cutoff below 20% intersection over union. The geometry comparison used equal-radius containment only to decide, never to grade.
+
+We saved decisions before scoring. A skip required a legal V1 move and both options above 80% overlap with Upgraded. The 580 ending proxies missing the opening rings kept the original pick. On the other 11,325 historical games, the new rule scored 53.6331% versus 53.6520% for V1. Across all history the paired difference was −0.0179 points (approximate 95% interval −0.0262 to −0.0097, 5,000 within-map resamples with models fixed). This repeated archive study does not account for model selection across experiments. The live predictor and blind-test challenger are unchanged.
 
 ## Other R5 experiments
 
