@@ -30,6 +30,7 @@ function wire(id,callback) {
     callback(i);
   });
 }
+const cacheKey=new URL(document.currentScript.src).search;
 const read = async path => {
   const r = await fetch(path);
   if (!r.ok) throw Error(path);
@@ -67,11 +68,11 @@ function overview(){
     </section>
     <section class="panel benchmark" id="performance">
       <div class="panel-head"><h2>${icon('chart')}Model comparison</h2>
-       ${select('study','Study',[[0,'Next ring'],[4,'R5 · V2–V3.0'],[1,'R5 · V1.8–1.9'],[2,'Season 31'],[3,'Direction field']],study)}</div>
+       ${select('study','Study',[[0,'Next ring'],[4,'R5 · V2–'+latestLabel],[1,'R5 · V1.8–1.9'],[2,'Season 31'],[3,'Direction field']],study)}</div>
       <div class="bench-body"><div id="samples"></div><div id="scores" aria-live="polite"></div></div>
     </section></div>
     <section class="shelf"><div class="line"><h2>Research highlights</h2><a href="#library">All ${reports.length} reports</a></div>
-      <a class="entry latest" href="#selection"><span class="tag">R5 selection</span><span class="entry-content"><strong>Compare V2 through V3.0</strong><span>See how first picks, severe misses and backup coverage changed across 11 versions.</span></span><span class="meta">Interactive</span></a>
+      <a class="entry latest" href="#selection"><span class="tag">R5 selection</span><span class="entry-content"><strong>Compare V2 through ${latestLabel}</strong><span>See how first picks, severe misses and backup coverage changed across ${versionCount} versions.</span></span><span class="meta">Interactive</span></a>
       <div class="entries">${pinned.map(p=>reportEntry(reports.find(r=>r.path===p))).join('')}</div>
     </section>
     <section class="shelf" id="discoveries"><div class="line"><h2>What the tests revealed</h2><a href="classic.html#discoveries">Original charts</a></div>
@@ -131,7 +132,44 @@ function drawMap(){
   $('#radius').setAttribute('aria-live','polite');
 }
 const seriesFile='r5-selection-v2-v30.csv';
-const versions={
+// Keep the original download URL stable. The rows, not its name, define the series.
+let latest, previous, latestLabel, versionCount;
+function loadSeries(scores) {
+  series=objects(scores);
+  const ids=[...new Set(series.map(r=>r.model))];
+  const additions=ids.filter(id=>!Object.hasOwn(versions,id)).sort();
+  for (const [i,id] of additions.entries()) {
+    if (!/^v[3-9]\d$/.test(id) || +id.slice(1)!==31+i) throw Error('Unexpected Selection version');
+    const label='V'+id[1]+'.'+id[2];
+    versions={[id]:[label,'Verified replay · view findings'],...versions};
+  }
+  const order=Object.keys(versions);
+  [latest,previous]=order;
+  latestLabel=versions[latest][0];
+  versionCount=order.indexOf('v2')+1;
+  const seen=new Set();
+  for (const r of series) {
+    const key=r.cohort+':'+r.model, i=cohorts.indexOf(r.cohort);
+    const baseline=['faxer','guard'].includes(r.model);
+    if (seen.has(key) || +r.games!==[11905,11860,13][i] || (i===0 && r.model==='faxer') ||
+        !r.mean_first_iou_pct || !(+r.mean_first_iou_pct>=0 && +r.mean_first_iou_pct<=100) ||
+        ['severe','top1','top3',...(baseline?[]:['top5'])].some(k=>!/^\d+$/.test(r[k]) || +r[k]>+r.games) ||
+        +r.top1>+r.top3 || (baseline?r.top5!=='':+r.top3>+r.top5)) throw Error('Invalid Selection comparison');
+    seen.add(key);
+  }
+  if (seen.size!==order.length*cohorts.length-1) throw Error('Incomplete Selection comparison');
+}
+function changeSummary(rows,key) {
+  const [current,prior]=rows, label=versions[previous][0];
+  const diff=+current[key]-prior[key];
+  if(key===keys[0]) {
+    return `${latestLabel} averaged ${value(current,key)} first-pick overlap, compared with ${value(prior,key)} for ${label}.`;
+  }
+  const what=key==='severe'?'severe misses':'top-'+key.slice(-1)+' hits';
+  return `${latestLabel} recorded ${nfmt(+current[key])} ${what} in ${nfmt(+current.games)} games. `+
+    (diff===0?`The count matched ${label}.`:`That’s ${nfmt(Math.abs(diff))} ${diff>0?'more':'fewer'} than ${label}.`);
+}
+let versions={
   v30:['V3.0','Rebuild the backups from V2.5'],
   v29:['V2.9','Lock the first two picks'],
   v28:['V2.8','Protect existing backups'],
@@ -166,17 +204,17 @@ function selection(){
   const p=params();
   let subset=Math.max(0,cohorts.indexOf(p.get('sample')));
   let measure=keys.includes(p.get('metric'))?keys.indexOf(p.get('metric')):2;
-  main.innerHTML=pageHead('R5 selection · V2 to V3.0','How often does the right circle make the shortlist? Compare all 11 versions on the same matches.',
-    `<a class="button" href="archive/files/${seriesFile}" download>Download scores</a>`)+
+  main.innerHTML=pageHead(`R5 selection · V2 to ${latestLabel}`,`How often does the right circle make the shortlist? Compare all ${versionCount} versions on the same matches.`,
+    `<a class="button" href="archive/files/${seriesFile}${cacheKey}" download>Download scores</a>`)+
     `<div class="filters series-tools">${segments('subset','Match sample',sampleLabels,subset)}
      ${segments('measure','Highlighted metric',titles,measure)}
      <button id="define">${icon('info')}Metrics</button></div>
     <section id="series"></section>`;
-  document.title='R5 selection · V2 to V3.0 · Ring Console';
+  document.title='R5 selection · V2 to '+latestLabel+' · Ring Console';
   $('#define').onclick=definitions;
   function update(){
     const key=keys[measure],rows=seriesRows(subset);
-    const summary=[
+    const summary=latest!=='v30'?changeSummary(rows,key):[
       'V3.0 kept V2.9’s first pick and gained 63 net top-three hits and 18 net top-five hits over V2.9. The top-five difference was inconclusive.',
       'V3.0 had 920 fewer severe misses and 1,249 more top-three hits than Faxer. Faxer had 93 more first-pick hits.',
       'No top-three or top-five hit changed between V2.9 and V3.0. Both hit 7 of 13 at three picks and 8 of 13 at five.'
@@ -196,7 +234,7 @@ function selection(){
       <p>Top 1, 3 and 5 show the share of games with at least one ring at 80% overlap or better. A dash means no fifth pick.</p>
       <div class="table-scroll"><table><thead><tr><th>Model</th>${titles.map(t=>'<th>'+t+'</th>').join('')}</tr></thead>
         <tbody>${rows.map(r=>`<tr><td>${versions[r.model][0]}</td>${keys.map(k=>`<td>${value(r,k)}</td>`).join('')}</tr>`).join('')}</tbody>
-      </table></div><a href="${reportLink('v30')}">Read the V3.0 method and uncertainty estimates</a>`;
+      </table></div><a href="${reportLink(latest)}">Read the ${latestLabel} findings</a>`;
     sortable($('#series table'));
     save({sample:cohorts[subset],metric:key});
   }
@@ -229,7 +267,7 @@ function chart(){
     subtitle='Mean overlap · '+[60,28,21,11][sample]+' calls from '+[28,28,21,11][sample]+' matches';
     note=(sample===3?'R5 uses Faxer’s native ending.':'R3 and R4 use our projection of Faxer’s ending.')+' These include replays, not just blind calls.';
   } else if(study===4){
-    const selected=seriesRows(sample).filter(r=>['v30','v29','v25'].includes(r.model));
+    const selected=seriesRows(sample).filter(r=>[latest,previous,'v25'].includes(r.model));
     const k=keys[metric];
     labels=selected.map(r=>'Selection '+versions[r.model][0]);
     values=selected.map(r=>rate(r,k));
@@ -285,8 +323,8 @@ function save(params){
 function library(){
   const p=params(), topics=[...new Set(reports.map(r=>r.topic))].sort();
   main.innerHTML=pageHead('Research library','Search titles, findings and the full text of every published report.',
-    '<a class="button" href="archive/catalog.json?v=d3aba18" download="ring-console-catalog.json">Download catalog</a>')+
-    `<div class="filters">${search('query','Search reports, e.g. terrain or V3.0',p.get('q')||'')}
+    '<a class="button" href="archive/catalog.json'+cacheKey+'" download="ring-console-catalog.json">Download catalog</a>')+
+    `<div class="filters">${search('query','Search reports, e.g. terrain or '+latestLabel,p.get('q')||'')}
     ${select('topic','Topic',[['','All topics'],...topics.map(t=>[t,t])],p.get('topic'))}
     ${select('order','Sort order',[['','Highlights first'],['title','Title: A to Z'],['tables','Most tables']],p.get('order'))}</div>
     <div class="line result"><span id="count" role="status"></span><button id="reset">Clear filters</button></div>
@@ -343,7 +381,7 @@ function report(path,section){
   main.innerHTML=`<div class="line crumb"><a href="#library">Research library</a><a href="${link(r.path)}">Original on GitHub</a></div>
     <div class="reading"><aside><span class="tag">${esc(r.topic)}</span><p>${esc(r.note)}</p>
     ${heads.length?select('sections','On this page',[['','Jump to section'],...heads.map(h=>[h.id,(h.level>2?'· ':'')+h.title])],section):''}
-    ${r.path==='r5-predictability.md'?'<p><a href="#selection">Compare Selection V2–V3.0</a></p>':''}
+    ${r.path==='r5-predictability.md'?'<p><a href="#selection">Compare Selection V2–'+latestLabel+'</a></p>':''}
     ${r.tables?'<label class="check"><input id="tables" type="checkbox">Tables only ('+r.tables+')</label>':''}
     <button id="define">${icon('info')}Metrics</button>
     ${r.tables?'<p class="meta">Select a column heading to sort a table.</p>':''}</aside>
@@ -408,7 +446,7 @@ function dataView(path){
   q.oninput=type.onchange=filter;filter();
 }
 async function preview(f){
-  const url='archive/files/'+f.path;
+  const url='archive/files/'+f.path+cacheKey;
   if(!['CSV','JSON'].includes(kind(f)))return missing();
   const related=reports.filter(r=>r.text.includes('('+f.path+')')||r.text.includes('('+f.path.split('/').pop()+')'));
   main.innerHTML=`<div class="line crumb"><a href="#data">Data explorer</a><a href="${link(f.path)}">Original on GitHub</a></div>`+
@@ -498,10 +536,10 @@ function route(){
 }
 async function init(){
   const [catalog,topics,rs,fs,scores]=await Promise.all([
-    read('archive/catalog.json?v=d3aba18').then(JSON.parse),read('tools/topics.json?v=d3aba18').then(JSON.parse),
-    read('archive/files/'+capture),read('archive/files/map-captures/frames.csv'),read('archive/files/'+seriesFile)
+    read('archive/catalog.json'+cacheKey).then(JSON.parse),read('tools/topics.json'+cacheKey).then(JSON.parse),
+    read('archive/files/'+capture),read('archive/files/map-captures/frames.csv'),read('archive/files/'+seriesFile+cacheKey)
   ]);
-  series=objects(scores);
+  loadSeries(scores);
   revision=catalog.revision;
   const priority = path=>pinned.includes(path)?pinned.indexOf(path):99;
   reports=catalog.reports.map(({path,text})=>{
