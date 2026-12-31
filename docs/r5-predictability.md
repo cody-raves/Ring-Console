@@ -2,6 +2,8 @@
 
 December 30, 2026 · Storm Point, World’s Edge and E-District · Offline research
 
+**Correction safety:** [Using confidence to allow moves](#can-confidence-make-corrections-safer) kept 83% of the overlap gain but still added 15 severe misses.
+
 **Placement test:** [Moving the first R5 pick](#can-heat-improve-the-first-ring) gained 0.052 percentage points of overlap but added 23 severe misses.
 
 **Follow-up:** [Adding heat maps to the confidence model](#does-the-heat-map-improve-confidence) improved the ranking of calls without moving any circles.
@@ -118,6 +120,32 @@ For each map, the adjustment models learned from the other two maps’ main coll
 On **11,860 matched historical games** with a native Faxer call, mean first overlap was 53.61% with heat adjustment, 53.60% with geometry adjustment, 53.56% with Spot Hybrid, 52.65% with Upgraded and 51.26% with Faxer V2. Faxer still had more first centers within 20 m than the heat adjustment (45.34% vs 44.23%).
 
 On **13 previously seen recent games**, heat adjustment averaged 58.01% versus 57.73% for geometry adjustment, 57.57% for Spot Hybrid, 61.34% for Upgraded and 52.99% for Faxer V2. Heat changed just two original calls, one better and one worse. These were replays, not new blind tests. The live predictor is unchanged.
+
+## Can confidence make corrections safer?
+
+**Not enough to switch.** Allowing moves only at medium or high confidence preserved 83% of a small gain in average overlap. It still produced 15 more severe misses than leaving Spot Hybrid alone. Adding a second safety check nearly eliminated the gain.
+
+We reused the same forecasts from the two tests above, matched by game. The confidence score estimates how much the **original** first R5 circle will overlap the actual one. It is not the probability that moving will help. We fixed the rules before grading them on this previously studied archive. Each rule could only take the existing heat-guided move or keep the original. Neither backup contributed to the score.
+
+| Rule on 11,905 historical games | Moves | First overlap | Below 20% overlap | ≥20 points behind Upgraded |
+|---|---:|---:|---:|---:|
+| Keep Spot Hybrid | 0 | 53.5973% | 1,300 | 361 |
+| All proposed moves | 1,919 | 53.6495% | 1,323 | 365 |
+| **Medium or high (≥50%)** | 990 | 53.6406% | 1,315 | 365 |
+| Medium or high + risk veto | 38 | 53.5976% | 1,301 | 361 |
+| Risk veto alone | 319 | 53.5916% | 1,294 | 361 |
+| Low only (<50%) | 929 | 53.6062% | 1,308 | 361 |
+| Medium only (50% to <65%) | 781 | 53.6313% | 1,313 | 364 |
+| High only (≥65%) | 209 | 53.6066% | 1,302 | 362 |
+| Low or medium (<65%) | 1,710 | 53.6402% | 1,321 | 364 |
+
+**Medium or high was the main test.** Of 990 changes, 462 improved overlap and 528 reduced it. The mean gain across all games was +0.0433 percentage points (approximate 95% interval +0.018 to +0.068). Calls above 80% rose from 2,007 to 2,070. But 15 calls crossed below 20% and none crossed back. That added 8 severe misses on Storm Point, 5 on E-District and 2 on World’s Edge. No move lost 20 points against the original Spot Hybrid, but 4 additional calls fell at least 20 points behind Upgraded, the older Specialist benchmark.
+
+**The risk veto** blocked moves when the heat map assigned more probability to overlap below 20% at the new center. Combined with the confidence cutoff, it kept only 38 moves, added one severe miss and gained +0.0003 points (interval −0.004 to +0.005). Used alone, it prevented 7 severe misses and introduced 1, but mean overlap declined. Intervals use 5,000 paired resamples within maps with models fixed. The individual band and veto-only comparisons are diagnostic.
+
+**Recent games:** On 13 previously seen replays, medium-or-high confidence allowed both proposed moves. One helped and one hurt. Mean overlap was 58.01% versus 57.57% unchanged, with 2 severe misses and 1 large loss versus Upgraded under both rules. The combined rule made no moves. These are not new blind results.
+
+The confidence score remains useful for rating the original call, but none of these rules met both safety tests while improving historical mean overlap. The live predictor is unchanged.
 
 ## Other R5 experiments
 
