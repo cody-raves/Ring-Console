@@ -2,6 +2,8 @@
 
 December 30, 2026 · Storm Point, World’s Edge and E-District · Offline research
 
+**Candidate selection:** [Ranking 129 possible R5 circles](#r5-candidate-selection-v1) raised the top-three hit rate from 26.51% to 39.78% but lowered average first-pick overlap.
+
 **Stay or correct:** [Testing the R5 decision](#should-r5-stay-or-move) prevented one severe miss but lost 0.018 points of overlap.
 
 **Guarded Terrain:** [Risk, terrain and correction distance](#r5-risk-terrain-and-correction-distance) found a small gain from variable steps, but 26 extra severe misses.
@@ -275,6 +277,49 @@ On the 11,860 historical games with native Faxer V2 picks, the new model scored 
 For each held-out map, both models trained on intake games from the other two maps. Each training game’s proposed direction came from the opposite donor map. Features included direction strength, alternative picks, ring geometry and heat-map mass near the severe boundary. Training softened that boundary over four overlap points; grading used the measured circles and a strict cutoff below 20% intersection over union. The geometry comparison used equal-radius containment only to decide, never to grade.
 
 We saved decisions before scoring. A skip required a legal V1 move and both options above 80% overlap with Upgraded. The 580 ending proxies missing the opening rings kept the original pick. On the other 11,325 historical games, the new rule scored 53.6331% versus 53.6520% for V1. Across all history the paired difference was −0.0179 points (approximate 95% interval −0.0262 to −0.0097, 5,000 within-map resamples with models fixed). This repeated archive study does not account for model selection across experiments. The live predictor and blind-test challenger are unchanged.
+
+## R5 candidate selection V1
+
+**The ranking narrows the search, but the first pick is riskier.** Selection V1 put an 80% match in its first three 1,580 more times than Guarded V1 across 11,905 historical games. Its first pick also fell below 20% overlap 930 more times. Keep Guarded V1 frozen for blind tests.
+
+First IoU is the mean intersection over union of pick one with the measured R5. Top *k* counts a match once if any of the first *k* predictions reached **at least 80% IoU**. Severe means the first pick scored below 20%. Guarded has only three picks. No backup substitutes for the first pick.
+
+### Historical R5 results · 11,905 games
+
+| Ranking | First IoU | Top 1 | Top 3 | Top 5 | Top 10 | Severe |
+|---|---:|---:|---:|---:|---:|---:|
+| Guarded V1 | 53.61% | 16.56% | 26.51% | — | — | 1,276 |
+| **Selection V1** | 51.30% | 19.19% | 39.78% | 51.17% | 66.77% | 2,206 |
+| Raw hit ranking | 51.30% | 19.19% | 36.29% | 46.59% | 61.50% | 2,206 |
+| Rank by expected overlap | 52.62% | 15.21% | 30.46% | 40.20% | 56.43% | 1,576 |
+| Rank by heat alone | 50.28% | 20.52% | 40.29% | 51.42% | 66.97% | 2,456 |
+| Selection, 30 m spacing | 51.30% | 19.19% | 30.93% | 49.47% | 66.66% | 2,206 |
+
+- **Where the 80% circles landed:** 2,284 at rank 1; 2,452 first appeared at ranks 2–3; 1,356 at 4–5; 1,857 at 6–10; 3,955 after 10. One game had no qualifying circle. Among games with a hit, the median first hit was rank 5.
+- **Coverage versus prediction:** If we knew the answer, the best of all 129 would average 91.05% IoU. The best of Selection V1’s top ten would average 79.74%. Neither is a first-pick score. For comparison, ten distinct uniformly random grid choices would contain an 80% circle in 18.95% of games on average, computed from each game’s count of qualifying candidates.
+- **Trade-off:** Against Guarded, Selection V1 gained 1,060 first-pick hits and lost 748. It introduced 1,052 severe misses and prevented 122. In 814 of its 2,206 severe misses, ranks 2–10 already contained an 80% option. Its top three beat Guarded on hit rate on all three maps, but its first pick lost mean IoU on all three.
+- **Spacing matters:** Favoring less redundant backups added 416 top-three hits over raw ranking. Guarded’s backups must be 30 m apart from each other and the first pick. Applying that same constraint to Selection’s first three reduced its lead from 1,580 to 526 games. The heat-only ranking produced slightly more hits than the trained selector, but also 250 more severe misses.
+
+### Recent R5 replays · 13 games
+
+| Ranking | First IoU | Top 1 | Top 3 | Top 5 | Top 10 | Severe |
+|---|---:|---:|---:|---:|---:|---:|
+| Guarded V1 | 57.68% | 3/13 | 6/13 | — | — | 2 |
+| **Selection V1** | 54.27% | 4/13 | 6/13 | 7/13 | 10/13 | 2 |
+| Raw hit ranking | 54.27% | 4/13 | 7/13 | 8/13 | 10/13 | 2 |
+| Rank by expected overlap | 60.72% | 6/13 | 7/13 | 8/13 | 10/13 | 2 |
+| Rank by heat alone | 58.00% | 5/13 | 6/13 | 7/13 | 10/13 | 3 |
+| Selection, 30 m spacing | 54.27% | 4/13 | 7/13 | 8/13 | 10/13 | 2 |
+
+This is the existing replay set, not a new blind test. Ranking by expected overlap led on these 13 games but trailed Guarded on the larger archive. Selection V1 had an 80% option in all 13 pools; six appeared first at ranks 2–10 and three after rank 10.
+
+### How the ranker works
+
+We fixed the same 129 circles before each reveal: the R4 center plus 32 compass directions at four distances, all with radius R4/2. A boosted classifier ranked candidates by estimated chance of reaching 80% IoU. After pick one, we discounted candidates whose possible 80% hits overlapped those of earlier choices, through rank ten. The raw control skips that discount. A separate regressor estimated mean IoU. The heat control ranked by forecast mass inside each candidate’s 80% hit region, using the same backup discount.
+
+The rankers used 43 features including earlier ring movement, terrain, historical ending support from the frozen hybrid heat map and agreement with existing forecasts. For each map, the rankers trained only on intake matches from the other two maps. The upstream map-specific forecasts retained their original exclusions. The 580 ending proxies without R1–R2 had zero opening motion features. On the other 11,325 historical games, first IoU was 51.33% versus 53.65% for Guarded. All rankings were saved before grading.
+
+Historical paired differences in percentage points (approximate 95% intervals): first IoU −2.31 [−2.61, −2.00], top-one hit rate +2.62 [+1.91, +3.31], top-three hit rate +13.27 [+12.27, +14.26]. These use 5,000 within-map resamples with models fixed. They do not account for repeated research on this archive. No live predictor changes.
 
 ## Other R5 experiments
 
