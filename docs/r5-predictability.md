@@ -2,6 +2,8 @@
 
 December 30, 2026 · Storm Point, World’s Edge and E-District · Offline research
 
+**Selection V1.3:** [Comparing the ten candidates head to head](#r5-selection-v13) gained 130 top-five hits and avoided 44 severe misses, but lost 16 first-pick hits versus balanced V1.1.
+
 **Selection V1.2:** [Switching between balanced and hit-only picks](#r5-selection-v12) gained one net 80% first hit and added one net severe miss across 11,905 games.
 
 **Selection V1.1:** [Reranking the same ten circles](#r5-selection-v11) gained 1.45 overlap points over V1 and avoided 515 net severe misses, with 70 fewer 80% first picks.
@@ -416,6 +418,56 @@ V1.2 chooses one entire V1.1 list. It cannot change a circle or add a candidate.
 We excluded each evaluation map from switch training and both lower-level training stages. Each training map’s proxy rankings came from the opposite donor map only, using two internal groups of original folds with near-neighbor exclusions to train the second stage. Those single-map proxies are not identical to the two-map experts used for evaluation. The original upstream heat retained its map-specific exclusions. We reproduced the frozen rankings before scoring; the 13 recent outcomes never entered training.
 
 Versus balanced V1.1, the approximate 95% paired intervals in percentage points were [−0.076, +0.008] for first IoU, [−0.101, +0.118] for top one, [−0.034, +0.109] for top three and [−0.092, +0.008] for top five. All include zero. These use 5,000 within-map resamples with fitted models fixed. They do not adjust for repeated research on this archive. The live predictor and blind-test locks remain unchanged.
+
+## R5 selection V1.3
+
+**Pairwise ranking helped the backups, not the first pick.** Against balanced V1.1, V1.3 found an 80% hit in the first five on 130 more historical games, with 44 fewer severe first-pick misses. It lost 16 first-pick hits and changed average first-pick overlap by only −0.001 percentage points. The live predictor and blind-test locks are unchanged.
+
+First IoU is the mean overlap of pick one with the measured R5, using intersection over union. Top *k* counts a game once when any of the first *k* circles reaches at least 80% IoU. Severe means pick one scored below 20%. Guarded returns three circles. Heat (129) selects from the original grid; heat (same ten) only reorders the V1 shortlist.
+
+### Pairwise results · 11,905 historical games
+
+| Ranking | First IoU | Top 1 | Top 3 | Top 5 | Severe |
+|---|---:|---:|---:|---:|---:|
+| **Selection V1.3** | 52.754% | 18.46% | 40.24% | 51.99% | 1,647 |
+| Pairwise only | 49.243% | 19.82% | 39.82% | 52.53% | 2,574 |
+| Selection V1.2 | 52.722% | 18.61% | 40.13% | 50.86% | 1,692 |
+| Balanced V1.1 | 52.755% | 18.60% | 40.09% | 50.90% | 1,691 |
+| Hit-only V1.1 | 51.058% | 20.69% | 40.53% | 51.04% | 2,310 |
+| Selection V1 | 51.304% | 19.19% | 39.78% | 51.17% | 2,206 |
+| Guarded V1 | 53.614% | 16.56% | 26.51% | — | 1,276 |
+| Heat map (129) | 50.280% | 20.52% | 40.29% | 51.42% | 2,456 |
+| Heat map (same ten) | 50.313% | 20.60% | 40.34% | 51.17% | 2,458 |
+
+**Where the gain came from.** Top five gained 363 games and lost 233. Of the net 130, 116 came from games where the first pick stayed the same. Even among the 7,558 games with the same three opening candidates in any order, changing picks four and five accounted for 83 net hits. Those are descriptive counts, not a separate test of locking the first three. Top five improved on all three maps: +62 games on E-District, +41 on Storm Point and +27 on World’s Edge. Excluding the 580 external proxies, top five improved by 133 games out of 11,325.
+
+**Why the first pick is still difficult.** The ten candidates contained a hit in 7,949 games (66.77%). In 5,016 of them, neither balanced nor hit-only V1.1 put a hit first. V1.3 recovered 41 of those as first picks. Across all 910 first-pick changes versus balanced, it gained 74 hits and lost 90. It avoided 65 severe misses and introduced 21. Ranking by the pairwise model alone recovered 356 of the 5,016, but dropped mean IoU by 3.51 points and added 883 net severe misses versus balanced.
+
+### Pairwise results · 13 recent replays
+
+| Ranking | First IoU | Top 1 | Top 3 | Top 5 | Severe |
+|---|---:|---:|---:|---:|---:|
+| **Selection V1.3** | 55.372% | 4/13 | 6/13 | 8/13 | 2 |
+| Pairwise only | 52.161% | 4/13 | 6/13 | 7/13 | 3 |
+| Selection V1.2 | 56.168% | 4/13 | 6/13 | 8/13 | 2 |
+| Balanced V1.1 | 56.168% | 4/13 | 6/13 | 8/13 | 2 |
+| Hit-only V1.1 | 58.741% | 5/13 | 6/13 | 8/13 | 2 |
+| Selection V1 | 54.271% | 4/13 | 6/13 | 7/13 | 2 |
+| Guarded V1 | 57.684% | 3/13 | 6/13 | — | 2 |
+| Heat map (129) | 58.001% | 5/13 | 6/13 | 7/13 | 3 |
+| Heat map (same ten) | 58.001% | 5/13 | 6/13 | 7/13 | 3 |
+
+V1.3 changed one first pick versus balanced. Its overlap fell, without crossing the 80% or 20% thresholds. Top-ten coverage was still 10/13. These outcomes were not used to train the selector, but the replays have been evaluated repeatedly. They are not new blind tests.
+
+### How we compared candidates
+
+Each training comparison paired an 80% hit with a miss in the same shortlist. We showed both orders and doubled the weight for pairs containing either earlier favorite, whether it won or lost. Each qualifying game had equal total weight. Games without a hit–miss contrast gave no direct signal to this model. The features compared heat at several scales, movement, estimated terrain clearance, earlier rankings and model agreement.
+
+For each forecast we scored all 45 pairs in both directions and combined their margins into relative weights. These are not calibrated hit probabilities. V1.3 used an equal blend of this signal (scaled to match the original total) and V1.1’s hit score, kept the V1.1 overlap and severe-miss term for pick one, and discounted redundant backup coverage. The pairwise-only comparison dropped the older scores from the final ranking rule. Both versions only permuted V1’s ten candidates.
+
+We trained the selector for each map on main-collection games from the other two maps. For training examples on one donor, we rebuilt earlier selectors on the opposite donor only, keeping the internal near-neighbor exclusions. These proxies differ from the two-map selectors used for evaluation. The underlying heat still uses map-specific history with exclusions. We verified the original rankings and saved the new orders before grading.
+
+Compared with balanced V1.1, approximate 95% paired intervals in percentage points were [−0.094, +0.092] for mean first IoU, [−0.353, +0.084] for top one, [−0.235, +0.529] for top three and [+0.689, +1.487] for top five. Only the top-five interval excludes zero. These use 5,000 within-map resamples with fitted models fixed, without adjustment for repeated studies of the same archive.
 
 ## Other R5 experiments
 
