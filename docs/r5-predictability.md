@@ -2,6 +2,8 @@
 
 December 30, 2026 · Storm Point, World’s Edge and E-District · Offline research
 
+**Selection V1.7:** [Allowing backup swaps on first-pick agreements](#r5-selection-v17) gained 48 net top-five hits with heat and 31 with the learned rule versus their V1.6 counterparts. Recent hit counts stayed unchanged.
+
 **Selection V1.6:** [Promoting candidates from ranks six to ten](#r5-selection-v16) added 30 net top-five hits. A simpler heat-map rule added 43. Both preserved the first pick.
 
 **Selection V1.5:** [Reopening all 129 candidates on disagreements](#r5-selection-v15) prevented 253 net severe misses and gained 102 top-five hits, but lost 55 first hits versus V1.4.
@@ -724,6 +726,61 @@ The heat control applies that gate to the heat-map mass not already covered by r
 For each target map, train the promotion classifier only on main-collection games from the other two maps. Construct proxy shortlists for each donor map using V1 forecasts trained on the opposite donor map, a heat-based risk estimate for the anchor and V1.5’s backup ordering. This avoids training on saved donor rankings that could depend on target-map labels. The proxies include all donor games and approximate the protected anchor. Evaluation uses exact V1.5 shortlists and only changes disagreements. Earlier heat and forecast exclusions still apply. We saved all rankings before grading and independently checked them against the actual circles.
 
 Approximate 95% paired intervals in percentage points versus V1.5: V1.6 top three [−0.168, +0.118], top five [+0.008, +0.496]; heat swap top three [−0.017, +0.202], top five [+0.143, +0.580]. Heat minus learned at top five was +0.109 points [−0.168, +0.370], so the ranking between them is uncertain. These 5,000 within-map resamples hold the models fixed and do not account for repeated archive experiments. No change to the live predictor or blind-test locks.
+
+## R5 selection V1.7
+
+**Allowing backup swaps on first-pick agreements improved top-five coverage in the archive.** The heat rule gained 48 net hits over V1.6 heat (+0.403 percentage points), and the learned rule gained 31 over V1.6 learned (+0.260 points). Neither showed a clear improvement at three picks. No 80% hit changed on the 13 recent replays.
+
+### Historical results · 11,905 games
+
+Top *k* counts a game once when any of the first *k* predicted circles overlaps the actual R5 by at least 80% (intersection over union). First IoU is mean overlap of pick one; severe means first IoU below 20%. Each V1.7 rule is compared with its own V1.6 counterpart.
+
+| Ranking | First IoU | Top 1 | Top 3 | Top 5 | Top 10 | Severe |
+|---|---:|---:|---:|---:|---:|---:|
+| V1.6 learned | 52.898% | 18.29% | 40.22% | 52.62% | 68.49% | 1,430 |
+| V1.7 learned | 52.898% | 18.29% | 40.21% | 52.89% | 68.49% | 1,430 |
+| V1.6 heat swap | 52.898% | 18.29% | 40.34% | 52.73% | 68.49% | 1,430 |
+| V1.7 heat swap | 52.898% | 18.29% | 40.41% | 53.14% | 68.49% | 1,430 |
+
+### What changed on the 4,600 agreements?
+
+The two primary selectors agreed on pick one. V1.6 left those lists alone. V1.7 could move one candidate from ranks 6–10 into ranks 2–5. It left all 7,305 historical disagreement rankings unchanged. Both versions kept the same first pick and same ten candidates in every game.
+
+| Rule | New swaps | Top 3 gained / lost | Net | Top 5 gained / lost | Net | Top 5 rate on agreements |
+|---|---:|---:|---:|---:|---:|---:|
+| Learned | 2,837 | 46 / 47 | −1 | 129 / 98 | +31 | 62.24% → 62.91% |
+| Heat | 3,185 | 67 / 58 | +9 | 154 / 106 | +48 | 62.24% → 63.28% |
+
+On **615** of the agreements V1.6 had an 80% hit only among ranks 6–10. Heat moved 154 (25.0%) of these into the first five, including 51 into the first three. The learned rule moved 129 (21.0%) into the first five, including 32 into the first three. These 615 games were identified after grading, not used to choose swaps. The net counts also account for games where an existing hit was displaced.
+
+The largest contribution came from replacing **pick four**. That accounted for 35 of the heat rule’s 48 net top-five gains and 23 of the learned rule’s 31. Replacing pick three cost three net top-five hits for heat and five for learned. This breakdown describes the swaps the rules chose, not a separate test of a fourth-pick-only policy.
+
+| Map | Games | Learned net top 3 | Learned net top 5 | Heat net top 3 | Heat net top 5 |
+|---|---:|---:|---:|---:|---:|
+| E-District | 4,244 | +4 | +19 | 0 | +28 |
+| Storm Point | 5,165 | −7 | 0 | +3 | +12 |
+| World’s Edge | 2,496 | +2 | +12 | +6 | +8 |
+
+Excluding the 580 external proxies left 11,325 games. The top-five changes were +32 for the learned rule and +48 for heat.
+
+### Recent results · 13 replays
+
+| Ranking | First IoU | Top 1 | Top 3 | Top 5 | Top 10 | Severe |
+|---|---:|---:|---:|---:|---:|---:|
+| V1.6 learned | 60.117% | 5/13 | 6/13 | 8/13 | 10/13 | 1 |
+| V1.7 learned | 60.117% | 5/13 | 6/13 | 8/13 | 10/13 | 1 |
+| V1.6 heat swap | 60.117% | 5/13 | 6/13 | 8/13 | 10/13 | 1 |
+| V1.7 heat swap | 60.117% | 5/13 | 6/13 | 8/13 | 10/13 | 1 |
+
+Six games were agreements. Learned changed three of those lists and heat changed four. Neither recovered the two games with a hit only in ranks 6–10, and neither displaced an existing top-three or top-five hit. These are previously studied replays, not new prospective blind tests.
+
+### How we isolated the agreement rule
+
+No refitting. We replayed the frozen V1.6 models and heat forecasts on the same V1.5 shortlists, verified the original V1.6 orders, then enabled the same promotion decision on agreements. For each of 20 possible exchanges, the rules compare the chance of hitting an outcome not already covered by the other retained picks. Neither the estimated top-three nor the estimated top-five hit rate may decline, and the forecast improvement averaged over those two depths must exceed 0.5 percentage points. Actual losses remain possible.
+
+We saved the rankings before grading, checked the first pick and ten candidate IDs, independently rescored the circles and reproduced both orders from the visible R1–R4 inputs in every recent game. The live predictor and blind-test locks are unchanged.
+
+Approximate 95% paired intervals in percentage points versus the matching V1.6 rule: learned top three [−0.168, +0.143], top five [+0.008, +0.512]; heat top three [−0.109, +0.252], top five [+0.151, +0.672]. Directly comparing V1.7 heat to V1.7 learned gives a top-five difference of +0.252 points [−0.109, +0.613]. Heat led on this archive, but its advantage over learned is uncertain. These 5,000 within-map resamples hold the models fixed and do not adjust for repeated use of the archive.
 
 ## Other R5 experiments
 
