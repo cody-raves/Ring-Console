@@ -2,6 +2,8 @@
 
 December 30, 2026 · Storm Point, World’s Edge and E-District · Offline research
 
+**Placement test:** [Moving the first R5 pick](#can-heat-improve-the-first-ring) gained 0.052 percentage points of overlap but added 23 severe misses.
+
 **Follow-up:** [Adding heat maps to the confidence model](#does-the-heat-map-improve-confidence) improved the ranking of calls without moving any circles.
 
 **The confidence estimate was useful. The rule for hiding backup picks was not.** On 11,905 historical games, our first ring averaged **70.61% overlap** when rated high and **45.02%** when rated low. At a budget of two picks per game, always showing the first two found 101 more endings within 20 m than switching between one and three.
@@ -93,6 +95,29 @@ Overlap error is the root mean squared difference between predicted and actual f
 **Backup decisions:** At exactly two picks per game on average, the hybrid heat rule recovered 98 hits versus the original one-or-three ranking but finished three behind always showing two (7,657). The separate single-game rule using each training set’s median benefit hit 7,706 times with 2.004 picks on average. On the 13 previously studied recent games, that rule hit 10/13 versus 9/13 without heat and 10/13 for always two. These are replays, not new blind tests.
 
 Next test: log the hybrid heat confidence before each live R5 reveal. Keep the original picks visible. The results justify testing the confidence estimate, not suppressing alternatives.
+
+## Can heat improve the first ring?
+
+**Keep the original first R5 pick.** Small moves improved average overlap slightly but added 23 severe misses. The heat map helped identify stronger calls in the confidence test above. Here, it added little to the decision about where to move.
+
+| Historical games | Games | Spot Hybrid | Geometry adjustment | Geometry + heat adjustment |
+|---|---:|---:|---:|---:|
+| Storm Point | 5,165 | 56.680% | 56.740% | 56.744% |
+| World’s Edge | 2,496 | 48.906% | 48.930% | 48.911% |
+| E-District | 4,244 | 52.604% | 52.647% | 52.670% |
+| **All** | **11,905** | **53.597%** | **53.644%** | **53.650%** |
+
+Only the first R5 circle counts. Spot Hybrid already uses heat to choose its center. We tested whether a second model could improve that choice. Both versions used the same proposed spots and geometry. One also saw the heat distribution around the original and proposed centers, including expected overlap and the probability of a 20 m hit.
+
+For each map, the adjustment models learned from the other two maps’ main collection only, using forecasts made with historical exclusions. They could move 8% or 18% of the R5 radius in eight directions, staying inside R4 and at least 30 m from both unchanged backups. They kept the original unless the estimated overlap gain exceeded 0.25 percentage points. We saved all choices before grading.
+
+- **Average gain:** +0.052 percentage points versus the original (approximate 95% interval +0.018 to +0.086), but only +0.006 versus the geometry adjustment (−0.030 to +0.043). These are 5,000 paired resamples within maps, with fits fixed. They do not account for repeated experiments or dependencies in this archive.
+- **Why the average rose despite more losses:** Of 1,919 changed calls, 875 improved by an average of 4.59 points and 1,044 worsened by 3.25. The other 9,986 stayed put.
+- **Risk:** Calls above 80% overlap rose from 2,007 to 2,089. Calls below 20% rose from 1,300 to 1,323: 32 new severe misses and 9 avoided. In a follow-up breakdown, the 111 larger moves introduced 7 severe misses and prevented none. Both move sizes added more severe misses than they prevented.
+
+On **11,860 matched historical games** with a native Faxer call, mean first overlap was 53.61% with heat adjustment, 53.60% with geometry adjustment, 53.56% with Spot Hybrid, 52.65% with Upgraded and 51.26% with Faxer V2. Faxer still had more first centers within 20 m than the heat adjustment (45.34% vs 44.23%).
+
+On **13 previously seen recent games**, heat adjustment averaged 58.01% versus 57.73% for geometry adjustment, 57.57% for Spot Hybrid, 61.34% for Upgraded and 52.99% for Faxer V2. Heat changed just two original calls, one better and one worse. These were replays, not new blind tests. The live predictor is unchanged.
 
 ## Other R5 experiments
 
