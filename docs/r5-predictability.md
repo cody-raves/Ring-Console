@@ -2,6 +2,8 @@
 
 December 30, 2026 · Storm Point, World’s Edge and E-District · Offline research
 
+**Follow-up:** [Adding heat maps to the confidence model](#does-the-heat-map-improve-confidence) improved the ranking of calls without moving any circles.
+
 **The confidence estimate was useful. The rule for hiding backup picks was not.** On 11,905 historical games, our first ring averaged **70.61% overlap** when rated high and **45.02%** when rated low. At a budget of two picks per game, always showing the first two found 101 more endings within 20 m than switching between one and three.
 
 We’re keeping the confidence estimate for prospective testing. This study did not change the [live Locked Hybrid](faxer-comparison.md). The experimental **Spot Hybrid** here keeps Specialist V1’s first prediction, chosen for expected overlap, and adds two distinct targets for 20 m coverage.
@@ -66,6 +68,31 @@ For a single game, the model shows three when the predicted benefit reaches the 
 ### Did R1 and R2 help?
 
 On the same 11,325 games with opening rings, including the earlier movements changed the fixed-budget hit rate from 63.34% to 63.19% (17 fewer hits). Error in the predicted first overlap was nearly unchanged: 22.539 vs 22.544 percentage points of root mean squared error. The extra inputs showed no clear benefit here. We tested them for predicting confidence and choosing the number of spots, not for relocating the first ring.
+
+## Does the heat map improve confidence?
+
+We kept all three Spot Hybrid picks fixed. The original confidence model saw the visible R3/R4 geometry and where the forecasts landed. The new model also sees **how the possible R5 centers are distributed**. A single tight cluster and several separated clusters can produce similar first picks.
+
+The main test added 19 measurements from the hybrid probability grid. These included concentration, spread, expected overlap, probability near the first pick and how much extra area the backups cover in probability terms. Backups never get credit twice for the same probability. We also tested the original Faxer V2 grid and both grids together. The hybrid already incorporates Faxer information; these inputs are related.
+
+**The hybrid heat map helped identify good calls on all three maps.** It did not change the first prediction, so overall average overlap stayed at 53.60%. The original and heat-aware models used the same map exclusions and the same 11,905 historical games.
+
+| Confidence inputs | Overlap error, pp ↓ | Top 1,437 mean IoU | Top picks >80% | Top picks <20% | 20 m hits at two-pick budget |
+|---|---:|---:|---:|---:|---:|
+| Geometry only | 22.566 | 70.61% | 549 | 27 | 7,556 |
+| Geometry + hybrid heat | 22.276 | 72.38% | 618 | 29 | 7,654 |
+| Geometry + Faxer heat | 22.444 | 71.56% | 604 | 42 | 7,625 |
+| Geometry + both grids | 22.240 | 72.38% | 623 | 32 | 7,653 |
+
+Overlap error is the root mean squared difference between predicted and actual first-pick IoU across **all** games, in percentage points. The main comparison, adding hybrid heat, reduced that error by 0.29 points (approximate 95% interval for the reduction: 0.22 to 0.36). We resampled paired records within maps 5,000 times with models fixed. The interval does not account for past experimentation, dependent matches or retraining.
+
+**Fixed-size ranking:** We took the same number of highest-rated games per map, not necessarily the same games. First-pick overlap rose from 71.26% to 72.62% on Storm Point (1,092), 62.87% to 65.86% on World’s Edge (121) and 71.59% to 74.70% on E-District (224). There were 69 more calls above 80% overlap, but also two more severe misses. Adding the native grid as well barely changed the mean for these selections.
+
+**Single-game confidence:** Using the original 65% threshold instead of a quota, hybrid heat flagged 1,889 games as high (71.51% actual overlap), 4,655 as medium (56.27%) and 5,361 as low (44.97%). The model had access to the hybrid grid on every game. We marked missing native grids explicitly on 45 historical games; we did not drop them.
+
+**Backup decisions:** At exactly two picks per game on average, the hybrid heat rule recovered 98 hits versus the original one-or-three ranking but finished three behind always showing two (7,657). The separate single-game rule using each training set’s median benefit hit 7,706 times with 2.004 picks on average. On the 13 previously studied recent games, that rule hit 10/13 versus 9/13 without heat and 10/13 for always two. These are replays, not new blind tests.
+
+Next test: log the hybrid heat confidence before each live R5 reveal. Keep the original picks visible. The results justify testing the confidence estimate, not suppressing alternatives.
 
 ## Other R5 experiments
 
