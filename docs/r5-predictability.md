@@ -2,6 +2,8 @@
 
 December 30, 2026 · Storm Point, World’s Edge and E-District · Offline research
 
+**Learned corrections:** [Predicting which R5 moves help](#can-a-model-tell-which-moves-will-help) did not reliably improve overlap while limiting severe misses.
+
 **Correction safety:** [Using confidence to allow moves](#can-confidence-make-corrections-safer) kept 83% of the overlap gain but still added 15 severe misses.
 
 **Placement test:** [Moving the first R5 pick](#can-heat-improve-the-first-ring) gained 0.052 percentage points of overlap but added 23 severe misses.
@@ -146,6 +148,31 @@ We reused the same forecasts from the two tests above, matched by game. The conf
 **Recent games:** On 13 previously seen replays, medium-or-high confidence allowed both proposed moves. One helped and one hurt. Mean overlap was 58.01% versus 57.57% unchanged, with 2 severe misses and 1 large loss versus Upgraded under both rules. The combined rule made no moves. These are not new blind results.
 
 The confidence score remains useful for rating the original call, but none of these rules met both safety tests while improving historical mean overlap. The live predictor is unchanged.
+
+## Can a model tell which moves will help?
+
+**Keep Spot Hybrid unchanged.** The main test, a learned correction model with two safety checks, accepted 18 of 1,919 proposed moves. It prevented one severe miss without introducing any, but average first-pick overlap slipped by 0.0011 percentage points. The model alone showed a tiny positive change with no increase in total misses, but the evidence does not establish an improvement.
+
+| Rule on 11,905 historical games | Moves | First R5 overlap | Below 20% overlap | ≥20 points behind Upgraded |
+|---|---:|---:|---:|---:|
+| Spot Hybrid, unchanged | 0 | 53.5973% | 1,300 | 361 |
+| All proposed moves | 1,919 | 53.6495% | 1,323 | 365 |
+| Earlier ≥50% confidence rule | 990 | 53.6406% | 1,315 | 365 |
+| Learned model alone | 361 | 53.6021% | 1,300 | 361 |
+| Safety checks alone | 113 | 53.5934% | 1,299 | 361 |
+| **Model + safety checks** | 18 | 53.5962% | 1,299 | 361 |
+
+**What the model learned.** Two small gradient-boosted models estimated the probability that a move would help and its expected change in overlap. Inputs included confidence in the original call, direction relative to the other forecasts, and how much heat-map probability crossed the 20% overlap boundary in either direction. The learned rule required at least a 50% chance of improving and more than 0.25 points of predicted gain.
+
+**Safety checks.** A proposed circle had to overlap Upgraded by more than 80%, bounding how far it could fall behind that benchmark. The predicted probability of turning an otherwise acceptable ending into a severe miss also had to be at most 0.5%. This second check is an estimate, not a guarantee. Neither backup was moved or scored.
+
+**Why the model alone is not a clear win.** Its average change was +0.0048 points (approximate 95% interval −0.0081 to +0.0178). It caused three severe misses and prevented three. Two new calls fell at least 20 points behind Upgraded and two recovered. Among accepted moves, 168 improved and 193 worsened. The model predicted a 54.7% success rate for those moves, but only 46.5% improved. The moves it rejected actually gained more on average (+0.36 points per proposed move versus +0.16 for accepted moves), before accounting for safety.
+
+**Combined result.** Eight moves helped and ten hurt. The interval versus unchanged was −0.0041 to +0.0017 points. The model added +0.0028 points versus the safety checks alone (−0.0042 to +0.0099). Intervals use 5,000 paired resamples within maps, holding all forecasts fixed.
+
+**How training was separated.** For each test map, only the other two maps’ main-collection games trained the correction models. We regenerated training proposals and confidence for each donor map using the other donor alone, so they could not indirectly learn from the test map. We graded decisions on the original frozen proposals, including all unchanged games in the means. The archive has been studied repeatedly.
+
+On 11,860 historical games with a Faxer prediction, first overlap was 53.564% for the model alone, 53.558% combined, 53.559% unchanged and 51.264% for Faxer V2. On **13 previously seen recent games**, all three new rules rejected both proposals. They matched the original 57.57% with two severe misses and one large loss against Upgraded. These were not new blind tests. No live change.
 
 ## Other R5 experiments
 
