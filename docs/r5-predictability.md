@@ -2,6 +2,8 @@
 
 December 30, 2026 · Storm Point, World’s Edge and E-District · Offline research
 
+**Selection V1.4:** [Candidate agreement and confidence](#r5-selection-v14) separated stronger calls from weaker ones. Reranking disagreements gained 35 first hits but lost 57 top-five hits versus V1.3.
+
 **Selection V1.3:** [Comparing the ten candidates head to head](#r5-selection-v13) gained 130 top-five hits and avoided 44 severe misses, but lost 16 first-pick hits versus balanced V1.1.
 
 **Selection V1.2:** [Switching between balanced and hit-only picks](#r5-selection-v12) gained one net 80% first hit and added one net severe miss across 11,905 games.
@@ -468,6 +470,86 @@ For each forecast we scored all 45 pairs in both directions and combined their m
 We trained the selector for each map on main-collection games from the other two maps. For training examples on one donor, we rebuilt earlier selectors on the opposite donor only, keeping the internal near-neighbor exclusions. These proxies differ from the two-map selectors used for evaluation. The underlying heat still uses map-specific history with exclusions. We verified the original rankings and saved the new orders before grading.
 
 Compared with balanced V1.1, approximate 95% paired intervals in percentage points were [−0.094, +0.092] for mean first IoU, [−0.353, +0.084] for top one, [−0.235, +0.529] for top three and [+0.689, +1.487] for top five. Only the top-five interval excludes zero. These use 5,000 within-map resamples with fitted models fixed, without adjustment for repeated studies of the same archive.
+
+## R5 selection V1.4
+
+**Agreement identified stronger calls. Reranking disagreements did not improve average overlap.** Compared with V1.3 on 11,905 historical games, V1.4 gained 35 net first-pick hits, lost 31 top-three and 57 top-five hits, and added 36 net severe misses. The 13 recent replays had no first-pick changes. The live predictor and blind-test locks are unchanged.
+
+### What agreement tells us
+
+Agreement means the balanced V1.3 and pairwise-only rankings chose the same first candidate ID before the reveal. V1.4 kept the complete V1.3 order on those games. On disagreements it rescored the existing ten circles. Both rankings share inputs, so agreement is a confidence signal, not independent confirmation.
+
+| V1.4 subset | Games | First IoU | Top 1 | Top 3 | Top 5 | Severe |
+|---|---:|---:|---:|---:|---:|---:|
+| Historical · agree | 4,600 | 59.13% | 28.63% | 50.52% | 62.24% | 505 |
+| Historical · disagree | 7,305 | 48.72% | 12.54% | 33.33% | 44.76% | 1,178 |
+| Recent · agree | 6 | 73.67% | 3/6 | 3/6 | 4/6 | 0 |
+| Recent · disagree | 7 | 39.68% | 1/7 | 3/7 | 4/7 | 2 |
+
+The split was already present with V1.3: 59.13% versus 48.74%. The ten contained an 80% hit in 75.61% of agreements but only 61.20% of disagreements. This means that part of the challenge is what makes the shortlist, not just which finalist gets promoted.
+
+First IoU is the mean intersection over union of the first pick with the measured R5. Top *k* counts a game once when any of the first *k* circles reaches at least 80% IoU. Severe means first IoU below 20%. A dash means that many predictions were not available.
+
+### Agreement results · 11,905 historical games
+
+| Ranking | First IoU | Top 1 | Top 3 | Top 5 | Severe |
+|---|---:|---:|---:|---:|---:|
+| **Selection V1.4** | 52.741% | 18.76% | 39.97% | 51.52% | 1,683 |
+| Always rerank | 52.700% | 18.51% | 39.91% | 51.23% | 1,683 |
+| No added votes | 52.744% | 18.78% | 39.97% | 51.61% | 1,681 |
+| Selection V1.3 | 52.754% | 18.46% | 40.24% | 51.99% | 1,647 |
+| Pairwise only | 49.243% | 19.82% | 39.82% | 52.53% | 2,574 |
+| Selection V1.2 | 52.722% | 18.61% | 40.13% | 50.86% | 1,692 |
+| Balanced V1.1 | 52.755% | 18.60% | 40.09% | 50.90% | 1,691 |
+| Hit-only V1.1 | 51.058% | 20.69% | 40.53% | 51.04% | 2,310 |
+| Selection V1 | 51.304% | 19.19% | 39.78% | 51.17% | 2,206 |
+| Guarded V1 | 53.614% | 16.56% | 26.51% | — | 1,276 |
+| Heat map (129) | 50.280% | 20.52% | 40.29% | 51.42% | 2,456 |
+| Heat map (same ten) | 50.313% | 20.60% | 40.34% | 51.17% | 2,458 |
+| Upgraded | 52.627% | 18.35% | — | — | 1,772 |
+
+**What changed.** Of 991 changed first picks versus V1.3, 104 turned a miss into a hit and 69 lost a hit. The new order introduced 69 severe misses and avoided 33. Top-five losses were mostly about the backups: 45 of the 57 net losses came from games where pick one did not change. Each map gained first hits but lost top-three and top-five coverage. Excluding the 580 external ending proxies still yielded 35 additional first hits and 52 fewer top-five hits.
+
+**Does the confidence rule help?** Compared to always reranking, protecting agreements saved 29 net first hits and 34 top-five hits. But keeping the same rule and training without the added vote features gave three more first hits, 11 more top-five hits and two fewer severe misses than V1.4. There is no clear benefit from the extra vote features. The original V1.3 remains the stronger choice for top-five coverage and severe misses.
+
+### Agreement results · 13 recent replays
+
+| Ranking | First IoU | Top 1 | Top 3 | Top 5 | Severe |
+|---|---:|---:|---:|---:|---:|
+| **Selection V1.4** | 55.372% | 4/13 | 6/13 | 8/13 | 2 |
+| Always rerank | 55.372% | 4/13 | 6/13 | 8/13 | 2 |
+| No added votes | 55.372% | 4/13 | 6/13 | 8/13 | 2 |
+| Selection V1.3 | 55.372% | 4/13 | 6/13 | 8/13 | 2 |
+| Pairwise only | 52.161% | 4/13 | 6/13 | 7/13 | 3 |
+| Selection V1.2 | 56.168% | 4/13 | 6/13 | 8/13 | 2 |
+| Balanced V1.1 | 56.168% | 4/13 | 6/13 | 8/13 | 2 |
+| Hit-only V1.1 | 58.741% | 5/13 | 6/13 | 8/13 | 2 |
+| Selection V1 | 54.271% | 4/13 | 6/13 | 7/13 | 2 |
+| Guarded V1 | 57.684% | 3/13 | 6/13 | — | 2 |
+| Heat map (129) | 58.001% | 5/13 | 6/13 | 7/13 | 3 |
+| Heat map (same ten) | 58.001% | 5/13 | 6/13 | 7/13 | 3 |
+| Upgraded | 61.336% | 3/13 | — | — | 2 |
+
+All 13 first picks matched V1.3. Top-ten coverage was still 10/13. These outcomes did not train the selector, but we have studied the replays repeatedly. The sample is too small to establish how large the confidence split will be on new games.
+
+### Paired comparison with Faxer V2
+
+The archived local Faxer V2 returned three picks in 11,860 historical games. We excluded the 45 no-calls from both sides. These figures measure circle overlap, not center distance. Some underlying heat information is shared.
+
+| Same games | First IoU | Top 1 | Top 3 | Severe |
+|---|---:|---:|---:|---:|
+| V1.4 · historical | 52.71% | 18.70% | 39.89% | 1,683 |
+| Faxer V2 · historical | 51.26% | 17.50% | 28.78% | 2,152 |
+| V1.4 · recent | 55.37% | 4/13 | 6/13 | 2 |
+| Faxer V2 · recent | 52.99% | 5/13 | 7/13 | 4 |
+
+### How we tested agreement
+
+We blended V1.3 scores equally with a new model for expected overlap adjusted for severe misses and the chance of an 80% hit. The new model used pre-reveal heat, terrain, motion and earlier scores, plus explicit ranks, vote counts and distances to the favorites of six related scoring rules. Backups still discounted redundant coverage. “No added votes” kept the same agreement rule and raw evidence but omitted the explicit support features. “Always rerank” used the full model even on agreements.
+
+We trained on the two other maps’ main-collection outcomes for each target map. On each donor map, proxy rankings came from the opposite donor alone. Within the proxy training, we separated groups of folds and excluded close matches at each split. The earlier heat bank retained its own map-specific historical exclusions. These proxies differ from the full two-donor selectors. We verified V1.3 rankings and the ten original candidates before scoring the saved predictions. All recent rankings and agreement flags were reproduced from R1–R4.
+
+Versus V1.3, approximate 95% paired intervals in percentage points were [−0.111, +0.087] for mean first IoU, [+0.084, +0.512] for top one, [−0.554, +0.034] for top three and [−0.773, −0.176] for top five. These are 5,000 within-map resamples with fixed models, not adjusted for repeated research on the archive.
 
 ## Other R5 experiments
 
