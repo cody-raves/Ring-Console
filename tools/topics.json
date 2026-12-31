@@ -282,7 +282,7 @@
   "r5-predictability.md": [
     "R5 selection",
     "R5 predictability and backup selection",
-    "Selection V3.0 kept V2.9’s first pick and gained 63 net top-three hits in 11,905 historical games. The 13 recent replays showed no hit gain."
+    "Selection V3.1 averaged 53.631% first overlap in 11,905 historical replays, with 1,231 severe misses and 6,224 top-five hits (net 0 vs V3.0)."
   ],
   "raven.md": [
     "Path selection",
