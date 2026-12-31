@@ -2,6 +2,8 @@
 
 December 30, 2026 · Storm Point, World’s Edge and E-District · Offline research
 
+**New signals:** [Testing opening rings and terrain](#do-early-rings-and-terrain-improve-ring-5) found that local terrain helped predict miss direction, with no clear gain in average overlap.
+
 **Learned corrections:** [Predicting which R5 moves help](#can-a-model-tell-which-moves-will-help) did not reliably improve overlap while limiting severe misses.
 
 **Correction safety:** [Using confidence to allow moves](#can-confidence-make-corrections-safer) kept 83% of the overlap gain but still added 15 severe misses.
@@ -173,6 +175,35 @@ The confidence score remains useful for rating the original call, but none of th
 **How training was separated.** For each test map, only the other two maps’ main-collection games trained the correction models. We regenerated training proposals and confidence for each donor map using the other donor alone, so they could not indirectly learn from the test map. We graded decisions on the original frozen proposals, including all unchanged games in the means. The archive has been studied repeatedly.
 
 On 11,860 historical games with a Faxer prediction, first overlap was 53.564% for the model alone, 53.558% combined, 53.559% unchanged and 51.264% for Faxer V2. On **13 previously seen recent games**, all three new rules rejected both proposals. They matched the original 57.57% with two severe misses and one large loss against Upgraded. These were not new blind tests. No live change.
+
+## Do early rings and terrain improve Ring 5?
+
+Local terrain helped predict **which way** the Spot Hybrid first pick would miss. It did not establish a better circle. There was no clear additional benefit from R1/R2 or connected terrain. No live change.
+
+**Primary test.** We scored the first pick by intersection over union (IoU), not the best of three. Across 11,905 historical matches, the model using all signals moved only 30 picks (16 better, 14 worse). Mean overlap went from 53.5973% to 53.5965%, a change of −0.0008 percentage points (95% interval −0.0063 to +0.0039). All variants kept the same 13 recent picks.
+
+**What changed.** The same model chose one circle from the original Spot Hybrid pick, nearby steps and up to 32 locations sampled across its heat map. All versions used the same legal choices and kept both backups fixed. Each scored a move by averaging the learned and heat-map estimates of overlap gain, requiring more than 0.25 percentage points to switch. We trained separately for each map on the other two maps’ main-collection games, weighting each game equally, and saved the calls before grading.
+
+The R3/R4 version used the existing geometry and heat features. The opening version added the distance and direction of the first two moves relative to later pulls and candidate centers. Local terrain measured ground coverage and clearance. The pocket version also measured the size and predicted probability of the connected area around each center, with and without excluding ground within 4 m of an obstruction. These are static map estimates, not verified navigation data; E-District’s mask is provisional.
+
+The 580 historical records missing R1/R2 kept the original pick in every version. One additional game had no other legal candidate in the set. The feature and direction comparisons use the same 11,325 historical games with full openings. The results table includes all 11,905 historical games. Intervals are approximate 95% paired ranges from 5,000 resamples within maps, with the fitted models fixed. They do not account for repeated experiments on the archive.
+
+Against the R3/R4 model, adding opening rings changed overlap by −0.0042 points and adding local terrain by −0.0011. Adding connectivity to local terrain changed it by −0.0031. All three intervals included zero. Only one game had a second separate patch carrying at least 10% of predicted probability in either terrain mask.
+
+**Exploratory follow-up.** Because so few picks moved, we tested direction separately. A linear model predicted the direction from the first pick to the true center. Local terrain put it on the correct side (within 90°) 56.87% of the time versus 54.77% without terrain. Mean cosine improved by 0.0258 (95% interval +0.0166 to +0.0351). Openings alone scored 54.55%.
+
+We then tried a fixed step of 3% of the R5 radius, about 1.5 m, subject to containment and backup spacing. The safety check also required over 80% overlap with Upgraded before moving. Severe means below 20% actual overlap. A large loss means at least 20 percentage points worse than Upgraded.
+
+| First pick | Historical IoU | Severe | Large losses | Recent IoU (13) |
+|---|---:|---:|---:|---:|
+| Spot Hybrid | 53.597% | 1,300 | 361 | 57.568% |
+| Local terrain step | 53.618% | 1,264 | 372 | 57.696% |
+| Safety check, R3/R4 only | 53.556% | 1,276 | 361 | 57.835% |
+| Safety check, local terrain | 53.612% | 1,278 | 361 | 57.550% |
+| Safety check, terrain + connectivity | 53.616% | 1,278 | 361 | 57.460% |
+| Safety check, all signals | 53.614% | 1,276 | 361 | 57.684% |
+
+The guarded all-signal step prevented 32 severe misses and introduced 8, with no new large losses. Overlap changed by +0.017 points (95% interval −0.006 to +0.040): +0.039 on E-District, +0.022 on Storm Point and −0.033 on World’s Edge. These are replays, including the 13 recent games, not new blind tests. The reduction in severe misses is worth checking prospectively.
 
 ## Other R5 experiments
 
