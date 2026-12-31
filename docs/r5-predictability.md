@@ -2,6 +2,8 @@
 
 December 30, 2026 · Storm Point, World’s Edge and E-District · Offline research
 
+**Selection V1.8:** [Optimizing each backup position independently](#r5-selection-v18) gained 17 net top-five hits with heat and lost 11 with the learned rule versus V1.7. The differences were inconclusive.
+
 **Selection V1.7:** [Allowing backup swaps on first-pick agreements](#r5-selection-v17) gained 48 net top-five hits with heat and 31 with the learned rule versus their V1.6 counterparts. Recent hit counts stayed unchanged.
 
 **Selection V1.6:** [Promoting candidates from ranks six to ten](#r5-selection-v16) added 30 net top-five hits. A simpler heat-map rule added 43. Both preserved the first pick.
@@ -781,6 +783,71 @@ No refitting. We replayed the frozen V1.6 models and heat forecasts on the same 
 We saved the rankings before grading, checked the first pick and ten candidate IDs, independently rescored the circles and reproduced both orders from the visible R1–R4 inputs in every recent game. The live predictor and blind-test locks are unchanged.
 
 Approximate 95% paired intervals in percentage points versus the matching V1.6 rule: learned top three [−0.168, +0.143], top five [+0.008, +0.512]; heat top three [−0.109, +0.252], top five [+0.151, +0.672]. Directly comparing V1.7 heat to V1.7 learned gives a top-five difference of +0.252 points [−0.109, +0.613]. Heat led on this archive, but its advantage over learned is uncertain. These 5,000 within-map resamples hold the models fixed and do not adjust for repeated use of the archive.
+
+## R5 selection V1.8
+
+**Optimizing the backup positions separately gave the heat rule a small historical gain, but no clear improvement over V1.7.** Combined heat swaps gained four net top-three hits and 17 net top-five hits. The learned rule lost six and 11 respectively. Neither changed the 80% hit outcomes on the 13 recent replays.
+
+### Historical results · 11,905 games
+
+A game counts once at top *k* if any of its first *k* circles reaches 80% intersection over union (IoU) with the actual R5. First IoU averages only pick one. Severe means first IoU below 20%. Each rule starts from its own V1.7 ranking.
+
+| Ranking | First IoU | Top 1 | Top 3 | Top 5 | Top 10 | Severe |
+|---|---:|---:|---:|---:|---:|---:|
+| V1.7 learned | 52.898% | 18.29% | 40.21% | 52.89% | 68.49% | 1,430 |
+| V1.8 learned | 52.898% | 18.29% | 40.16% | 52.79% | 68.49% | 1,430 |
+| V1.7 heat swap | 52.898% | 18.29% | 40.41% | 53.14% | 68.49% | 1,430 |
+| V1.8 heat swap | 52.898% | 18.29% | 40.45% | 53.28% | 68.49% | 1,430 |
+
+Heat added 65 top-five hits and displaced 48, taking the total from 6,326 to 6,343. At top three it added 18 and displaced 14. The learned version added 42 and displaced 53 at top five, and added 16 and displaced 22 at top three. All 2,178 first-pick hits and all 8,154 top-ten hits stayed on the same games.
+
+### Which backup positions helped?
+
+Each numbered row tests **only** that position against V1.7, with the other four top-five picks held fixed. “All” combines eligible exchanges without reusing a circle. Net counts are games gained minus games lost at each depth. Top one is 18.29% throughout.
+
+| Rule | Position | Games changed | Top 3 | Net top 3 | Top 5 | Net top 5 |
+|---|---:|---:|---:|---:|---:|---:|
+| Learned | 2 | 185 | 40.13% | −10 | 52.81% | −9 |
+| Learned | 3 | 217 | 40.23% | +2 | 52.89% | +1 |
+| Learned | 4 | 511 | 40.21% | 0 | 52.89% | +1 |
+| Learned | 5 | 603 | 40.21% | 0 | 52.87% | −2 |
+| Learned | All | 1,266 | 40.16% | −6 | 52.79% | −11 |
+| Heat | 2 | 153 | 40.48% | +8 | 53.20% | +7 |
+| Heat | 3 | 206 | 40.37% | −5 | 53.10% | −4 |
+| Heat | 4 | 650 | 40.41% | 0 | 53.21% | +9 |
+| Heat | 5 | 643 | 40.41% | 0 | 53.25% | +14 |
+| Heat | All | 1,401 | 40.45% | +4 | 53.28% | +17 |
+
+With heat, adjusting pick two alone had the highest top-three rate. Pick five alone produced 14 net top-five hits, the largest isolated gain. In V1.7, pick four had contributed the most to the gains over V1.6 on agreements. This new test asks what still helps **after** those earlier changes.
+
+The individual gains do not add up. Two or more positions wanted the same backup in 120 historical heat cases and 147 learned cases. Even distinct backups can cover the same outcome. On 1,201 games with one heat swap, the top-five change was +20. On 200 games with multiple heat swaps it was −3. Those groups were selected by the algorithm, not randomized; this does not establish that limiting swaps to one would improve performance.
+
+| Map | Games | Learned net top 3 | Learned net top 5 | Heat net top 3 | Heat net top 5 |
+|---|---:|---:|---:|---:|---:|
+| E-District | 4,244 | 0 | −1 | +5 | +20 |
+| Storm Point | 5,165 | −3 | −5 | −1 | +2 |
+| World’s Edge | 2,496 | −3 | −5 | 0 | −5 |
+
+Removing 580 external proxies left 11,325 games. The net top-five changes were +13 for heat and −12 for learned.
+
+### Recent results · 13 replays
+
+| Ranking | First IoU | Top 1 | Top 3 | Top 5 | Top 10 | Severe |
+|---|---:|---:|---:|---:|---:|---:|
+| V1.7 learned | 60.117% | 5/13 | 6/13 | 8/13 | 10/13 | 1 |
+| V1.8 learned | 60.117% | 5/13 | 6/13 | 8/13 | 10/13 | 1 |
+| V1.7 heat swap | 60.117% | 5/13 | 6/13 | 8/13 | 10/13 | 1 |
+| V1.8 heat swap | 60.117% | 5/13 | 6/13 | 8/13 | 10/13 | 1 |
+
+The combined heat approach changed a backup in two games. The learned approach made no changes. Neither the single-position tests nor the combined tests changed any game’s hit status at the measured depths. These are previously examined replays, not new blind tests.
+
+### How we tested the positions
+
+We kept the first pick, ten candidates and V1.7 weights fixed. For each position from two through five, compare its incumbent with each of ranks six through ten. Use the original V1.7 list to estimate the coverage each exchange would add beside the retained picks. The V1.7 gate requires no predicted loss at either top three or top five and a mean predicted gain above 0.5 percentage points across those depths. A change to pick four or five cannot alter the first three.
+
+Each isolated test takes the best eligible challenger for its position. The combined rule maximizes the sum of eligible gains subject to each position and challenger being used at most once. These are independent estimates, not a joint coverage forecast. No refitting or outcome-based choice of swaps. We froze all ten rankings before grading, independently rescored the circles and reproduced all ten orders from R1–R4 on every recent replay. Live prediction locks stayed unchanged.
+
+Approximate 95% paired intervals for changes from V1.7 in percentage points: heat top three [−0.059, +0.126], top five [−0.034, +0.319]; learned top three [−0.151, +0.050], top five [−0.252, +0.067]. All include zero. These 5,000 within-map resamples keep the models fixed and do not adjust for repeated archive experiments.
 
 ## Other R5 experiments
 
