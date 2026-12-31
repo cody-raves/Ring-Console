@@ -2,6 +2,8 @@
 
 December 30, 2026 · Storm Point, World’s Edge and E-District · Offline research
 
+**Selection V1.1:** [Reranking the same ten circles](#r5-selection-v11) gained 1.45 overlap points over V1 and avoided 515 net severe misses, with 70 fewer 80% first picks.
+
 **Candidate selection:** [Ranking 129 possible R5 circles](#r5-candidate-selection-v1) raised the top-three hit rate from 26.51% to 39.78% but lowered average first-pick overlap.
 
 **Stay or correct:** [Testing the R5 decision](#should-r5-stay-or-move) prevented one severe miss but lost 0.018 points of overlap.
@@ -320,6 +322,50 @@ We fixed the same 129 circles before each reveal: the R4 center plus 32 compass 
 The rankers used 43 features including earlier ring movement, terrain, historical ending support from the frozen hybrid heat map and agreement with existing forecasts. For each map, the rankers trained only on intake matches from the other two maps. The upstream map-specific forecasts retained their original exclusions. The 580 ending proxies without R1–R2 had zero opening motion features. On the other 11,325 historical games, first IoU was 51.33% versus 53.65% for Guarded. All rankings were saved before grading.
 
 Historical paired differences in percentage points (approximate 95% intervals): first IoU −2.31 [−2.61, −2.00], top-one hit rate +2.62 [+1.91, +3.31], top-three hit rate +13.27 [+12.27, +14.26]. These use 5,000 within-map resamples with models fixed. They do not account for repeated research on this archive. No live predictor changes.
+
+## R5 selection V1.1
+
+**Reranking the same ten circles improved the average first pick but did not find more 80% first picks.** Across 11,905 historical games, V1.1 gained 1.45 percentage points of first-pick overlap over Selection V1 and had 515 fewer severe misses. Guarded V1 still led on mean overlap and fewest severe misses. The heat map had more 80% hits at all three cutoffs than the main reranker.
+
+First IoU is average intersection over union of the first pick with the measured R5. Top *k* counts games with at least one circle at **80% IoU or higher** in the first *k*. Severe means first IoU below 20%. Guarded returns three circles. The original heat map ranks all 129; the restricted heat comparison reorders only Selection V1’s finalists.
+
+### Reranking results · 11,905 historical games
+
+| Ranking | First IoU | Top 1 | Top 3 | Top 5 | Severe |
+|---|---:|---:|---:|---:|---:|
+| **Selection V1.1** | 52.76% | 18.60% | 40.09% | 50.90% | 1,691 |
+| Selection V1 | 51.30% | 19.19% | 39.78% | 51.17% | 2,206 |
+| Guarded V1 | 53.61% | 16.56% | 26.51% | — | 1,276 |
+| Heat map (129) | 50.28% | 20.52% | 40.29% | 51.42% | 2,456 |
+| Heat map (same ten) | 50.31% | 20.60% | 40.34% | 51.17% | 2,458 |
+| V1.1 hit-only | 51.06% | 20.69% | 40.53% | 51.04% | 2,310 |
+| V1.1 overlap and risk only | 52.76% | 16.35% | 39.61% | 50.66% | 1,532 |
+
+- **Misses:** V1.1 changed the first circle 6,067 times. It rescued 695 severe misses and introduced 180. Games crossing that threshold accounted for +0.88 of the +1.45 points of average overlap. Mean overlap rose on all three maps: +1.89 on E-District, +1.04 on Storm Point and +1.56 on World’s Edge.
+- **Selection:** V1.1 promoted 595 new 80% hits to first place but displaced 665. The net changes were −70 games at rank one, +37 in the top three and −32 in the top five. Both rankings contained exactly the same ten circles in every game, including 7,949 historical games with at least one 80% option. In 5,735 of those, V1.1 still missed it at rank one.
+- **Trade-off:** Ranking purely for hits raised first hits to 20.69%, just above heat’s 20.52%, but added 619 severe misses versus the main V1.1. Ranking solely for overlap and risk yielded nearly the same mean as V1.1 with 159 fewer severe misses, but fewer 80% first hits.
+
+### Reranking results · 13 recent replays
+
+| Ranking | First IoU | Top 1 | Top 3 | Top 5 | Severe |
+|---|---:|---:|---:|---:|---:|
+| **Selection V1.1** | 56.17% | 4/13 | 6/13 | 8/13 | 2 |
+| Selection V1 | 54.27% | 4/13 | 6/13 | 7/13 | 2 |
+| Guarded V1 | 57.68% | 3/13 | 6/13 | — | 2 |
+| Heat map (129) | 58.00% | 5/13 | 6/13 | 7/13 | 3 |
+| Heat map (same ten) | 58.00% | 5/13 | 6/13 | 7/13 | 3 |
+| V1.1 hit-only | 58.74% | 5/13 | 6/13 | 8/13 | 2 |
+| V1.1 overlap and risk only | 59.67% | 5/13 | 7/13 | 7/13 | 1 |
+
+V1.1 changed three first picks and improved overlap on all three without changing which first picks reached 80%. One additional game had an 80% match in the top five. These 13 previously studied replays are not new blind tests.
+
+### Isolating the effect of ranking
+
+We froze Selection V1’s ten finalists per game before grading. The second stage compared each candidate with its nine rivals and V1’s original favorite, using earlier motion, terrain, model agreement, heat, scores and spacing. One model estimated relative IoU with a 0.15 penalty for a severe miss. The other estimated the chance of reaching 80%. We averaged that estimate with local heat support. The first pick maximized the relative score plus half the blended hit estimate. Backups used the blended hit score, discounting redundant coverage among the same ten.
+
+For each test map, we rebuilt training lists on the other two maps’ intake games only. Each donor map’s list came from a first stage fitted on the opposite donor map. Upstream heat retained the original map-specific exclusions. The test lists matched the frozen V1 receipt exactly. Excluding 580 ending proxies without R1/R2, V1.1 averaged 52.78% versus 51.33% for V1.
+
+Paired differences versus Selection V1 in percentage points (approximate 95% intervals): first IoU +1.45 [+1.16, +1.75], top one −0.59 [−1.18, 0.00], top three +0.31 [−0.22, +0.83], top five −0.27 [−0.72, +0.19]. These are 5,000 within-map resamples with fixed models, not a correction for repeated archive testing. The live predictor and blind-test locks are unchanged.
 
 ## Other R5 experiments
 
