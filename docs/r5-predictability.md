@@ -2,6 +2,8 @@
 
 December 30, 2026 · Storm Point, World’s Edge and E-District · Offline research
 
+**Guarded Terrain:** [Risk, terrain and correction distance](#r5-risk-terrain-and-correction-distance) found a small gain from variable steps, but 26 extra severe misses.
+
 **New signals:** [Testing opening rings and terrain](#do-early-rings-and-terrain-improve-ring-5) found that local terrain helped predict miss direction, with no clear gain in average overlap.
 
 **Learned corrections:** [Predicting which R5 moves help](#can-a-model-tell-which-moves-will-help) did not reliably improve overlap while limiting severe misses.
@@ -204,6 +206,46 @@ We then tried a fixed step of 3% of the R5 radius, about 1.5 m, subject to conta
 | Safety check, all signals | 53.614% | 1,276 | 361 | 57.684% |
 
 The guarded all-signal step prevented 32 severe misses and introduced 8, with no new large losses. Overlap changed by +0.017 points (95% interval −0.006 to +0.040): +0.039 on E-District, +0.022 on Storm Point and −0.033 on World’s Edge. These are replays, including the 13 recent games, not new blind tests. The reduction in severe misses is worth checking prospectively.
+
+## R5 risk, terrain and correction distance
+
+**Keep Guarded Terrain 1 frozen for blind testing.** Learning how far to move gained a little average overlap, but increased severe misses. Extra terrain did not solve that trade-off.
+
+First-pick ring overlap is intersection over union (IoU). A severe miss is below 20% IoU. A large loss means at least 20 percentage points behind Upgraded on the same reveal. These are distinct risks: only 57 historical games met both definitions. Backups never replace a first pick.
+
+| Version | Historical IoU | Severe | Large losses | Recent IoU (13) |
+|---|---:|---:|---:|---:|
+| Spot Hybrid | 53.5973% | 1,300 | 361 | 57.568% |
+| Guarded Terrain 1 | 53.6139% | 1,276 | 361 | 57.684% |
+| Extra ground samples | 53.6085% | 1,276 | 361 | 57.698% |
+| Boundary shapes | 53.6171% | 1,278 | 361 | 57.687% |
+| Elevation | 53.6134% | 1,275 | 361 | 57.702% |
+| All extra terrain | 53.6144% | 1,277 | 361 | 57.751% |
+| Double the fixed step | 53.5310% | 1,266 | 361 | 57.185% |
+| Adaptive distance | 53.6514% | 1,302 | 360 | 58.220% |
+| Extra terrain + adaptive distance | 53.6601% | 1,305 | 360 | 58.217% |
+
+Across the 11,860 historical games with a native Faxer V2 pick, first IoU was 51.264% for Faxer, 53.576% for Guarded Terrain 1 and 53.613% for adaptive distance. The 45 no-picks are excluded on both sides. On the 13 recent replays Faxer scored 52.988%.
+
+### What warns of a bad pick?
+
+The two alerts use the share of heat-map probability in the corresponding bad region, forecast disagreement, and ring geometry. We trained logistic models on held-out Spot Hybrid predictions from the other two maps and applied them to Guarded Terrain 1. This transfer is approximate.
+
+- **Severe miss alert (estimated risk ≥20%):** 558 of 1,865 flagged games were severe (29.9%), versus 718 of 10,040 others (7.2%). It caught just 44% of severe misses. On the 13 recent replays all three warnings were false alarms and both severe misses went unflagged.
+- **Large loss alert (estimated risk ≥10%):** caught 322 of 361 losses, but only 22.5% of the 1,434 warnings became large losses. Switching to Upgraded on every warning also gave up 461 wins of at least 20 points. Mean overlap fell to 52.970%, with 1,508 severe misses.
+- Agreement with Upgraded rules out a big relative loss when the two predicted disks overlap by more than 80%. It does not rule out both being wrong: 994 severe misses occurred in those 9,122 games.
+
+### Did better terrain or variable distance help?
+
+We sampled 16 directions at eight distances around the first pick. Static XYZ samples supported 97% of legal probes within roughly 6.5 m. Relative heights can mix floors and support is not proof of walkable ground. With the step held at 3% of R5 radius, the extra features together changed overlap by +0.0005 points (95% interval −0.011 to +0.012).
+
+The distance model estimated overlap gains at 0%, 1.5%, 3%, 6%, 9% and 12% of radius, keeping the original spacing, containment and Upgraded checks. It gained 0.0375 points (95% interval +0.016 to +0.060) but introduced 29 severe misses and prevented only three. In 3,772 games it skipped a move V1 would make. Those skips alone accounted for 20 of the 26 additional severe misses.
+
+**Exploratory follow-ups:** keeping V1 on severe warnings left 19 extra severe misses. Requiring the heat map to show no increase in severe risk brought the count to 1,275, but overlap fell to 53.601%. Neither passed both goals.
+
+### Test design
+
+We saved forecasts before grading. Direction and distance training used only intake games from the other two maps. For distance training, each donor map’s direction came from the other donor. The historical total is 11,905: 11,325 with complete openings plus 580 ending proxies without R1/R2, which kept the Spot pick for terrain and distance tests. Recent games were scored separately, not used to fit. The intervals use 5,000 paired resamples within maps with fixed models. These are repeated archive experiments, not new blind validation or a live model change.
 
 ## Other R5 experiments
 
