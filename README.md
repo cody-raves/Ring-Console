@@ -35,6 +35,8 @@ are unchanged. [Per-map scores, hit counts and limitations](docs/direction-field
 
 [R5 predictability: confidence, similar openings, backup picks and the 100-game test](docs/r5-predictability.md)
 
+[Selection V2 through V3.0: interactive comparison](https://cody-raves.github.io/Ring-Console/#selection) · [V3.0 methods and results](docs/r5-predictability.md#r5-selection-v30) · [Aggregate CSV](docs/r5-selection-v2-v30.csv)
+
 [Faxer V2 vs Ring Console: 28 screenshot matches, 580 historical paths and spectator R5 detection](docs/faxer-comparison.md)
 
 [R5 learning and validation: independent adviser, selector and rule checks](docs/learning-validation.md)
