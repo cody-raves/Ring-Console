@@ -1,0 +1,49 @@
+match_id,map,folder,frames,coordinate_rows,notes
+ED-0001,E-District,E-District/ED-0001,4,5,
+ED-0002,E-District,E-District/ED-0002,4,5,
+ED-0003,E-District,E-District/ED-0003,4,5,
+ED-0004,E-District,E-District/ED-0004,4,5,R5-archive
+ED-0005,E-District,E-District/ED-0005,4,5,
+ED-0006,E-District,E-District/ED-0006,4,5,outer-not-reconfirmed
+ED-0007,E-District,E-District/ED-0007,4,5,outer-not-reconfirmed
+ED-0008,E-District,E-District/ED-0008,4,5,
+ED-0009,E-District,E-District/ED-0009,4,5,
+ED-0010,E-District,E-District/ED-0010,4,5,
+ED-0011,E-District,E-District/ED-0011,4,5,
+ED-0012,E-District,E-District/ED-0012,4,5,
+ED-0013,E-District,E-District/ED-0013,4,5,
+ED-0014,E-District,E-District/ED-0014,4,5,
+ED-0015,E-District,E-District/ED-0015,4,4,R5-review
+ED-0016,E-District,E-District/ED-0016,4,5,manual-stage
+ED-0017,E-District,E-District/ED-0017,4,5,
+ED-0018,E-District,E-District/ED-0018,4,5,R1-archive;R2-archive;early-scan;outer-not-reconfirmed
+SP-0001,Storm Point,Storm-Point/SP-0001,4,5,R5-archive;outer-not-reconfirmed;top-clipped
+SP-0002,Storm Point,Storm-Point/SP-0002,4,5,
+SP-0003,Storm Point,Storm-Point/SP-0003,4,5,outer-not-reconfirmed
+SP-0004,Storm Point,Storm-Point/SP-0004,4,5,outer-not-reconfirmed
+SP-0005,Storm Point,Storm-Point/SP-0005,4,5,outer-not-reconfirmed
+SP-0006,Storm Point,Storm-Point/SP-0006,4,4,R5-review
+SP-0007,Storm Point,Storm-Point/SP-0007,4,3,R4-review;R5-review
+SP-0008,Storm Point,Storm-Point/SP-0008,4,4,R5-review
+SP-0009,Storm Point,Storm-Point/SP-0009,4,4,R5-review
+SP-0010,Storm Point,Storm-Point/SP-0010,4,4,R5-review
+SP-0011,Storm Point,Storm-Point/SP-0011,4,5,
+WE-0001,World's Edge,Worlds-Edge/WE-0001,4,5,
+WE-0002,World's Edge,Worlds-Edge/WE-0002,4,5,outer-not-reconfirmed
+WE-0003,World's Edge,Worlds-Edge/WE-0003,4,5,closing-wall;outer-not-reconfirmed
+WE-0004,World's Edge,Worlds-Edge/WE-0004,4,5,
+WE-0005,World's Edge,Worlds-Edge/WE-0005,4,5,
+WE-0006,World's Edge,Worlds-Edge/WE-0006,4,5,R5-archive;outer-not-reconfirmed
+WE-0007,World's Edge,Worlds-Edge/WE-0007,4,5,outer-not-reconfirmed
+WE-0008,World's Edge,Worlds-Edge/WE-0008,4,5,
+WE-0009,World's Edge,Worlds-Edge/WE-0009,4,5,
+WE-0010,World's Edge,Worlds-Edge/WE-0010,4,5,outer-not-reconfirmed
+WE-0011,World's Edge,Worlds-Edge/WE-0011,4,5,
+WE-0012,World's Edge,Worlds-Edge/WE-0012,4,5,R1-archive;R2-archive;R3-archive;early-scan;outer-not-reconfirmed;top-clipped
+WE-0013,World's Edge,Worlds-Edge/WE-0013,4,5,outer-not-reconfirmed
+WE-0014,World's Edge,Worlds-Edge/WE-0014,4,5,outer-not-reconfirmed
+WE-0015,World's Edge,Worlds-Edge/WE-0015,4,5,outer-not-reconfirmed
+WE-0016,World's Edge,Worlds-Edge/WE-0016,4,5,outer-not-reconfirmed
+WE-0017,World's Edge,Worlds-Edge/WE-0017,4,5,R5-archive;top-clipped
+WE-0018,World's Edge,Worlds-Edge/WE-0018,4,5,manual-stage;outer-not-reconfirmed
+WE-0019,World's Edge,Worlds-Edge/WE-0019,4,5,R3-archive;early-scan;outer-not-reconfirmed

@@ -1,0 +1,56 @@
+{
+  "WE4": {
+    "reference": {
+      "S30S1": 67,
+      "S30S2": 85
+    },
+    "mask": "acf8e0b8d8eecbc5e276386823c62189d6df8434d8bfecda6ad1517ea52f1b05",
+    "referencePaths": "2dbf875f1be6829a718871a304b8841c51117c70150427a8eb2e95fd7d5f8cb5",
+    "predictions": "845205aacd779d835c7b25b4666ae3b5f7446084fbafc1893f865adfb4f19ec2"
+  },
+  "WE5": {
+    "reference": {
+      "S30S1": 67,
+      "S30S2": 85
+    },
+    "mask": "acf8e0b8d8eecbc5e276386823c62189d6df8434d8bfecda6ad1517ea52f1b05",
+    "referencePaths": "e2d5d8169927220820a6b985523a9a6df77aed54966db48ae861fd451e7d378b",
+    "predictions": "f196a351a3e94712a864d04e1eca57b25af5c9cec3a9b11fa9433b25beaf02e7"
+  },
+  "SP4": {
+    "reference": {
+      "S30S1": 54,
+      "S30S2": 76
+    },
+    "mask": "2ea74d96f25855df4f669fe4d22999a66c4e60d9a6b6f089efbf14101b8f00c0",
+    "referencePaths": "10a6725af0a30606f3d3049fe6bdc38c07970066cec96a3082a0b05717e41133",
+    "predictions": "121b837c54a1188a850cd625de146c50749b866993aca891faa5c00a814ec538"
+  },
+  "SP5": {
+    "reference": {
+      "S30S1": 54,
+      "S30S2": 76
+    },
+    "mask": "2ea74d96f25855df4f669fe4d22999a66c4e60d9a6b6f089efbf14101b8f00c0",
+    "referencePaths": "5ccd6396aba358932c422b49b08556eec2fbb9cb6e3ca9aae595c6c59da455c9",
+    "predictions": "e9f55f6034b46b371e36c0488d16a8211eb6163cf1e3df2f99459940bbc80a51"
+  },
+  "ED4": {
+    "reference": {
+      "S30S1": 0,
+      "S30S2": 97
+    },
+    "mask": "d05d4e5113d26857773ce4213fb80927e6e62ff26799c2260944d84be7ba52ea",
+    "referencePaths": "767095ab107e2effff4dbd011e0bb3bbd13d10742e95376300354ec4071af47d",
+    "predictions": "0b6dce8544fd32ef79ac39e6bec2401952080384b3163b53a78dfb91a8a11973"
+  },
+  "ED5": {
+    "reference": {
+      "S30S1": 0,
+      "S30S2": 97
+    },
+    "mask": "d05d4e5113d26857773ce4213fb80927e6e62ff26799c2260944d84be7ba52ea",
+    "referencePaths": "4ce8bc47b2b35a3e14c3deb3e23c74ef6bc66cc87e16e6ba9cf08ec900326f91",
+    "predictions": "e16945e94e9b42b148b67f2579c860be114ad3b521d6d75a00220c7659626906"
+  }
+}

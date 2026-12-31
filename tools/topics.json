@@ -1,0 +1,452 @@
+{
+  "adaptive-distillation.md": [
+    "Model design",
+    "Adaptive V1 versus Hybrid V5",
+    "Across 47 historical rounds, Hybrid V5 averaged 57.71% overlap versus 43.67% for Adaptive V1 and 50.84% for their midpoint."
+  ],
+  "anchor6.md": [
+    "Path selection",
+    "Which ring should guide the whole path?",
+    "Choosing a different anchor ring by map beat equal weighting by 2.90 points but barely matched the frozen forecast on 193 games."
+  ],
+  "arbiter.md": [
+    "Model design",
+    "Arbiter: choosing one of 11 forecasts",
+    "In 49 later matches, none of the 11 options reached 80% overlap on 110 of 147 targets, limiting what any selector could recover."
+  ],
+  "bearing-confidence.md": [
+    "Confidence",
+    "When to trust a terrain-based heading",
+    "Adjusting travel on selected calls raised overlap from 44.00% to 45.98% but increased severe misses from 56 to 64."
+  ],
+  "binary50.md": [
+    "Motion",
+    "Four separate pull detectors",
+    "Separate detectors beat historical frequencies on counter-pulls and continuations, but none clearly beat the four-way model."
+  ],
+  "blind-baselines.md": [
+    "Blind tests",
+    "Blind calls versus two simple baselines",
+    "Across 42 revealed calls in 17 matches, the locked prediction beat continuing the pull 28 times and averaged 58.22% overlap."
+  ],
+  "conductor-evolution.md": [
+    "Model design",
+    "Evolving Conductor’s switching rules",
+    "Only one of five trials passed the checks for each ring, and only R4 gained hits without lowering mean overlap."
+  ],
+  "conductor-v2.md": [
+    "R5 selection",
+    "Conductor V2: looking beyond six advisers",
+    "Searching all headings gained 43 R5 hits in training but only four in evaluation before checks, and none after them."
+  ],
+  "confidence-four.md": [
+    "Confidence",
+    "Four signals for rating a forecast",
+    "The flag separated stronger calls on Storm Point in ALGS, but did not consistently beat agreement alone or provide a calibrated probability."
+  ],
+  "contact-directions.md": [
+    "Map & terrain",
+    "Open directions where rings touch",
+    "No terrain direction rule increased complete hits across 193 historical matches, even though one raised mean overlap by 0.11 points."
+  ],
+  "contact-terrain.md": [
+    "Map & terrain",
+    "Terrain at the point of contact",
+    "Checking ground where rings touched changed 69 of 193 path choices, turning four misses into hits but seven hits into misses."
+  ],
+  "direction-field.md": [
+    "Motion",
+    "Direction field: archive versus hand captures",
+    "The experimental direction field lost on hand-recorded matches, and none of the tested methods averaged 80% overlap."
+  ],
+  "dist6.md": [
+    "Map & terrain",
+    "Does E-District’s selector work on other maps?",
+    "The E-District rules led on 16 Storm Point public games, but the sample was small and neither full destination archive improved."
+  ],
+  "distance50.md": [
+    "Motion",
+    "Better distance, worse circles",
+    "With headings fixed, travel error fell 19.6% across 621 calls, yet mean overlap slipped from 54.33% to 52.29%."
+  ],
+  "e-district.md": [
+    "Map & terrain",
+    "E-District’s ring schedule and exclusions",
+    "The game files verified when E-District rings close but not where they may end, so applying another map’s exclusions would be misleading."
+  ],
+  "edge-chain.md": [
+    "Motion",
+    "Does an edge pull lead to a turn?",
+    "A long R4 edge move often preceded another long move at R5, especially on Storm Point, but did not reliably predict a turn."
+  ],
+  "elite80-v2.md": [
+    "Path selection",
+    "Elite80 v2: finding versus choosing a hit",
+    "All 149 rounds contained an option with at least 80% overlap, but the selector ranked one first just 29 times."
+  ],
+  "elite80-v3.md": [
+    "Path selection",
+    "Elite80 v3: following a path through R5",
+    "With measured prior rings, v3 scored 22 first-pick hits versus 29 for v2; starting from R2 alone, both missed every R5."
+  ],
+  "entity-paths.md": [
+    "Map & terrain",
+    "Do ring paths follow ending markers?",
+    "Nearby substitute locations often matched the actual markers on Storm Point, weakening the case for snapping forecasts to exact points."
+  ],
+  "factors.md": [
+    "Path selection",
+    "Five ways to score a whole path",
+    "Optimizing directly for hits reduced the full-path hit rate from 16.89% to 14.30% across 193 archive matches."
+  ],
+  "faxer-comparison.md": [
+    "Blind tests",
+    "Locked Hybrid versus Faxer and Upgraded",
+    "Across 28 screenshot matches including replays, Locked Hybrid averaged 69.24% overlap versus 61.18% for Faxer with projected early rings."
+  ],
+  "fingerprint-audit.md": [
+    "Openings",
+    "What do the first two rings reveal?",
+    "The shortlist contained a complete hit in 173 of 193 games, but even 50 random draws from the filtered pools would average about 158."
+  ],
+  "five-low.md": [
+    "Confidence",
+    "Five warnings for low-confidence calls",
+    "On low-confidence calls, the five-signal vote lost 2.66 overlap points in public validation and 3.58 points on ALGS versus the primary."
+  ],
+  "five-selection.md": [
+    "Path selection",
+    "Five ways to pick from 50 paths",
+    "Grouping paths by region came closest to the frozen forecast at 36.25% versus 36.65% overlap, but its R3 advantage vanished by R4."
+  ],
+  "future-space.md": [
+    "Openings",
+    "Leaving room for future rings",
+    "Favoring R3 centers with more open paths added just one complete hit in 193 matches, all from a single E-District game."
+  ],
+  "geometry-risk.md": [
+    "Confidence",
+    "When should geometry override a call?",
+    "Adjusting only when pull strength crossed 90% avoided 14 severe misses overall but also cost six high-overlap hits."
+  ],
+  "geometry49.md": [
+    "Map & terrain",
+    "Why E-District’s shortlist looks stronger",
+    "In 13 public E-District games, 44.2% of candidate centers fell inside the actual R4, compared with under 28% in the other two archives."
+  ],
+  "heading50.md": [
+    "Motion",
+    "Do better headings hold up?",
+    "All nine development targets improved, but heading error on comparison games rose to 49.12° from 48.85° and overlap fell 0.71 points."
+  ],
+  "hit-first.md": [
+    "Path selection",
+    "Prioritizing complete hits over overlap",
+    "Both objectives found 32 complete hits in 193 games, with slightly higher average overlap when training for overlap."
+  ],
+  "hybrid-reverse.md": [
+    "Openings",
+    "Working backward from an opening",
+    "Accounting for radius helped reconstruct past directions but averaged only 35.12% overlap versus 36.65% for the frozen opening forecast."
+  ],
+  "hybrid-switch.md": [
+    "R5 selection",
+    "Choosing between Hybrid 2 and 3 for R5",
+    "The switch gained 1.63 points over Hybrid 2 during development, then averaged 47.03% overlap versus 47.11% for Hybrid 2 on 180 validation matches."
+  ],
+  "invalid-zone-audit.md": [
+    "Map & terrain",
+    "Are invalid zones absolute exclusions?",
+    "An audit of 388 late-ring calls found that flagged areas did not reliably exclude R4 or R5 centers."
+  ],
+  "learning-validation.md": [
+    "R5 selection",
+    "Testing R5 adviser switches on separate games",
+    "None of the switching rules passed validation, although using them without checks would have added three hits at a cost in mean overlap."
+  ],
+  "long50.md": [
+    "Model design",
+    "Fifty generations per map and ring",
+    "An overlap gain of 3.68 points in development shrank to just 0.006 points on separate archive calls."
+  ],
+  "low-pull.md": [
+    "Confidence",
+    "Should low confidence trigger a straight pull?",
+    "Switching low-confidence calls to continue the previous pull cost 4.65 overlap points in public validation and 7.13 on ALGS."
+  ],
+  "map-captures/README.md": [
+    "Data quality",
+    "December 2026 map captures",
+    "The map-only collection covers 48 hand-recorded games: 19 on World’s Edge, 18 on E-District and 11 on Storm Point."
+  ],
+  "model-agreement.md": [
+    "Confidence",
+    "When model agreement signals a better call",
+    "Agreement flagged stronger next-ring calls for R4 and R5 in historical ALGS matches, but not whole sequences predicted at R2."
+  ],
+  "motion-weight.md": [
+    "Path selection",
+    "Weighting paths by likely movement",
+    "Forcing movement weights changed 73 of 193 picks, gaining seven complete hits and losing seven others."
+  ],
+  "mountain-area-sweep.md": [
+    "Map & terrain",
+    "How much of a ring should clear mountains?",
+    "Adding a 50% clear-area requirement changed no E-District calls, and clear area alone does not establish that ground is playable."
+  ],
+  "navigator-conductor.md": [
+    "Model design",
+    "Should Conductor switch to a specialist?",
+    "No switch passed the checks at R4 or R5, so Conductor kept Navigator for all 443 development matches."
+  ],
+  "navigator-specialists.md": [
+    "Model design",
+    "Navigator specialists for R4 space and R5 turns",
+    "The R4 specialist passed three of five checks while the R5 turn specialist passed none, leaving the straight forecast in place for R5."
+  ],
+  "navigator.md": [
+    "Motion",
+    "Navigator: adjusting direction or distance",
+    "On 443 R5 development matches, changing travel alone added five hits over going straight, but no adjustment passed the validation checks."
+  ],
+  "opening-budget.md": [
+    "Openings",
+    "How far can a backward pull go?",
+    "Of 87 backward moves at R4 or R5, only 16 crossed behind R2; the available room constrained distance better than direction."
+  ],
+  "opening-corridor.md": [
+    "Openings",
+    "Do later rings stay on the opening line?",
+    "Storm Point’s R5 showed a forward preference in validation, but World’s Edge showed no clear alignment beyond matched rotations."
+  ],
+  "opening-flag.md": [
+    "Openings",
+    "Spotting exceptional runs at R2",
+    "Neither opening test flagged the live World’s Edge match that later beat all 93 archive replays on that map for average coverage."
+  ],
+  "opening-hotspot.md": [
+    "Openings",
+    "Strongest hotspot or average center?",
+    "Choosing the strongest hotspot added 4.95 overlap points over averaging but still trailed the frozen forecasts by 3.22 points."
+  ],
+  "opening-joint.md": [
+    "Openings",
+    "One nested path from the opening",
+    "All 193 single paths nested inside their parent rings versus 111 independent hotspot sequences, but any overlap advantage was uncertain."
+  ],
+  "opening-paths.md": [
+    "Openings",
+    "Forecasting three regions from R2",
+    "The R5 region caught 149 of 193 centers but did not beat an equal-sized area around the frozen prediction."
+  ],
+  "opt4.md": [
+    "Model design",
+    "Do deeper searches improve forecasts?",
+    "Only one of 20 search runs beat the frozen forecast, and no strategy beat it on average across seeds."
+  ],
+  "oracle-velocity.md": [
+    "Motion",
+    "Which matters more: direction or distance?",
+    "In hindsight, 64 headings at fixed travel offered 344 R5 hits in 443 matches versus 55 from nine distances on a straight heading."
+  ],
+  "parallel-campaign.md": [
+    "Map & terrain",
+    "Six searches across three maps",
+    "Only World’s Edge showed a clear historical overlap gain, from 52.04% to 53.18%, but it lost five excellent calls."
+  ],
+  "path-audit.md": [
+    "Path selection",
+    "Where good paths get lost",
+    "All 193 openings had a path with all three centers inside the actual rings, yet only 90 retained one in the top 50 and 29 ranked one first."
+  ],
+  "playable-floor.md": [
+    "Map & terrain",
+    "Testing the 50% playable-area claim",
+    "All 3,733 complete rings had over 55% mountain-free area; that is not a measure of playable ground or proof of a coded threshold."
+  ],
+  "precision.md": [
+    "Data quality",
+    "How the definition of a hit changes results",
+    "The previous center fell inside R5 in 93.8% of cases, but locating the actual center proved much harder."
+  ],
+  "pull50.md": [
+    "Motion",
+    "Classifying the pull before choosing a heading",
+    "Predicting a pull type first cut average overlap from 54.33% to 45.18% on 621 calls despite beating the historical frequency baseline."
+  ],
+  "r5-geometry.md": [
+    "Motion",
+    "Reconstructing early ring geometry",
+    "The community script underpredicted inward movement when tracing R2 back to R1; changing the radius narrowed the gap without proving the game rule."
+  ],
+  "r5-predictability.md": [
+    "R5 selection",
+    "R5 predictability and backup selection",
+    "V1.9’s one-promotion limit lost nine net top-five hits versus V1.8 heat, while a last-step limit gained eight; neither result was conclusive."
+  ],
+  "raven.md": [
+    "Path selection",
+    "Testing a Raven-inspired ending filter",
+    "Filtering by sector and gap left a complete hit in 123 of 193 shortlists, down from 173 before filtering."
+  ],
+  "reverse-challenger.md": [
+    "Model design",
+    "A new reverse simulator",
+    "Starting from R5, the challenger cut center error by 22.1% over the earlier simulation but still trailed the stronger forward control."
+  ],
+  "reverse-r5.md": [
+    "Map & terrain",
+    "Rebuilding earlier rings from R5",
+    "R3 and R4 had 3.8 to 6.0 points more mountain-free area than matched reflections, but the difference nearly vanished at R2."
+  ],
+  "reverse-rerank.md": [
+    "Path selection",
+    "Ranking forecasts by working backward",
+    "Reverse ranking lost 5.58 overlap points across 579 archive calls, and even a strict threshold still cost 2.03 points."
+  ],
+  "reverse-sampler.md": [
+    "Path selection",
+    "A new generator with the same selector",
+    "A stricter opening filter put a complete hit in 185 shortlists instead of 173, yet both methods picked only 30 hits."
+  ],
+  "reverse50.md": [
+    "Model design",
+    "Does knowing R5 help reconstruct R2?",
+    "Adding R5 to known R3 and R4 locations did not reliably help recover R2 and made Storm Point’s estimate worse."
+  ],
+  "ring-behavior.md": [
+    "Motion",
+    "What recent rings reveal about the next pull",
+    "Adding the historical R5 constraint gained six net 80% hits across 1,770 Atlas calls but raised average overlap by just 0.007 points."
+  ],
+  "ring-campaign.md": [
+    "Model design",
+    "Repeating a ring-specific search",
+    "Both searches reduced severe misses over 621 historical calls, but also lost excellent predictions and slightly lowered mean overlap."
+  ],
+  "roster-selection.md": [
+    "Model design",
+    "Picking from a roster before reveal",
+    "The selector matched the best call in 81 of 579 reveals, exactly as often as the primary, while mean overlap slipped from 54.27% to 53.83%."
+  ],
+  "screenshot-detector-v2.md": [
+    "Data quality",
+    "Reading obscured rings and map borders",
+    "Detector V2 recovered seven of eight excluded Storm Point frames in targeted replay, a measurement improvement rather than a new blind score."
+  ],
+  "second50.md": [
+    "Path selection",
+    "Narrowing 50 paths to a single pick",
+    "The final path averaged 33.58% overlap on 193 archive openings, below the first shortlisted path at 34.59% and the frozen forecast at 36.65%."
+  ],
+  "seed-triangle.md": [
+    "Openings",
+    "Does the opening point to one ending?",
+    "Only 10 of 93 World’s Edge paths and 10 of 87 Storm Point paths moved closer to the inferred ending on every step."
+  ],
+  "selection50.md": [
+    "Path selection",
+    "Improving a fixed pool’s top 50",
+    "Top-50 center coverage rose 22.28 points, but the first-pick overlap gain was uncertain and still trailed the frozen controls."
+  ],
+  "selector-lab.md": [
+    "Map & terrain",
+    "When historical hotspots help",
+    "A nudge toward common centers helped R3 on all three maps but hurt R5 on Storm Point and E-District."
+  ],
+  "selector-trust.md": [
+    "Confidence",
+    "Choosing which selector to trust",
+    "The map-specific rule chose correctly on 14 of 28 decisive disagreements, finishing with 31 complete hits between the alternatives’ 30 and 32."
+  ],
+  "selector.md": [
+    "Path selection",
+    "Grouping similar paths on a fixed shortlist",
+    "Clustering gained five complete hits in 193 archive games, driven by Pro League results, but regressed on separate hand captures."
+  ],
+  "shortlist-loss.md": [
+    "Path selection",
+    "The cost of the first shortlist cut",
+    "The first cut lost every accurate path in 121 of 188 qualifying games because none of those paths won its local ranking."
+  ],
+  "shortsix.md": [
+    "Path selection",
+    "Six ways to choose from the same 50",
+    "Repair raised mean overlap from 33.76% to 36.95% but did not improve the count of 30 whole-path hits."
+  ],
+  "simple6.md": [
+    "Confidence",
+    "Does a simpler confidence rule transfer?",
+    "Simplifying the selector gained 2.02 overlap points on 193 archive matches but lost 3.26 points on 16 hand checks."
+  ],
+  "spl-edge.md": [
+    "Map & terrain",
+    "Placement tags and reverse travel",
+    "World’s Edge showed an R5 pattern near zero-tag placement points, but the tag’s meaning and any blind advantage remain unverified."
+  ],
+  "spl-fixed.md": [
+    "Map & terrain",
+    "Using zero-tag points to pick an ending",
+    "The zero-tag path rule found 26 complete hits in 193 archive games, four fewer than the existing selector."
+  ],
+  "split-pull.md": [
+    "Motion",
+    "Estimating bearing and travel separately",
+    "Separating direction from distance improved travel estimates but cost 1.92 overlap points versus terrain-first when tested on 660 reveals."
+  ],
+  "strength-changes.md": [
+    "Motion",
+    "What consecutive pull strengths tell us",
+    "The rule gained 1.18 overlap points on 431 historical calls, but the gain on the holdout subset alone was uncertain."
+  ],
+  "terrain-sweep.md": [
+    "Map & terrain",
+    "Accounting for terrain before averaging",
+    "Terrain-first raised overlap from 42.27% to 44.00%, yet averaging shortened the forecast enough to miss all 323 hard pulls."
+  ],
+  "timmy-geometry.md": [
+    "Path selection",
+    "Testing Timmy-inspired path geometry",
+    "Parallel projection helped R3 on every map but not R5 overall, and adding intersection geometry cost seven complete hits."
+  ],
+  "travel-distance.md": [
+    "Motion",
+    "Predicting the distance to R4 and R5",
+    "The distance estimate reduced absolute error by 4.6% at R4 and 7.6% at R5, without testing heading or overlap."
+  ],
+  "travel-overlap.md": [
+    "Motion",
+    "When better distances hurt overlap",
+    "Using improved travel estimates along unchanged headings lowered mean overlap at both R4 and R5."
+  ],
+  "triangle-axes.md": [
+    "Motion",
+    "Should the triangle axis move?",
+    "Rolling the triangle axis changed 86 of 193 picks, gaining six complete hits but losing nine versus raw confidence."
+  ],
+  "triangle-chains.md": [
+    "Motion",
+    "Terrain and triangle chains",
+    "On 749 historical matches, forward obstacles and whether the last three points averaged inside the ring looked more useful than triangle shape alone."
+  ],
+  "triangle50.md": [
+    "Motion",
+    "Fifty generations of triangle adjustments",
+    "The search gained 3.97 overlap points in development but lost 2.50 on separate historical matches, with losses on all nine targets."
+  ],
+  "unified-benchmark.md": [
+    "Blind tests",
+    "Benchmarking a single locked forecast",
+    "The six advisers offered 83 R5 hits in 310 development games, but Conductor selected only 64; prospective trials started with zero games."
+  ],
+  "unified-engine.md": [
+    "Blind tests",
+    "One forecast per method before reveal",
+    "The protocol uses six advisers for R5 when all four prior rings are measured and falls back to a two-ring rule for late starts."
+  ],
+  "unified50.md": [
+    "Path selection",
+    "One shortlist, four separate searches",
+    "The new top 50 held a three-ring hit in 173 of 193 games versus 110 previously, yet first-pick hits fell from 28 to 24."
+  ]
+}

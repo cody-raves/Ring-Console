@@ -3,6 +3,7 @@ const data = [
   [79,[74.97,38],[47.91,6],[46.85,6]],
   [80,[68.57,34],[55.41,12],[48.31,8]]
 ];
+if (document.querySelector('#maps')) {
 const controls = [...document.querySelectorAll('#maps button')];
 function draw(index){
   const [n,...rounds] = data[index];
@@ -15,6 +16,7 @@ controls.forEach((button,i)=>button.addEventListener('click',()=>draw(i)));
 draw(0);
 document.querySelector('#compare').innerHTML=[[46.63,68.31],[32.66,49.37],[34.73,43.88]].map(([a,b],i)=>
   `<div class="row"><b>Ring ${i+3}</b><svg viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><rect width="${a}" height="8" fill="#95a8bd"/><rect y="12" width="${b}" height="8" fill="#68e6c4"/></svg><div>${a}%<br><strong>${b}%</strong></div></div>`).join('');
+}
 const log = [
  ['Research','R5 selection V1.9','e58fec0','One heat promotion per match lost nine net top-five hits versus V1.8 heat in 11,905 historical games. Applying the limit only at the final step gained eight. Neither change was conclusive. Hit counts were unchanged on 13 recent replays. <a href="https://github.com/cody-raves/Ring-Console/blob/main/docs/r5-predictability.md#r5-selection-v19">Compare promotion limits</a>.'],
  ['Research','R5 selection V1.8','d81263e','Optimizing backup positions gained 17 net top-five hits with heat but lost 11 with the learned rule versus V1.7. Neither change was conclusive across 11,905 historical games. All 13 recent replays kept their hit outcomes. <a href="https://github.com/cody-raves/Ring-Console/blob/main/docs/r5-predictability.md#r5-selection-v18">Compare backup positions</a>.'],
@@ -74,6 +76,7 @@ const log = [
  ['Published','Full archive comparison','94f1d34','The predictor now shows replay results for the optional Direction field on 590 archived matches. The normal prediction mode is unchanged.'],
  ['Published','Direction field and Storm Point retry','707c1c9','Added an optional one-ring forecast on World’s Edge and Storm Point, plus a second detection attempt for Storm Point.']
 ];
+if (document.querySelector('#entries')) {
 document.querySelector('#entries').innerHTML = log.map(([type,title,id,body],i)=>
   `<details ${i===0?'open':''}><summary><small>${type}</small><b>${title}</b><code>${id}</code></summary><div><p>${body}</p><a href="https://github.com/cody-raves/Ring-Console/commit/${id}">View commit</a></div></details>`).join('');
 const contours=document.querySelector('#contours');
@@ -85,4 +88,5 @@ for(let j=-15;j<=18;j++){
   }
   const line=document.createElementNS('http://www.w3.org/2000/svg','path');
   line.setAttribute('d',path);contours.append(line);
+}
 }

@@ -1,0 +1,74 @@
+{
+  "dev_hash": "e65a415d43c72702760e918d596783303c205210ff177b9b3b54ca32635642c2",
+  "table": {
+    "R3": {
+      "ring": "primary",
+      "direction": {
+        "0": "primary",
+        "1": "primary"
+      },
+      "distance": {
+        "0": "primary",
+        "1": "pull"
+      },
+      "reversal": {
+        "0": "primary",
+        "1": "primary"
+      },
+      "terrain": {
+        "0": "primary",
+        "1": "primary"
+      },
+      "dispersion": {
+        "0": "primary",
+        "1": "primary"
+      }
+    },
+    "R4": {
+      "ring": "primary",
+      "direction": {
+        "0": "primary",
+        "1": "primary"
+      },
+      "distance": {
+        "0": "primary",
+        "1": "primary"
+      },
+      "reversal": {
+        "0": "primary",
+        "1": "primary"
+      },
+      "terrain": {
+        "0": "primary",
+        "1": "primary"
+      },
+      "dispersion": {
+        "0": "primary",
+        "1": "primary"
+      }
+    },
+    "R5": {
+      "ring": "pull",
+      "direction": {
+        "0": "pull",
+        "1": "pull"
+      },
+      "distance": {
+        "0": "pull",
+        "1": "pull"
+      },
+      "reversal": {
+        "0": "center",
+        "1": "pull"
+      },
+      "terrain": {
+        "0": "pull",
+        "1": "center"
+      },
+      "dispersion": {
+        "0": "pull",
+        "1": "center"
+      }
+    }
+  }
+}
