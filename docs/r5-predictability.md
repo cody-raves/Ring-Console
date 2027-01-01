@@ -2,7 +2,7 @@
 
 Started December 31, 2026 · Storm Point, World’s Edge and E-District · Offline research
 
-**[R5 hybrid findings](#r5-hybrid-findings)** · Precision Hybrid V4 · Four-Way Selector: 2,774 first-pick hits (23.39%) and 5,685 top-three hits (47.93%) in 11,860 historical games. Exploratory, not fresh validation.
+**[R5 hybrid findings](#r5-hybrid-findings)** · Precision Hybrid V4.1 · Outright Promotion: 2,779 first-pick hits (23.43%) and 5,685 top-three hits (47.93%) in 11,860 historical games. Exploratory, not fresh validation.
 
 **Selection V5.1:** [Results vs V5.0, Guarded and Faxer](#r5-selection-v51) · Selection V5.1 averaged 51.096% first overlap in 11,905 historical replays, with 2,387 severe misses and 6,215 top-five hits (net +122 vs V5.0).
 
@@ -118,6 +118,7 @@ Exploratory replays of the same 11,860 historical games, not fresh validation. E
 
 | Study | First hit | Top 3 | Mean IoU | Severe |
 |---|---:|---:|---:|---:|
+| Precision Hybrid V4.1 · Outright Promotion | 2,779 (23.43%) | 5,685 (47.93%) | 52.44% | 2,010 |
 | Precision Hybrid V4 · Four-Way Selector | 2,774 (23.39%) | 5,685 (47.93%) | 51.43% | 2,295 |
 | Precision Hybrid V3 · Protected Promotion | 2,758 (23.25%) | 5,685 (47.93%) | 52.46% | 2,003 |
 | Precision Hybrid V2 · Adaptive Protection | 2,765 (23.31%) | 5,685 (47.93%) | 52.44% | 2,006 |
@@ -155,6 +156,8 @@ Exploratory replays of the same 11,860 historical games, not fresh validation. E
 | Original trio: Faxer ranking | 2,203 (18.58%) | 4,685 (39.50%) | 51.74% | 2,063 |
 | Faxer trio: our ranking | 2,117 (17.85%) | 3,413 (28.78%) | 51.81% | 1,989 |
 
+- Precision Hybrid V4.1 switched only when a backup won outright. Compared with V4, it gained five first hits and avoided 285 net severe misses. The rule came from these same replays, so this is not fresh validation.
+- Against Adaptive V2, V4.1 switched 333 times, rescued 104 hits and lost 90. It added four net severe misses and missed its safety goal. Net hits varied by map: Storm Point +24, E-District −8 and World’s Edge −2. All three picks still covered the same 5,685 games.
 - Precision Hybrid V4 rescued 563 primary hits but lost 554 versus Adaptive V2. The net gain of nine came with 289 more severe misses and 1.01 percentage points less mean overlap. The same three picks covered exactly the same 5,685 games.
 - V4 still had to rank three circles when it predicted none would hit. In those games it switched 3,148 times, costing five net hits and accounting for 285 of the 289 extra severe misses. This historical result did not change the live predictor.
 - Precision Hybrid V3 changed the first pick in 116 games. It rescued 17 hits but lost 24, leaving seven fewer primary hits than V2 and three fewer severe misses. The same three circles covered exactly the same 5,685 games. V3 did not improve selection.
