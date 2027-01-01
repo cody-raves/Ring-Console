@@ -73,6 +73,7 @@ function overview(){
     </section></div>
     <section class="shelf"><div class="line"><h2>Research highlights</h2><a href="#library">All ${reports.length} reports</a></div>
       <a class="entry latest" href="#selection"><span class="tag">R5 selection</span><span class="entry-content"><strong>Compare V2 through ${latestLabel}</strong><span>See how first picks, severe misses and backup coverage changed across ${versionCount} versions.</span></span><span class="meta">Interactive</span></a>
+      <a class="entry latest" href="#hybrids"><span class="tag">R5 hybrids</span><span class="entry-content"><strong>Compare three-pick forecasts</strong><span>Explore the trade-off between first-pick accuracy, backup coverage and severe misses.</span></span><span class="meta">Interactive</span></a>
       <div class="entries">${pinned.map(p=>reportEntry(reports.find(r=>r.path===p))).join('')}</div>
     </section>
     <section class="shelf" id="discoveries"><div class="line"><h2>What the tests revealed</h2><a href="classic.html#discoveries">Original charts</a></div>
@@ -200,13 +201,52 @@ const seriesRows=i=>Object.keys(versions).map(id=>series.find(r=>r.cohort===coho
 const rate=(r,key)=>r[key]===''?null:key===keys[0]?+r[key]:100*r[key]/r.games;
 const value=(r,key)=>rate(r,key)===null?'—':rate(r,key).toFixed(3)+'%';
 const reportLink=id=>'#report/r5-predictability.md~r5-selection-'+id;
+let hybridData;
+function hybrids(){
+  const {title,summary,n,rows,findings}=hybridData;
+  const metrics=[['hits','Primary hits'],['top3','Top 3 hits'],['mean','Mean IoU'],['severe','Severe misses']];
+  const pct=(row,key)=>(key==='mean'?row.mean:100*row[key]/n).toFixed(2)+'%';
+  document.title=title+' · Ring Console';
+  main.innerHTML=pageHead(esc(title),esc(summary),
+    '<a class="button" href="#report/r5-predictability.md~r5-hybrid-findings">Read full findings</a>')+
+    `<section aria-label="Method details">
+      <div class="filters"><label for="hybrid-focus">Focus on</label>
+        ${select('hybrid-focus','Focus on a method',rows.map((row,i)=>[i,row.name]),0)}
+      </div>
+      <dl id="hybrid-stats" aria-live="polite"></dl>
+    </section>
+    <h2>What changed?</h2>
+    <ul class="hybrid-notes">${findings.map(text=>`<li>${esc(text)}</li>`).join('')}</ul>
+    <h2 id="hybrid-title">${nfmt(rows.length)} methods · ${nfmt(n)} games</h2>
+    <p class="meta">Select a column to sort. Lower is better for severe misses.</p>
+    <div class="table-scroll hybrid-scroll" tabindex="0" role="region" aria-labelledby="hybrid-title">
+      <table id="hybrid-table" aria-labelledby="hybrid-title">
+        <thead><tr><th scope="col">Method</th>${metrics.map(([,label])=>`<th scope="col">${label}</th>`).join('')}</tr></thead>
+        <tbody>${rows.map((row,i)=>`<tr data-method="${i}"><th scope="row">${esc(row.name)}</th>
+          ${metrics.map(([key])=>`<td>${pct(row,key)}</td>`).join('')}</tr>`).join('')}</tbody>
+      </table>
+    </div>
+    <a href="#selection">Explore numbered R5 versions</a>`;
+  const focus=$('#hybrid-focus');
+  function highlight(){
+    const row=rows[focus.value];
+    $('#hybrid-stats').innerHTML=metrics.map(([key,label])=>
+      `<div><dt>${label}</dt><dd><strong>${pct(row,key)}</strong>
+        <span>${key==='mean'?'First pick':nfmt(row[key])+' / '+nfmt(n)}</span></dd></div>`).join('');
+    for(const tr of $('#hybrid-table').tBodies[0].rows)
+      tr.classList.toggle('highlight',tr.dataset.method===focus.value);
+  }
+  focus.onchange=highlight;
+  highlight();
+  sortable($('#hybrid-table'));
+}
 function selection(){
   const p=params();
   let subset=Math.max(0,cohorts.indexOf(p.get('sample')));
   let measure=keys.includes(p.get('metric'))?keys.indexOf(p.get('metric')):2;
   main.innerHTML=pageHead(`R5 selection · V2 to ${latestLabel}`,`How often does the right circle make the shortlist? Compare all ${versionCount} versions on the same matches.`,
     `<a class="button" href="archive/files/${seriesFile}${cacheKey}" download>Download scores</a>`)+
-    `<div class="filters series-tools">${segments('subset','Match sample',sampleLabels,subset)}
+    `<div class="filters series-tools"><a class="button" href="#hybrids">Compare hybrids</a>${segments('subset','Match sample',sampleLabels,subset)}
      ${segments('measure','Highlighted metric',titles,measure)}
      <button id="define">${icon('info')}Metrics</button></div>
     <section id="series"></section>`;
@@ -517,7 +557,7 @@ function route(){
   const [path,fragment]=bits.join('/').split('~');
   let section;
   try { section=decodeURIComponent(fragment||'') } catch { section='' }
-  const name=tab==='report'?'library':['selection','data','library','log'].includes(tab)?tab:'overview';
+  const name=tab==='hybrids'?'selection':tab==='report'?'library':['selection','data','library','log'].includes(tab)?tab:'overview';
   for(const a of document.querySelectorAll('nav a')){
     if(a.hash==='#'+name)a.setAttribute('aria-current','page');
     else a.removeAttribute('aria-current');
@@ -526,6 +566,7 @@ function route(){
   window.scrollTo(0,0);
   if(tab==='report')report(path,section);
   else if(tab==='selection')selection();
+  else if(tab==='hybrids')hybrids();
   else if(tab==='data')dataView(path);
   else if(tab==='library')library();
   else if(tab==='log')production();
@@ -535,11 +576,13 @@ function route(){
   }
 }
 async function init(){
-  const [catalog,topics,rs,fs,scores]=await Promise.all([
+  const [catalog,topics,rs,fs,scores,hybridRows]=await Promise.all([
     read('archive/catalog.json'+cacheKey).then(JSON.parse),read('tools/topics.json'+cacheKey).then(JSON.parse),
-    read('archive/files/'+capture),read('archive/files/map-captures/frames.csv'),read('archive/files/'+seriesFile+cacheKey)
+    read('archive/files/'+capture),read('archive/files/map-captures/frames.csv'),read('archive/files/'+seriesFile+cacheKey),
+    read('archive/hybrids.json'+cacheKey).then(JSON.parse)
   ]);
   loadSeries(scores);
+  hybridData=hybridRows;
   revision=catalog.revision;
   const priority = path=>pinned.includes(path)?pinned.indexOf(path):99;
   reports=catalog.reports.map(({path,text})=>{

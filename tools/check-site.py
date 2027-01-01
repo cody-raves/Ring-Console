@@ -60,6 +60,30 @@ def check_selection(page, rows, key):
             assert count in text, (row, key, text)
 
 
+def check_hybrids(page):
+    data = json.loads((SITE / "archive/hybrids.json").read_bytes())
+    rows, n = data["rows"], data["n"]
+    assert n == COHORTS["paired"] and len(rows) > 1
+
+    def rates(row):
+        for key in ("hits", "top3", "mean", "severe"):
+            value = float(row[key]) if key == "mean" else 100 * row[key] / n
+            yield str(Decimal.from_float(value).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)) + "%"
+
+    expect(page.locator("main h1")).to_have_text(data["title"])
+    expect(page.locator(".hybrid-notes li")).to_have_text(data["findings"])
+    table = page.locator("#hybrid-table")
+    expect(table.locator("tbody th")).to_have_text([r["name"] for r in rows])
+    expect(table.locator("tbody td")).to_have_text([v for r in rows for v in rates(r)])
+    for index in (1, 0):
+        page.locator("#hybrid-focus").select_option(str(index))
+        expect(table.locator(".highlight th")).to_have_text(rows[index]["name"])
+        expect(page.locator("#hybrid-stats strong")).to_have_text(list(rates(rows[index])))
+    table.locator("thead button").nth(1).click()
+    expect(table.locator("tbody td:nth-child(2)")).to_have_text(
+        [next(rates(row)) for row in sorted(rows, key=lambda r: r["hits"])])
+
+
 def check(p, url, screenshots):
     versions, scores = read_scores()
     catalog = json.loads((SITE / "archive/catalog.json").read_bytes())
@@ -87,6 +111,7 @@ def check(p, url, screenshots):
     try:
         page.goto(url)
         shot("overview")
+        expect(page.locator('main a[href="#hybrids"]')).to_be_visible()
         expect(page.locator("#visual circle")).to_have_count(15)
         width_ok()
         page.locator("#map").select_option("ED")
@@ -156,6 +181,13 @@ def check(p, url, screenshots):
         links = page.locator(".version-row a").evaluate_all("els => els.map(a => a.hash)")
         assert links == ["#report/r5-predictability.md~" + target for target in targets]
         shot("selection")
+        page.locator('main a[href="#hybrids"]').click()
+        check_hybrids(page)
+        width_ok()
+        shot("hybrids")
+        page.locator('main a[href$="~r5-hybrid-findings"]').click()
+        expect(page.locator("#r5-hybrid-findings")).to_be_in_viewport()
+        page.locator('nav a[href="#selection"]').click()
         page.locator("#subset button").nth(1).click()
         check_selection(page, scores["paired"], "top3")
         page.locator("#measure button").nth(3).click()
@@ -184,6 +216,15 @@ def check(p, url, screenshots):
         page.locator('nav a[href="#selection"]').click()
         expect(page.locator(".version-row")).to_have_count(len(scores["history"]))
         shot("selection-mobile")
+        page.locator('main a[href="#hybrids"]').click()
+        check_hybrids(page)
+        width_ok()
+        shot("hybrids-mobile")
+        page.set_viewport_size({"width": 320, "height": 850})
+        width_ok()
+        page.set_viewport_size({"width": 390, "height": 844})
+        page.locator('nav a[href="#selection"]').click()
+        expect(page.locator(".version-row")).to_have_count(len(scores["history"]))
         width_ok()
         for width in (320, 390, 768, 1024, 1100, 1366):
             page.set_viewport_size({"width": width, "height": 850})

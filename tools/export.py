@@ -10,7 +10,7 @@ import json
 from pathlib import Path, PurePosixPath
 import subprocess
 
-REVISION = "1cc9d9f218be8ab7085130ad90c726fbc5b25295"
+REVISION = "e3505653e0af12fa19e4a951c030910b7cb5be8f"
 SITE = Path(__file__).resolve().parents[1]
 REPOSITORY = SITE.parent / "r5-predictability-docs"
 ARCHIVE = SITE / "archive"
@@ -82,6 +82,8 @@ def build():
     output[PurePosixPath("catalog.json")] = (
         json.dumps(catalog, ensure_ascii=False, separators=(",", ":")) + "\n"
     ).encode("utf-8")
+    output[PurePosixPath("hybrids.json")] = git(
+        "cat-file", "blob", REVISION + ":ring-console/pages/hybrids.json")
     return output
 
 

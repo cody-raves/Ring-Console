@@ -1,0 +1,255 @@
+{
+  "title": "R5 hybrid findings",
+  "n": 11860,
+  "summary": "Exploratory replays of the same 11,860 historical games, not fresh validation. Each method submitted three circles. A hit means at least 80% overlap (IoU); Top 3 counts each game once. Mean overlap and severe misses (below 20%) refer to the first pick.",
+  "rows": [
+    {
+      "name": "Precision Hybrid V2 · Adaptive Protection",
+      "hits": 2765,
+      "top3": 5685,
+      "mean": 52.439776,
+      "severe": 2006
+    },
+    {
+      "name": "Precision Hybrid",
+      "hits": 2712,
+      "top3": 5697,
+      "mean": 52.380812,
+      "severe": 1998
+    },
+    {
+      "name": "Combined Hybrid",
+      "hits": 2647,
+      "top3": 5721,
+      "mean": 52.133518,
+      "severe": 2020
+    },
+    {
+      "name": "V5.1",
+      "hits": 2687,
+      "top3": 5756,
+      "mean": 51.047228,
+      "severe": 2387
+    },
+    {
+      "name": "V5.0",
+      "hits": 2704,
+      "top3": 5493,
+      "mean": 52.290622,
+      "severe": 2032
+    },
+    {
+      "name": "Regular Faxer V2",
+      "hits": 2075,
+      "top3": 3413,
+      "mean": 51.264165,
+      "severe": 2152
+    },
+    {
+      "name": "Precision without protection",
+      "hits": 2787,
+      "top3": 5642,
+      "mean": 52.339484,
+      "severe": 2065
+    },
+    {
+      "name": "Precision with original backups",
+      "hits": 2712,
+      "top3": 5665,
+      "mean": 52.380812,
+      "severe": 1998
+    },
+    {
+      "name": "Local correction only",
+      "hits": 2787,
+      "top3": 5551,
+      "mean": 52.339484,
+      "severe": 2065
+    },
+    {
+      "name": "Reverse Hybrid: balanced",
+      "hits": 2455,
+      "top3": 5756,
+      "mean": 52.059086,
+      "severe": 1929
+    },
+    {
+      "name": "Reverse Hybrid: aggressive",
+      "hits": 2683,
+      "top3": 5756,
+      "mean": 50.843625,
+      "severe": 2419
+    },
+    {
+      "name": "Reverse review only",
+      "hits": 2455,
+      "top3": 5756,
+      "mean": 52.059086,
+      "severe": 1929
+    },
+    {
+      "name": "Combined: fixed primary",
+      "hits": 2474,
+      "top3": 5487,
+      "mean": 52.591288,
+      "severe": 1899
+    },
+    {
+      "name": "Primary-first comparison",
+      "hits": 2503,
+      "top3": 5594,
+      "mean": 52.564689,
+      "severe": 1869
+    },
+    {
+      "name": "Combined: four candidates",
+      "hits": 2647,
+      "top3": 5717,
+      "mean": 52.094271,
+      "severe": 2031
+    },
+    {
+      "name": "Combined: three candidates",
+      "hits": 2617,
+      "top3": 5756,
+      "mean": 51.890262,
+      "severe": 2054
+    },
+    {
+      "name": "Faxer-first Hybrid: balanced",
+      "hits": 2474,
+      "top3": 4391,
+      "mean": 52.591288,
+      "severe": 1899
+    },
+    {
+      "name": "Faxer-first Hybrid: aggressive",
+      "hits": 2724,
+      "top3": 4391,
+      "mean": 51.250806,
+      "severe": 2380
+    },
+    {
+      "name": "Faxer review only",
+      "hits": 2097,
+      "top3": 3413,
+      "mean": 52.111804,
+      "severe": 1878
+    },
+    {
+      "name": "Joint coverage: corrected",
+      "hits": 2683,
+      "top3": 5756,
+      "mean": 50.843625,
+      "severe": 2419
+    },
+    {
+      "name": "Joint coverage: rim variant",
+      "hits": 2540,
+      "top3": 5570,
+      "mean": 49.239619,
+      "severe": 2691
+    },
+    {
+      "name": "Joint coverage: refined",
+      "hits": 2605,
+      "top3": 5674,
+      "mean": 50.329911,
+      "severe": 2502
+    },
+    {
+      "name": "Joint coverage: initial",
+      "hits": 2631,
+      "top3": 5629,
+      "mean": 50.404826,
+      "severe": 2514
+    },
+    {
+      "name": "Free trio: revised order",
+      "hits": 2556,
+      "top3": 5493,
+      "mean": 52.074345,
+      "severe": 2008
+    },
+    {
+      "name": "Free trio: original order",
+      "hits": 2857,
+      "top3": 5493,
+      "mean": 51.085333,
+      "severe": 2501
+    },
+    {
+      "name": "V4.9 with new backups",
+      "hits": 2162,
+      "top3": 5340,
+      "mean": 53.246609,
+      "severe": 1370
+    },
+    {
+      "name": "V4.9",
+      "hits": 2162,
+      "top3": 4685,
+      "mean": 53.246609,
+      "severe": 1370
+    },
+    {
+      "name": "V2.5 with new backups",
+      "hits": 2167,
+      "top3": 5286,
+      "mean": 52.877823,
+      "severe": 1429
+    },
+    {
+      "name": "V2.5",
+      "hits": 2167,
+      "top3": 4784,
+      "mean": 52.877823,
+      "severe": 1429
+    },
+    {
+      "name": "Original primary with new backups",
+      "hits": 2007,
+      "top3": 5306,
+      "mean": 53.641549,
+      "severe": 1215
+    },
+    {
+      "name": "Original trio",
+      "hits": 2007,
+      "top3": 4685,
+      "mean": 53.641549,
+      "severe": 1215
+    },
+    {
+      "name": "Original trio: our ranking",
+      "hits": 2229,
+      "top3": 4685,
+      "mean": 53.04837,
+      "severe": 1687
+    },
+    {
+      "name": "Original trio: Faxer ranking",
+      "hits": 2203,
+      "top3": 4685,
+      "mean": 51.742864,
+      "severe": 2063
+    },
+    {
+      "name": "Faxer trio: our ranking",
+      "hits": 2117,
+      "top3": 3413,
+      "mean": 51.80611,
+      "severe": 1989
+    }
+  ],
+  "findings": [
+    "In an experimental follow-up, Adaptive Protection reached 23.31% primary hits. Compared with Precision Hybrid it gained 53 net primary hits, covered 12 fewer games with three picks and added eight severe misses.",
+    "Adaptive matched or exceeded 80% overlap on a backup but not the primary in 2,920 games. That is 51.36% of its 5,685 covered games. This gap measures the opportunity in hindsight, not how often a switch would succeed in advance.",
+    "Reordering the original trio with Faxer gained 196 primary hits but added 848 severe misses. Changing only the backups instead covered 621 more games.",
+    "The free trio hit first in 24.09% of games. Reordering it prevented 493 net severe misses but cost 301 primary hits. Coverage stayed at 46.32%.",
+    "The corrected joint trio reached 48.53% coverage. The rim variant covered 104 fewer games than the refined trio.",
+    "Balanced Faxer-first gained 399 primary hits and 978 covered games over regular Faxer. All three picks missed severely in 367 games, up from 99.",
+    "Balanced Reverse matched V5.1 coverage with 458 fewer severe misses but 232 fewer primary hits. Combined recovered 192 primary hits over Balanced Reverse at the cost of 35 covered games.",
+    "Precision gained 65 primary hits and prevented 22 net severe misses versus Combined, but covered 24 fewer games. Removing protection raised the primary hit rate from 22.87% to 23.50% and added 67 severe misses."
+  ]
+}
