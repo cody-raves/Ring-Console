@@ -10,7 +10,7 @@ import json
 from pathlib import Path, PurePosixPath
 import subprocess
 
-REVISION = "cde9fea1f114462d2dce6cca9e493c665e1841d8"
+REVISION = "afad5b64f66e537156a4d6ba55c889ade68a63c0"
 SITE = Path(__file__).resolve().parents[1]
 REPOSITORY = SITE.parent / "r5-predictability-docs"
 ARCHIVE = SITE / "archive"
