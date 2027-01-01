@@ -2,7 +2,7 @@
 
 Started December 31, 2026 · Storm Point, World’s Edge and E-District · Offline research
 
-**[R5 hybrid findings](#r5-hybrid-findings)** · Precision Hybrid V2 · Adaptive Protection: 2,765 first-pick hits (23.31%) and 5,685 top-three hits (47.93%) in 11,860 historical games. Exploratory, not fresh validation.
+**[R5 hybrid findings](#r5-hybrid-findings)** · Precision Hybrid V3 · Protected Promotion: 2,758 first-pick hits (23.25%) and 5,685 top-three hits (47.93%) in 11,860 historical games. Exploratory, not fresh validation.
 
 **Selection V5.1:** [Results vs V5.0, Guarded and Faxer](#r5-selection-v51) · Selection V5.1 averaged 51.096% first overlap in 11,905 historical replays, with 2,387 severe misses and 6,215 top-five hits (net +122 vs V5.0).
 
@@ -118,6 +118,7 @@ Exploratory replays of the same 11,860 historical games, not fresh validation. E
 
 | Study | First hit | Top 3 | Mean IoU | Severe |
 |---|---:|---:|---:|---:|
+| Precision Hybrid V3 · Protected Promotion | 2,758 (23.25%) | 5,685 (47.93%) | 52.46% | 2,003 |
 | Precision Hybrid V2 · Adaptive Protection | 2,765 (23.31%) | 5,685 (47.93%) | 52.44% | 2,006 |
 | Precision Hybrid | 2,712 (22.87%) | 5,697 (48.04%) | 52.38% | 1,998 |
 | Combined Hybrid | 2,647 (22.32%) | 5,721 (48.24%) | 52.13% | 2,020 |
@@ -153,6 +154,8 @@ Exploratory replays of the same 11,860 historical games, not fresh validation. E
 | Original trio: Faxer ranking | 2,203 (18.58%) | 4,685 (39.50%) | 51.74% | 2,063 |
 | Faxer trio: our ranking | 2,117 (17.85%) | 3,413 (28.78%) | 51.81% | 1,989 |
 
+- Precision Hybrid V3 changed the first pick in 116 games. It rescued 17 hits but lost 24, leaving seven fewer primary hits than V2 and three fewer severe misses. The same three circles covered exactly the same 5,685 games. V3 did not improve selection.
+- Only 35 of the 116 switches were games where V2 missed and a backup reached 80%. V3 picked the right backup in 17 of those 35. On the 1,210 games excluded from selector fitting it made 11 switches, rescued no hits and lost two. These are reused replays.
 - In an experimental follow-up, Adaptive Protection reached 23.31% primary hits. Compared with Precision Hybrid it gained 53 net primary hits, covered 12 fewer games with three picks and added eight severe misses.
 - Adaptive matched or exceeded 80% overlap on a backup but not the primary in 2,920 games. That is 51.36% of its 5,685 covered games. This gap measures the opportunity in hindsight, not how often a switch would succeed in advance.
 - Reordering the original trio with Faxer gained 196 primary hits but added 848 severe misses. Changing only the backups instead covered 621 more games.
