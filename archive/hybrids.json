@@ -4,6 +4,13 @@
   "summary": "Exploratory replays of the same 11,860 historical games, not fresh validation. Each method submitted three circles. A hit means at least 80% overlap (IoU); Top 3 counts each game once. Mean overlap and severe misses (below 20%) refer to the first pick.",
   "rows": [
     {
+      "name": "Precision Hybrid V4 · Four-Way Selector",
+      "hits": 2774,
+      "top3": 5685,
+      "mean": 51.432061,
+      "severe": 2295
+    },
+    {
       "name": "Precision Hybrid V3 · Protected Promotion",
       "hits": 2758,
       "top3": 5685,
@@ -250,6 +257,8 @@
     }
   ],
   "findings": [
+    "Precision Hybrid V4 rescued 563 primary hits but lost 554 versus Adaptive V2. The net gain of nine came with 289 more severe misses and 1.01 percentage points less mean overlap. The same three picks covered exactly the same 5,685 games.",
+    "V4 still had to rank three circles when it predicted none would hit. In those games it switched 3,148 times, costing five net hits and accounting for 285 of the 289 extra severe misses. This historical result did not change the live predictor.",
     "Precision Hybrid V3 changed the first pick in 116 games. It rescued 17 hits but lost 24, leaving seven fewer primary hits than V2 and three fewer severe misses. The same three circles covered exactly the same 5,685 games. V3 did not improve selection.",
     "Only 35 of the 116 switches were games where V2 missed and a backup reached 80%. V3 picked the right backup in 17 of those 35. On the 1,210 games excluded from selector fitting it made 11 switches, rescued no hits and lost two. These are reused replays.",
     "In an experimental follow-up, Adaptive Protection reached 23.31% primary hits. Compared with Precision Hybrid it gained 53 net primary hits, covered 12 fewer games with three picks and added eight severe misses.",

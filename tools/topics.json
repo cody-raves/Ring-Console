@@ -282,7 +282,7 @@
   "r5-predictability.md": [
     "R5 selection",
     "R5 predictability and backup selection",
-    "Precision Hybrid V3 · Protected Promotion: 2,758 first-pick hits (23.25%) and 5,685 top-three hits (47.93%) in 11,860 historical games. Exploratory, not fresh validation."
+    "Precision Hybrid V4 · Four-Way Selector: 2,774 first-pick hits (23.39%) and 5,685 top-three hits (47.93%) in 11,860 historical games. Exploratory, not fresh validation."
   ],
   "raven.md": [
     "Path selection",
