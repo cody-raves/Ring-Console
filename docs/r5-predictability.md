@@ -1,12 +1,54 @@
 # When is Ring 5 predictable?
 
-December 31, 2026 · Storm Point, World’s Edge and E-District · Offline research
+Started December 31, 2026 · Storm Point, World’s Edge and E-District · Offline research
+
+**[R5 hybrid findings](#r5-hybrid-findings)** · Precision Hybrid V2 · Adaptive Protection: 2,765 first-pick hits (23.31%) and 5,685 top-three hits (47.93%) in 11,860 historical games. Exploratory, not fresh validation.
+
+**Selection V5.1:** [Results vs V5.0, Guarded and Faxer](#r5-selection-v51) · Selection V5.1 averaged 51.096% first overlap in 11,905 historical replays, with 2,387 severe misses and 6,215 top-five hits (net +122 vs V5.0).
+
+**Selection V5.0:** [Results vs V4.9, Guarded and Faxer](#r5-selection-v50) · Selection V5.0 averaged 52.335% first overlap in 11,905 historical replays, with 2,032 severe misses and 6,093 top-five hits (net -147 vs V4.9).
+
+**Selection V4.9:** [Results vs V4.8, Guarded and Faxer](#r5-selection-v49) · Selection V4.9 averaged 53.287% first overlap in 11,905 historical replays, with 1,370 severe misses and 6,240 top-five hits (net 0 vs V4.8).
+
+**Selection V4.8:** [Results vs V4.7, Guarded and Faxer](#r5-selection-v48) · Selection V4.8 averaged 53.521% first overlap in 11,905 historical replays, with 1,267 severe misses and 6,240 top-five hits (net 0 vs V4.7).
+
+**Selection V4.7:** [Results vs V4.6, Guarded and Faxer](#r5-selection-v47) · Selection V4.7 averaged 53.565% first overlap in 11,905 historical replays, with 1,238 severe misses and 6,240 top-five hits (net 0 vs V4.6).
+
+**Selection V4.6:** [Results vs V4.5, Guarded and Faxer](#r5-selection-v46) · Selection V4.6 averaged 53.532% first overlap in 11,905 historical replays, with 1,259 severe misses and 6,240 top-five hits (net 0 vs V4.5).
+
+**Selection V4.5:** [Results vs V4.4, Guarded and Faxer](#r5-selection-v45) · Selection V4.5 averaged 53.597% first overlap in 11,905 historical replays, with 1,233 severe misses and 6,240 top-five hits (net 0 vs V4.4).
+
+**Selection V4.4:** [Results vs V4.3, Guarded and Faxer](#r5-selection-v44) · Selection V4.4 averaged 53.512% first overlap in 11,905 historical replays, with 1,253 severe misses and 6,240 top-five hits (net 0 vs V4.3).
+
+**Selection V4.3:** [Results vs V4.2, Guarded and Faxer](#r5-selection-v43) · Selection V4.3 averaged 53.376% first overlap in 11,905 historical replays, with 1,299 severe misses and 6,240 top-five hits (net 0 vs V4.2).
+
+**Selection V4.2:** [Results vs V4.1, Guarded and Faxer](#r5-selection-v42) · Selection V4.2 averaged 53.615% first overlap in 11,905 historical replays, with 1,259 severe misses and 6,240 top-five hits (net +4 vs V4.1).
+
+**Selection V4.1:** [Results vs V4.0, Guarded and Faxer](#r5-selection-v41) · Selection V4.1 averaged 53.681% first overlap in 11,905 historical replays, with 1,215 severe misses and 6,236 top-five hits (net +13 vs V4.0).
+
+**Selection V4.0:** [Results vs V3.9, Guarded and Faxer](#r5-selection-v40) · Selection V4.0 averaged 53.681% first overlap in 11,905 historical replays, with 1,215 severe misses and 6,223 top-five hits (net 0 vs V3.9).
+
+**Selection V3.9:** [Results vs V3.8, Guarded and Faxer](#r5-selection-v39) · Selection V3.9 averaged 53.681% first overlap in 11,905 historical replays, with 1,215 severe misses and 6,223 top-five hits (net -1 vs V3.8).
+
+**Selection V3.8:** [Results vs V3.7, Guarded and Faxer](#r5-selection-v38) · Selection V3.8 averaged 53.656% first overlap in 11,905 historical replays, with 1,227 severe misses and 6,224 top-five hits (net 0 vs V3.7).
+
+**Selection V3.7:** [Results vs V3.6, Guarded and Faxer](#r5-selection-v37) · Selection V3.7 averaged 53.595% first overlap in 11,905 historical replays, with 1,236 severe misses and 6,224 top-five hits (net 0 vs V3.6).
+
+**Selection V3.6:** [Results vs V3.5, Guarded and Faxer](#r5-selection-v36) · Selection V3.6 averaged 53.636% first overlap in 11,905 historical replays, with 1,239 severe misses and 6,224 top-five hits (net 0 vs V3.5).
+
+**Selection V3.5:** [Results vs V3.4, Guarded and Faxer](#r5-selection-v35) · Selection V3.5 averaged 53.663% first overlap in 11,905 historical replays, with 1,226 severe misses and 6,224 top-five hits (net 0 vs V3.4).
+
+**Selection V3.4:** [Results vs V3.3, Guarded and Faxer](#r5-selection-v34) · Selection V3.4 averaged 53.362% first overlap in 11,905 historical replays, with 1,429 severe misses and 6,224 top-five hits (net 0 vs V3.3).
+
+**Selection V3.3:** [Results vs V3.2, Guarded and Faxer](#r5-selection-v33) · Selection V3.3 averaged 53.641% first overlap in 11,905 historical replays, with 1,229 severe misses and 6,224 top-five hits (net 0 vs V3.2).
+
+**Selection V3.2:** [Results vs V3.1, Guarded and Faxer](#r5-selection-v32) · Selection V3.2 averaged 53.615% first overlap in 11,905 historical replays, with 1,233 severe misses and 6,224 top-five hits (net 0 vs V3.1).
 
 **Selection V3.1:** [Results vs V3.0, Guarded and Faxer](#r5-selection-v31) · Selection V3.1 averaged 53.631% first overlap in 11,905 historical replays, with 1,231 severe misses and 6,224 top-five hits (net 0 vs V3.0).
 
 **Selection V3.0:** [Keeping V2.9’s first pick and choosing four V2.5 backups](#r5-selection-v30) added 63 net top-three hits and 18 net top-five hits versus V2.9 across history. Neither hit count changed on the 13 recent replays.
 
-[Interactive comparison: V2 through V3.1](https://cody-raves.github.io/Ring-Console/#selection) · [Aggregate results by sample and model](r5-selection-v2-v30.csv)
+[Interactive comparison: V2 through V5.1](https://cody-raves.github.io/Ring-Console/#selection) · [Aggregate results by sample and model](r5-selection-v2-v30.csv)
 
 The CSV reports mean first overlap as a percentage. Severe misses and top-one, top-three and top-five hits are counts, not percentages. Divide by games for rates. The history sample contains all 11,905 records. The paired sample is a subset that excludes 45 missing Faxer calls from every model. The fresh sample contains 13 previously studied replays, not new blind tests. A blank top-five field means the model returned only three picks. Model codes omit the version dot (v21 is Selection V2.1, v30 is V3.0). The references are v18 (V1.8 heat), v19 (strict V1.9), guard (Guarded Terrain 1) and faxer (native Faxer V2).
 
@@ -67,6 +109,458 @@ The CSV reports mean first overlap as a percentage. Severe misses and top-one, t
 **The confidence estimate was useful. The rule for hiding backup picks was not.** On 11,905 historical games, our first ring averaged **70.61% overlap** when rated high and **45.02%** when rated low. At a budget of two picks per game, always showing the first two found 101 more endings within 20 m than switching between one and three.
 
 We’re keeping the confidence estimate for prospective testing. This study did not change the [live Locked Hybrid](faxer-comparison.md). The experimental **Spot Hybrid** here keeps Specialist V1’s first prediction, chosen for expected overlap, and adds two distinct targets for 20 m coverage.
+
+## R5 hybrid findings
+
+Exploratory replays of the same 11,860 historical games, not fresh validation. Each method submitted three circles. A hit means at least 80% overlap (IoU); Top 3 counts each game once. Mean overlap and severe misses (below 20%) refer to the first pick.
+
+[Interactive hybrid comparisons](https://cody-raves.github.io/Ring-Console/#hybrids)
+
+| Study | First hit | Top 3 | Mean IoU | Severe |
+|---|---:|---:|---:|---:|
+| Precision Hybrid V2 · Adaptive Protection | 2,765 (23.31%) | 5,685 (47.93%) | 52.44% | 2,006 |
+| Precision Hybrid | 2,712 (22.87%) | 5,697 (48.04%) | 52.38% | 1,998 |
+| Combined Hybrid | 2,647 (22.32%) | 5,721 (48.24%) | 52.13% | 2,020 |
+| V5.1 | 2,687 (22.66%) | 5,756 (48.53%) | 51.05% | 2,387 |
+| V5.0 | 2,704 (22.80%) | 5,493 (46.32%) | 52.29% | 2,032 |
+| Regular Faxer V2 | 2,075 (17.50%) | 3,413 (28.78%) | 51.26% | 2,152 |
+| Precision without protection | 2,787 (23.50%) | 5,642 (47.57%) | 52.34% | 2,065 |
+| Precision with original backups | 2,712 (22.87%) | 5,665 (47.77%) | 52.38% | 1,998 |
+| Local correction only | 2,787 (23.50%) | 5,551 (46.80%) | 52.34% | 2,065 |
+| Reverse Hybrid: balanced | 2,455 (20.70%) | 5,756 (48.53%) | 52.06% | 1,929 |
+| Reverse Hybrid: aggressive | 2,683 (22.62%) | 5,756 (48.53%) | 50.84% | 2,419 |
+| Reverse review only | 2,455 (20.70%) | 5,756 (48.53%) | 52.06% | 1,929 |
+| Combined: fixed primary | 2,474 (20.86%) | 5,487 (46.26%) | 52.59% | 1,899 |
+| Primary-first comparison | 2,503 (21.10%) | 5,594 (47.17%) | 52.56% | 1,869 |
+| Combined: four candidates | 2,647 (22.32%) | 5,717 (48.20%) | 52.09% | 2,031 |
+| Combined: three candidates | 2,617 (22.07%) | 5,756 (48.53%) | 51.89% | 2,054 |
+| Faxer-first Hybrid: balanced | 2,474 (20.86%) | 4,391 (37.02%) | 52.59% | 1,899 |
+| Faxer-first Hybrid: aggressive | 2,724 (22.97%) | 4,391 (37.02%) | 51.25% | 2,380 |
+| Faxer review only | 2,097 (17.68%) | 3,413 (28.78%) | 52.11% | 1,878 |
+| Joint coverage: corrected | 2,683 (22.62%) | 5,756 (48.53%) | 50.84% | 2,419 |
+| Joint coverage: rim variant | 2,540 (21.42%) | 5,570 (46.96%) | 49.24% | 2,691 |
+| Joint coverage: refined | 2,605 (21.96%) | 5,674 (47.84%) | 50.33% | 2,502 |
+| Joint coverage: initial | 2,631 (22.18%) | 5,629 (47.46%) | 50.40% | 2,514 |
+| Free trio: revised order | 2,556 (21.55%) | 5,493 (46.32%) | 52.07% | 2,008 |
+| Free trio: original order | 2,857 (24.09%) | 5,493 (46.32%) | 51.09% | 2,501 |
+| V4.9 with new backups | 2,162 (18.23%) | 5,340 (45.03%) | 53.25% | 1,370 |
+| V4.9 | 2,162 (18.23%) | 4,685 (39.50%) | 53.25% | 1,370 |
+| V2.5 with new backups | 2,167 (18.27%) | 5,286 (44.57%) | 52.88% | 1,429 |
+| V2.5 | 2,167 (18.27%) | 4,784 (40.34%) | 52.88% | 1,429 |
+| Original primary with new backups | 2,007 (16.92%) | 5,306 (44.74%) | 53.64% | 1,215 |
+| Original trio | 2,007 (16.92%) | 4,685 (39.50%) | 53.64% | 1,215 |
+| Original trio: our ranking | 2,229 (18.79%) | 4,685 (39.50%) | 53.05% | 1,687 |
+| Original trio: Faxer ranking | 2,203 (18.58%) | 4,685 (39.50%) | 51.74% | 2,063 |
+| Faxer trio: our ranking | 2,117 (17.85%) | 3,413 (28.78%) | 51.81% | 1,989 |
+
+- In an experimental follow-up, Adaptive Protection reached 23.31% primary hits. Compared with Precision Hybrid it gained 53 net primary hits, covered 12 fewer games with three picks and added eight severe misses.
+- Adaptive matched or exceeded 80% overlap on a backup but not the primary in 2,920 games. That is 51.36% of its 5,685 covered games. This gap measures the opportunity in hindsight, not how often a switch would succeed in advance.
+- Reordering the original trio with Faxer gained 196 primary hits but added 848 severe misses. Changing only the backups instead covered 621 more games.
+- The free trio hit first in 24.09% of games. Reordering it prevented 493 net severe misses but cost 301 primary hits. Coverage stayed at 46.32%.
+- The corrected joint trio reached 48.53% coverage. The rim variant covered 104 fewer games than the refined trio.
+- Balanced Faxer-first gained 399 primary hits and 978 covered games over regular Faxer. All three picks missed severely in 367 games, up from 99.
+- Balanced Reverse matched V5.1 coverage with 458 fewer severe misses but 232 fewer primary hits. Combined recovered 192 primary hits over Balanced Reverse at the cost of 35 covered games.
+- Precision gained 65 primary hits and prevented 22 net severe misses versus Combined, but covered 24 fewer games. Removing protection raised the primary hit rate from 22.87% to 23.50% and added 67 severe misses.
+
+## R5 selection V5.1
+
+Mean IoU is first-pick overlap. Severe counts first picks below 20%. Top 1, 3 and 5 count games with at least one pick reaching 80% IoU at that depth. Changes are Selection minus the named control, in percentage points for mean IoU and games for counts. Fewer severe misses is better.
+
+| Sample | Result or change | Mean IoU | Severe | Top 1 | Top 3 | Top 5 |
+|---|---|---:|---:|---:|---:|---:|
+| History (11,905) | V5.1 | 51.096% | 2,387 | 2,700 | 5,785 | 6,215 |
+| History | Δ vs V5.0 | -1.238694 pp | +355 | -17 | +263 | +122 |
+| History | Δ vs Guarded | -2.517643 pp | +1,111 | +728 | +2,629 | — |
+| Matched (11,860) | V5.1 | 51.047% | 2,387 | 2,687 | 5,756 | 6,175 |
+| Matched | Δ vs V5.0 | -1.243394 pp | +355 | -17 | +263 | +122 |
+| Matched | Δ vs Guarded | -2.528527 pp | +1,111 | +727 | +2,613 | — |
+| Matched | Δ vs Faxer V2 | -0.216937 pp | +235 | +612 | +2,343 | — |
+| Recent (13) | V5.1 | 58.083% | 3 | 4 | 7 | 8 |
+| Recent | Δ vs V5.0 | -2.898177 pp | 0 | 0 | +1 | +1 |
+| Recent | Δ vs Guarded | +0.399123 pp | +1 | +1 | +1 | — |
+| Recent | Δ vs Faxer V2 | +5.095314 pp | -1 | -1 | 0 | — |
+
+Matched excludes the same 45 historical games without a Faxer call for every model. Guarded and Faxer return three picks, so their top-five comparisons are unavailable. These are offline results on a reused archive and 13 previously studied replays, not new blind tests or a change to the live predictor.
+
+## R5 selection V5.0
+
+Mean IoU is first-pick overlap. Severe counts first picks below 20%. Top 1, 3 and 5 count games with at least one pick reaching 80% IoU at that depth. Changes are Selection minus the named control, in percentage points for mean IoU and games for counts. Fewer severe misses is better.
+
+| Sample | Result or change | Mean IoU | Severe | Top 1 | Top 3 | Top 5 |
+|---|---|---:|---:|---:|---:|---:|
+| History (11,905) | V5.0 | 52.335% | 2,032 | 2,717 | 5,522 | 6,093 |
+| History | Δ vs V4.9 | -0.952373 pp | +662 | +542 | +808 | -147 |
+| History | Δ vs Guarded | -1.278949 pp | +756 | +745 | +2,366 | — |
+| Matched (11,860) | V5.0 | 52.291% | 2,032 | 2,704 | 5,493 | 6,053 |
+| Matched | Δ vs V4.9 | -0.955987 pp | +662 | +542 | +808 | -147 |
+| Matched | Δ vs Guarded | -1.285133 pp | +756 | +744 | +2,350 | — |
+| Matched | Δ vs Faxer V2 | +1.026457 pp | -120 | +629 | +2,080 | — |
+| Recent (13) | V5.0 | 60.982% | 3 | 4 | 6 | 7 |
+| Recent | Δ vs V4.9 | +1.916535 pp | +1 | +1 | -1 | -1 |
+| Recent | Δ vs Guarded | +3.2973 pp | +1 | +1 | 0 | — |
+| Recent | Δ vs Faxer V2 | +7.993491 pp | -1 | -1 | -1 | — |
+
+Matched excludes the same 45 historical games without a Faxer call for every model. Guarded and Faxer return three picks, so their top-five comparisons are unavailable. These are offline results on a reused archive and 13 previously studied replays, not new blind tests or a change to the live predictor.
+
+## R5 selection V4.9
+
+Mean IoU is first-pick overlap. Severe counts first picks below 20%. Top 1, 3 and 5 count games with at least one pick reaching 80% IoU at that depth. Changes are Selection minus the named control, in percentage points for mean IoU and games for counts. Fewer severe misses is better.
+
+| Sample | Result or change | Mean IoU | Severe | Top 1 | Top 3 | Top 5 |
+|---|---|---:|---:|---:|---:|---:|
+| History (11,905) | V4.9 | 53.287% | 1,370 | 2,175 | 4,714 | 6,240 |
+| History | Δ vs V4.8 | -0.234065 pp | +103 | +84 | 0 | 0 |
+| History | Δ vs Guarded | -0.326576 pp | +94 | +203 | +1,558 | — |
+| Matched (11,860) | V4.9 | 53.247% | 1,370 | 2,162 | 4,685 | 6,200 |
+| Matched | Δ vs V4.8 | -0.234953 pp | +103 | +84 | 0 | 0 |
+| Matched | Δ vs Guarded | -0.329146 pp | +94 | +202 | +1,542 | — |
+| Matched | Δ vs Faxer V2 | +1.982444 pp | -782 | +87 | +1,272 | — |
+| Recent (13) | V4.9 | 59.065% | 2 | 3 | 7 | 8 |
+| Recent | Δ vs V4.8 | +1.448115 pp | 0 | 0 | 0 | 0 |
+| Recent | Δ vs Guarded | +1.380765 pp | 0 | 0 | +1 | — |
+| Recent | Δ vs Faxer V2 | +6.076956 pp | -2 | -2 | 0 | — |
+
+Matched excludes the same 45 historical games without a Faxer call for every model. Guarded and Faxer return three picks, so their top-five comparisons are unavailable. These are offline results on a reused archive and 13 previously studied replays, not new blind tests or a change to the live predictor.
+
+## R5 selection V4.8
+
+Mean IoU is first-pick overlap. Severe counts first picks below 20%. Top 1, 3 and 5 count games with at least one pick reaching 80% IoU at that depth. Changes are Selection minus the named control, in percentage points for mean IoU and games for counts. Fewer severe misses is better.
+
+| Sample | Result or change | Mean IoU | Severe | Top 1 | Top 3 | Top 5 |
+|---|---|---:|---:|---:|---:|---:|
+| History (11,905) | V4.8 | 53.521% | 1,267 | 2,091 | 4,714 | 6,240 |
+| History | Δ vs V4.7 | -0.04332 pp | +29 | +29 | 0 | 0 |
+| History | Δ vs Guarded | -0.092511 pp | -9 | +119 | +1,558 | — |
+| Matched (11,860) | V4.8 | 53.482% | 1,267 | 2,078 | 4,685 | 6,200 |
+| Matched | Δ vs V4.7 | -0.043484 pp | +29 | +29 | 0 | 0 |
+| Matched | Δ vs Guarded | -0.094193 pp | -9 | +118 | +1,542 | — |
+| Matched | Δ vs Faxer V2 | +2.217397 pp | -885 | +3 | +1,272 | — |
+| Recent (13) | V4.8 | 57.617% | 2 | 3 | 7 | 8 |
+| Recent | Δ vs V4.7 | 0 pp | 0 | 0 | 0 | 0 |
+| Recent | Δ vs Guarded | -0.06735 pp | 0 | 0 | +1 | — |
+| Recent | Δ vs Faxer V2 | +4.628841 pp | -2 | -2 | 0 | — |
+
+Matched excludes the same 45 historical games without a Faxer call for every model. Guarded and Faxer return three picks, so their top-five comparisons are unavailable. These are offline results on a reused archive and 13 previously studied replays, not new blind tests or a change to the live predictor.
+
+## R5 selection V4.7
+
+Mean IoU is first-pick overlap. Severe counts first picks below 20%. Top 1, 3 and 5 count games with at least one pick reaching 80% IoU at that depth. Changes are Selection minus the named control, in percentage points for mean IoU and games for counts. Fewer severe misses is better.
+
+| Sample | Result or change | Mean IoU | Severe | Top 1 | Top 3 | Top 5 |
+|---|---|---:|---:|---:|---:|---:|
+| History (11,905) | V4.7 | 53.565% | 1,238 | 2,062 | 4,714 | 6,240 |
+| History | Δ vs V4.6 | +0.03262 pp | -21 | -20 | 0 | 0 |
+| History | Δ vs Guarded | -0.049191 pp | -38 | +90 | +1,558 | — |
+| Matched (11,860) | V4.7 | 53.525% | 1,238 | 2,049 | 4,685 | 6,200 |
+| Matched | Δ vs V4.6 | +0.032743 pp | -21 | -20 | 0 | 0 |
+| Matched | Δ vs Guarded | -0.050709 pp | -38 | +89 | +1,542 | — |
+| Matched | Δ vs Faxer V2 | +2.260881 pp | -914 | -26 | +1,272 | — |
+| Recent (13) | V4.7 | 57.617% | 2 | 3 | 7 | 8 |
+| Recent | Δ vs V4.6 | 0 pp | 0 | 0 | 0 | 0 |
+| Recent | Δ vs Guarded | -0.06735 pp | 0 | 0 | +1 | — |
+| Recent | Δ vs Faxer V2 | +4.628841 pp | -2 | -2 | 0 | — |
+
+Matched excludes the same 45 historical games without a Faxer call for every model. Guarded and Faxer return three picks, so their top-five comparisons are unavailable. These are offline results on a reused archive and 13 previously studied replays, not new blind tests or a change to the live predictor.
+
+## R5 selection V4.6
+
+Mean IoU is first-pick overlap. Severe counts first picks below 20%. Top 1, 3 and 5 count games with at least one pick reaching 80% IoU at that depth. Changes are Selection minus the named control, in percentage points for mean IoU and games for counts. Fewer severe misses is better.
+
+| Sample | Result or change | Mean IoU | Severe | Top 1 | Top 3 | Top 5 |
+|---|---|---:|---:|---:|---:|---:|
+| History (11,905) | V4.6 | 53.532% | 1,259 | 2,082 | 4,714 | 6,240 |
+| History | Δ vs V4.5 | -0.064955 pp | +26 | +15 | 0 | 0 |
+| History | Δ vs Guarded | -0.081811 pp | -17 | +110 | +1,558 | — |
+| Matched (11,860) | V4.6 | 53.492% | 1,259 | 2,069 | 4,685 | 6,200 |
+| Matched | Δ vs V4.5 | -0.065201 pp | +26 | +15 | 0 | 0 |
+| Matched | Δ vs Guarded | -0.083452 pp | -17 | +109 | +1,542 | — |
+| Matched | Δ vs Faxer V2 | +2.228138 pp | -893 | -6 | +1,272 | — |
+| Recent (13) | V4.6 | 57.617% | 2 | 3 | 7 | 8 |
+| Recent | Δ vs V4.5 | 0 pp | 0 | 0 | 0 | 0 |
+| Recent | Δ vs Guarded | -0.06735 pp | 0 | 0 | +1 | — |
+| Recent | Δ vs Faxer V2 | +4.628841 pp | -2 | -2 | 0 | — |
+
+Matched excludes the same 45 historical games without a Faxer call for every model. Guarded and Faxer return three picks, so their top-five comparisons are unavailable. These are offline results on a reused archive and 13 previously studied replays, not new blind tests or a change to the live predictor.
+
+## R5 selection V4.5
+
+Mean IoU is first-pick overlap. Severe counts first picks below 20%. Top 1, 3 and 5 count games with at least one pick reaching 80% IoU at that depth. Changes are Selection minus the named control, in percentage points for mean IoU and games for counts. Fewer severe misses is better.
+
+| Sample | Result or change | Mean IoU | Severe | Top 1 | Top 3 | Top 5 |
+|---|---|---:|---:|---:|---:|---:|
+| History (11,905) | V4.5 | 53.597% | 1,233 | 2,067 | 4,714 | 6,240 |
+| History | Δ vs V4.4 | +0.084671 pp | -20 | -16 | 0 | 0 |
+| History | Δ vs Guarded | -0.016856 pp | -43 | +95 | +1,558 | — |
+| Matched (11,860) | V4.5 | 53.558% | 1,233 | 2,054 | 4,685 | 6,200 |
+| Matched | Δ vs V4.4 | +0.084993 pp | -20 | -16 | 0 | 0 |
+| Matched | Δ vs Guarded | -0.018251 pp | -43 | +94 | +1,542 | — |
+| Matched | Δ vs Faxer V2 | +2.293339 pp | -919 | -21 | +1,272 | — |
+| Recent (13) | V4.5 | 57.617% | 2 | 3 | 7 | 8 |
+| Recent | Δ vs V4.4 | 0 pp | 0 | 0 | 0 | 0 |
+| Recent | Δ vs Guarded | -0.06735 pp | 0 | 0 | +1 | — |
+| Recent | Δ vs Faxer V2 | +4.628841 pp | -2 | -2 | 0 | — |
+
+Matched excludes the same 45 historical games without a Faxer call for every model. Guarded and Faxer return three picks, so their top-five comparisons are unavailable. These are offline results on a reused archive and 13 previously studied replays, not new blind tests or a change to the live predictor.
+
+## R5 selection V4.4
+
+Mean IoU is first-pick overlap. Severe counts first picks below 20%. Top 1, 3 and 5 count games with at least one pick reaching 80% IoU at that depth. Changes are Selection minus the named control, in percentage points for mean IoU and games for counts. Fewer severe misses is better.
+
+| Sample | Result or change | Mean IoU | Severe | Top 1 | Top 3 | Top 5 |
+|---|---|---:|---:|---:|---:|---:|
+| History (11,905) | V4.4 | 53.512% | 1,253 | 2,083 | 4,714 | 6,240 |
+| History | Δ vs V4.3 | +0.136775 pp | -46 | -29 | 0 | 0 |
+| History | Δ vs Guarded | -0.101527 pp | -23 | +111 | +1,558 | — |
+| Matched (11,860) | V4.4 | 53.473% | 1,253 | 2,070 | 4,685 | 6,200 |
+| Matched | Δ vs V4.3 | +0.137294 pp | -46 | -29 | 0 | 0 |
+| Matched | Δ vs Guarded | -0.103244 pp | -23 | +110 | +1,542 | — |
+| Matched | Δ vs Faxer V2 | +2.208346 pp | -899 | -5 | +1,272 | — |
+| Recent (13) | V4.4 | 57.617% | 2 | 3 | 7 | 8 |
+| Recent | Δ vs V4.3 | 0 pp | 0 | 0 | 0 | 0 |
+| Recent | Δ vs Guarded | -0.06735 pp | 0 | 0 | +1 | — |
+| Recent | Δ vs Faxer V2 | +4.628841 pp | -2 | -2 | 0 | — |
+
+Matched excludes the same 45 historical games without a Faxer call for every model. Guarded and Faxer return three picks, so their top-five comparisons are unavailable. These are offline results on a reused archive and 13 previously studied replays, not new blind tests or a change to the live predictor.
+
+## R5 selection V4.3
+
+Mean IoU is first-pick overlap. Severe counts first picks below 20%. Top 1, 3 and 5 count games with at least one pick reaching 80% IoU at that depth. Changes are Selection minus the named control, in percentage points for mean IoU and games for counts. Fewer severe misses is better.
+
+| Sample | Result or change | Mean IoU | Severe | Top 1 | Top 3 | Top 5 |
+|---|---|---:|---:|---:|---:|---:|
+| History (11,905) | V4.3 | 53.376% | 1,299 | 2,112 | 4,714 | 6,240 |
+| History | Δ vs V4.2 | -0.239187 pp | +40 | +22 | 0 | 0 |
+| History | Δ vs Guarded | -0.238302 pp | +23 | +140 | +1,558 | — |
+| Matched (11,860) | V4.3 | 53.335% | 1,299 | 2,099 | 4,685 | 6,200 |
+| Matched | Δ vs V4.2 | -0.240096 pp | +40 | +22 | 0 | 0 |
+| Matched | Δ vs Guarded | -0.240538 pp | +23 | +139 | +1,542 | — |
+| Matched | Δ vs Faxer V2 | +2.071052 pp | -853 | +24 | +1,272 | — |
+| Recent (13) | V4.3 | 57.617% | 2 | 3 | 7 | 8 |
+| Recent | Δ vs V4.2 | 0 pp | 0 | 0 | 0 | 0 |
+| Recent | Δ vs Guarded | -0.06735 pp | 0 | 0 | +1 | — |
+| Recent | Δ vs Faxer V2 | +4.628841 pp | -2 | -2 | 0 | — |
+
+Matched excludes the same 45 historical games without a Faxer call for every model. Guarded and Faxer return three picks, so their top-five comparisons are unavailable. These are offline results on a reused archive and 13 previously studied replays, not new blind tests or a change to the live predictor.
+
+## R5 selection V4.2
+
+Mean IoU is first-pick overlap. Severe counts first picks below 20%. Top 1, 3 and 5 count games with at least one pick reaching 80% IoU at that depth. Changes are Selection minus the named control, in percentage points for mean IoU and games for counts. Fewer severe misses is better.
+
+| Sample | Result or change | Mean IoU | Severe | Top 1 | Top 3 | Top 5 |
+|---|---|---:|---:|---:|---:|---:|
+| History (11,905) | V4.2 | 53.615% | 1,259 | 2,090 | 4,714 | 6,240 |
+| History | Δ vs V4.1 | -0.065987 pp | +44 | +70 | +6 | +4 |
+| History | Δ vs Guarded | +0.000885 pp | -17 | +118 | +1,558 | — |
+| Matched (11,860) | V4.2 | 53.575% | 1,259 | 2,077 | 4,685 | 6,200 |
+| Matched | Δ vs V4.1 | -0.066236 pp | +44 | +70 | +6 | +4 |
+| Matched | Δ vs Guarded | -0.000442 pp | -17 | +117 | +1,542 | — |
+| Matched | Δ vs Faxer V2 | +2.311148 pp | -893 | +2 | +1,272 | — |
+| Recent (13) | V4.2 | 57.617% | 2 | 3 | 7 | 8 |
+| Recent | Δ vs V4.1 | 0 pp | 0 | 0 | 0 | 0 |
+| Recent | Δ vs Guarded | -0.06735 pp | 0 | 0 | +1 | — |
+| Recent | Δ vs Faxer V2 | +4.628841 pp | -2 | -2 | 0 | — |
+
+Matched excludes the same 45 historical games without a Faxer call for every model. Guarded and Faxer return three picks, so their top-five comparisons are unavailable. These are offline results on a reused archive and 13 previously studied replays, not new blind tests or a change to the live predictor.
+
+## R5 selection V4.1
+
+Mean IoU is first-pick overlap. Severe counts first picks below 20%. Top 1, 3 and 5 count games with at least one pick reaching 80% IoU at that depth. Changes are Selection minus the named control, in percentage points for mean IoU and games for counts. Fewer severe misses is better.
+
+| Sample | Result or change | Mean IoU | Severe | Top 1 | Top 3 | Top 5 |
+|---|---|---:|---:|---:|---:|---:|
+| History (11,905) | V4.1 | 53.681% | 1,215 | 2,020 | 4,708 | 6,236 |
+| History | Δ vs V4.0 | 0 pp | 0 | 0 | +14 | +13 |
+| History | Δ vs Guarded | +0.066872 pp | -61 | +48 | +1,552 | — |
+| Matched (11,860) | V4.1 | 53.642% | 1,215 | 2,007 | 4,679 | 6,196 |
+| Matched | Δ vs V4.0 | 0 pp | 0 | 0 | +14 | +13 |
+| Matched | Δ vs Guarded | +0.065794 pp | -61 | +47 | +1,536 | — |
+| Matched | Δ vs Faxer V2 | +2.377384 pp | -937 | -68 | +1,266 | — |
+| Recent (13) | V4.1 | 57.617% | 2 | 3 | 7 | 8 |
+| Recent | Δ vs V4.0 | 0 pp | 0 | 0 | 0 | 0 |
+| Recent | Δ vs Guarded | -0.06735 pp | 0 | 0 | +1 | — |
+| Recent | Δ vs Faxer V2 | +4.628841 pp | -2 | -2 | 0 | — |
+
+Matched excludes the same 45 historical games without a Faxer call for every model. Guarded and Faxer return three picks, so their top-five comparisons are unavailable. These are offline results on a reused archive and 13 previously studied replays, not new blind tests or a change to the live predictor.
+
+## R5 selection V4.0
+
+Mean IoU is first-pick overlap. Severe counts first picks below 20%. Top 1, 3 and 5 count games with at least one pick reaching 80% IoU at that depth. Changes are Selection minus the named control, in percentage points for mean IoU and games for counts. Fewer severe misses is better.
+
+| Sample | Result or change | Mean IoU | Severe | Top 1 | Top 3 | Top 5 |
+|---|---|---:|---:|---:|---:|---:|
+| History (11,905) | V4.0 | 53.681% | 1,215 | 2,020 | 4,694 | 6,223 |
+| History | Δ vs V3.9 | 0 pp | 0 | 0 | 0 | 0 |
+| History | Δ vs Guarded | +0.066872 pp | -61 | +48 | +1,538 | — |
+| Matched (11,860) | V4.0 | 53.642% | 1,215 | 2,007 | 4,665 | 6,183 |
+| Matched | Δ vs V3.9 | 0 pp | 0 | 0 | 0 | 0 |
+| Matched | Δ vs Guarded | +0.065794 pp | -61 | +47 | +1,522 | — |
+| Matched | Δ vs Faxer V2 | +2.377384 pp | -937 | -68 | +1,252 | — |
+| Recent (13) | V4.0 | 57.617% | 2 | 3 | 7 | 8 |
+| Recent | Δ vs V3.9 | 0 pp | 0 | 0 | 0 | 0 |
+| Recent | Δ vs Guarded | -0.06735 pp | 0 | 0 | +1 | — |
+| Recent | Δ vs Faxer V2 | +4.628841 pp | -2 | -2 | 0 | — |
+
+Matched excludes the same 45 historical games without a Faxer call for every model. Guarded and Faxer return three picks, so their top-five comparisons are unavailable. These are offline results on a reused archive and 13 previously studied replays, not new blind tests or a change to the live predictor.
+
+## R5 selection V3.9
+
+Mean IoU is first-pick overlap. Severe counts first picks below 20%. Top 1, 3 and 5 count games with at least one pick reaching 80% IoU at that depth. Changes are Selection minus the named control, in percentage points for mean IoU and games for counts. Fewer severe misses is better.
+
+| Sample | Result or change | Mean IoU | Severe | Top 1 | Top 3 | Top 5 |
+|---|---|---:|---:|---:|---:|---:|
+| History (11,905) | V3.9 | 53.681% | 1,215 | 2,020 | 4,694 | 6,223 |
+| History | Δ vs V3.8 | +0.02515 pp | -12 | +24 | +3 | -1 |
+| History | Δ vs Guarded | +0.066872 pp | -61 | +48 | +1,538 | — |
+| Matched (11,860) | V3.9 | 53.642% | 1,215 | 2,007 | 4,665 | 6,183 |
+| Matched | Δ vs V3.8 | +0.023333 pp | -12 | +23 | +3 | -1 |
+| Matched | Δ vs Guarded | +0.065794 pp | -61 | +47 | +1,522 | — |
+| Matched | Δ vs Faxer V2 | +2.377384 pp | -937 | -68 | +1,252 | — |
+| Recent (13) | V3.9 | 57.617% | 2 | 3 | 7 | 8 |
+| Recent | Δ vs V3.8 | -0.06735 pp | 0 | 0 | 0 | 0 |
+| Recent | Δ vs Guarded | -0.06735 pp | 0 | 0 | +1 | — |
+| Recent | Δ vs Faxer V2 | +4.628841 pp | -2 | -2 | 0 | — |
+
+Matched excludes the same 45 historical games without a Faxer call for every model. Guarded and Faxer return three picks, so their top-five comparisons are unavailable. These are offline results on a reused archive and 13 previously studied replays, not new blind tests or a change to the live predictor.
+
+## R5 selection V3.8
+
+Mean IoU is first-pick overlap. Severe counts first picks below 20%. Top 1, 3 and 5 count games with at least one pick reaching 80% IoU at that depth. Changes are Selection minus the named control, in percentage points for mean IoU and games for counts. Fewer severe misses is better.
+
+| Sample | Result or change | Mean IoU | Severe | Top 1 | Top 3 | Top 5 |
+|---|---|---:|---:|---:|---:|---:|
+| History (11,905) | V3.8 | 53.656% | 1,227 | 1,996 | 4,691 | 6,224 |
+| History | Δ vs V3.7 | +0.060409 pp | -9 | +2 | 0 | 0 |
+| History | Δ vs Guarded | +0.041722 pp | -49 | +24 | +1,535 | — |
+| Matched (11,860) | V3.8 | 53.618% | 1,227 | 1,984 | 4,662 | 6,184 |
+| Matched | Δ vs V3.7 | +0.061218 pp | -9 | +2 | 0 | 0 |
+| Matched | Δ vs Guarded | +0.042461 pp | -49 | +24 | +1,519 | — |
+| Matched | Δ vs Faxer V2 | +2.354051 pp | -925 | -91 | +1,249 | — |
+| Recent (13) | V3.8 | 57.684% | 2 | 3 | 7 | 8 |
+| Recent | Δ vs V3.7 | 0 pp | 0 | 0 | 0 | 0 |
+| Recent | Δ vs Guarded | 0 pp | 0 | 0 | +1 | — |
+| Recent | Δ vs Faxer V2 | +4.696191 pp | -2 | -2 | 0 | — |
+
+Matched excludes the same 45 historical games without a Faxer call for every model. Guarded and Faxer return three picks, so their top-five comparisons are unavailable. These are offline results on a reused archive and 13 previously studied replays, not new blind tests or a change to the live predictor.
+
+## R5 selection V3.7
+
+Mean IoU is first-pick overlap. Severe counts first picks below 20%. Top 1, 3 and 5 count games with at least one pick reaching 80% IoU at that depth. Changes are Selection minus the named control, in percentage points for mean IoU and games for counts. Fewer severe misses is better.
+
+| Sample | Result or change | Mean IoU | Severe | Top 1 | Top 3 | Top 5 |
+|---|---|---:|---:|---:|---:|---:|
+| History (11,905) | V3.7 | 53.595% | 1,236 | 1,994 | 4,691 | 6,224 |
+| History | Δ vs V3.6 | -0.041136 pp | -3 | -9 | 0 | 0 |
+| History | Δ vs Guarded | -0.018687 pp | -40 | +22 | +1,535 | — |
+| Matched (11,860) | V3.7 | 53.557% | 1,236 | 1,982 | 4,662 | 6,184 |
+| Matched | Δ vs V3.6 | -0.041292 pp | -3 | -9 | 0 | 0 |
+| Matched | Δ vs Guarded | -0.018757 pp | -40 | +22 | +1,519 | — |
+| Matched | Δ vs Faxer V2 | +2.292833 pp | -916 | -93 | +1,249 | — |
+| Recent (13) | V3.7 | 57.684% | 2 | 3 | 7 | 8 |
+| Recent | Δ vs V3.6 | 0 pp | 0 | 0 | 0 | 0 |
+| Recent | Δ vs Guarded | 0 pp | 0 | 0 | +1 | — |
+| Recent | Δ vs Faxer V2 | +4.696191 pp | -2 | -2 | 0 | — |
+
+Matched excludes the same 45 historical games without a Faxer call for every model. Guarded and Faxer return three picks, so their top-five comparisons are unavailable. These are offline results on a reused archive and 13 previously studied replays, not new blind tests or a change to the live predictor.
+
+## R5 selection V3.6
+
+Mean IoU is first-pick overlap. Severe counts first picks below 20%. Top 1, 3 and 5 count games with at least one pick reaching 80% IoU at that depth. Changes are Selection minus the named control, in percentage points for mean IoU and games for counts. Fewer severe misses is better.
+
+| Sample | Result or change | Mean IoU | Severe | Top 1 | Top 3 | Top 5 |
+|---|---|---:|---:|---:|---:|---:|
+| History (11,905) | V3.6 | 53.636% | 1,239 | 2,003 | 4,691 | 6,224 |
+| History | Δ vs V3.5 | -0.026375 pp | +13 | +6 | 0 | 0 |
+| History | Δ vs Guarded | +0.022449 pp | -37 | +31 | +1,535 | — |
+| Matched (11,860) | V3.6 | 53.598% | 1,239 | 1,991 | 4,662 | 6,184 |
+| Matched | Δ vs V3.5 | -0.027056 pp | +13 | +6 | 0 | 0 |
+| Matched | Δ vs Guarded | +0.022535 pp | -37 | +31 | +1,519 | — |
+| Matched | Δ vs Faxer V2 | +2.334125 pp | -913 | -84 | +1,249 | — |
+| Recent (13) | V3.6 | 57.684% | 2 | 3 | 7 | 8 |
+| Recent | Δ vs V3.5 | 0 pp | 0 | 0 | 0 | 0 |
+| Recent | Δ vs Guarded | 0 pp | 0 | 0 | +1 | — |
+| Recent | Δ vs Faxer V2 | +4.696191 pp | -2 | -2 | 0 | — |
+
+Matched excludes the same 45 historical games without a Faxer call for every model. Guarded and Faxer return three picks, so their top-five comparisons are unavailable. These are offline results on a reused archive and 13 previously studied replays, not new blind tests or a change to the live predictor.
+
+## R5 selection V3.5
+
+Mean IoU is first-pick overlap. Severe counts first picks below 20%. Top 1, 3 and 5 count games with at least one pick reaching 80% IoU at that depth. Changes are Selection minus the named control, in percentage points for mean IoU and games for counts. Fewer severe misses is better.
+
+| Sample | Result or change | Mean IoU | Severe | Top 1 | Top 3 | Top 5 |
+|---|---|---:|---:|---:|---:|---:|
+| History (11,905) | V3.5 | 53.663% | 1,226 | 1,997 | 4,691 | 6,224 |
+| History | Δ vs V3.4 | +0.300945 pp | -203 | -191 | +234 | 0 |
+| History | Δ vs Guarded | +0.048824 pp | -50 | +25 | +1,535 | — |
+| Matched (11,860) | V3.5 | 53.625% | 1,226 | 1,985 | 4,662 | 6,184 |
+| Matched | Δ vs V3.4 | +0.294006 pp | -203 | -189 | +238 | 0 |
+| Matched | Δ vs Guarded | +0.049591 pp | -50 | +25 | +1,519 | — |
+| Matched | Δ vs Faxer V2 | +2.361181 pp | -926 | -90 | +1,249 | — |
+| Recent (13) | V3.5 | 57.684% | 2 | 3 | 7 | 8 |
+| Recent | Δ vs V3.4 | -4.173622 pp | 0 | -1 | +1 | 0 |
+| Recent | Δ vs Guarded | 0 pp | 0 | 0 | +1 | — |
+| Recent | Δ vs Faxer V2 | +4.696191 pp | -2 | -2 | 0 | — |
+
+Matched excludes the same 45 historical games without a Faxer call for every model. Guarded and Faxer return three picks, so their top-five comparisons are unavailable. These are offline results on a reused archive and 13 previously studied replays, not new blind tests or a change to the live predictor.
+
+## R5 selection V3.4
+
+Mean IoU is first-pick overlap. Severe counts first picks below 20%. Top 1, 3 and 5 count games with at least one pick reaching 80% IoU at that depth. Changes are Selection minus the named control, in percentage points for mean IoU and games for counts. Fewer severe misses is better.
+
+| Sample | Result or change | Mean IoU | Severe | Top 1 | Top 3 | Top 5 |
+|---|---|---:|---:|---:|---:|---:|
+| History (11,905) | V3.4 | 53.362% | 1,429 | 2,188 | 4,457 | 6,224 |
+| History | Δ vs V3.3 | -0.279129 pp | +200 | +197 | -234 | 0 |
+| History | Δ vs Guarded | -0.252121 pp | +153 | +216 | +1,301 | — |
+| Matched (11,860) | V3.4 | 53.331% | 1,429 | 2,174 | 4,424 | 6,184 |
+| Matched | Δ vs V3.3 | -0.271527 pp | +200 | +195 | -238 | 0 |
+| Matched | Δ vs Guarded | -0.244415 pp | +153 | +214 | +1,281 | — |
+| Matched | Δ vs Faxer V2 | +2.067175 pp | -723 | +99 | +1,011 | — |
+| Recent (13) | V3.4 | 61.858% | 2 | 4 | 6 | 8 |
+| Recent | Δ vs V3.3 | +4.173622 pp | 0 | +1 | -1 | 0 |
+| Recent | Δ vs Guarded | +4.173622 pp | 0 | +1 | 0 | — |
+| Recent | Δ vs Faxer V2 | +8.869813 pp | -2 | -1 | -1 | — |
+
+Matched excludes the same 45 historical games without a Faxer call for every model. Guarded and Faxer return three picks, so their top-five comparisons are unavailable. These are offline results on a reused archive and 13 previously studied replays, not new blind tests or a change to the live predictor.
+
+## R5 selection V3.3
+
+Mean IoU is first-pick overlap. Severe counts first picks below 20%. Top 1, 3 and 5 count games with at least one pick reaching 80% IoU at that depth. Changes are Selection minus the named control, in percentage points for mean IoU and games for counts. Fewer severe misses is better.
+
+| Sample | Result or change | Mean IoU | Severe | Top 1 | Top 3 | Top 5 |
+|---|---|---:|---:|---:|---:|---:|
+| History (11,905) | V3.3 | 53.641% | 1,229 | 1,991 | 4,691 | 6,224 |
+| History | Δ vs V3.2 | +0.026224 pp | -4 | +4 | 0 | 0 |
+| History | Δ vs Guarded | +0.027008 pp | -47 | +19 | +1,535 | — |
+| Matched (11,860) | V3.3 | 53.603% | 1,229 | 1,979 | 4,662 | 6,184 |
+| Matched | Δ vs V3.2 | +0.026324 pp | -4 | +4 | 0 | 0 |
+| Matched | Δ vs Guarded | +0.027112 pp | -47 | +19 | +1,519 | — |
+| Matched | Δ vs Faxer V2 | +2.338702 pp | -923 | -96 | +1,249 | — |
+| Recent (13) | V3.3 | 57.684% | 2 | 3 | 7 | 8 |
+| Recent | Δ vs V3.2 | 0 pp | 0 | 0 | 0 | 0 |
+| Recent | Δ vs Guarded | 0 pp | 0 | 0 | +1 | — |
+| Recent | Δ vs Faxer V2 | +4.696191 pp | -2 | -2 | 0 | — |
+
+Matched excludes the same 45 historical games without a Faxer call for every model. Guarded and Faxer return three picks, so their top-five comparisons are unavailable. These are offline results on a reused archive and 13 previously studied replays, not new blind tests or a change to the live predictor.
+
+## R5 selection V3.2
+
+Mean IoU is first-pick overlap. Severe counts first picks below 20%. Top 1, 3 and 5 count games with at least one pick reaching 80% IoU at that depth. Changes are Selection minus the named control, in percentage points for mean IoU and games for counts. Fewer severe misses is better.
+
+| Sample | Result or change | Mean IoU | Severe | Top 1 | Top 3 | Top 5 |
+|---|---|---:|---:|---:|---:|---:|
+| History (11,905) | V3.2 | 53.615% | 1,233 | 1,987 | 4,691 | 6,224 |
+| History | Δ vs V3.1 | -0.016255 pp | +2 | -7 | 0 | 0 |
+| History | Δ vs Guarded | +0.000784 pp | -43 | +15 | +1,535 | — |
+| Matched (11,860) | V3.2 | 53.577% | 1,233 | 1,975 | 4,662 | 6,184 |
+| Matched | Δ vs V3.1 | -0.016316 pp | +2 | -7 | 0 | 0 |
+| Matched | Δ vs Guarded | +0.000788 pp | -43 | +15 | +1,519 | — |
+| Matched | Δ vs Faxer V2 | +2.312378 pp | -919 | -100 | +1,249 | — |
+| Recent (13) | V3.2 | 57.684% | 2 | 3 | 7 | 8 |
+| Recent | Δ vs V3.1 | 0 pp | 0 | 0 | 0 | 0 |
+| Recent | Δ vs Guarded | 0 pp | 0 | 0 | +1 | — |
+| Recent | Δ vs Faxer V2 | +4.696191 pp | -2 | -2 | 0 | — |
+
+Matched excludes the same 45 historical games without a Faxer call for every model. Guarded and Faxer return three picks, so their top-five comparisons are unavailable. These are offline results on a reused archive and 13 previously studied replays, not new blind tests or a change to the live predictor.
 
 ## R5 selection V3.1
 
